@@ -5,10 +5,12 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const CLOUD = window.ListeningCloud || null;
+    const SPEAKING = window.SpeakingPart1App || null;
     const DATA = window.IELTS_LISTENING_DATA || { EXERCISES: [], byId: {} };
     const EXERCISES = DATA.EXERCISES || [];
     const esc = CLOUD ? CLOUD.escapeHtml : (s => String(s || ''));
     const fmtTime = CLOUD ? CLOUD.formatDateTime : (s => String(s || ''));
+    let historyFilter = 'all'; // 'all' | 'listening' | 'speaking'
 
     // ========================================================================
     // 1. GLOBAL RUNTIME STATE
@@ -633,6 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const DASHBOARD_SIDEBAR_VIEWS = new Set([
         'home-dashboard',
+        'listening-hub',
+        'speaking-hub',
         'section1-hub',
         'section2-hub',
         'my-submissions',
@@ -641,13 +645,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const VIEW_META = {
         'home-dashboard': { mode: 'home', label: '', parent: null },
-        'section1-hub': { mode: 'sec1', label: 'Phần 1 · Tình huống Đời sống', parent: 'home-dashboard' },
-        'section2-hub': { mode: 'sec2', label: 'Phần 2 · Văn hóa & Học thuật', parent: 'home-dashboard' },
-        'my-submissions': { mode: 'home', label: 'Bài nghe đã nộp', parent: 'home-dashboard' },
-        'vocab-bank': { mode: 'home', label: 'Kho Từ vựng Survival English', parent: 'home-dashboard' },
-        'ly-thuyet': { mode: 'sec1', label: 'Chiến thuật Nghe & Mục lục 15 Bài', parent: 'section1-hub' },
-        'listening-studio': { mode: 'studio', label: '', parent: 'section1-hub' }
+        'listening-hub': { mode: 'listening', label: 'Kỹ năng Listening · Unit Three', parent: 'home-dashboard' },
+        'speaking-hub': { mode: 'speaking', label: 'Kỹ năng Speaking · Part 1', parent: 'home-dashboard' },
+        'section1-hub': { mode: 'sec1', label: 'Phần 1 · Tình huống Đời sống', parent: 'listening-hub' },
+        'section2-hub': { mode: 'sec2', label: 'Phần 2 · Văn hóa & Học thuật', parent: 'listening-hub' },
+        'my-submissions': { mode: 'home', label: 'Lịch sử bài đã nộp', parent: 'home-dashboard' },
+        'vocab-bank': { mode: 'listening', label: 'Kho Từ vựng Survival English', parent: 'listening-hub' },
+        'ly-thuyet': { mode: 'sec1', label: 'Chiến thuật Nghe & Mục lục 15 Bài', parent: 'listening-hub' },
+        'listening-studio': { mode: 'studio', label: '', parent: 'section1-hub' },
+        'speaking-studio': { mode: 'speaking-studio', label: '', parent: 'speaking-hub' }
     };
+
+    const LISTENING_VIEWS = new Set(['listening-hub', 'section1-hub', 'section2-hub', 'ly-thuyet', 'vocab-bank', 'listening-studio']);
+    const SPEAKING_VIEWS = new Set(['speaking-hub', 'speaking-studio']);
+
+    function setSidebarAccordionState(cardId, expanded) {
+        const cardEl = document.getElementById(cardId);
+        if (!cardEl) return;
+        cardEl.classList.toggle('collapsed', !expanded);
+        const toggleBtn = document.querySelector(`[data-sb-toggle="${cardId}"]`);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    function syncSidebarSkillAccordion(viewId) {
+        if (LISTENING_VIEWS.has(viewId)) {
+            setSidebarAccordionState('sb-card-listening', true);
+            setSidebarAccordionState('sb-card-speaking', false);
+        } else if (SPEAKING_VIEWS.has(viewId)) {
+            setSidebarAccordionState('sb-card-speaking', true);
+            setSidebarAccordionState('sb-card-listening', false);
+        } else if (viewId === 'home-dashboard') {
+            setSidebarAccordionState('sb-card-listening', false);
+            setSidebarAccordionState('sb-card-speaking', false);
+        }
+    }
 
     const viewHistory = ['home-dashboard'];
 
@@ -686,40 +717,62 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateTopbarForView(viewId) {
         const meta = VIEW_META[viewId] || VIEW_META['home-dashboard'];
         const isDashboardView = DASHBOARD_SIDEBAR_VIEWS.has(viewId);
+        const isSplitView = viewId === 'listening-studio' || viewId === 'speaking-studio';
 
         if (appLayout) {
             appLayout.classList.toggle('focus-lesson-mode', !isDashboardView);
-            appLayout.classList.toggle('split-tab-active', viewId === 'listening-studio');
+            appLayout.classList.toggle('split-tab-active', isSplitView);
         }
         if (topbarSearchWrap) topbarSearchWrap.style.display = isDashboardView ? 'flex' : 'none';
         if (focusNavGroup) focusNavGroup.style.display = isDashboardView ? 'none' : 'flex';
 
         if (dashboardCrumbEl) {
-            if (viewId === 'section1-hub') dashboardCrumbEl.textContent = 'Phần 1 · Ex 01 – 08';
-            else if (viewId === 'section2-hub') dashboardCrumbEl.textContent = 'Phần 2 · Ex 09 – 15';
-            else if (viewId === 'my-submissions') dashboardCrumbEl.textContent = 'Bài nghe đã nộp';
-            else if (viewId === 'vocab-bank') dashboardCrumbEl.textContent = 'Kho Từ vựng & IPA';
-            else dashboardCrumbEl.textContent = 'Tổng quan · 15 Bài nghe';
+            if (viewId === 'listening-hub') dashboardCrumbEl.textContent = 'Kỹ năng Listening · 15 Bài nghe';
+            else if (viewId === 'speaking-hub') dashboardCrumbEl.textContent = 'Kỹ năng Speaking · 10 Chủ đề Part 1';
+            else if (viewId === 'section1-hub') dashboardCrumbEl.textContent = 'Listening · Phần 1 (Ex 01–08)';
+            else if (viewId === 'section2-hub') dashboardCrumbEl.textContent = 'Listening · Phần 2 (Ex 09–15)';
+            else if (viewId === 'my-submissions') dashboardCrumbEl.textContent = 'Lịch sử bài đã nộp';
+            else if (viewId === 'vocab-bank') dashboardCrumbEl.textContent = 'Từ vựng Listening & IPA';
+            else dashboardCrumbEl.textContent = 'Tổng quan · 2 Kỹ năng';
         }
 
         document.querySelectorAll('.ej-sb-item[data-sb-view]').forEach(item => {
-            item.classList.toggle('active', item.getAttribute('data-sb-view') === viewId);
+            const sbView = item.getAttribute('data-sb-view');
+            let isAct = sbView === viewId;
+            if (sbView === 'listening-hub' && (viewId === 'section1-hub' || viewId === 'section2-hub' || viewId === 'ly-thuyet' || viewId === 'listening-studio')) {
+                isAct = true;
+            }
+            if (sbView === 'speaking-hub' && viewId === 'speaking-studio') {
+                isAct = true;
+            }
+            item.classList.toggle('active', isAct);
         });
 
+        const brandIconEl = document.getElementById('topbar-brand-icon');
         const ex = DATA.byId[currentExerciseId];
+        const spMeta = SPEAKING && typeof SPEAKING.getCurrentStudioMeta === 'function' ? SPEAKING.getCurrentStudioMeta() : null;
+
         if (brandTagEl && brandTitleEl) {
-            if (viewId === 'listening-studio' && ex) {
+            if (viewId === 'speaking-studio' && spMeta) {
+                brandTagEl.textContent = `SPEAKING PART 1 · ĐỀ ${spMeta.topicNumber}`;
+                brandTitleEl.textContent = spMeta.topicTitle;
+                if (brandIconEl) brandIconEl.className = 'fas fa-microphone-alt';
+            } else if (viewId === 'listening-studio' && ex) {
                 brandTagEl.textContent = `UNIT THREE · ${ex.trackLabel}`;
                 brandTitleEl.textContent = `Exercise ${ex.num}`;
+                if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             } else {
                 brandTagEl.textContent = 'BASIC IELTS LISTENING · UNIT 3';
                 brandTitleEl.textContent = 'Survival English';
+                if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             }
         }
 
-        const contextText = viewId === 'listening-studio' && ex
-            ? `${ex.title} — ${ex.ieltsPart} · ${ex.shortType}`
-            : meta.label;
+        const contextText = viewId === 'speaking-studio' && spMeta
+            ? `Câu ${spMeta.questionNum}/${spMeta.totalQuestions} — ${spMeta.topicTitleVi}`
+            : viewId === 'listening-studio' && ex
+                ? `${ex.title} — ${ex.ieltsPart} · ${ex.shortType}`
+                : meta.label;
 
         if (contextDividerEl && contextLabelEl) {
             const showContext = !isDashboardView && Boolean(contextText);
@@ -731,15 +784,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (topbarBackBtn) {
             topbarBackBtn.style.display = isDashboardView ? 'none' : 'inline-flex';
             if (topbarBackText) {
-                if (viewId === 'listening-studio' && ex) {
+                if (viewId === 'speaking-studio') {
+                    topbarBackText.textContent = 'Danh sách Speaking';
+                } else if (viewId === 'listening-studio' && ex) {
                     topbarBackText.textContent = ex.sectionGroup === 'section2' ? 'Phần 2 (Ex 09–15)' : 'Phần 1 (Ex 01–08)';
                 } else {
                     const prevView = viewHistory.length > 1
                         ? viewHistory[viewHistory.length - 2]
-                        : 'home-dashboard';
+                        : 'listening-hub';
                     if (prevView === 'section1-hub') topbarBackText.textContent = 'Phần 1 (Ex 01–08)';
                     else if (prevView === 'section2-hub') topbarBackText.textContent = 'Phần 2 (Ex 09–15)';
-                    else if (prevView === 'my-submissions') topbarBackText.textContent = 'Bài đã nộp';
+                    else if (prevView === 'listening-hub') topbarBackText.textContent = 'Kỹ năng Listening';
+                    else if (prevView === 'speaking-hub') topbarBackText.textContent = 'Kỹ năng Speaking';
+                    else if (prevView === 'my-submissions') topbarBackText.textContent = 'Lịch sử bài nộp';
                     else if (prevView === 'home-dashboard') topbarBackText.textContent = 'Tổng quan';
                     else topbarBackText.textContent = 'Quay lại';
                 }
@@ -755,6 +812,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetView !== 'listening-studio') {
             stopAllAudio();
         }
+        if (targetView !== 'speaking-studio' && SPEAKING) {
+            SPEAKING.setStudioActive(false);
+        }
 
         if (!fromBack) {
             if (targetView === 'home-dashboard') {
@@ -765,12 +825,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        syncSidebarSkillAccordion(targetView);
         updateTopbarForView(targetView);
 
         tabContents.forEach(tc => tc.classList.remove('active'));
         const activeEl = document.getElementById(targetView);
         if (activeEl) activeEl.classList.add('active');
 
+        if (targetView === 'speaking-hub' && SPEAKING) SPEAKING.renderSpeakingHub();
         if (targetView === 'my-submissions') renderMySubmissionsView();
         if (targetView === 'vocab-bank') renderVocabBankGrid();
 
@@ -789,11 +851,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function goBackView() {
         const curView = viewHistory[viewHistory.length - 1];
+        if (curView === 'speaking-studio') {
+            viewHistory.length = 0;
+            viewHistory.push('home-dashboard', 'speaking-hub');
+            navigateToView('speaking-hub', { fromBack: true });
+            return;
+        }
         if (curView === 'listening-studio') {
             const ex = DATA.byId[currentExerciseId];
             const targetHub = ex && ex.sectionGroup === 'section2' ? 'section2-hub' : 'section1-hub';
             viewHistory.length = 0;
-            viewHistory.push('home-dashboard', targetHub);
+            viewHistory.push('home-dashboard', 'listening-hub', targetHub);
             navigateToView(targetHub, { fromBack: true });
             return;
         }
@@ -828,15 +896,29 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/đ/g, 'd');
     }
 
+    const SPEAKING_SEARCH_ITEMS = SPEAKING && typeof SPEAKING.getSearchCatalog === 'function'
+        ? SPEAKING.getSearchCatalog()
+        : [];
+
     const SEARCH_ITEMS = [
+        { title: 'Kỹ năng Listening · Unit Three: Survival English', sub: '15 bài luyện nghe IELTS (Tracks 53–67) & Kho từ vựng IPA', tag: 'Listening', view: 'listening-hub' },
+        { title: 'Kỹ năng Speaking · Speaking Part 1 (10 Chủ đề)', sub: '30 câu hỏi thực tế, ghi âm nhiều lần, dàn bài B1–B2 & bài sửa AI', tag: 'Speaking', view: 'speaking-hub' },
         { title: 'Chiến thuật Nghe IELTS & Mục lục 15 Bài', sub: 'Quy trình 3 bước, 7 dạng câu hỏi & lưu ý tránh bẫy', tag: 'Lý thuyết', view: 'ly-thuyet' },
-        { title: 'Kho Từ vựng Survival English & Phát âm IPA', sub: '150+ cụm từ Pre-Listening & Script kèm chế độ ẩn nghĩa', tag: 'Từ vựng', view: 'vocab-bank' },
+        { title: 'Kho Từ vựng Survival English & Phát âm IPA', sub: '141 cụm từ Pre-Listening & Script kèm chế độ ẩn nghĩa', tag: 'Từ vựng', view: 'vocab-bank' },
         ...EXERCISES.map(ex => ({
             title: `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})`,
             sub: `${ex.titleVi} · ${ex.ieltsPart} · ${ex.shortType}`,
             tag: ex.trackLabel,
             exerciseId: ex.id,
             extra: ex.wordBank.map(w => `${w.word} ${w.vi}`).join(' ')
+        })),
+        ...SPEAKING_SEARCH_ITEMS.map(item => ({
+            title: item.title,
+            sub: item.sub,
+            tag: item.tag,
+            speakingTopicId: item.topicId,
+            speakingQIdx: item.qIdx,
+            extra: item.searchHaystack
         }))
     ];
 
@@ -846,11 +928,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const matches = normQ
             ? SEARCH_ITEMS.filter(item =>
                 normalizeSearchText(`${item.title} ${item.sub} ${item.tag} ${item.extra || ''}`).includes(normQ)
-            )
-            : SEARCH_ITEMS.slice(0, 9);
+            ).slice(0, 14)
+            : SEARCH_ITEMS.slice(0, 10);
 
         if (matches.length === 0) {
-            quickSearchDropdown.innerHTML = `<div class="ej-search-empty">Không tìm thấy bài nghe khớp với “${esc(query)}”.</div>`;
+            quickSearchDropdown.innerHTML = `<div class="ej-search-empty">Không tìm thấy bài học khớp với “${esc(query)}”.</div>`;
         } else {
             quickSearchDropdown.innerHTML = matches.map((item, idx) => `
                 <button type="button" class="ej-search-result-btn" data-qs-idx="${idx}">
@@ -868,8 +950,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!chosen) return;
                     quickSearchDropdown.style.display = 'none';
                     if (quickSearchInput) quickSearchInput.value = '';
-                    if (chosen.exerciseId) openExercise(chosen.exerciseId);
-                    else if (chosen.view) navigateToView(chosen.view);
+                    if (chosen.speakingTopicId && SPEAKING) {
+                        SPEAKING.openTopicAndQuestion(chosen.speakingTopicId, chosen.speakingQIdx || 0, false);
+                    } else if (chosen.exerciseId) {
+                        openExercise(chosen.exerciseId);
+                    } else if (chosen.view) {
+                        navigateToView(chosen.view);
+                    }
                 };
             });
         }
@@ -915,11 +1002,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const overviewTbody = document.getElementById('theory-track-overview-tbody');
 
         if (sbSec1) {
-            const theoryBtn = `<button type="button" class="vs-sb-lesson-btn" data-open-view="ly-thuyet"><span class="vs-sb-num">00</span><span>Chiến thuật &amp; Mục lục</span></button>`;
-            sbSec1.innerHTML = theoryBtn + EXERCISES.filter(e => e.sectionGroup === 'section1').map(ex => `
+            sbSec1.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section1').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
                     <span class="vs-sb-num">${ex.num}</span>
-                    <span>${esc(ex.title)}</span>
+                    <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
         }
@@ -928,7 +1014,7 @@ document.addEventListener('DOMContentLoaded', () => {
             sbSec2.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section2').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
                     <span class="vs-sb-num">${ex.num}</span>
-                    <span>${esc(ex.title)}</span>
+                    <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
         }
@@ -2524,25 +2610,59 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 10. PROGRESS, HISTORY VIEW & TEACHER FEEDBACK NOTIFICATIONS
+    // 10. PROGRESS, HISTORY VIEW & UNIFIED NOTIFICATIONS (LISTENING + SPEAKING)
     // ========================================================================
+    document.querySelectorAll('[data-history-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            historyFilter = btn.getAttribute('data-history-filter') || 'all';
+            document.querySelectorAll('[data-history-filter]').forEach(b => b.classList.toggle('active', b === btn));
+            renderMySubmissionsView();
+        });
+    });
+
     function refreshProgressAndHistoryUI() {
         const subs = Object.values(authState.submissionsByExId || {})
             .filter(s => s && s.is_submitted)
             .sort((a, b) => new Date(b.submitted_at || b.updated_at || 0).getTime() - new Date(a.submitted_at || a.updated_at || 0).getTime());
 
         const totalEx = EXERCISES.length || 15;
-        const pct = Math.min(100, Math.round((subs.length / totalEx) * 100));
+        const spStats = SPEAKING && typeof SPEAKING.getStats === 'function'
+            ? SPEAKING.getStats()
+            : { totalTopics: 10, totalQuestions: 30, submittedCount: 0, vocabCount: 0 };
+
+        const totalCombined = totalEx + spStats.totalQuestions;
+        const doneCombined = subs.length + spStats.submittedCount;
+        const pct = totalCombined > 0 ? Math.min(100, Math.round((doneCombined / totalCombined) * 100)) : 0;
 
         const ratioEl = document.getElementById('sb-progress-ratio');
         const fillEl = document.getElementById('sb-progress-fill');
         const sbCountEl = document.getElementById('sb-submissions-count');
+        const sbSpVocabEl = document.getElementById('sb-sp-vocab-count');
+        const sbLsHeadEl = document.getElementById('sb-listening-head-label');
+        const sbSpHeadEl = document.getElementById('sb-speaking-head-label');
 
-        if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx}`;
+        if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} · ${spStats.submittedCount}/${spStats.totalQuestions}`;
         if (fillEl) fillEl.style.width = `${pct}%`;
         if (sbCountEl) {
-            sbCountEl.textContent = String(subs.length);
-            sbCountEl.style.display = subs.length > 0 ? 'inline-block' : 'none';
+            sbCountEl.textContent = String(doneCombined);
+            sbCountEl.style.display = doneCombined > 0 ? 'inline-block' : 'none';
+        }
+        if (sbSpVocabEl) sbSpVocabEl.textContent = String(spStats.vocabCount);
+        if (sbLsHeadEl) sbLsHeadEl.textContent = subs.length > 0 ? `Listening (${subs.length}/${totalEx})` : 'Kỹ năng Listening';
+        if (sbSpHeadEl) sbSpHeadEl.textContent = spStats.submittedCount > 0 ? `Speaking (${spStats.submittedCount}/${spStats.totalQuestions})` : 'Kỹ năng Speaking';
+
+        // Main Home 2-Skill Hub Pills
+        const homeLsPill = document.getElementById('home-listening-pill');
+        const homeSpPill = document.getElementById('home-speaking-pill');
+        if (homeLsPill) {
+            homeLsPill.textContent = subs.length > 0 ? `Đã nộp ${subs.length}/${totalEx} bài` : `Sẵn sàng · ${totalEx} Bài nghe`;
+            homeLsPill.classList.toggle('has-progress', subs.length > 0);
+        }
+        if (homeSpPill) {
+            homeSpPill.textContent = spStats.submittedCount > 0
+                ? `Đã nộp ${spStats.submittedCount}/${spStats.totalQuestions} câu`
+                : `Sẵn sàng · ${spStats.totalTopics} Chủ đề`;
+            homeSpPill.classList.toggle('has-progress', spStats.submittedCount > 0);
         }
 
         document.querySelectorAll('[data-sb-lesson-id]').forEach(btn => {
@@ -2551,7 +2671,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.toggle('submitted', isSub);
         });
 
-        // Home Dashboard Stats
+        // Listening Hub Stats
         const homeCompletedEl = document.getElementById('home-stat-completed');
         const homeAvgEl = document.getElementById('home-stat-avg');
         const sec1Badge = document.getElementById('home-sec1-badge');
@@ -2573,6 +2693,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sec2Badge) sec2Badge.textContent = `${sec2Done}/7 đã nộp`;
 
         renderHubCards();
+        if (SPEAKING && typeof SPEAKING.renderSpeakingSidebarItems === 'function') {
+            SPEAKING.renderSpeakingSidebarItems();
+        }
         renderMySubmissionsView();
         renderNotificationBell();
     }
@@ -2580,48 +2703,138 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderMySubmissionsView() {
         const listEl = document.getElementById('my-submissions-list');
         const headingEl = document.getElementById('my-submissions-heading');
-        const subs = Object.values(authState.submissionsByExId || {})
+        const lsSubs = Object.values(authState.submissionsByExId || {})
             .filter(s => s && s.is_submitted)
-            .sort((a, b) => new Date(b.submitted_at || b.updated_at || 0).getTime() - new Date(a.submitted_at || a.updated_at || 0).getTime());
+            .map(sub => ({
+                kind: 'listening',
+                timeMs: new Date(sub.submitted_at || sub.updated_at || 0).getTime() || 0,
+                sub
+            }));
 
-        if (headingEl) headingEl.textContent = `Bài nghe đã nộp · ${subs.length} bài`;
+        const spSubs = (SPEAKING && typeof SPEAKING.getSubmittedItems === 'function' ? SPEAKING.getSubmittedItems() : [])
+            .map(it => ({
+                kind: 'speaking',
+                timeMs: it.submittedAtMs || 0,
+                it
+            }));
+
+        const allCombined = [...lsSubs, ...spSubs].sort((a, b) => (b.timeMs || 0) - (a.timeMs || 0));
+        const visibleItems = historyFilter === 'listening'
+            ? lsSubs.sort((a, b) => (b.timeMs || 0) - (a.timeMs || 0))
+            : historyFilter === 'speaking'
+                ? spSubs.sort((a, b) => (b.timeMs || 0) - (a.timeMs || 0))
+                : allCombined;
+
+        // Update filter tab counts
+        const tabAll = document.querySelector('[data-history-filter="all"]');
+        const tabLs = document.querySelector('[data-history-filter="listening"]');
+        const tabSp = document.querySelector('[data-history-filter="speaking"]');
+        if (tabAll) tabAll.textContent = `Tất cả (${allCombined.length})`;
+        if (tabLs) tabLs.textContent = `🎧 Kỹ năng Listening (${lsSubs.length})`;
+        if (tabSp) tabSp.textContent = `🎙️ Kỹ năng Speaking (${spSubs.length})`;
+
+        if (headingEl) {
+            const scopeLabel = historyFilter === 'listening'
+                ? 'Bài nghe Listening đã nộp'
+                : historyFilter === 'speaking'
+                    ? 'Bài nói Speaking Part 1 đã nộp'
+                    : 'Tổng bài đã nộp (Listening & Speaking)';
+            headingEl.textContent = `${scopeLabel} · ${visibleItems.length} bài`;
+        }
         if (!listEl) return;
 
-        if (subs.length === 0) {
+        if (visibleItems.length === 0) {
             listEl.innerHTML = `
                 <div class="ej-history-empty">
-                    <p style="font-size:15.5px;font-weight:800;color:#18181B;margin-bottom:6px;">Bạn chưa nộp bài nghe nào.</p>
-                    <p style="font-size:13.5px;margin-bottom:16px;">Hãy mở một bài nghe ở Phần 1 hoặc Phần 2, điền đáp án và bấm <strong>Kiểm tra &amp; Nộp bài</strong> nhé!</p>
-                    <button type="button" class="nb-back-btn" data-open-exercise="ex-01">Bắt đầu Exercise 01 →</button>
+                    <p style="font-size:15.5px;font-weight:800;color:#18181B;margin-bottom:6px;">Bạn chưa có bài nộp nào trong mục này.</p>
+                    <p style="font-size:13.5px;margin-bottom:16px;">Hãy chọn <strong>Kỹ năng Listening</strong> hoặc <strong>Kỹ năng Speaking</strong> ở trang Tổng quan để luyện tập và nộp bài nhé!</p>
+                    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                        <button type="button" class="nb-back-btn" data-open-view="listening-hub">Vào Kỹ năng Listening →</button>
+                        <button type="button" class="nb-back-btn" data-open-view="speaking-hub">Vào Kỹ năng Speaking →</button>
+                    </div>
                 </div>
             `;
             return;
         }
 
-        listEl.innerHTML = subs.map(sub => {
-            const ex = DATA.byId[sub.exercise_id];
-            const title = ex ? `Ex ${ex.num} · ${ex.title} (${ex.trackLabel})` : (sub.exercise_title || sub.exercise_id);
-            const hasTeacher = Boolean((sub.teacher_score && sub.teacher_score.trim()) || (sub.teacher_feedback && sub.teacher_feedback.trim()));
-            const isSec1 = sub.section_group === 'section1';
-            const secStyle = isSec1
-                ? 'background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;'
-                : 'background:#EEF2FF;color:#3730A3;border:1px solid #818CF8;';
+        listEl.innerHTML = visibleItems.map(entry => {
+            if (entry.kind === 'listening') {
+                const sub = entry.sub;
+                const ex = DATA.byId[sub.exercise_id];
+                const title = ex ? `Ex ${ex.num} · ${ex.title} (${ex.trackLabel})` : (sub.exercise_title || sub.exercise_id);
+                const hasTeacher = Boolean((sub.teacher_score && sub.teacher_score.trim()) || (sub.teacher_feedback && sub.teacher_feedback.trim()));
+                const isSec1 = sub.section_group === 'section1';
+                const secStyle = isSec1
+                    ? 'background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;'
+                    : 'background:#EEF2FF;color:#3730A3;border:1px solid #818CF8;';
+
+                return `
+                    <div class="ej-history-card">
+                        <div class="ej-history-left">
+                            <div class="ej-history-badges">
+                                <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FFE55C;color:#18181B;border:1px solid #18181B;">🎧 Listening</span>
+                                <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
+                                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">
+                                    ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%) · ${esc(sub.estimated_band || '')}
+                                </span>
+                                ${hasTeacher ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${sub.teacher_score ? ` (${esc(sub.teacher_score)})` : ''}</span>` : ''}
+                            </div>
+                            <div class="ej-history-title">${esc(title)}</div>
+                            <div class="ej-history-meta">Đã nộp lúc ${esc(fmtTime(sub.submitted_at || sub.updated_at))} · Lần nộp #${sub.attempts_count || 1}</div>
+                        </div>
+                        <button type="button" class="nb-back-btn" data-open-exercise="${esc(sub.exercise_id)}">
+                            <span>Mở bài &amp; Tapescript</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            // Speaking Part 1 submission card (verbatim from VSTEP Speaking)
+            const it = entry.it;
+            const rev = it.releasedReview;
+            const att = it.att;
+            const hasTeacherGrade = Boolean(
+                att && ((att.teacherScore && att.teacherScore.trim()) || (att.teacherFeedback && att.teacherFeedback.trim()))
+            );
+            let statusPillHtml = '';
+            if (rev) {
+                const isUnread = !rev.student_seen_at;
+                const rjHist = rev.review_json || {};
+                const cleanBandHist = CLOUD
+                    ? CLOUD.formatCleanBandLabel(rjHist.estimated_band, rjHist.level_assessment, rjHist.internal_score)
+                    : '';
+                const band = cleanBandHist ? ` · ${cleanBandHist}` : '';
+                statusPillHtml = isUnread
+                    ? `<span class="notif-item-tag new-dot">Mới · Đã có bài sửa${esc(band)}</span>`
+                    : `<span class="notif-item-tag">✅ Đã có bài sửa${esc(band)}</span>`;
+            } else {
+                const remain = it.aiReleaseAt && CLOUD ? CLOUD.formatRemainingTime(it.aiReleaseAt) : '';
+                statusPillHtml = remain
+                    ? `<span class="notif-item-tag" style="background:#FEF3C7;color:#92400E;">⏳ Trả bài sửa sau ${esc(remain)}</span>`
+                    : `<span class="notif-item-tag" style="background:#F4F4F5;color:#3F3F46;">Đang hoàn tất bài sửa</span>`;
+            }
 
             return `
                 <div class="ej-history-card">
                     <div class="ej-history-left">
                         <div class="ej-history-badges">
-                            <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
-                            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">
-                                ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%) · ${esc(sub.estimated_band || '')}
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FED7AA;color:#9A3412;border:1px solid #18181B;">🎙️ Speaking</span>
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;">
+                                Part 1 · ${esc(it.qMeta.topicNumber)} · Câu ${it.qMeta.questionNum}
                             </span>
-                            ${hasTeacher ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${sub.teacher_score ? ` (${esc(sub.teacher_score)})` : ''}</span>` : ''}
+                            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:#F4F4F5;color:#18181B;">
+                                Level ${esc(it.targetLevel)}${att && CLOUD ? ` · ${CLOUD.formatDuration(att.durationSec)}` : ''}
+                            </span>
+                            ${statusPillHtml}
+                            ${hasTeacherGrade ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${att.teacherScore ? ` (${esc(att.teacherScore)})` : ''}</span>` : ''}
                         </div>
-                        <div class="ej-history-title">${esc(title)}</div>
-                        <div class="ej-history-meta">Đã nộp lúc ${esc(fmtTime(sub.submitted_at || sub.updated_at))} · Lần nộp #${sub.attempts_count || 1}</div>
+                        <div class="ej-history-title">${esc(it.qMeta.topicTitle)} — ${esc(it.qMeta.topicTitleVi)}</div>
+                        <div class="ej-history-prompt">“${esc(it.qMeta.prompt)}”</div>
+                        <div class="ej-history-meta">Đã nộp lúc ${esc(it.submittedAtFormatted || '—')}</div>
                     </div>
-                    <button type="button" class="nb-back-btn" data-open-exercise="${esc(sub.exercise_id)}">
-                        <span>Mở bài &amp; Tapescript</span>
+                    <button type="button" class="nb-back-btn" data-sp-history-open="${esc(it.qId)}">
+                        <span>${rev ? 'Xem bài sửa' : 'Mở câu hỏi'}</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
@@ -2629,7 +2842,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
     }
 
-    // Notification Bell (Alerts when teacher writes feedback/score)
+    // Unified Notification Bell (Listening teacher feedback + Speaking AI reviews & teacher feedback)
     const topbarNotifWrap = document.getElementById('topbar-notif-wrap');
     const topbarNotifBtn = document.getElementById('topbar-notif-btn');
     const topbarNotifBadge = document.getElementById('topbar-notif-badge');
@@ -2657,40 +2870,59 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         topbarNotifWrap.style.display = 'inline-flex';
 
-        const teacherNotifs = Object.values(authState.submissionsByExId || {})
+        const listeningNotifs = Object.values(authState.submissionsByExId || {})
             .filter(s => s && ((s.teacher_score && s.teacher_score.trim()) || (s.teacher_feedback && s.teacher_feedback.trim())))
-            .sort((a, b) => new Date(b.teacher_updated_at || b.updated_at || 0).getTime() - new Date(a.teacher_updated_at || a.updated_at || 0).getTime());
+            .map(sub => ({
+                kind: 'listening',
+                exId: sub.exercise_id,
+                isUnread: !sub.student_seen_feedback_at,
+                timestamp: sub.teacher_updated_at || sub.updated_at || '',
+                title: `Listening · ${sub.exercise_title || sub.exercise_id}`,
+                subtitle: `${sub.teacher_score ? `Điểm: ${sub.teacher_score} · ` : ''}${(sub.teacher_feedback || '').slice(0, 75)}`,
+                tagLabel: !sub.student_seen_feedback_at ? 'Mới · GV nhận xét' : '👨‍🏫 Đã xem'
+            }));
 
-        const unreadCount = teacherNotifs.filter(s => !s.student_seen_feedback_at).length;
+        const speakingNotifs = SPEAKING && typeof SPEAKING.getNotificationItems === 'function'
+            ? SPEAKING.getNotificationItems()
+            : [];
+
+        const allNotifs = [...listeningNotifs, ...speakingNotifs].sort(
+            (a, b) => new Date(b.timestamp || 0).getTime() - new Date(a.timestamp || 0).getTime()
+        );
+
+        const unreadCount = allNotifs.filter(n => n.isUnread).length;
 
         topbarNotifBtn.classList.toggle('has-unread', unreadCount > 0);
         topbarNotifBadge.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
-        topbarNotifBadge.textContent = String(unreadCount);
+        topbarNotifBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
 
-        if (teacherNotifs.length === 0) {
-            topbarNotifList.innerHTML = `<div class="notif-empty-state">Chưa có nhận xét mới từ Giáo viên.<br/>Khi Giáo viên chấm hoặc nhận xét bài nghe của bạn, thông báo sẽ hiện tại đây.</div>`;
+        if (allNotifs.length === 0) {
+            topbarNotifList.innerHTML = `<div class="notif-empty-state">Chưa có thông báo mới.<br/>Khi Giáo viên nhận xét bài Listening hoặc có bài sửa Speaking Part 1 sau 6 tiếng, thông báo sẽ hiện tại đây.</div>`;
             return;
         }
 
-        topbarNotifList.innerHTML = teacherNotifs.map(sub => {
-            const isUnread = !sub.student_seen_feedback_at;
-            return `
-                <button type="button" class="notif-item-btn ${isUnread ? 'unread' : ''}" data-notif-ex="${esc(sub.exercise_id)}">
-                    <div class="notif-item-top">
-                        <span class="notif-item-tag ${isUnread ? 'new-dot' : ''}">${isUnread ? 'Mới · GV nhận xét' : '👨‍🏫 Đã xem'}</span>
-                        <span class="notif-item-time">${esc(fmtTime(sub.teacher_updated_at || sub.updated_at))}</span>
-                    </div>
-                    <div style="font-size:13px;font-weight:800;color:#18181B;">${esc(sub.exercise_title || sub.exercise_id)}</div>
-                    <div style="font-size:12px;color:#52525B;">${sub.teacher_score ? `Điểm: ${esc(sub.teacher_score)} · ` : ''}${esc((sub.teacher_feedback || '').slice(0, 75))}</div>
-                </button>
-            `;
-        }).join('');
+        topbarNotifList.innerHTML = allNotifs.map((n, idx) => `
+            <button type="button" class="notif-item-btn ${n.isUnread ? 'unread' : ''}" data-notif-idx="${idx}">
+                <div class="notif-item-top">
+                    <span class="notif-item-tag ${n.isUnread ? 'new-dot' : ''}">${esc(n.tagLabel)}</span>
+                    <span class="notif-item-time">${esc(fmtTime(n.timestamp))}</span>
+                </div>
+                <div style="font-size:13px;font-weight:800;color:#18181B;">${esc(n.title)}</div>
+                <div style="font-size:12px;color:#52525B;">${esc(n.subtitle)}</div>
+            </button>
+        `).join('');
 
-        topbarNotifList.querySelectorAll('[data-notif-ex]').forEach(btn => {
+        topbarNotifList.querySelectorAll('[data-notif-idx]').forEach(btn => {
             btn.onclick = () => {
+                const chosen = allNotifs[parseInt(btn.getAttribute('data-notif-idx'), 10)];
                 authState.notifOpen = false;
                 topbarNotifDropdown.style.display = 'none';
-                openExercise(btn.getAttribute('data-notif-ex'));
+                if (!chosen) return;
+                if (chosen.kind === 'listening' && chosen.exId) {
+                    openExercise(chosen.exId);
+                } else if (chosen.qId && SPEAKING) {
+                    SPEAKING.openQuestionById(chosen.qId, true);
+                }
             };
         });
     }
@@ -2736,6 +2968,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function handleSignOut(askConfirm = false) {
         if (askConfirm && !confirm('Bạn có muốn đăng xuất khỏi tài khoản hiện tại?')) return;
         stopAllAudio();
+        if (SPEAKING) SPEAKING.resetForSignOut();
         draftSaver.flush();
         const client = CLOUD ? CLOUD.getClient() : null;
         if (client && !authState.localPreviewMode) {
@@ -2764,7 +2997,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="auth-wrapper">
                 <div class="auth-card-box">
                     <div style="margin-bottom:10px;">
-                        <span class="auth-badge-tag">IELTS LISTENING · TÀI KHOẢN HỌC VIÊN</span>
+                        <span class="auth-badge-tag">IELTS LISTENING &amp; SPEAKING · TÀI KHOẢN HỌC VIÊN</span>
                     </div>
 
                     <h1 style="font-size:22px;font-weight:900;color:#18181B;margin-bottom:6px;">
@@ -2772,8 +3005,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </h1>
                     <p style="font-size:13.5px;color:#52525B;line-height:1.5;margin-bottom:16px;">
                         ${isReg
-                            ? 'Đăng nhập nhanh bằng Google hoặc tạo tài khoản để luyện trọn bộ 15 bài nghe Survival English và lưu điểm gửi cho Giáo viên.'
-                            : 'Đăng nhập bằng tài khoản Google hoặc email của bạn để tiếp tục luyện IELTS Listening (Tracks 53–67) và xem điểm số.'}
+                            ? 'Đăng nhập nhanh bằng Google hoặc tạo tài khoản để luyện Kỹ năng Listening (15 bài nghe) và Kỹ năng Speaking (10 chủ đề Part 1).'
+                            : 'Đăng nhập bằng tài khoản Google hoặc email của bạn để tiếp tục luyện IELTS Listening & Speaking và xem nhận xét từ Giáo viên.'}
                     </p>
 
                     <button type="button" class="google-auth-btn" id="btn-google-login" ${authState.authLoading ? 'disabled' : ''}>
@@ -3033,6 +3266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentAccount.name = cleanName;
                 currentAccount.className = chosenClass;
                 authState.needsProfileSetup = false;
+                if (SPEAKING) SPEAKING.initForUser(currentAccount, authState.isTeacher, false);
                 renderAuthGate();
             };
         }
@@ -3134,12 +3368,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderAuthGate();
         refreshProgressAndHistoryUI();
+        if (SPEAKING) {
+            SPEAKING.initForUser(currentAccount, authState.isTeacher, false);
+        }
     }
 
     // ========================================================================
     // 12. BOOTSTRAP
     // ========================================================================
+    if (SPEAKING && typeof SPEAKING.configure === 'function') {
+        SPEAKING.configure({
+            onStateChanged: () => {
+                refreshProgressAndHistoryUI();
+                const curView = viewHistory[viewHistory.length - 1];
+                if (curView === 'speaking-studio') {
+                    updateTopbarForView('speaking-studio');
+                }
+            },
+            onOpenStudioView: () => {
+                navigateToView('speaking-studio');
+            },
+            onOpenHubView: () => {
+                navigateToView('speaking-hub');
+            },
+            onOpenHomeView: () => {
+                navigateToView('home-dashboard');
+            }
+        });
+    }
+
     buildStaticAndDynamicCatalogs();
+    if (SPEAKING) {
+        SPEAKING.renderSpeakingHub();
+        SPEAKING.renderSpeakingSidebarItems();
+    }
     updateTopbarForView('home-dashboard');
 
     (async function bootstrapListeningApp() {
@@ -3150,6 +3412,7 @@ document.addEventListener('DOMContentLoaded', () => {
             authState.localPreviewMode = true;
             currentAccount = { id: 'preview-local', name: 'Nguyễn Văn An', className: 'ONB204', email: 'hocvien@demo.local' };
             authState.submissionsByExId = loadLocalFallbackSubs();
+            if (SPEAKING) SPEAKING.initForUser(currentAccount, false, true);
             renderAuthGate();
             refreshProgressAndHistoryUI();
             return;
@@ -3194,6 +3457,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     handleSessionUser(session.user);
                 }, 0);
             } else if (event === 'SIGNED_OUT') {
+                if (SPEAKING) SPEAKING.resetForSignOut();
                 currentAccount = null;
                 authState.isTeacher = false;
                 authState.needsProfileSetup = false;

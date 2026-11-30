@@ -1,9 +1,12 @@
 // ============================================================================
-// IELTS LISTENING (SURVIVAL ENGLISH) — SHARED SUPABASE CLOUD CLIENT & UTILITIES
+// IELTS LISTENING & SPEAKING PART 1 — SHARED SUPABASE CLOUD CLIENT & UTILITIES
+// Uses IELTS Listening's Supabase project (plqpsxcvdwhtclokwafy) and student accounts!
 // ============================================================================
 
 (function () {
   const CLASS_LIST = ["ONB204", "CB221"];
+  const AUDIO_BUCKET = "speaking-recordings";
+  const RELEASE_DELAY_HOURS = 6;
 
   const EXERCISES_CATALOG = [
     { id: "ex-01", num: "01", sectionGroup: "section1", track: "53.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 01 · Health problems (53.MP3)", shortTitle: "Health problems" },
@@ -91,7 +94,15 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDuration(sec) {
+    const total = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
   }
 
   function formatDateTime(isoOrText) {
@@ -102,12 +113,34 @@
     return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  function formatRemainingTime(isoReleaseAt) {
+    if (!isoReleaseAt) return "";
+    const targetMs = new Date(isoReleaseAt).getTime();
+    if (isNaN(targetMs)) return "";
+    const diffMs = targetMs - Date.now();
+    if (diffMs <= 0) return "";
+    const totalMins = Math.ceil(diffMs / 60000);
+    const hours = Math.floor(totalMins / 60);
+    const mins = totalMins % 60;
+    if (hours > 0 && mins > 0) return `${hours} giờ ${mins} phút`;
+    if (hours > 0) return `${hours} giờ`;
+    return `${Math.max(1, mins)} phút`;
+  }
+
+  function normalizeClassName(rawClass) {
+    const trimmed = String(rawClass || "").trim();
+    if (!trimmed) return "";
+    const lowered = trimmed.toLowerCase();
+    const found = CLASS_LIST.find(c => c.toLowerCase() === lowered);
+    return found || "";
+  }
+
   function parseFullNameAndClass(rawFullName) {
     const raw = String(rawFullName || "").trim();
     const match = raw.match(/^\[([A-Za-z0-9_-]+)\]\s*(.*)$/);
     if (match) {
-      const candidateClass = match[1].toUpperCase();
-      if (CLASS_LIST.includes(candidateClass)) {
+      const candidateClass = normalizeClassName(match[1]);
+      if (candidateClass) {
         return {
           className: candidateClass,
           fullName: match[2].trim()
@@ -122,8 +155,8 @@
 
   function formatStoredFullName(fullName, className) {
     const cleanName = String(fullName || "").trim();
-    const upperClass = String(className || "").trim().toUpperCase();
-    return upperClass && CLASS_LIST.includes(upperClass)
+    const upperClass = normalizeClassName(className);
+    return upperClass
       ? `[${upperClass}] ${cleanName}`
       : cleanName;
   }
@@ -213,8 +246,858 @@
     `;
   }
 
-  window.ListeningCloud = {
+  // ==========================================================================
+  // SPEAKING PART 1 — STORAGE, PAGINATED FETCH & AI GRADING UTILITIES
+  // ==========================================================================
+  const SIGNED_URL_TTL_SEC = 7200;
+  const SIGNED_URL_CACHE_MS = 90 * 60 * 1000;
+  const SIGNED_URL_MAX_ENTRIES = 1000;
+  const UPLOAD_TIMEOUT_MS = 30000;
+  const signedUrlCache = new Map();
+  const inFlightSignedUrls = new Map();
+  let refreshSessionInFlight = null;
+
+  function pickAudioExtension(mimeType) {
+    const m = String(mimeType || "").toLowerCase();
+    if (m.includes("mp4") || m.includes("m4a")) return "mp4";
+    if (m.includes("ogg")) return "ogg";
+    if (m.includes("wav")) return "wav";
+    return "webm";
+  }
+
+  function isTransientClientError(err) {
+    if (!err) return false;
+    const status = Number(err.statusCode || err.status || 0);
+    if (status === 408 || status === 429 || status >= 500) return true;
+    const msg = String(err.message || err || "").toLowerCase();
+    return /timeout|network|fetch|connection|econnreset|abort|temporarily|rate/i.test(msg);
+  }
+
+  function promiseWithTimeout(promise, timeoutMs, label) {
+    let timer = null;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          const err = new Error(`${label || "Request"} timeout (${Math.round(timeoutMs / 1000)}s)`);
+          err.name = "TimeoutError";
+          err.status = 408;
+          reject(err);
+        }, timeoutMs);
+      })
+    ]).finally(() => {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  async function fetchAllRows(buildQueryFn, pageSize) {
+    const size = Math.max(100, Math.min(1000, Number(pageSize) || 1000));
+    const maxPages = 50;
+    const allRows = [];
+    for (let page = 0; page < maxPages; page++) {
+      const from = page * size;
+      const to = from + size - 1;
+      let res = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          res = await buildQueryFn().range(from, to);
+          if (!res.error || attempt === 1 || !isTransientClientError(res.error)) {
+            break;
+          }
+        } catch (err) {
+          res = { data: null, error: err };
+          if (attempt === 1 || !isTransientClientError(err)) break;
+        }
+        await new Promise(r => setTimeout(r, 500));
+      }
+      const { data, error } = res || { data: null, error: new Error("Query failed") };
+      if (error) {
+        return { data: allRows, error };
+      }
+      const chunk = Array.isArray(data) ? data : [];
+      for (let i = 0; i < chunk.length; i++) {
+        allRows.push(chunk[i]);
+      }
+      if (chunk.length < size) break;
+    }
+    return { data: allRows, error: null };
+  }
+
+  async function refreshSessionDeduplicated(client) {
+    if (refreshSessionInFlight) return refreshSessionInFlight;
+    refreshSessionInFlight = (async () => {
+      try {
+        const { data: refData } = await client.auth.refreshSession();
+        return refData && refData.session && refData.session.access_token ? refData.session.access_token : "";
+      } catch (_e) {
+        return "";
+      } finally {
+        refreshSessionInFlight = null;
+      }
+    })();
+    return refreshSessionInFlight;
+  }
+
+  async function getValidAccessToken(client, forceRefresh) {
+    if (!client) return "";
+    try {
+      if (forceRefresh) {
+        const refreshed = await refreshSessionDeduplicated(client);
+        if (refreshed) return refreshed;
+      }
+      const { data: sessionData } = await client.auth.getSession();
+      const session = sessionData && sessionData.session ? sessionData.session : null;
+      if (!session || !session.access_token) return "";
+      const expSec = Number(session.expires_at || 0);
+      if (expSec > 0 && expSec * 1000 - Date.now() < 60000) {
+        const refreshed = await refreshSessionDeduplicated(client);
+        if (refreshed) return refreshed;
+      }
+      return session.access_token;
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  async function fetchWithTimeout(url, init, timeoutMs) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer =
+      controller && timeoutMs > 0
+        ? setTimeout(() => {
+            try { controller.abort(); } catch (_e) {}
+          }, timeoutMs)
+        : null;
+    try {
+      return await fetch(url, controller ? { ...init, signal: controller.signal } : init);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function uploadRecording(userId, questionId, takeId, blob) {
+    const client = getClient();
+    if (!client || !blob) return { path: "", error: null };
+    const rawMime = String(blob.type || "audio/webm");
+    const cleanMimeType = rawMime.split(";")[0].trim() || "audio/webm";
+    const path = `${userId}/${questionId}/${takeId}.${pickAudioExtension(cleanMimeType)}`;
+    const maxAttempts = 3;
+    const baseDelays = [500, 1500];
+    let lastError = null;
+    let refreshedAuth = false;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        const { error } = await promiseWithTimeout(
+          client.storage.from(AUDIO_BUCKET).upload(path, blob, {
+            contentType: cleanMimeType,
+            upsert: true
+          }),
+          UPLOAD_TIMEOUT_MS,
+          "Audio upload"
+        );
+        if (!error) return { path, error: null };
+        lastError = error;
+        const statusCode = Number(error.statusCode || error.status || 0);
+        if (statusCode === 401 && !refreshedAuth) {
+          refreshedAuth = true;
+          await getValidAccessToken(client, true);
+          continue;
+        }
+        if (statusCode >= 400 && statusCode < 500 && statusCode !== 408 && statusCode !== 429) {
+          break;
+        }
+      } catch (err) {
+        lastError = err;
+      }
+      if (attempt < maxAttempts - 1) {
+        const jitter = Math.floor(Math.random() * 350);
+        await new Promise(r => setTimeout(r, (baseDelays[attempt] || 1500) + jitter));
+      }
+    }
+    return { path: "", error: lastError };
+  }
+
+  async function deleteRecording(audioPath) {
+    const client = getClient();
+    if (!client || !audioPath) return;
+    signedUrlCache.delete(audioPath);
+    try {
+      await client.storage.from(AUDIO_BUCKET).remove([audioPath]);
+    } catch (e) {}
+  }
+
+  async function deleteRecordings(audioPaths) {
+    const client = getClient();
+    if (!client || !Array.isArray(audioPaths)) return;
+    const unique = Array.from(new Set(audioPaths.filter(Boolean)));
+    unique.forEach(p => signedUrlCache.delete(p));
+    const BATCH = 100;
+    for (let i = 0; i < unique.length; i += BATCH) {
+      try {
+        await client.storage.from(AUDIO_BUCKET).remove(unique.slice(i, i + BATCH));
+      } catch (e) {}
+    }
+  }
+
+  function invalidateSignedAudioUrl(audioPath) {
+    if (audioPath) signedUrlCache.delete(audioPath);
+  }
+
+  function clearSignedAudioUrlCache() {
+    signedUrlCache.clear();
+  }
+
+  function pruneSignedUrlCache(nowMs) {
+    if (signedUrlCache.size > 300) {
+      for (const [k, v] of signedUrlCache.entries()) {
+        if (!v || v.expiresAt <= nowMs) signedUrlCache.delete(k);
+      }
+    }
+    while (signedUrlCache.size > SIGNED_URL_MAX_ENTRIES) {
+      const oldestKey = signedUrlCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      signedUrlCache.delete(oldestKey);
+    }
+  }
+
+  async function getSignedAudioUrls(paths) {
+    const client = getClient();
+    const map = {};
+    if (!client || !Array.isArray(paths)) return map;
+    const uniquePaths = Array.from(new Set(paths.filter(Boolean)));
+    if (uniquePaths.length === 0) return map;
+
+    const nowMs = Date.now();
+    pruneSignedUrlCache(nowMs);
+
+    const pendingJoin = [];
+    const missingPaths = [];
+    for (let i = 0; i < uniquePaths.length; i++) {
+      const p = uniquePaths[i];
+      const cached = signedUrlCache.get(p);
+      if (cached && cached.expiresAt > nowMs) {
+        map[p] = cached.url;
+      } else {
+        signedUrlCache.delete(p);
+        const inflight = inFlightSignedUrls.get(p);
+        if (inflight) {
+          pendingJoin.push(inflight.then(u => { if (u) map[p] = u; }));
+        } else {
+          missingPaths.push(p);
+        }
+      }
+    }
+
+    if (missingPaths.length > 0) {
+      const BATCH = 50;
+      const batches = [];
+      for (let i = 0; i < missingPaths.length; i += BATCH) {
+        batches.push(missingPaths.slice(i, i + BATCH));
+      }
+
+      const resolvers = {};
+      missingPaths.forEach(p => {
+        let resolveFn = null;
+        const prom = new Promise(resolve => { resolveFn = resolve; });
+        resolvers[p] = resolveFn;
+        inFlightSignedUrls.set(p, prom);
+      });
+
+      let nextIdx = 0;
+      const workers = Array.from({ length: Math.min(3, batches.length) }, async () => {
+        while (nextIdx < batches.length) {
+          const chunk = batches[nextIdx++];
+          const resolvedChunk = {};
+          try {
+            const { data, error } = await client.storage
+              .from(AUDIO_BUCKET)
+              .createSignedUrls(chunk, SIGNED_URL_TTL_SEC);
+            if (!error && Array.isArray(data)) {
+              const expAt = Date.now() + SIGNED_URL_CACHE_MS;
+              data.forEach(item => {
+                if (item && item.path && item.signedUrl) {
+                  map[item.path] = item.signedUrl;
+                  resolvedChunk[item.path] = item.signedUrl;
+                  signedUrlCache.set(item.path, { url: item.signedUrl, expiresAt: expAt });
+                }
+              });
+            }
+          } catch (e) {}
+          chunk.forEach(p => {
+            inFlightSignedUrls.delete(p);
+            if (resolvers[p]) {
+              resolvers[p](resolvedChunk[p] || "");
+              delete resolvers[p];
+            }
+          });
+        }
+      });
+      await Promise.all(workers);
+      pruneSignedUrlCache(Date.now());
+    }
+
+    if (pendingJoin.length > 0) await Promise.all(pendingJoin);
+    return map;
+  }
+
+  async function invokeEdgeFunction(payload, timeoutMs, fallbackErrMsg) {
+    const client = getClient();
+    const cfg = window.SUPABASE_CONFIG || {};
+    const baseUrl = String(cfg.url || "").trim().replace(/\/+$/, "");
+    const anonKey = String(cfg.anonKey || "").trim();
+    if (!client || !baseUrl || !anonKey) {
+      return { ok: false, httpStatus: 0, error: "Chưa kết nối Supabase." };
+    }
+    const endpoint = `${baseUrl}/functions/v1/grade-speaking`;
+
+    for (let authTry = 0; authTry < 2; authTry++) {
+      try {
+        const accessToken = await getValidAccessToken(client, authTry > 0);
+        if (!accessToken) {
+          return { ok: false, httpStatus: 401, error: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." };
+        }
+        const res = await fetchWithTimeout(
+          endpoint,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": anonKey,
+              "Authorization": `Bearer ${accessToken}`
+            },
+            body: JSON.stringify(payload)
+          },
+          timeoutMs
+        );
+        if (res.status === 401 && authTry === 0) continue;
+
+        const rawText = await res.text().catch(() => "");
+        let parsed = null;
+        try { parsed = rawText ? JSON.parse(rawText) : null; } catch (e) {}
+
+        if (!res.ok || !parsed || parsed.ok !== true) {
+          const detail =
+            (parsed && (parsed.error || parsed.message || parsed.msg)) ||
+            (rawText ? rawText.slice(0, 220) : `HTTP ${res.status}`);
+          return { ok: false, httpStatus: res.status, error: `[HTTP ${res.status}] ${detail}` };
+        }
+        return parsed;
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return { ok: false, httpStatus: 0, isTimeout: true, error: "Kết nối tới hệ thống chấm bài bị quá thời gian chờ." };
+        }
+        return { ok: false, httpStatus: 0, isTimeout: false, error: err && err.message ? err.message : fallbackErrMsg };
+      }
+    }
+    return { ok: false, httpStatus: 401, error: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." };
+  }
+
+  async function invokeGradeSpeaking(attemptId, options) {
+    if (!attemptId) return { ok: false, error: "Chưa kết nối Supabase." };
+    const opts = options || {};
+    return invokeEdgeFunction(
+      {
+        attempt_id: attemptId,
+        prompt_text: opts.promptText || "",
+        topic_title: opts.topicTitle || "",
+        target_level: opts.targetLevel || "B1",
+        force_teacher: Boolean(opts.forceTeacher),
+        release_now: Boolean(opts.releaseNow)
+      },
+      130000,
+      "Lỗi kết nối hệ thống chấm bài."
+    );
+  }
+
+  async function invokeProcessSpeakingQueue(batchSize) {
+    return invokeEdgeFunction(
+      { mode: "process_queue", batch_size: batchSize || 6 },
+      135000,
+      "Lỗi chạy hàng đợi chấm bài."
+    );
+  }
+
+  function getSpeakingCategoryBadgeClass(cat) {
+    const lower = String(cat || "").toLowerCase();
+    if (lower.includes("vietlish") || lower.includes("việt")) return "cat-vietlish";
+    if (lower.includes("nâng cấp") || lower.includes("upgrade")) return "cat-upgrade";
+    if (lower.includes("từ vựng") || lower.includes("tự nhiên") || lower.includes("vocab")) return "cat-vocab";
+    return "cat-grammar";
+  }
+
+  function buildInlineHighlightedTranscript(originalText, corrections) {
+    const text = String(originalText || "").trim();
+    const list = Array.isArray(corrections) ? corrections : [];
+    if (!text) {
+      return `<span style="color:#71717A;font-style:italic;">(Không nhận diện được lời nói tiếng Anh rõ ràng trong file ghi âm)</span>`;
+    }
+    if (list.length === 0) return `“${escapeHtml(text)}”`;
+
+    const normChar = s =>
+      String(s || "")
+        .replace(/[\u2018\u2019\u02BC`]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, "-");
+
+    const normText = normChar(text);
+    const lowerNormText = normText.toLowerCase();
+    const occupied = [];
+    const matches = [];
+    const overlaps = (start, end) => occupied.some(r => start < r.end && end > r.start);
+
+    list.forEach((c, idx) => {
+      const rawOrig = String(c.original || "")
+        .trim()
+        .replace(/^["“”'‘’]+|["“”'‘’]+$/g, "")
+        .replace(/^\.{2,3}\s*|\s*\.{2,3}$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const needle = normChar(rawOrig);
+      if (!needle) return;
+      const num = c.id || idx + 1;
+      let matchedPos = -1;
+      let matchedLen = needle.length;
+      const escapedNeedle = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+      const startWord = /^\w/.test(needle) ? "\\b" : "";
+      const endWord = /\w$/.test(needle) ? "\\b" : "";
+
+      if (startWord || endWord) {
+        try {
+          const wordRe = new RegExp(`${startWord}${escapedNeedle}${endWord}`, "gi");
+          let wm;
+          while ((wm = wordRe.exec(normText)) !== null) {
+            const endPos = wm.index + wm[0].length;
+            if (!overlaps(wm.index, endPos)) {
+              matchedPos = wm.index;
+              matchedLen = wm[0].length;
+              break;
+            }
+          }
+        } catch (_e) {}
+      }
+
+      if (matchedPos === -1) {
+        let searchFrom = 0;
+        while (searchFrom < normText.length) {
+          let pos = normText.indexOf(needle, searchFrom);
+          if (pos === -1) pos = lowerNormText.indexOf(needle.toLowerCase(), searchFrom);
+          if (pos === -1) break;
+          const endPos = pos + needle.length;
+          if (!overlaps(pos, endPos)) {
+            matchedPos = pos;
+            matchedLen = needle.length;
+            break;
+          }
+          searchFrom = pos + 1;
+        }
+      }
+
+      if (matchedPos === -1) {
+        const tokens = needle.split(/[^a-zA-Z0-9']+/).map(t => t.trim()).filter(Boolean);
+        if (tokens.length >= 2) {
+          try {
+            const tokenPattern = tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s,;:.!?\\-\"'()]+");
+            const fuzzyRe = new RegExp(`\\b${tokenPattern}\\b`, "gi");
+            let fm;
+            while ((fm = fuzzyRe.exec(normText)) !== null) {
+              const endPos = fm.index + fm[0].length;
+              if (!overlaps(fm.index, endPos)) {
+                matchedPos = fm.index;
+                matchedLen = fm[0].length;
+                break;
+              }
+            }
+          } catch (_e) {}
+        }
+      }
+
+      if (matchedPos !== -1) {
+        const endPos = matchedPos + matchedLen;
+        occupied.push({ start: matchedPos, end: endPos });
+        matches.push({
+          start: matchedPos,
+          end: endPos,
+          num,
+          original: text.slice(matchedPos, endPos),
+          corrected: String(c.corrected || ""),
+          explanation: String(c.explanation_vi || "")
+        });
+      }
+    });
+
+    if (matches.length === 0) return `“${escapeHtml(text)}”`;
+    matches.sort((a, b) => a.start - b.start);
+
+    let out = "“";
+    let cursor = 0;
+    matches.forEach(m => {
+      if (m.start > cursor) out += escapeHtml(text.slice(cursor, m.start));
+      out += `<span class="ai-inline-fix" title="${escapeHtml(`#${m.num}: ${m.explanation}`)}"><del class="ai-del">${escapeHtml(m.original)}</del><ins class="ai-ins">${escapeHtml(m.corrected)}</ins><sup class="ai-sup">[${m.num}]</sup></span>`;
+      cursor = m.end;
+    });
+    if (cursor < text.length) out += escapeHtml(text.slice(cursor));
+    out += "”";
+    return out;
+  }
+
+  function renderSpeakerMiniBtn(textToSpeak, label) {
+    const clean = String(textToSpeak || "").trim();
+    if (!clean) return "";
+    return `
+      <button
+        type="button"
+        class="ai-listen-inline-btn"
+        data-speak-word="${escapeHtml(clean)}"
+        title="Bấm để nghe phát âm mẫu"
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span>${escapeHtml(label || "Nghe")}</span>
+      </button>
+    `;
+  }
+
+  function roundQuarterStep(score) {
+    const n = Number(score);
+    if (!Number.isFinite(n)) return null;
+    const clamped = Math.max(0, Math.min(10, n));
+    return Math.round(clamped * 4) / 4;
+  }
+
+  function scoreToBandLabel(score) {
+    const r = roundQuarterStep(score);
+    if (r === null) return "";
+    if (r >= 9.0) return "Đạt C1";
+    if (r >= 8.75) return "Xấp xỉ C1";
+    if (r >= 6.0) return "Đạt B2";
+    if (r >= 5.75) return "Xấp xỉ B2";
+    if (r >= 4.0) return "Đạt B1";
+    if (r >= 3.75) return "Xấp xỉ B1";
+    return "Chưa đạt B1";
+  }
+
+  function stripNumericScores(text) {
+    return String(text || "")
+      .replace(/[·\-–—]?\s*\(?\s*\d+([.,]\d+)?\s*\/\s*10\s*\)?/gi, "")
+      .replace(/\(\s*\d+([.,]\d+)?\s*(?:điểm|đ|pts?)\s*\)/gi, "")
+      .replace(/\b(?:band|mức điểm|số điểm)\s*\d+([.,]\d+)?\b/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function formatCleanBandLabel(rawBand, rawAssess, rawScore) {
+    if (rawScore !== null && rawScore !== undefined && rawScore !== "") {
+      const fromScore = scoreToBandLabel(rawScore);
+      if (fromScore) return fromScore;
+    }
+    const cleaned = stripNumericScores(rawBand);
+    const combined = `${cleaned} ${rawAssess || ""}`.toLowerCase();
+    if (/xấp xỉ\s*c1|gần\s*(đạt\s*)?(mức\s*)?c1/.test(combined)) return "Xấp xỉ C1";
+    if (/đạt\s*(mức\s*)?c1|\bc1\b/.test(combined)) return "Đạt C1";
+    if (/xấp xỉ\s*b2|gần\s*(đạt\s*)?(mức\s*)?b2|b1\+/.test(combined)) return "Xấp xỉ B2";
+    if (/đạt\s*(mức\s*)?b2|\bb2\b/.test(combined)) return "Đạt B2";
+    if (/chưa\s*đạt\s*(mức\s*)?b1|dưới\s*b1|\ba1\b|\ba2\b/.test(combined)) return "Chưa đạt B1";
+    if (/xấp xỉ\s*b1|gần\s*(đạt\s*)?(mức\s*)?b1/.test(combined)) return "Xấp xỉ B1";
+    if (/đạt\s*(mức\s*)?b1|\bb1\b/.test(combined)) return "Đạt B1";
+    return cleaned || "";
+  }
+
+  function isCorrectionOnlyClass(className) {
+    return String(className || "").trim().toUpperCase() === "C1";
+  }
+
+  function getBandToneClass(bandLabel) {
+    const lower = String(bandLabel || "").toLowerCase();
+    if (lower.includes("chưa đạt")) return "band-below";
+    if (lower.includes("xấp xỉ")) return "band-approx";
+    if (lower.includes("c1")) return "band-achieved band-c1";
+    if (lower.includes("b2")) return "band-achieved band-b2";
+    return "band-achieved band-b1";
+  }
+
+  function renderSpeakingReviewHtml(originalTranscript, reviewJson, meta) {
+    if (!reviewJson || typeof reviewJson !== "object") return "";
+    const info = meta || {};
+    const isTeacherView = Boolean(info.isTeacherView);
+    const hideBandAndScore =
+      Boolean(info.hideBandAndScore) ||
+      isCorrectionOnlyClass(info.studentClass) ||
+      Boolean(reviewJson.correction_only);
+    const targetLevel = String(info.targetLevel || "B1").toUpperCase();
+    const transcriptSource = String(reviewJson.transcript_source || "").trim();
+    const audioFallbackReason = String(reviewJson.audio_fallback_reason || "").trim();
+    const spokenText = String(
+      typeof reviewJson.recognized_transcript === "string"
+        ? reviewJson.recognized_transcript
+        : originalTranscript || ""
+    ).trim();
+    const pronFixes = Array.isArray(reviewJson.pronunciation_fixes) ? reviewJson.pronunciation_fixes : [];
+    const corrections = Array.isArray(reviewJson.language_corrections)
+      ? reviewJson.language_corrections
+      : Array.isArray(reviewJson.corrections)
+        ? reviewJson.corrections
+        : [];
+    const ideaExpansions = Array.isArray(reviewJson.idea_expansions)
+      ? reviewJson.idea_expansions
+      : Array.isArray(reviewJson.idea_additions)
+        ? reviewJson.idea_additions
+        : [];
+    const criteria = reviewJson.criteria || {};
+    const criterionScores =
+      !hideBandAndScore && reviewJson.criterion_scores && typeof reviewJson.criterion_scores === "object"
+        ? reviewJson.criterion_scores
+        : null;
+    const naturalVersion = String(reviewJson.natural_spoken_version || reviewJson.revised_version || "").trim();
+    const roundedInternalScore =
+      !hideBandAndScore &&
+      reviewJson.internal_score !== null &&
+      reviewJson.internal_score !== undefined &&
+      reviewJson.internal_score !== ""
+        ? roundQuarterStep(reviewJson.internal_score)
+        : null;
+    const cleanBand = hideBandAndScore
+      ? ""
+      : formatCleanBandLabel(reviewJson.estimated_band, reviewJson.level_assessment, roundedInternalScore);
+    const rawAssessClean = hideBandAndScore ? "" : stripNumericScores(reviewJson.level_assessment);
+    const cleanOverallComment = stripNumericScores(reviewJson.overall_comment);
+    const cleanNextTip = stripNumericScores(reviewJson.next_level_tip);
+    const showAssessNote =
+      !hideBandAndScore &&
+      rawAssessClean &&
+      rawAssessClean.toLowerCase() !== cleanBand.toLowerCase() &&
+      rawAssessClean.length > cleanBand.length + 4;
+
+    const rawSuggestedLevel = String(reviewJson.suggested_level || "").trim().toUpperCase();
+    const suggestedLevelLabel = hideBandAndScore
+      ? ""
+      : rawSuggestedLevel === "C1" || rawSuggestedLevel === "B2" || rawSuggestedLevel === "B1"
+        ? rawSuggestedLevel
+        : cleanBand.includes("C1")
+          ? "C1"
+          : cleanBand.includes("B2")
+            ? "B2"
+            : targetLevel;
+
+    const hasFiveCriterionSchema = Boolean(
+      criteria.vocabulary || criteria.pronunciation || criteria.fluency || criteria.discourse_management
+    );
+
+    const criteriaItems = (
+      hasFiveCriterionSchema
+        ? [
+            { key: "grammar", scoreKey: "grammar", label: "📐 Ngữ pháp (Grammar)" },
+            { key: "vocabulary", scoreKey: "vocabulary", label: "💬 Từ vựng (Vocabulary)" },
+            { key: "pronunciation", scoreKey: "pronunciation", label: "🎙️ Phát âm (Pronunciation)" },
+            { key: "fluency", scoreKey: "fluency", label: "⚡ Độ trôi chảy (Fluency)" },
+            { key: "discourse_management", scoreKey: "discourse_management", label: "🧭 Tổ chức & Phát triển ý (Discourse Management)" }
+          ]
+        : [
+            { key: "pronunciation_intonation", scoreKey: "pronunciation", label: "🎙️ Phát âm & Ngữ điệu" },
+            { key: "grammar", scoreKey: "grammar", label: "📐 Ngữ pháp & Chia thì" },
+            { key: "vocabulary_vietlish", scoreKey: "vocabulary", label: "💬 Dùng từ tự nhiên & Lỗi Vietlish" },
+            { key: "coherence_logic", scoreKey: "discourse_management", label: "🧭 Sắp xếp ý logic & Dễ theo dõi" }
+          ]
+    ).filter(item => criteria[item.key]);
+
+    return `
+      <div class="ai-review-panel">
+        <div class="ai-review-summary">
+          <div class="ai-review-badges">
+            ${
+              hideBandAndScore
+                ? `<span class="ai-level-badge">Chỉnh sửa &amp; Góp ý bài nói</span>`
+                : `
+                  ${cleanBand ? `<span class="ai-band-badge ${getBandToneClass(cleanBand)}">Đánh giá: ${escapeHtml(cleanBand)}</span>` : ""}
+                  <span class="ai-level-badge">Bài luyện: Level ${escapeHtml(targetLevel)}</span>
+                  ${
+                    isTeacherView && roundedInternalScore !== null
+                      ? `<span class="ai-level-badge" style="background:#FEF3C7;color:#92400E;border-color:#D97706;">Điểm quy đổi (GV): ${escapeHtml(roundedInternalScore.toFixed(2))}/10</span>`
+                      : ""
+                  }
+                  ${showAssessNote ? `<span class="ai-assess-text">${escapeHtml(rawAssessClean)}</span>` : ""}
+                `
+            }
+          </div>
+          ${cleanOverallComment ? `<p class="ai-overall-comment">${escapeHtml(cleanOverallComment)}</p>` : ""}
+          ${
+            cleanNextTip
+              ? `<div class="ai-next-step-tip"><strong>💡 Hướng nâng cấp tiếp theo:</strong> ${escapeHtml(cleanNextTip)}</div>`
+              : ""
+          }
+
+          ${
+            criteriaItems.length > 0
+              ? `
+              <div class="ai-criteria-grid">
+                ${criteriaItems
+                  .map(item => {
+                    const rawCritScore = criterionScores ? Number(criterionScores[item.scoreKey]) : NaN;
+                    const showCritScore =
+                      isTeacherView &&
+                      criterionScores &&
+                      criterionScores[item.scoreKey] !== null &&
+                      criterionScores[item.scoreKey] !== undefined &&
+                      criterionScores[item.scoreKey] !== "" &&
+                      Number.isFinite(rawCritScore);
+                    return `
+                    <div class="ai-criteria-item">
+                      <div class="ai-criteria-head">
+                        <div class="ai-criteria-label">${escapeHtml(item.label)}</div>
+                        ${
+                          showCritScore
+                            ? `<span class="ai-criteria-score-tag">${escapeHtml(rawCritScore.toFixed(1))}/10</span>`
+                            : ""
+                        }
+                      </div>
+                      <div class="ai-criteria-text">${escapeHtml(stripNumericScores(criteria[item.key]))}</div>
+                    </div>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            `
+              : ""
+          }
+        </div>
+
+        <div class="ai-review-block">
+          <div class="ai-block-title">1. Lời nói nhận diện từ bản ghi âm &amp; đánh dấu chỗ cần chỉnh</div>
+          ${
+            transcriptSource === "browser_fallback"
+              ? `<div style="font-size:12px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 10px;margin-bottom:8px;line-height:1.45;">⚠️ ${escapeHtml(audioFallbackReason || "Không đọc được file âm thanh gốc nên AI chấm tạm theo transcript trình duyệt.")}</div>`
+              : ""
+          }
+          <div class="ai-inline-essay">${buildInlineHighlightedTranscript(spokenText, corrections)}</div>
+        </div>
+
+        <div class="ai-review-block">
+          <div class="ai-block-title">2. Chỉnh phát âm &amp; trọng âm từ cụ thể (${pronFixes.length} từ)</div>
+          ${
+            pronFixes.length === 0
+              ? `<p class="ai-clean-note">✓ Các từ trong bài nói của bạn đều nghe rõ chữ, không có từ nào phát âm sai gây khó hiểu.</p>`
+              : `
+              <div class="ai-pron-grid">
+                ${pronFixes
+                  .map(
+                    p => `
+                    <div class="ai-pron-card">
+                      <div class="ai-pron-top">
+                        <button
+                          type="button"
+                          class="vocab-word-click-btn"
+                          data-speak-word="${escapeHtml(p.word)}"
+                          title="Bấm để nghe phát âm chuẩn: ${escapeHtml(p.word)}"
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                          <span>${escapeHtml(p.word)}</span>
+                        </button>
+                        ${p.ipa ? `<span class="ai-pron-ipa">${escapeHtml(p.ipa)}</span>` : ""}
+                      </div>
+                      <p class="ai-pron-issue">${escapeHtml(p.issue_vi)}</p>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+          }
+        </div>
+
+        <div class="ai-review-block">
+          <div class="ai-block-title">3. Góp ý Ngữ pháp, Dùng từ tự nhiên &amp; Nâng cấp diễn đạt (${corrections.length} mục)</div>
+          ${
+            corrections.length === 0
+              ? `<p class="ai-clean-note">✓ Câu trả lời diễn đạt tự nhiên, rõ ý và chuẩn xác.</p>`
+              : `
+              <div class="ai-corr-table-wrap">
+                <table class="ai-corr-table">
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">#</th>
+                      <th style="width:36%;">Cách nói cũ → Tự nhiên hơn</th>
+                      <th style="width:120px;">Nhóm lỗi</th>
+                      <th>Giải thích &amp; Cách diễn đạt tự nhiên</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${corrections
+                      .map((c, idx) => {
+                        const num = c.id || idx + 1;
+                        return `
+                          <tr>
+                            <td class="ai-col-num">${num}</td>
+                            <td class="ai-col-diff">
+                              <div class="ai-diff-orig">${escapeHtml(c.original)}</div>
+                              <div class="ai-diff-fix-row">
+                                <span class="ai-diff-fix">→ ${escapeHtml(c.corrected)}</span>
+                                ${renderSpeakerMiniBtn(c.corrected, "Nghe")}
+                              </div>
+                            </td>
+                            <td>
+                              <span class="ai-cat-pill ${getSpeakingCategoryBadgeClass(c.category)}">${escapeHtml(c.category || "Ngữ pháp")}</span>
+                            </td>
+                            <td class="ai-col-why">${escapeHtml(c.explanation_vi || "")}</td>
+                          </tr>
+                        `;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        </div>
+
+        ${
+          ideaExpansions.length > 0
+            ? `
+            <div class="ai-review-block">
+              <div class="ai-block-title">4. Gợi ý mở rộng &amp; phát triển ý sâu hơn</div>
+              <div class="ai-ideas-list">
+                ${ideaExpansions
+                  .map(it => {
+                    const enText = it.suggested_en || it.suggested_sentences_en || "";
+                    return `
+                      <div class="ai-idea-card">
+                        <div class="ai-idea-head-row">
+                          ${it.where_vi ? `<div class="ai-idea-where">${escapeHtml(it.where_vi)}</div>` : "<div></div>"}
+                          ${enText ? renderSpeakerMiniBtn(enText, "Nghe câu gợi ý") : ""}
+                        </div>
+                        ${it.issue_vi ? `<p class="ai-idea-issue">${escapeHtml(it.issue_vi)}</p>` : ""}
+                        ${enText ? `<div class="ai-idea-en">“${escapeHtml(enText)}”</div>` : ""}
+                        ${it.meaning_vi ? `<div class="ai-idea-vi">${escapeHtml(it.meaning_vi)}</div>` : ""}
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `
+            : ""
+        }
+
+        ${
+          naturalVersion
+            ? `
+            <details class="ai-revised-details" open>
+              <summary class="ai-revised-summary">
+                <span>✨ Phiên bản diễn đạt hoàn chỉnh, tự nhiên (giữ nguyên ý của bạn${!hideBandAndScore && suggestedLevelLabel ? ` · Gợi ý mức ${escapeHtml(suggestedLevelLabel)}` : ""})</span>
+              </summary>
+              <div class="ai-revised-body">
+                <div style="margin-bottom:8px;">“${escapeHtml(naturalVersion)}”</div>
+                <div>${renderSpeakerMiniBtn(naturalVersion, "Nghe mẫu cả câu trả lời để luyện ngữ điệu")}</div>
+              </div>
+            </details>
+          `
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  const unifiedCloud = {
     CLASS_LIST,
+    AUDIO_BUCKET,
+    RELEASE_DELAY_HOURS,
     EXERCISES_CATALOG,
     getClient,
     getRedirectUrl,
@@ -222,13 +1105,32 @@
     hasAuthCallbackParams,
     signInWithGoogle,
     escapeHtml,
+    formatDuration,
     formatDateTime,
+    formatRemainingTime,
+    normalizeClassName,
     parseFullNameAndClass,
     formatStoredFullName,
     getInitials,
     renderGoogleIconSvg,
     estimateIeltsBand,
     getBandColorClass,
-    renderResultsBreakdownHtml
+    renderResultsBreakdownHtml,
+    fetchAllRows,
+    uploadRecording,
+    deleteRecording,
+    deleteRecordings,
+    getSignedAudioUrls,
+    invalidateSignedAudioUrl,
+    clearSignedAudioUrlCache,
+    invokeGradeSpeaking,
+    invokeProcessSpeakingQueue,
+    isCorrectionOnlyClass,
+    formatCleanBandLabel,
+    getBandToneClass,
+    renderSpeakingReviewHtml
   };
+
+  window.ListeningCloud = unifiedCloud;
+  window.SpeakingCloud = unifiedCloud;
 })();

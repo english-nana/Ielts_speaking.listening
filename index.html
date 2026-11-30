@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IELTS LISTENING — Unit Three: Survival English (Tracks 53–67)</title>
+    <title>IELTS Listening &amp; Speaking — Luyện thi tương tác</title>
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.6">
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="speaking.css?v=2.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -25,63 +26,71 @@
         <!-- Original Soft Neo-Brutalist Studio Sidebar (Auto-Hidden Inside Focus Lessons) -->
         <aside class="ej-sidebar" id="ej-sidebar" aria-label="Điều hướng khóa học">
             <div class="ej-sidebar-header">
-                <button type="button" class="ej-sb-logo-btn" data-open-view="home-dashboard" title="Về Tổng quan">
-                    <span class="ej-sb-logo-badge"><i class="fas fa-headphones-alt"></i></span>
+                <button type="button" class="ej-sb-logo-btn" data-open-view="home-dashboard" title="Về Tổng quan 2 kỹ năng">
+                    <span class="ej-sb-logo-badge"><i class="fas fa-graduation-cap"></i></span>
                     <div class="ej-sb-logo-text">
-                        <span class="ej-sb-logo-main">IELTS Listening</span>
-                        <span class="ej-sb-logo-sub">Survival English</span>
+                        <span class="ej-sb-logo-main">IELTS Studio</span>
+                        <span class="ej-sb-logo-sub">Listening &amp; Speaking</span>
                     </div>
                 </button>
             </div>
 
             <nav class="ej-sidebar-nav">
                 <div class="ej-sb-group">
-                    <button type="button" class="ej-sb-item active" data-open-view="home-dashboard" data-sb-view="home-dashboard" title="Tổng quan">
+                    <button type="button" class="ej-sb-item active" data-open-view="home-dashboard" data-sb-view="home-dashboard" title="Tổng quan 2 kỹ năng">
                         <i class="fas fa-compass ej-sb-ico"></i>
                         <span class="ej-sb-label">Tổng quan</span>
                     </button>
-                    <button type="button" class="ej-sb-item" data-open-view="my-submissions" data-sb-view="my-submissions" title="Lịch sử nộp bài">
+                    <button type="button" class="ej-sb-item" data-open-view="my-submissions" data-sb-view="my-submissions" title="Lịch sử bài đã nộp (Listening & Speaking)">
                         <i class="fas fa-history ej-sb-ico"></i>
-                        <span class="ej-sb-label">Bài nghe đã nộp</span>
+                        <span class="ej-sb-label">Lịch sử bài đã nộp</span>
                         <span class="ej-sb-count" id="sb-submissions-count" style="display: none;">0</span>
                     </button>
-                    <button type="button" class="ej-sb-item" data-open-view="vocab-bank" data-sb-view="vocab-bank" title="Kho từ vựng & Phát âm">
+                    <button type="button" class="ej-sb-item" data-open-view="vocab-bank" data-sb-view="vocab-bank" title="Kho từ vựng Listening & Phát âm">
                         <i class="fas fa-book-open ej-sb-ico"></i>
-                        <span class="ej-sb-label">Kho Từ vựng</span>
-                        <span class="ej-sb-count" id="sb-vocab-count">15</span>
+                        <span class="ej-sb-label">Từ vựng Listening</span>
+                        <span class="ej-sb-count" id="sb-vocab-count">141</span>
+                    </button>
+                    <button type="button" class="ej-sb-item" data-sp-open-vocab="1" title="Kho từ vựng Speaking đã lưu">
+                        <i class="fas fa-bookmark ej-sb-ico"></i>
+                        <span class="ej-sb-label">Từ vựng Speaking</span>
+                        <span class="ej-sb-count" id="sb-sp-vocab-count">0</span>
                     </button>
                 </div>
 
-                <!-- SECTION 01 COLLAPSIBLE CARD (EX 01 - 08) -->
-                <div class="vs-sb-card" id="sb-card-sec1">
+                <!-- SKILL 1: KỸ NĂNG LISTENING -->
+                <div class="vs-sb-card collapsed" id="sb-card-listening">
                     <div class="vs-sb-card-head">
-                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="section1-hub" data-sb-view="section1-hub" title="Phần 1 · Giao tiếp & Tình huống (Ex 01–08)">
-                            <span class="vs-sb-task-pill t1">P1</span>
-                            <span class="ej-sb-label">Tình huống Đời sống</span>
+                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="listening-hub" data-sb-view="listening-hub" title="Kỹ năng Listening (15 bài nghe Survival English)">
+                            <span class="vs-sb-task-pill ls">L</span>
+                            <span class="ej-sb-label" id="sb-listening-head-label">Kỹ năng Listening</span>
                         </button>
-                        <button type="button" class="vs-sb-acc-toggle" data-sb-toggle="sb-card-sec1" aria-expanded="true" title="Đóng / Mở danh sách Phần 1">
+                        <button type="button" class="vs-sb-acc-toggle" data-sb-toggle="sb-card-listening" aria-expanded="false" title="Đóng / Mở danh sách Listening">
                             <i class="fas fa-chevron-down"></i>
                         </button>
                     </div>
-                    <div class="vs-sb-card-list" id="sb-list-sec1">
-                        <button type="button" class="vs-sb-lesson-btn" data-open-view="ly-thuyet"><span class="vs-sb-num">00</span><span>Chiến thuật &amp; Mục lục</span></button>
-                        <!-- Populated dynamically from listening-data.js -->
+                    <div class="vs-sb-card-list" id="sb-list-listening">
+                        <button type="button" class="vs-sb-lesson-btn" data-open-view="ly-thuyet"><span class="vs-sb-num">00</span><span class="vs-sb-topic-text">Chiến thuật &amp; Mục lục</span></button>
+                        <div class="vs-sb-subdivider">Phần 1 · Tình huống Đời sống</div>
+                        <div id="sb-list-sec1"></div>
+                        <div class="vs-sb-subdivider">Phần 2 · Văn hóa &amp; Học thuật</div>
+                        <div id="sb-list-sec2"></div>
                     </div>
                 </div>
 
-                <!-- SECTION 02 COLLAPSIBLE CARD (EX 09 - 15) -->
-                <div class="vs-sb-card" id="sb-card-sec2">
+                <!-- SKILL 2: KỸ NĂNG SPEAKING (PART 1) -->
+                <div class="vs-sb-card collapsed" id="sb-card-speaking">
                     <div class="vs-sb-card-head">
-                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="section2-hub" data-sb-view="section2-hub" title="Phần 2 · Văn hóa, Truyền thông & Du lịch (Ex 09–15)">
-                            <span class="vs-sb-task-pill t2">P2</span>
-                            <span class="ej-sb-label">Văn hóa &amp; Học thuật</span>
+                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="speaking-hub" data-sb-view="speaking-hub" title="Kỹ năng Speaking (Part 1 · 10 Chủ đề)">
+                            <span class="vs-sb-task-pill sp">S</span>
+                            <span class="ej-sb-label" id="sb-speaking-head-label">Kỹ năng Speaking</span>
                         </button>
-                        <button type="button" class="vs-sb-acc-toggle" data-sb-toggle="sb-card-sec2" aria-expanded="true" title="Đóng / Mở danh sách Phần 2">
+                        <button type="button" class="vs-sb-acc-toggle" data-sb-toggle="sb-card-speaking" aria-expanded="false" title="Đóng / Mở danh sách Speaking Part 1">
                             <i class="fas fa-chevron-down"></i>
                         </button>
                     </div>
-                    <div class="vs-sb-card-list" id="sb-list-sec2">
-                        <!-- Populated dynamically from listening-data.js -->
+                    <div class="vs-sb-card-list" id="sb-list-speaking">
+                        <!-- Populated dynamically from speaking-part1-data.js -->
                     </div>
                 </div>
             </nav>
@@ -90,8 +99,8 @@
             <div class="vs-sb-footer">
                 <div class="vs-sb-progress-card">
                     <div class="vs-sb-progress-top">
-                        <span>Tiến độ hoàn thành</span>
-                        <strong id="sb-progress-ratio">0/15</strong>
+                        <span>Listening · Speaking</span>
+                        <strong id="sb-progress-ratio">0/15 · 0/30</strong>
                     </div>
                     <div class="vs-sb-progress-track">
                         <div class="vs-sb-progress-fill" id="sb-progress-fill" style="width: 0%;"></div>
@@ -117,14 +126,14 @@
 
                         <!-- Dashboard Breadcrumb + Rounded Search Pill (Visible with Sidebar) -->
                         <div class="vs-dashboard-topbar-left" id="ej-topbar-search-wrap">
-                            <span class="vs-section-crumb" id="vs-dashboard-crumb">Tổng quan · 15 Bài nghe</span>
+                            <span class="vs-section-crumb" id="vs-dashboard-crumb">Tổng quan · 2 Kỹ năng</span>
                             <div class="ej-topbar-search-wrap">
                                 <i class="fas fa-search ej-search-ico"></i>
                                 <input
                                     type="text"
                                     id="ej-quick-search-input"
                                     class="ej-quick-search-input"
-                                    placeholder="Tìm bài nghe, chủ đề, track... (⌘K)"
+                                    placeholder="Tìm bài nghe, chủ đề Speaking, câu hỏi... (⌘K)"
                                     autocomplete="off"
                                 />
                                 <div class="ej-search-dropdown" id="ej-search-dropdown" style="display: none;"></div>
@@ -138,7 +147,7 @@
                                 <span id="topbar-back-text">Quay lại</span>
                             </button>
                             <button type="button" class="dt-topbar-brand dt-brand-btn" id="topbar-home-btn" data-open-view="home-dashboard" title="Về trang Tổng quan">
-                                <span class="dt-brand-badge"><i class="fas fa-headphones-alt"></i></span>
+                                <span class="dt-brand-badge" id="topbar-brand-badge"><i class="fas fa-headphones-alt" id="topbar-brand-icon"></i></span>
                                 <div class="dt-brand-meta">
                                     <span class="dt-brand-tag" id="topbar-brand-tag">BASIC IELTS LISTENING · UNIT 3</span>
                                     <span class="dt-brand-title" id="topbar-brand-title">Survival English</span>
@@ -179,11 +188,72 @@
             <main class="content-area">
                 <div class="container-tab">
 
-                    <!-- ==================== HOME DASHBOARD ==================== -->
+                    <!-- ==================== HOME DASHBOARD (2 MAIN SKILLS HUB) ==================== -->
                     <div class="tab-content active" id="home-dashboard">
                         <div class="nb-page-container">
                             <header class="nb-course-header nb-home-header">
-                                <div class="nb-course-code">BASIC-IELTS-LISTENING · UNIT THREE</div>
+                                <div class="nb-course-code">IELTS LISTENING &amp; SPEAKING · INTERACTIVE STUDIO</div>
+                                <h1 class="nb-course-title">CHỌN KỸ NĂNG LUYỆN TẬP</h1>
+                                <p class="nb-course-subtitle">Chọn một trong hai bài học chính bên dưới để mở toàn bộ nội dung luyện tập tương tác, ghi âm, tự chấm và nhận xét từ Giáo viên.</p>
+                            </header>
+
+                            <div class="skills-hub-grid">
+                                <!-- MAIN LESSON 1: KỸ NĂNG LISTENING -->
+                                <button type="button" class="skill-entry-card is-listening" data-open-view="listening-hub">
+                                    <div class="skill-card-top">
+                                        <span class="skill-icon-box listening"><i class="fas fa-headphones-alt"></i></span>
+                                        <span class="skill-status-pill" id="home-listening-pill">Sẵn sàng · 15 Bài nghe</span>
+                                    </div>
+                                    <div class="skill-card-kicker">BÀI HỌC 01 · UNIT THREE: SURVIVAL ENGLISH</div>
+                                    <h2 class="skill-card-title">Kỹ năng Listening</h2>
+                                    <p class="skill-card-sub">
+                                        Trọn bộ 15 bài luyện nghe IELTS (Tracks 53.MP3 – 67.MP3) kèm Word Bank phát âm IPA, phiếu bài tập tự chấm và Tapescript dịch nghĩa đối chiếu.
+                                    </p>
+                                    <ul class="skill-feature-list">
+                                        <li><span class="skill-bullet">01</span><span><strong>Phần 1 · Tình huống Đời sống &amp; Bản đồ</strong> — 8 bài nghe (Ex 01–08 · 53–60.MP3)</span></li>
+                                        <li><span class="skill-bullet">02</span><span><strong>Phần 2 · Văn hóa, Truyền thông &amp; Học thuật</strong> — 7 bài nghe (Ex 09–15 · 61–67.MP3)</span></li>
+                                        <li><span class="skill-bullet">03</span><span><strong>Chiến thuật 3 Bước &amp; Kho 141 Từ vựng IPA</strong> — chế độ ẩn nghĩa &amp; tự chấm Band</span></li>
+                                    </ul>
+                                    <div class="skill-card-footer">
+                                        <span class="skill-meta-note">15 Bài nghe · 7 Dạng bài · Tracks 53–67</span>
+                                        <span class="skill-cta-text">Vào học Listening <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </button>
+
+                                <!-- MAIN LESSON 2: KỸ NĂNG SPEAKING -->
+                                <button type="button" class="skill-entry-card is-speaking" data-open-view="speaking-hub">
+                                    <div class="skill-card-top">
+                                        <span class="skill-icon-box speaking"><i class="fas fa-microphone-alt"></i></span>
+                                        <span class="skill-status-pill" id="home-speaking-pill">Sẵn sàng · 10 Chủ đề</span>
+                                    </div>
+                                    <div class="skill-card-kicker">BÀI HỌC 02 · SPEAKING PART 1 (SOCIAL INTERACTION)</div>
+                                    <h2 class="skill-card-title">Kỹ năng Speaking</h2>
+                                    <p class="skill-card-sub">
+                                        Trọn bộ 10 chủ đề Speaking Part 1 (30 câu hỏi thực tế) với phòng luyện chia đôi 50/50, ghi âm nhiều lần, dàn bài mẫu B1–B2 và kho từ vựng cá nhân.
+                                    </p>
+                                    <ul class="skill-feature-list">
+                                        <li><span class="skill-bullet">01</span><span><strong>10 Chủ đề Part 1 quen thuộc</strong> — Travelling, Trips, Weather, AI tools, Mobile phones, Email...</span></li>
+                                        <li><span class="skill-bullet">02</span><span><strong>Gợi ý dàn bài Level B1 &amp; B2</strong> — phân tích câu hỏi, câu trả lời mẫu có loa đọc &amp; IPA</span></li>
+                                        <li><span class="skill-bullet">03</span><span><strong>Ghi chú ý tưởng, ghi âm nhiều bản &amp; nộp bài</strong> — lưu kho từ vựng riêng &amp; xem bài sửa 🔔</span></li>
+                                    </ul>
+                                    <div class="skill-card-footer">
+                                        <span class="skill-meta-note">10 Chủ đề · 30 Câu hỏi · Level B1 &amp; B2</span>
+                                        <span class="skill-cta-text">Vào học Speaking <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== LISTENING HUB (UNIT THREE OVERVIEW) ==================== -->
+                    <div class="tab-content" id="listening-hub">
+                        <div class="nb-page-container">
+                            <button type="button" class="nb-inline-back" data-open-view="home-dashboard">
+                                <i class="fas fa-arrow-left"></i> Về Tổng quan 2 kỹ năng
+                            </button>
+
+                            <header class="nb-course-header nb-home-header">
+                                <div class="nb-course-code">KỸ NĂNG LISTENING · BASIC IELTS · UNIT THREE</div>
                                 <h1 class="nb-course-title">SURVIVAL ENGLISH — LUYỆN NGHE IELTS</h1>
                                 <p class="nb-course-subtitle">Trọn bộ 15 bài tập thực hành (53.MP3 – 67.MP3) kèm Word Bank phát âm IPA, phiếu bài tập chấm tự động và Tapescript dịch nghĩa.</p>
                             </header>
@@ -214,7 +284,7 @@
                             </div>
 
                             <div class="nb-section-bar">
-                                <h2 class="nb-section-title">Chọn phần luyện tập</h2>
+                                <h2 class="nb-section-title">Chọn phần luyện tập Listening</h2>
                                 <span class="nb-section-meta">Tracks 53.MP3 – 67.MP3</span>
                             </div>
 
@@ -294,11 +364,21 @@
                         </div>
                     </div>
 
+                    <!-- ==================== SPEAKING PART 1 HUB ==================== -->
+                    <div class="tab-content" id="speaking-hub">
+                        <div id="speaking-hub-mount"></div>
+                    </div>
+
+                    <!-- ==================== SPEAKING PART 1 FOCUS STUDIO ==================== -->
+                    <div class="tab-content" id="speaking-studio">
+                        <div id="speaking-studio-mount"></div>
+                    </div>
+
                     <!-- ==================== SECTION 1 HUB (EX 01 - 08) ==================== -->
                     <div class="tab-content" id="section1-hub">
                         <div class="nb-page-container">
-                            <button type="button" class="nb-inline-back" data-open-view="home-dashboard">
-                                <i class="fas fa-arrow-left"></i> Về Tổng quan
+                            <button type="button" class="nb-inline-back" data-open-view="listening-hub">
+                                <i class="fas fa-arrow-left"></i> Về Kỹ năng Listening
                             </button>
 
                             <header class="nb-course-header">
@@ -321,8 +401,8 @@
                     <!-- ==================== SECTION 2 HUB (EX 09 - 15) ==================== -->
                     <div class="tab-content" id="section2-hub">
                         <div class="nb-page-container">
-                            <button type="button" class="nb-inline-back" data-open-view="home-dashboard">
-                                <i class="fas fa-arrow-left"></i> Về Tổng quan
+                            <button type="button" class="nb-inline-back" data-open-view="listening-hub">
+                                <i class="fas fa-arrow-left"></i> Về Kỹ năng Listening
                             </button>
 
                             <header class="nb-course-header">
@@ -342,21 +422,27 @@
                         </div>
                     </div>
 
-                    <!-- ==================== MY SUBMISSIONS HISTORY ==================== -->
+                    <!-- ==================== MY SUBMISSIONS HISTORY (LISTENING + SPEAKING) ==================== -->
                     <div class="tab-content" id="my-submissions">
                         <div class="nb-page-container">
                             <button type="button" class="nb-inline-back" data-open-view="home-dashboard">
-                                <i class="fas fa-arrow-left"></i> Về Tổng quan
+                                <i class="fas fa-arrow-left"></i> Về Tổng quan 2 kỹ năng
                             </button>
 
                             <header class="nb-course-header">
-                                <div class="nb-course-code">IELTS-LISTENING · HISTORY</div>
-                                <h1 class="nb-course-title">LỊCH SỬ BÀI NGHE ĐÃ NỘP</h1>
-                                <p class="nb-course-subtitle">Theo dõi điểm số, ước lượng Band IELTS, đáp án từng câu và nhận xét của Giáo viên cho toàn bộ bài luyện nghe bạn đã nộp.</p>
+                                <div class="nb-course-code">IELTS LISTENING &amp; SPEAKING · SUBMISSION HISTORY</div>
+                                <h1 class="nb-course-title">LỊCH SỬ BÀI ĐÃ NỘP</h1>
+                                <p class="nb-course-subtitle">Theo dõi toàn bộ bài luyện nghe Listening (điểm, Band ước lượng, nhận xét GV) và bài ghi âm Speaking Part 1 (thời gian trả bài sửa sau 6 tiếng &amp; nhận xét chi tiết).</p>
                             </header>
 
+                            <div class="history-filter-tabs" id="history-filter-tabs">
+                                <button type="button" class="history-filter-tab active" data-history-filter="all">Tất cả</button>
+                                <button type="button" class="history-filter-tab" data-history-filter="listening">🎧 Kỹ năng Listening</button>
+                                <button type="button" class="history-filter-tab" data-history-filter="speaking">🎙️ Kỹ năng Speaking</button>
+                            </div>
+
                             <div class="nb-section-bar">
-                                <h2 class="nb-section-title" id="my-submissions-heading">Bài nghe đã nộp · 0 bài</h2>
+                                <h2 class="nb-section-title" id="my-submissions-heading">Bài đã nộp · 0 bài</h2>
                                 <span class="nb-section-meta">Đồng bộ Supabase Cloud</span>
                             </div>
 
@@ -367,8 +453,8 @@
                     <!-- ==================== VOCABULARY BANK & FLASHCARDS ==================== -->
                     <div class="tab-content" id="vocab-bank">
                         <div class="nb-page-container">
-                            <button type="button" class="nb-inline-back" data-open-view="home-dashboard">
-                                <i class="fas fa-arrow-left"></i> Về Tổng quan
+                            <button type="button" class="nb-inline-back" data-open-view="listening-hub">
+                                <i class="fas fa-arrow-left"></i> Về Kỹ năng Listening
                             </button>
 
                             <header class="nb-course-header">
@@ -709,10 +795,15 @@
         </div>
     </div>
 
+    <!-- Speaking Personal Vocabulary Modal Root -->
+    <div id="speaking-modal-root"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=1.3"></script>
-    <script src="supabase-client.js?v=1.3"></script>
-    <script src="listening-data.js?v=1.3"></script>
-    <script src="script.js?v=1.5"></script>
+    <script src="supabase-config.js?v=2.0"></script>
+    <script src="supabase-client.js?v=2.0"></script>
+    <script src="listening-data.js?v=2.0"></script>
+    <script src="speaking-part1-data.js?v=2.0"></script>
+    <script src="speaking-studio.js?v=2.0"></script>
+    <script src="script.js?v=2.0"></script>
 </body>
 </html>
