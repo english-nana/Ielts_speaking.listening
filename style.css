@@ -6089,9 +6089,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-script-row {
     display: grid;
-    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
     align-items: baseline;
-    column-gap: 12px;
+    column-gap: 6px;
     padding: 6px 8px;
     border-radius: 8px;
     transition: background-color 0.16s ease;
@@ -6104,11 +6104,11 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .tej-script-time-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     background: transparent;
     border: none;
-    padding: 2px 4px;
-    margin-left: -4px;
+    padding: 2px 3px;
+    margin-left: -3px;
     border-radius: 5px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
