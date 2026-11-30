@@ -743,11 +743,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 brandTitleEl.textContent = spMeta.topicTitle;
                 if (brandIconEl) brandIconEl.className = 'fas fa-microphone-alt';
             } else if (viewId === 'listening-studio' && ex) {
-                brandTagEl.textContent = `UNIT THREE - ${ex.trackLabel}`;
-                brandTitleEl.textContent = `Exercise ${ex.num}`;
+                brandTagEl.textContent = 'KỸ NĂNG LISTENING';
+                brandTitleEl.textContent = ex.title;
                 if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             } else {
-                brandTagEl.textContent = 'BASIC IELTS LISTENING - UNIT 3';
+                brandTagEl.textContent = 'KỸ NĂNG LISTENING';
                 brandTitleEl.textContent = 'Survival English';
                 if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             }
@@ -756,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const contextText = viewId === 'speaking-studio' && spMeta
             ? `Câu ${spMeta.questionNum}/${spMeta.totalQuestions} — ${spMeta.topicTitleVi}`
             : viewId === 'listening-studio' && ex
-                ? `${ex.title} — ${ex.ieltsPart} (${ex.shortType})`
+                ? `${ex.ieltsPart} (${ex.shortType})`
                 : meta.label;
 
         if (contextDividerEl && contextLabelEl) {
@@ -772,13 +772,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (viewId === 'speaking-studio') {
                     topbarBackText.textContent = 'Danh sách Speaking';
                 } else if (viewId === 'listening-studio' && ex) {
-                    topbarBackText.textContent = ex.sectionGroup === 'section2' ? 'Phần 2 (Ex 09–15)' : 'Phần 1 (Ex 01–08)';
+                    topbarBackText.textContent = ex.sectionGroup === 'section2' ? 'Phần 2 - Văn hóa' : 'Phần 1 - Đời sống';
                 } else {
                     const prevView = viewHistory.length > 1
                         ? viewHistory[viewHistory.length - 2]
                         : 'listening-hub';
-                    if (prevView === 'section1-hub') topbarBackText.textContent = 'Phần 1 (Ex 01–08)';
-                    else if (prevView === 'section2-hub') topbarBackText.textContent = 'Phần 2 (Ex 09–15)';
+                    if (prevView === 'section1-hub') topbarBackText.textContent = 'Phần 1 - Đời sống';
+                    else if (prevView === 'section2-hub') topbarBackText.textContent = 'Phần 2 - Văn hóa';
                     else if (prevView === 'listening-hub') topbarBackText.textContent = 'Kỹ năng Listening';
                     else if (prevView === 'speaking-hub') topbarBackText.textContent = 'Kỹ năng Speaking';
                     else if (prevView === 'my-submissions') topbarBackText.textContent = 'Lịch sử bài nộp';
@@ -843,10 +843,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         if (curView === 'listening-studio') {
-            const ex = DATA.byId[currentExerciseId];
-            const targetHub = ex && ex.sectionGroup === 'section2' ? 'section2-hub' : 'section1-hub';
+            const prevView = viewHistory.length > 1 ? viewHistory[viewHistory.length - 2] : 'listening-hub';
+            const targetHub = (prevView === 'section1-hub' || prevView === 'section2-hub' || prevView === 'listening-hub')
+                ? prevView
+                : 'listening-hub';
             viewHistory.length = 0;
-            viewHistory.push('home-dashboard', 'listening-hub', targetHub);
+            viewHistory.push('home-dashboard', 'listening-hub');
+            if (targetHub !== 'listening-hub') viewHistory.push(targetHub);
             navigateToView(targetHub, { fromBack: true });
             return;
         }
@@ -894,7 +897,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sbSec1) {
             sbSec1.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section1').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
-                    <span class="vs-sb-num">${ex.num}</span>
                     <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
@@ -903,7 +905,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sbSec2) {
             sbSec2.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section2').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
-                    <span class="vs-sb-num">${ex.num}</span>
                     <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
@@ -911,28 +912,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (exSelect) {
             exSelect.innerHTML = EXERCISES.map(ex => `
-                <option value="${ex.id}">Ex ${ex.num}: ${esc(ex.title)} (${ex.trackLabel})</option>
+                <option value="${ex.id}">${esc(ex.title)}</option>
             `).join('');
             exSelect.onchange = () => openExercise(exSelect.value);
         }
 
         if (vocabFilterEx) {
             vocabFilterEx.innerHTML = `<option value="all">Tất cả 15 bài nghe</option>` + EXERCISES.map(ex => `
-                <option value="${ex.id}">Ex ${ex.num}: ${esc(ex.title)} (${ex.trackLabel})</option>
+                <option value="${ex.id}">${esc(ex.title)}</option>
             `).join('');
         }
 
         if (overviewTbody) {
             overviewTbody.innerHTML = EXERCISES.map(ex => `
                 <tr>
-                    <td style="font-family:'JetBrains Mono',monospace;font-weight:800;">Ex ${ex.num}</td>
                     <td>
                         <div style="font-weight:800;color:#18181B;">${esc(ex.title)}</div>
                         <div style="font-size:12px;color:#71717A;">${esc(ex.titleVi)}</div>
                     </td>
                     <td><span class="class-badge-pill">${esc(ex.ieltsPart)}</span></td>
                     <td>${esc(ex.questionType)}</td>
-                    <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${ex.trackLabel}</td>
                     <td>
                         <button type="button" class="draft-mini-btn" data-open-exercise="${ex.id}">
                             Vào nghe →
@@ -945,61 +944,175 @@ document.addEventListener('DOMContentLoaded', () => {
         renderHubCards();
     }
 
+    let listeningPartFilter = 'all';
+    let listeningStatusFilter = 'all';
+
+    function getExerciseProgressState(ex) {
+        const sub = getCloudSub(ex.id);
+        if (sub && sub.is_submitted) return 'done';
+        const draft = loadDraftAnswers(ex.id);
+        if (draft && countAnswered(ex, draft) > 0) return 'in_progress';
+        return 'todo';
+    }
+
     function renderExerciseCardHtml(ex) {
         const sub = getCloudSub(ex.id);
-        const badgeHtml = sub && sub.is_submitted
-            ? `<span class="nb-status-badge status-done">✓ ${sub.correct_count}/${sub.total_questions} (${sub.score_percent}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}</span>`
-            : `<span class="nb-status-badge status-ready">${esc(ex.trackLabel)} (${ex.questions.length} câu)</span>`;
+        const state = getExerciseProgressState(ex);
+        const partLabel = ex.sectionGroup === 'section2' ? 'PART 2' : 'PART 1';
+
+        let statusHtml = `<span class="tej-status-pill is-todo">Chưa làm</span>`;
+        let ctaHtml = `<span>LÀM BÀI</span> <i class="fas fa-arrow-right"></i>`;
+
+        if (state === 'done' && sub) {
+            const bandTxt = sub.estimated_band ? ` · ${esc(sub.estimated_band)}` : ` · ${sub.score_percent}%`;
+            statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM${bandTxt}</span>`;
+            ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
+        } else if (state === 'in_progress') {
+            statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ</span>`;
+            ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM TIẾP</span> <i class="fas fa-arrow-right"></i>`;
+        }
 
         return `
-            <button type="button" class="nb-unit-card" data-open-exercise="${ex.id}">
-                <div class="nb-card-top">
-                    <span class="nb-unit-num">${ex.num}</span>
-                    ${badgeHtml}
-                </div>
-                <h3 class="nb-card-title">${esc(ex.title)}</h3>
-                <div class="nb-card-vi">${esc(ex.titleVi)}</div>
-                <p class="nb-card-desc">${esc(ex.ieltsPart)} - <strong>${esc(ex.shortType)}</strong> (${ex.wordBank.length} từ vựng &amp; Tapescript đối chiếu).</p>
-                <div class="nb-card-footer">
-                    <div class="nb-card-meta">
-                        <span><i class="fas fa-headphones"></i> ${esc(ex.trackLabel)} (${esc(ex.duration)})</span>
-                        <span><i class="far fa-check-square"></i> ${ex.questions.length} câu</span>
+            <button type="button" class="tej-lesson-card" data-open-exercise="${ex.id}">
+                <div class="tej-card-top">
+                    <span class="tej-card-icon-box"><i class="fas ${ex.icon || 'fa-headphones'}"></i></span>
+                    <div class="tej-card-badges">
+                        <span class="tej-card-type-pill">${esc(ex.shortType)}</span>
                     </div>
-                    <span class="nb-card-cta">${sub && sub.is_submitted ? 'Nghe lại' : 'Vào học'} <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <h3 class="tej-card-title">${esc(ex.title)}</h3>
+                <p class="tej-card-desc">${esc(ex.titleVi)} · ${ex.wordBank.length} từ vựng IPA &amp; Tapescript song ngữ.</p>
+                <div class="tej-card-meta-row">
+                    <span class="tej-card-meta-left">${ex.questions.length} câu · ${esc(ex.duration)}</span>
+                    <span class="tej-card-part-tag">${partLabel}</span>
+                </div>
+                <div class="tej-card-footer">
+                    ${statusHtml}
+                    <span class="tej-card-cta">${ctaHtml}</span>
                 </div>
             </button>
         `;
     }
 
     function renderHubCards() {
+        const catalogEl = document.getElementById('tej-listening-catalog');
         const sec1Grid = document.getElementById('section1-cards-grid');
         const sec2Grid = document.getElementById('section2-cards-grid');
 
+        const matchesStatus = (ex) => {
+            if (listeningStatusFilter === 'all') return true;
+            return getExerciseProgressState(ex) === listeningStatusFilter;
+        };
+
+        const sec1All = EXERCISES.filter(e => e.sectionGroup === 'section1');
+        const sec2All = EXERCISES.filter(e => e.sectionGroup === 'section2');
+
+        const countAllEl = document.getElementById('tej-count-all');
+        const countSec1El = document.getElementById('tej-count-sec1');
+        const countSec2El = document.getElementById('tej-count-sec2');
+        if (countAllEl) countAllEl.textContent = String(EXERCISES.length);
+        if (countSec1El) countSec1El.textContent = String(sec1All.length);
+        if (countSec2El) countSec2El.textContent = String(sec2All.length);
+
+        if (catalogEl) {
+            const sectionsMeta = [
+                {
+                    key: 'section1',
+                    heading: 'PART 1: EVERYDAY CONVERSATIONS & SURVIVAL',
+                    desc: 'Hội thoại trong đời sống hằng ngày: khám bệnh, mua sắm, nhà hàng, nhận phòng khách sạn, lễ hội và bản đồ khuôn viên trường.',
+                    items: sec1All.filter(matchesStatus),
+                    allItems: sec1All
+                },
+                {
+                    key: 'section2',
+                    heading: 'PART 2: CULTURE, MEDIA & ACADEMIC',
+                    desc: 'Bài nghe mở rộng về văn hóa, nội quy nhà trọ, bản tin thời sự, du lịch Anh Quốc, phát thanh truyền hình BBC/IBA và thể thao.',
+                    items: sec2All.filter(matchesStatus),
+                    allItems: sec2All
+                }
+            ].filter(sec => listeningPartFilter === 'all' || listeningPartFilter === sec.key);
+
+            const renderedBlocks = sectionsMeta
+                .filter(sec => sec.items.length > 0)
+                .map(sec => {
+                    const doneCnt = sec.allItems.filter(e => getExerciseProgressState(e) === 'done').length;
+                    const draftCnt = sec.allItems.filter(e => getExerciseProgressState(e) === 'in_progress').length;
+                    const metaBits = [`${sec.items.length} bài`];
+                    if (doneCnt > 0) metaBits.push(`đã làm ${doneCnt}`);
+                    if (draftCnt > 0) metaBits.push(`đang làm ${draftCnt}`);
+
+                    return `
+                        <section class="tej-section-block">
+                            <div class="tej-section-head">
+                                <div class="tej-section-head-main">
+                                    <div>
+                                        <h2 class="tej-section-heading">${sec.heading}</h2>
+                                        <p class="tej-section-desc">${sec.desc}</p>
+                                    </div>
+                                    <span class="tej-section-count">${metaBits.join(' · ')}</span>
+                                </div>
+                            </div>
+                            <div class="tej-cards-grid">
+                                ${sec.items.map(renderExerciseCardHtml).join('')}
+                            </div>
+                        </section>
+                    `;
+                }).join('');
+
+            catalogEl.innerHTML = renderedBlocks || `
+                <div class="tej-empty-state">
+                    Không có bài nghe nào khớp bộ lọc trạng thái hiện tại. Hãy đổi sang <strong>Mọi trạng thái</strong> để xem toàn bộ ${EXERCISES.length} bài nghe.
+                </div>
+            `;
+        }
+
         if (sec1Grid) {
             const theoryCard = `
-                <button type="button" class="nb-unit-card" data-open-view="ly-thuyet">
-                    <div class="nb-card-top">
-                        <span class="nb-unit-num num-muted">00</span>
-                        <span class="nb-status-badge status-ready">Nền tảng</span>
-                    </div>
-                    <h3 class="nb-card-title">Listening Strategy &amp; Track Overview</h3>
-                    <div class="nb-card-vi">Chiến thuật Nghe 3 Bước &amp; Mục lục 15 Bài</div>
-                    <p class="nb-card-desc">Tổng hợp quy trình Pre–While–Post Listening, 7 dạng câu hỏi IELTS Listening trọng tâm và các quy tắc tránh mất điểm chính tả/bẫy đổi ý.</p>
-                    <div class="nb-card-footer">
-                        <div class="nb-card-meta">
-                            <span><i class="fas fa-compass"></i> 3 bước chuẩn</span>
-                            <span><i class="fas fa-list-ol"></i> 15 Tracks</span>
+                <button type="button" class="tej-lesson-card" data-open-view="ly-thuyet">
+                    <div class="tej-card-top">
+                        <span class="tej-card-icon-box is-yellow"><i class="fas fa-compass"></i></span>
+                        <div class="tej-card-badges">
+                            <span class="tej-card-type-pill is-accent">Nền tảng</span>
                         </div>
-                        <span class="nb-card-cta">Xem lý thuyết <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="tej-card-title">Listening Strategy &amp; Overview</h3>
+                    <p class="tej-card-desc">Chiến thuật nghe 3 bước Pre–While–Post, 7 dạng câu hỏi trọng tâm và quy tắc tránh bẫy đổi ý.</p>
+                    <div class="tej-card-meta-row">
+                        <span class="tej-card-meta-left">3 bước chuẩn · 7 dạng bài</span>
+                        <span class="tej-card-part-tag">GUIDE</span>
+                    </div>
+                    <div class="tej-card-footer">
+                        <span class="tej-status-pill is-todo">Lý thuyết</span>
+                        <span class="tej-card-cta"><span>XEM NGAY</span> <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </button>
             `;
-            sec1Grid.innerHTML = theoryCard + EXERCISES.filter(e => e.sectionGroup === 'section1').map(renderExerciseCardHtml).join('');
+            sec1Grid.innerHTML = theoryCard + sec1All.map(renderExerciseCardHtml).join('');
+            const sec1HubCount = document.getElementById('sec1-hub-count');
+            if (sec1HubCount) sec1HubCount.textContent = `${sec1All.length} bài nghe`;
         }
 
         if (sec2Grid) {
-            sec2Grid.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section2').map(renderExerciseCardHtml).join('');
+            sec2Grid.innerHTML = sec2All.map(renderExerciseCardHtml).join('');
+            const sec2HubCount = document.getElementById('sec2-hub-count');
+            if (sec2HubCount) sec2HubCount.textContent = `${sec2All.length} bài nghe`;
         }
+    }
+
+    document.querySelectorAll('[data-tej-part]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            listeningPartFilter = btn.getAttribute('data-tej-part') || 'all';
+            document.querySelectorAll('[data-tej-part]').forEach(b => b.classList.toggle('active', b === btn));
+            renderHubCards();
+        });
+    });
+
+    const tejStatusFilterEl = document.getElementById('tej-status-filter');
+    if (tejStatusFilterEl) {
+        tejStatusFilterEl.addEventListener('change', () => {
+            listeningStatusFilter = tejStatusFilterEl.value || 'all';
+            renderHubCards();
+        });
     }
 
     // Vocabulary Bank
@@ -1050,7 +1163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gridEl.innerHTML = filtered.map((v, i) => `
             <div class="il-vocab-card" data-vc-word="${esc(v.word)}" data-vc-idx="${i}">
                 <div class="il-vc-top">
-                    <span class="il-vc-ex-tag">Ex ${v.exNum} - ${esc(v.pos)}</span>
+                    <span class="il-vc-ex-tag">${esc(v.exTitle)}</span>
                     <i class="fas fa-volume-up" style="color:#52525B;font-size:13px;"></i>
                 </div>
                 <div class="il-vc-word">${esc(v.word)}</div>
@@ -1084,19 +1197,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 7. LEFT PANE RENDERERS (PRE-LISTENING, TAPESCRIPT, ANSWER KEY)
+    // 7. STUDIO ACCORDIONS (WORD BANK, TAPESCRIPT, ANSWER KEY & TIPS)
     // ========================================================================
-    function switchLeftTab(tabKey) {
-        currentLeftTab = tabKey;
-        document.querySelectorAll('[data-left-tab]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-left-tab') === tabKey);
+    function setWordbankOpen(open) {
+        const card = document.getElementById('tej-wordbank-accordion');
+        const trigger = document.getElementById('tej-wordbank-trigger');
+        const body = document.getElementById('tej-wordbank-body');
+        const topBtn = document.getElementById('btn-toggle-wordbank');
+        if (card) card.classList.toggle('is-open', open);
+        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (body) body.style.display = open ? 'block' : 'none';
+        if (topBtn) topBtn.classList.toggle('active', open);
+    }
+
+    function setTranscriptOpen(open) {
+        const card = document.getElementById('tej-transcript-accordion');
+        const trigger = document.getElementById('tej-transcript-trigger');
+        const body = document.getElementById('tej-transcript-body');
+        if (card) card.classList.toggle('is-open', open);
+        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (body) body.style.display = open ? 'block' : 'none';
+    }
+
+    const wbTrigger = document.getElementById('tej-wordbank-trigger');
+    const wbTopBtn = document.getElementById('btn-toggle-wordbank');
+    const trTrigger = document.getElementById('tej-transcript-trigger');
+    const tipsTrigger = document.getElementById('tej-tips-trigger');
+
+    if (wbTrigger) {
+        wbTrigger.addEventListener('click', () => {
+            const card = document.getElementById('tej-wordbank-accordion');
+            setWordbankOpen(!(card && card.classList.contains('is-open')));
         });
-        const preEl = document.getElementById('left-pane-pre');
+    }
+    if (wbTopBtn) {
+        wbTopBtn.addEventListener('click', () => {
+            const card = document.getElementById('tej-wordbank-accordion');
+            const nextOpen = !(card && card.classList.contains('is-open'));
+            setWordbankOpen(nextOpen);
+            if (nextOpen && card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    }
+    if (trTrigger) {
+        trTrigger.addEventListener('click', () => {
+            const card = document.getElementById('tej-transcript-accordion');
+            setTranscriptOpen(!(card && card.classList.contains('is-open')));
+        });
+    }
+    if (tipsTrigger) {
+        tipsTrigger.addEventListener('click', () => {
+            const wrap = document.getElementById('tej-tips-accordion');
+            const body = document.getElementById('left-pane-tips');
+            if (!wrap || !body) return;
+            const willCollapse = !wrap.classList.contains('is-collapsed');
+            wrap.classList.toggle('is-collapsed', willCollapse);
+            tipsTrigger.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+            body.style.display = willCollapse ? 'none' : 'block';
+        });
+    }
+
+    function switchLeftTab(tabKey) {
+        const normalized = tabKey === 'key' ? 'key' : 'script';
+        currentLeftTab = normalized;
+        document.querySelectorAll('[data-left-tab]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-left-tab') === normalized);
+        });
         const scriptEl = document.getElementById('left-pane-script');
         const keyEl = document.getElementById('left-pane-key');
-        if (preEl) preEl.style.display = tabKey === 'pre' ? 'block' : 'none';
-        if (scriptEl) scriptEl.style.display = tabKey === 'script' ? 'block' : 'none';
-        if (keyEl) keyEl.style.display = tabKey === 'key' ? 'block' : 'none';
+        if (scriptEl) scriptEl.style.display = normalized === 'script' ? 'block' : 'none';
+        if (keyEl) keyEl.style.display = normalized === 'key' ? 'block' : 'none';
     }
 
     document.querySelectorAll('[data-left-tab]').forEach(btn => {
@@ -1144,65 +1313,64 @@ document.addEventListener('DOMContentLoaded', () => {
         const isSubmitted = Boolean(sub && sub.is_submitted);
         const canViewSolutions = isSubmitted || authState.isTeacher;
 
-        // Update lock indicator on Tapescript & Answer Key tabs
+        // Update lock indicator on Transcript accordion & subtabs
         const scriptTabBtn = document.querySelector('[data-left-tab="script"]');
         const keyTabBtn = document.querySelector('[data-left-tab="key"]');
+        const trTitleEl = document.getElementById('tej-transcript-title');
+        const trHintEl = document.getElementById('tej-transcript-hint');
+
         if (scriptTabBtn) {
             scriptTabBtn.innerHTML = canViewSolutions
-                ? 'Tapescript'
-                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Tapescript';
+                ? 'Tapescript song ngữ'
+                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Tapescript song ngữ';
         }
         if (keyTabBtn) {
             keyTabBtn.innerHTML = canViewSolutions
-                ? 'Đáp án'
-                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Đáp án';
+                ? 'Đáp án chi tiết'
+                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Đáp án chi tiết';
+        }
+        if (trTitleEl) {
+            trTitleEl.innerHTML = canViewSolutions
+                ? 'Hiện transcript &amp; đáp án'
+                : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Hiện transcript &amp; đáp án';
+        }
+        if (trHintEl) {
+            trHintEl.textContent = canViewSolutions
+                ? 'Lời thoại song ngữ có dẫn chứng đáp án: mở để kiểm tra lại, học từ vựng và nói đuổi'
+                : 'Hoàn thành bài và bấm Nộp bài để mở khóa lời thoại song ngữ cùng đáp án giải thích';
         }
 
-        // --- TAB 1: PRE-LISTENING WORD BANK & TIPS ---
+        // --- PRE-LISTENING WORD BANK (Accordion #left-pane-pre) ---
         const preEl = document.getElementById('left-pane-pre');
         if (preEl) {
             preEl.innerHTML = `
-                <div class="il-theme-banner" style="background:${ex.themeColor || '#FFE55C'};">
-                    <div class="il-theme-left">
-                        <div class="il-theme-ico"><i class="fas ${ex.icon || 'fa-headphones'}"></i></div>
-                        <div>
-                            <div class="il-theme-kicker">${esc(ex.themeBadge)} - ${esc(ex.trackLabel)}</div>
-                            <div class="il-theme-title">Exercise ${ex.num}: ${esc(ex.title)}</div>
-                            <div class="il-theme-vi">${esc(ex.titleVi)}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="il-card-box">
-                    <div class="il-card-box-head">
-                        <span class="il-card-box-title"><i class="fas fa-lightbulb" style="color:#D97706;"></i> Pre-Listening Word Bank &amp; Pronunciation</span>
-                        <span class="il-card-box-sub">Bấm vào từng từ để nghe phát âm, đọc to 2–3 lần</span>
-                    </div>
-                    <div class="il-wordbank-chips">
-                        ${ex.wordBank.map(w => `
-                            <button type="button" class="il-wb-chip" data-speak-word="${esc(w.word)}">
-                                <i class="fas fa-volume-up il-wb-speak"></i>
-                                <span class="il-wb-word">${esc(w.word)}</span>
-                                <span class="il-wb-ipa">${esc(w.ipa)}</span>
-                                <span class="il-wb-vi">- ${esc(w.vi)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="il-card-box amber">
-                    <div class="il-card-box-head">
-                        <span class="il-card-box-title"><i class="fas fa-bullseye" style="color:#B45309;"></i> Chiến thuật &amp; Bẫy cần tránh (${esc(ex.shortType)})</span>
-                    </div>
-                    <ul class="il-tips-list">
-                        ${(ex.tips || []).map(t => `<li>${esc(t)}</li>`).join('')}
-                    </ul>
+                <div class="il-wordbank-chips">
+                    ${ex.wordBank.map(w => `
+                        <button type="button" class="il-wb-chip" data-speak-word="${esc(w.word)}">
+                            <i class="fas fa-volume-up il-wb-speak"></i>
+                            <span class="il-wb-word">${esc(w.word)}</span>
+                            <span class="il-wb-ipa">${esc(w.ipa)}</span>
+                            <span class="il-wb-vi">- ${esc(w.vi)}</span>
+                        </button>
+                    `).join('')}
                 </div>
             `;
 
             preEl.querySelectorAll('[data-speak-word]').forEach(btn => {
                 btn.onclick = () => speakEnglish(btn.getAttribute('data-speak-word'));
             });
+        }
+
+        // --- WARM AMBER STRATEGY & TIPS CARD (#left-pane-tips) ---
+        const tipsTitleEl = document.getElementById('tej-tips-type-title');
+        const tipsBodyEl = document.getElementById('left-pane-tips');
+        if (tipsTitleEl) tipsTitleEl.textContent = ex.questionType || ex.shortType;
+        if (tipsBodyEl) {
+            tipsBodyEl.innerHTML = `
+                <ul>
+                    ${(ex.tips || []).map(t => `<li>${esc(t)}</li>`).join('')}
+                </ul>
+            `;
         }
 
         // --- TAB 2: TAPESCRIPT & UNDERLINED VOCABULARY ---
@@ -1224,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
                 const btnBack = document.getElementById('btn-back-to-pre-from-script');
-                if (btnBack) btnBack.onclick = () => switchLeftTab('pre');
+                if (btnBack) btnBack.onclick = () => { setTranscriptOpen(false); setWordbankOpen(true); };
             } else if (!unlocked) {
                 scriptEl.innerHTML = `
                     <div class="il-script-guard">
@@ -1242,7 +1410,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 scriptEl.innerHTML = `
                     <div class="il-script-controls">
                         <div style="font-size:12.5px;font-weight:800;color:#18181B;">
-                            <i class="fas fa-file-alt"></i> Tapescript (${esc(ex.trackLabel)})
+                            <i class="fas fa-file-alt"></i> Tapescript
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
                             <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#DCFCE7;border-color:#16A34A;color:#166534;' : ''}">
@@ -1368,7 +1536,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
                 const btnBack = document.getElementById('btn-back-to-pre-from-key');
-                if (btnBack) btnBack.onclick = () => switchLeftTab('pre');
+                if (btnBack) btnBack.onclick = () => { setTranscriptOpen(false); setWordbankOpen(true); };
             } else if (!unlocked) {
                 keyEl.innerHTML = `
                     <div class="il-script-guard">
@@ -1386,7 +1554,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 keyEl.innerHTML = `
                     <div class="il-card-box">
                         <div class="il-card-box-head">
-                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#16A34A;"></i> Answer Key &amp; Giải thích (Ex ${ex.num})</span>
+                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#16A34A;"></i> Answer Key &amp; Giải thích</span>
                             <span class="il-card-box-sub">${ex.questions.length} mục chấm điểm</span>
                         </div>
                         <div class="ej-table-wrap">
@@ -1832,18 +2000,75 @@ document.addEventListener('DOMContentLoaded', () => {
         return count;
     }
 
+    function renderBottomQuestionNav(ex) {
+        const pillsEl = document.getElementById('tej-bnav-pills');
+        const partEl = document.getElementById('tej-bnav-part');
+        if (partEl && ex) {
+            partEl.textContent = (ex.ieltsPart || 'Part 1').replace(/^IELTS\s+/i, '');
+        }
+        if (!pillsEl || !ex) return;
+
+        pillsEl.innerHTML = ex.questions.map((q, idx) => `
+            <button type="button" class="tej-bnav-pill ${idx === 0 ? 'is-active' : ''}" data-bnav-qid="${esc(q.id)}" title="${esc(q.label)}">
+                ${idx + 1}
+            </button>
+        `).join('');
+
+        pillsEl.querySelectorAll('[data-bnav-qid]').forEach(pill => {
+            pill.onclick = () => {
+                const qid = pill.getAttribute('data-bnav-qid');
+                setActiveBottomNavPill(qid);
+                if (!wsBodyEl) return;
+                const target =
+                    wsBodyEl.querySelector(`[data-q-input="${qid}"]`) ||
+                    wsBodyEl.querySelector(`[data-ll-text="${qid}"]`) ||
+                    wsBodyEl.querySelector(`[data-mcq-id="${qid}"]`) ||
+                    wsBodyEl.querySelector(`[data-tf-id="${qid}"]`) ||
+                    wsBodyEl.querySelector(`[data-menu-tick="${qid}"]`) ||
+                    wsBodyEl.querySelector(`[data-headline-key]`);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (typeof target.focus === 'function') target.focus({ preventScroll: true });
+                }
+            };
+        });
+    }
+
+    function setActiveBottomNavPill(qid) {
+        const pillsEl = document.getElementById('tej-bnav-pills');
+        if (!pillsEl) return;
+        pillsEl.querySelectorAll('[data-bnav-qid]').forEach(p => {
+            p.classList.toggle('is-active', p.getAttribute('data-bnav-qid') === String(qid));
+        });
+    }
+
     function updateAnsweredStatus(ex) {
         const statusEl = document.getElementById('ws-answered-status');
-        if (!statusEl || !ex) return;
+        if (!ex) return;
         const answers = collectAnswersFromDom(ex);
         const answered = countAnswered(ex, answers);
         const total = ex.questions.length;
-        if (ex.worksheet.kind === 'menu-matrix') {
-            statusEl.textContent = `Đã tích ${answered} món (đáp án chuẩn gồm ${total} mục)`;
+
+        if (statusEl) {
+            statusEl.textContent = `${answered}/${total}`;
             statusEl.classList.toggle('ready', answered >= total);
-        } else {
-            statusEl.textContent = `Đã điền ${answered}/${total} câu`;
-            statusEl.classList.toggle('ready', answered >= total);
+        }
+
+        const pillsEl = document.getElementById('tej-bnav-pills');
+        if (pillsEl) {
+            ex.questions.forEach(q => {
+                const pill = pillsEl.querySelector(`[data-bnav-qid="${q.id}"]`);
+                if (!pill) return;
+                let hasAns = false;
+                if (ex.worksheet.kind === 'menu-matrix') {
+                    hasAns = Boolean(answers.ticks && answers.ticks[q.id]);
+                } else if (q.kind === 'multi-pick') {
+                    hasAns = Array.isArray(answers.headlines) && answers.headlines.length > 0;
+                } else {
+                    hasAns = String(answers[q.id] || '').trim() !== '';
+                }
+                pill.classList.toggle('is-answered', hasAns);
+            });
         }
     }
 
@@ -1866,6 +2091,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 onAnyChange();
             });
             inp.addEventListener('focus', () => {
+                setActiveBottomNavPill(inp.getAttribute('data-q-input'));
                 if (ex.worksheet.kind === 'campus-map') {
                     activeMapTargetId = inp.getAttribute('data-q-input');
                     wsBodyEl.querySelectorAll('[data-map-row]').forEach(r => {
@@ -2181,12 +2407,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 corrEl.className = `il-inline-correction ${r.isCorrect ? 'ok' : 'bad'}`;
                 corrEl.textContent = r.isCorrect ? '✓' : `→ ${q.answerDisplay}`;
             }
+
+            const navPill = document.querySelector(`#tej-bnav-pills [data-bnav-qid="${q.id}"]`);
+            if (navPill) {
+                navPill.classList.toggle('is-correct', r.isCorrect);
+                navPill.classList.toggle('is-wrong', !r.isCorrect);
+            }
         });
     }
 
     function renderResultAndFeedbackBoxes(ex, gradeRes, cloudSub, cloudSyncNote) {
         const scoreBox = document.getElementById('ws-result-summary-box');
-        const fbBox = document.getElementById('ws-teacher-feedback-box');
 
         if (scoreBox) {
             if (!gradeRes) {
@@ -2198,8 +2429,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="il-score-card">
                         <div class="il-score-top">
                             <div>
-                                <div style="font-size:15.5px;font-weight:900;color:#18181B;">
-                                    🎯 Kết quả Exercise ${ex.num}: ${esc(ex.title)}
+                                <div style="font-size:15.5px;font-weight:800;color:#18181B;">
+                                    🎯 Kết quả: ${esc(ex.title)}
                                 </div>
                                 <div style="font-size:12.5px;color:#52525B;margin-top:2px;">
                                     ${cloudSyncNote ? esc(cloudSyncNote) : 'Đã chấm điểm tự động và mở khóa Tapescript + Đáp án giải thích.'}
@@ -2224,42 +2455,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         showEvidenceSet.add(ex.id);
                         renderLeftPanes(ex);
                         switchLeftTab('script');
-                        const leftScroll = document.getElementById('studio-left-scroll');
-                        if (leftScroll) leftScroll.scrollTo({ top: 0, behavior: 'smooth' });
+                        setTranscriptOpen(true);
+                        const trCard = document.getElementById('tej-transcript-accordion');
+                        if (trCard) trCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     };
                 }
-            }
-        }
-
-        if (fbBox) {
-            if (!cloudSub || !cloudSub.is_submitted) {
-                fbBox.style.display = 'none';
-                fbBox.innerHTML = '';
-                return;
-            }
-            const hasTeacher = Boolean((cloudSub.teacher_score && cloudSub.teacher_score.trim()) || (cloudSub.teacher_feedback && cloudSub.teacher_feedback.trim()));
-            if (hasTeacher) {
-                fbBox.innerHTML = `
-                    <div class="writing-teacher-feedback-box">
-                        <div class="writing-tf-head">
-                            <span class="writing-tf-title">👨‍🏫 Nhận xét từ Giáo viên (Nộp lúc ${esc(fmtTime(cloudSub.submitted_at || cloudSub.updated_at))})</span>
-                            ${cloudSub.teacher_score ? `<span class="writing-tf-score">Điểm GV: ${esc(cloudSub.teacher_score)}</span>` : ''}
-                        </div>
-                        ${cloudSub.teacher_feedback ? `<p class="writing-tf-comment">${esc(cloudSub.teacher_feedback)}</p>` : ''}
-                    </div>
-                `;
-                fbBox.style.display = 'block';
-            } else {
-                fbBox.innerHTML = `
-                    <div class="writing-teacher-feedback-box" style="background:#FFFBEB;border-color:#D97706;color:#78350F;">
-                        <div class="writing-tf-head">
-                            <span class="writing-tf-title" style="color:#92400E;">✓ Đã lưu bài nộp lúc ${esc(fmtTime(cloudSub.submitted_at || cloudSub.updated_at))}</span>
-                            <span class="writing-tf-score" style="background:#FFE55C;border-color:#18181B;color:#18181B;">Lần nộp #${cloudSub.attempts_count || 1}</span>
-                        </div>
-                        <p class="writing-tf-comment">Kết quả bài nghe đã được ghi nhận vào hồ sơ học tập. Khi Giáo viên thêm nhận xét, thông báo sẽ hiện ở biểu tượng chuông 🔔 trên góc phải.</p>
-                    </div>
-                `;
-                fbBox.style.display = 'block';
             }
         }
     }
@@ -2275,7 +2475,7 @@ document.addEventListener('DOMContentLoaded', () => {
             user_id: currentAccount ? currentAccount.id : 'local',
             section_group: ex.sectionGroup,
             exercise_id: ex.id,
-            exercise_title: `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})`,
+            exercise_title: ex.title,
             track_name: ex.trackLabel,
             answers_json: answers,
             results_json: gradeRes.results,
@@ -2355,16 +2555,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const partPill = document.getElementById('studio-part-pill');
         const typeHeading = document.getElementById('studio-type-heading');
-        const wsExNum = document.getElementById('ws-ex-num');
+        const wsRangeTitle = document.getElementById('ws-range-title');
+        const wsQPill = document.getElementById('ws-q-pill');
         const wsExTitle = document.getElementById('ws-ex-title');
+        const wsExTitleVi = document.getElementById('ws-ex-title-vi');
         const wsExInst = document.getElementById('ws-ex-instruction');
         const wsWordLimit = document.getElementById('ws-word-limit');
+        const audioPartLabel = document.getElementById('tej-audio-part-label');
 
-        if (partPill) partPill.textContent = ex.ieltsPart;
+        const shortPart = (ex.ieltsPart || 'Part 1').replace(/^IELTS\s+/i, '');
+        const totalQ = ex.questions.length;
+
+        if (partPill) partPill.textContent = `${ex.ieltsPart} · ${ex.shortType}`;
         if (typeHeading) typeHeading.textContent = ex.questionType;
-        if (wsExNum) wsExNum.textContent = `EX ${ex.num}`;
-        if (wsExTitle) wsExTitle.textContent = `${ex.title} (${ex.trackLabel})`;
+        if (wsRangeTitle) wsRangeTitle.textContent = `Questions 1 – ${totalQ}`;
+        if (wsQPill) wsQPill.textContent = `Questions 1–${totalQ}`;
+        if (wsExTitle) wsExTitle.textContent = ex.title;
+        if (wsExTitleVi) wsExTitleVi.textContent = ex.titleVi || '';
         if (wsExInst) wsExInst.textContent = ex.instruction;
+        if (audioPartLabel) audioPartLabel.innerHTML = `<i class="fas fa-volume-up"></i><span>${esc(shortPart)}</span>`;
         if (wsWordLimit) {
             if (ex.wordLimit) {
                 wsWordLimit.textContent = ex.wordLimit;
@@ -2373,6 +2582,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 wsWordLimit.style.display = 'none';
             }
         }
+
+        // Reset accordions cleanly for each new exercise
+        setWordbankOpen(false);
+        setTranscriptOpen(false);
 
         // Load audio & timer
         loadAudioForExercise(ex);
@@ -2392,9 +2605,16 @@ document.addEventListener('DOMContentLoaded', () => {
             bindWorksheetInteractions(ex);
         }
 
+        renderBottomQuestionNav(ex);
         renderLeftPanes(ex);
-        switchLeftTab(currentLeftTab);
+        switchLeftTab(currentLeftTab === 'key' ? 'key' : 'script');
         updateAnsweredStatus(ex);
+
+        if (wsSubmitBtn) {
+            wsSubmitBtn.innerHTML = (cloudSub && cloudSub.is_submitted)
+                ? `<span>Nộp lại</span><i class="fas fa-arrow-right"></i>`
+                : `<span>Nộp bài</span><i class="fas fa-arrow-right"></i>`;
+        }
 
         if (cloudSub && cloudSub.is_submitted) {
             const gradeRes = {
@@ -2476,7 +2696,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             authState.isSubmitting = false;
             wsSubmitBtn.disabled = false;
-            wsSubmitBtn.innerHTML = `<i class="fas fa-check-circle"></i> Kiểm tra &amp; Nộp lại`;
+            wsSubmitBtn.innerHTML = `<span>Nộp lại</span><i class="fas fa-arrow-right"></i>`;
 
             const scoreBox = document.getElementById('ws-result-summary-box');
             if (scoreBox) scoreBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2487,12 +2707,13 @@ document.addEventListener('DOMContentLoaded', () => {
         wsResetBtn.addEventListener('click', () => {
             const ex = DATA.byId[currentExerciseId];
             if (!ex) return;
-            if (!confirm(`Xóa toàn bộ câu trả lời hiện tại của Exercise ${ex.num} để nghe làm lại từ đầu?`)) return;
+            if (!confirm(`Xóa toàn bộ câu trả lời hiện tại của bài "${ex.title}" để nghe làm lại từ đầu?`)) return;
             try { localStorage.removeItem(getDraftKey(ex.id)); } catch (e) {}
             if (wsBodyEl) {
                 wsBodyEl.innerHTML = renderWorksheetBody(ex, {});
                 bindWorksheetInteractions(ex);
             }
+            renderBottomQuestionNav(ex);
             updateAnsweredStatus(ex);
             const scoreBox = document.getElementById('ws-result-summary-box');
             if (scoreBox) { scoreBox.style.display = 'none'; scoreBox.innerHTML = ''; }
@@ -2561,26 +2782,34 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.toggle('submitted', isSub);
         });
 
-        // Listening Hub Stats
-        const homeCompletedEl = document.getElementById('home-stat-completed');
-        const homeAvgEl = document.getElementById('home-stat-avg');
-        const sec1Badge = document.getElementById('home-sec1-badge');
-        const sec2Badge = document.getElementById('home-sec2-badge');
+        // Listening Hub Neo-Brutalist Stats Banner
+        const tejTotalEl = document.getElementById('tej-stat-total');
+        const tejDoneEl = document.getElementById('tej-stat-done');
+        const tejLatestEl = document.getElementById('tej-stat-latest');
+        const tejBestEl = document.getElementById('tej-stat-best');
 
-        if (homeCompletedEl) homeCompletedEl.textContent = `${subs.length} / ${totalEx} bài`;
-        if (homeAvgEl) {
+        if (tejTotalEl) tejTotalEl.textContent = String(totalEx);
+        if (tejDoneEl) tejDoneEl.textContent = String(subs.length);
+        if (tejLatestEl) {
             if (subs.length === 0) {
-                homeAvgEl.textContent = 'Chưa có bài';
+                tejLatestEl.textContent = '—';
             } else {
-                const avgPct = Math.round(subs.reduce((acc, s) => acc + (s.score_percent || 0), 0) / subs.length);
-                const band = CLOUD ? CLOUD.estimateIeltsBand(avgPct, 100) : '';
-                homeAvgEl.textContent = band ? `${avgPct}% (${band})` : `${avgPct}%`;
+                const latestSub = subs[0];
+                tejLatestEl.textContent = latestSub.estimated_band
+                    ? latestSub.estimated_band.replace(/^Band\s*/i, '')
+                    : `${latestSub.score_percent || 0}%`;
             }
         }
-        const sec1Done = subs.filter(s => s.section_group === 'section1').length;
-        const sec2Done = subs.filter(s => s.section_group === 'section2').length;
-        if (sec1Badge) sec1Badge.textContent = `${sec1Done}/8 đã nộp`;
-        if (sec2Badge) sec2Badge.textContent = `${sec2Done}/7 đã nộp`;
+        if (tejBestEl) {
+            if (subs.length === 0) {
+                tejBestEl.textContent = '—';
+            } else {
+                const bestSub = subs.reduce((best, cur) => ((cur.score_percent || 0) > (best.score_percent || 0) ? cur : best), subs[0]);
+                tejBestEl.textContent = bestSub.estimated_band
+                    ? bestSub.estimated_band.replace(/^Band\s*/i, '')
+                    : `${bestSub.score_percent || 0}%`;
+            }
+        }
 
         renderHubCards();
         if (SPEAKING && typeof SPEAKING.renderSpeakingSidebarItems === 'function') {
@@ -2651,8 +2880,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.kind === 'listening') {
                 const sub = entry.sub;
                 const ex = DATA.byId[sub.exercise_id];
-                const title = ex ? `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})` : (sub.exercise_title || sub.exercise_id);
-                const hasTeacher = Boolean((sub.teacher_score && sub.teacher_score.trim()) || (sub.teacher_feedback && sub.teacher_feedback.trim()));
+                const title = ex ? ex.title : (sub.exercise_title || sub.exercise_id);
                 const isSec1 = sub.section_group === 'section1';
                 const secStyle = isSec1
                     ? 'background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;'
@@ -2667,7 +2895,6 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">
                                     ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}
                                 </span>
-                                ${hasTeacher ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${sub.teacher_score ? ` (${esc(sub.teacher_score)})` : ''}</span>` : ''}
                             </div>
                             <div class="ej-history-title">${esc(title)}</div>
                             <div class="ej-history-meta">Đã nộp lúc ${esc(fmtTime(sub.submitted_at || sub.updated_at))} (Lần nộp #${sub.attempts_count || 1})</div>
@@ -2762,23 +2989,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         topbarNotifWrap.style.display = 'inline-flex';
 
-        const listeningNotifs = Object.values(authState.submissionsByExId || {})
-            .filter(s => s && ((s.teacher_score && s.teacher_score.trim()) || (s.teacher_feedback && s.teacher_feedback.trim())))
-            .map(sub => ({
-                kind: 'listening',
-                exId: sub.exercise_id,
-                isUnread: !sub.student_seen_feedback_at,
-                timestamp: sub.teacher_updated_at || sub.updated_at || '',
-                title: `Listening - ${sub.exercise_title || sub.exercise_id}`,
-                subtitle: `${sub.teacher_score ? `Điểm: ${sub.teacher_score} - ` : ''}${(sub.teacher_feedback || '').slice(0, 75)}`,
-                tagLabel: !sub.student_seen_feedback_at ? 'Mới - GV nhận xét' : '👨‍🏫 Đã xem'
-            }));
-
         const speakingNotifs = SPEAKING && typeof SPEAKING.getNotificationItems === 'function'
             ? SPEAKING.getNotificationItems()
             : [];
 
-        const allNotifs = [...listeningNotifs, ...speakingNotifs].sort(
+        const allNotifs = [...speakingNotifs].sort(
             (a, b) => new Date(b.timestamp || 0).getTime() - new Date(a.timestamp || 0).getTime()
         );
 
@@ -2789,7 +3004,7 @@ document.addEventListener('DOMContentLoaded', () => {
         topbarNotifBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
 
         if (allNotifs.length === 0) {
-            topbarNotifList.innerHTML = `<div class="notif-empty-state">Chưa có thông báo mới.<br/>Khi Giáo viên nhận xét bài Listening hoặc có bài sửa Speaking Part 1 sau 6 tiếng, thông báo sẽ hiện tại đây.</div>`;
+            topbarNotifList.innerHTML = `<div class="notif-empty-state">Chưa có thông báo mới.<br/>Khi bài sửa Speaking Part 1 sẵn sàng sau 6 tiếng hoặc có nhận xét từ Giáo viên, thông báo sẽ hiện tại đây.</div>`;
             return;
         }
 
@@ -2843,6 +3058,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const topbarUserInitials = document.getElementById('topbar-user-initials');
     const topbarUserName = document.getElementById('topbar-user-name');
 
+    function isPrimaryAdminEmail(email) {
+        const lower = String(email || '').trim().toLowerCase();
+        return lower === 'mtung0208@gmail.com' || lower.startsWith('mtung0208@');
+    }
+
     function syncTopbarAccountUI() {
         if (!currentAccount) {
             if (topbarTeacherLink) topbarTeacherLink.style.display = 'none';
@@ -2850,10 +3070,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (topbarAccountPill) topbarAccountPill.style.display = 'none';
             return;
         }
+        const isAdminAcc = isPrimaryAdminEmail(currentAccount.email);
+        const displayName = isAdminAcc ? 'admin' : (currentAccount.name || currentAccount.email);
         if (topbarTeacherLink) topbarTeacherLink.style.display = authState.isTeacher ? 'inline-flex' : 'none';
         if (topbarAccountPill) topbarAccountPill.style.display = 'inline-flex';
-        if (topbarUserInitials && CLOUD) topbarUserInitials.textContent = CLOUD.getInitials(currentAccount.name);
-        if (topbarUserName) topbarUserName.textContent = currentAccount.name || currentAccount.email;
+        if (topbarUserInitials && CLOUD) topbarUserInitials.textContent = isAdminAcc ? 'AD' : CLOUD.getInitials(displayName);
+        if (topbarUserName) topbarUserName.textContent = displayName;
         refreshProgressAndHistoryUI();
     }
 
@@ -3198,7 +3420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const uid = sessionUser.id;
         const email = String(sessionUser.email || '').trim().toLowerCase();
         const wantsPracticeMode = new URLSearchParams(window.location.search).get('mode') === 'practice';
-        const isPrimaryTeacherEmail = email === 'mtung0208@gmail.com';
+        const isPrimaryTeacherEmail = isPrimaryAdminEmail(email);
 
         if (isPrimaryTeacherEmail && !wantsPracticeMode) {
             setTimeout(() => {
@@ -3209,8 +3431,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const meta = sessionUser.user_metadata || {};
         const appMeta = sessionUser.app_metadata || {};
-        const fallbackName = String(meta.full_name || meta.name || '').trim() ||
-            email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const fallbackName = isPrimaryTeacherEmail
+            ? 'admin'
+            : (String(meta.full_name || meta.name || '').trim() ||
+                email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()));
 
         authState.authLoading = true;
         renderAuthGate();
@@ -3233,8 +3457,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ? CLOUD.normalizeClassName(meta.class_name || '')
             : '';
         const resolvedClass = parsed.className || normalizedMetaClass || '';
-        const resolvedName = parsed.fullName || fallbackName;
-        const storedFullName = CLOUD.formatStoredFullName(resolvedName, resolvedClass);
+        const resolvedName = isPrimaryTeacherEmail ? 'admin' : (parsed.fullName || fallbackName);
+        const storedFullName = isPrimaryTeacherEmail ? 'admin' : CLOUD.formatStoredFullName(resolvedName, resolvedClass);
 
         try {
             await client.from('profiles').upsert({

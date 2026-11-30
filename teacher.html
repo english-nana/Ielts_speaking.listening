@@ -13,15 +13,15 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=2.4" />
-  <link rel="stylesheet" href="./speaking.css?v=2.4" />
+  <link rel="stylesheet" href="./style.css?v=2.7" />
+  <link rel="stylesheet" href="./speaking.css?v=2.7" />
 </head>
 <body class="teacher-clean-page">
   <div id="teacher-app"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-config.js?v=2.4"></script>
-  <script src="./supabase-client.js?v=2.4"></script>
-  <script src="./speaking-part1-data.js?v=2.4"></script>
+  <script src="./supabase-config.js?v=2.7"></script>
+  <script src="./supabase-client.js?v=2.7"></script>
+  <script src="./speaking-part1-data.js?v=2.7"></script>
   <script>
     (function () {
       const CLOUD = window.ListeningCloud;
@@ -569,6 +569,7 @@
       }
 
       function hasAnyFeedbackOrReview(sub) {
+        if (sub.kind === "listening") return true; // Listening is auto-graded, no teacher feedback required
         if (sub.teacherFeedback || sub.teacherScore) return true;
         if (sub.kind === "speaking" && sub.aiReview && sub.aiReview.status === "ready") return true;
         return false;
@@ -581,7 +582,7 @@
           const relMs = rev.release_at ? new Date(rev.release_at).getTime() : 0;
           return relMs > 0 && relMs <= Date.now() && !rev.student_seen_at;
         }
-        return Boolean((sub.teacherScore || sub.teacherFeedback) && !sub.studentSeenFeedbackAt);
+        return false;
       }
 
       function matchesSubmissionFilters(sub, includeStatus) {
@@ -620,13 +621,6 @@
             }
           } else if (s.aiStatus !== "no_audio") {
             pendingCount++;
-          }
-        });
-
-        matchedLs.forEach(s => {
-          if (s.teacherFeedback || s.teacherScore) {
-            releasedCount++;
-            if (s.studentSeenFeedbackAt) seenCount++;
           }
         });
 
@@ -791,7 +785,7 @@
           itemSelectHtml = `
             <select id="sel-filter-item" class="form-input teacher-filter-item" aria-label="Lọc theo bài nghe">
               <option value="all" ${tState.filterItem === "all" ? "selected" : ""}>Tất cả bài nghe (${EXERCISES.length})</option>
-              ${EXERCISES.map(ex => `<option value="${escapeHtml(ex.id)}" ${tState.filterItem === ex.id ? "selected" : ""}>Ex ${ex.num}: ${escapeHtml(ex.shortTitle)}</option>`).join("")}
+              ${EXERCISES.map(ex => `<option value="${escapeHtml(ex.id)}" ${tState.filterItem === ex.id ? "selected" : ""}>${escapeHtml(ex.shortTitle)}</option>`).join("")}
             </select>
           `;
         } else if (tState.filterSkill === "speaking") {
@@ -937,12 +931,14 @@
         const isSec1 = sub.sectionGroup === "section1";
         const badgeStyle = isSec1 ? "color:#92400E;background:#FEF3C7;" : "color:#3730A3;background:#EEF2FF;";
         const bandClass = CLOUD.getBandColorClass(sub.scorePercent);
+        const exMeta = exById[sub.exerciseId];
+        const cleanTitle = exMeta ? exMeta.shortTitle : sub.exerciseTitle;
         return `
           <div class="submission-review-card" style="border:2px solid #18181B;box-shadow:3px 3px 0px #18181B;border-radius:10px;">
             <div class="submission-review-top">
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:11.5px;font-weight:800;color:#18181B;background:#FFE55C;border:1px solid #18181B;padding:2px 7px;border-radius:4px;">🎧 Listening</span>
-                <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;${badgeStyle}">${escapeHtml(sub.exerciseTitle)}</span>
+                <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;${badgeStyle}">${escapeHtml(cleanTitle)}</span>
                 <span class="il-band-pill ${bandClass}" style="font-size:11.5px;padding:2px 8px;">
                   ${sub.correctCount}/${sub.totalQuestions} (${sub.scorePercent}%)${sub.estimatedBand ? ` - ${escapeHtml(sub.estimatedBand)}` : ""}
                 </span>
@@ -952,30 +948,10 @@
               </div>
             </div>
 
-            <details class="teacher-details-box" style="margin-bottom:10px;">
+            <details class="teacher-details-box">
               <summary>📋 Xem chi tiết câu trả lời (${sub.correctCount}/${sub.totalQuestions} câu đúng)</summary>
               <div style="padding:10px 12px;background:#FFFFFF;">${CLOUD.renderResultsBreakdownHtml(sub.resultsJson)}</div>
             </details>
-
-            <div class="grade-row">
-              <input
-                type="text"
-                class="form-input grade-score-input"
-                placeholder="Điểm GV (VD: 8.0)"
-                value="${escapeHtml(sub.teacherScore)}"
-                id="inp-ls-score-${escapeHtml(sub.submissionId)}"
-              />
-              <input
-                type="text"
-                class="form-input grade-fb-input"
-                placeholder="Nhận xét thêm của Giáo viên..."
-                value="${escapeHtml(sub.teacherFeedback)}"
-                id="inp-ls-fb-${escapeHtml(sub.submissionId)}"
-              />
-              <button type="button" class="save-grade-btn" data-save-ls-grade="${escapeHtml(sub.submissionId)}">
-                ${tState.savedToastId === sub.submissionId ? "✓ Đã lưu!" : "Lưu nhận xét"}
-              </button>
-            </div>
           </div>
         `;
       }
@@ -1292,9 +1268,7 @@
         const totalLs = tState.listeningSubs.length;
         const totalSp = tState.speakingSubs.length;
         const totalSubmitted = totalLs + totalSp;
-        const totalUngraded =
-          tState.listeningSubs.filter(s => !hasAnyFeedbackOrReview(s)).length +
-          tState.speakingSubs.filter(s => !hasAnyFeedbackOrReview(s)).length;
+        const totalUngraded = tState.speakingSubs.filter(s => !hasAnyFeedbackOrReview(s)).length;
 
         const pendingAiCount = tState.speakingSubs.filter(s => {
           if (s.aiReview && (s.aiReview.status === "ready" || s.aiReview.status === "no_audio")) return false;
