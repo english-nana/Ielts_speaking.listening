@@ -700,6 +700,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const isListening = LISTENING_VIEWS.has(viewId);
         const isSpeaking = SPEAKING_VIEWS.has(viewId);
 
+        const sidebarEl = document.getElementById('ej-sidebar');
+        if (sidebarEl) {
+            sidebarEl.classList.toggle('is-listening-sidebar', isListening);
+        }
+
         document.querySelectorAll('[data-sb-skill="listening"]').forEach(el => {
             el.style.display = isSpeaking ? 'none' : '';
         });
@@ -942,6 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sbSec1) {
             sbSec1.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section1').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
+                    <span class="vs-sb-num">${esc(ex.num)}</span>
                     <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
@@ -950,6 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sbSec2) {
             sbSec2.innerHTML = EXERCISES.filter(e => e.sectionGroup === 'section2').map(ex => `
                 <button type="button" class="vs-sb-lesson-btn" data-open-exercise="${ex.id}" data-sb-lesson-id="${ex.id}">
+                    <span class="vs-sb-num">${esc(ex.num)}</span>
                     <span class="vs-sb-topic-text">${esc(ex.title)}</span>
                 </button>
             `).join('');
@@ -1358,31 +1365,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const isSubmitted = Boolean(sub && sub.is_submitted);
         const canViewSolutions = isSubmitted || authState.isTeacher;
 
-        // Update lock indicator on Transcript accordion & subtabs
-        const scriptTabBtn = document.querySelector('[data-left-tab="script"]');
-        const keyTabBtn = document.querySelector('[data-left-tab="key"]');
+        // Update lock indicator on Transcript accordion
         const trTitleEl = document.getElementById('tej-transcript-title');
         const trHintEl = document.getElementById('tej-transcript-hint');
 
-        if (scriptTabBtn) {
-            scriptTabBtn.innerHTML = canViewSolutions
-                ? 'Tapescript song ngữ'
-                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Tapescript song ngữ';
-        }
-        if (keyTabBtn) {
-            keyTabBtn.innerHTML = canViewSolutions
-                ? 'Đáp án chi tiết'
-                : '<i class="fas fa-lock" style="font-size:10px;margin-right:4px;opacity:0.75;"></i>Đáp án chi tiết';
-        }
         if (trTitleEl) {
             trTitleEl.innerHTML = canViewSolutions
-                ? 'Hiện transcript &amp; đáp án'
-                : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Hiện transcript &amp; đáp án';
+                ? 'Hiện transcript'
+                : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Hiện transcript';
         }
         if (trHintEl) {
             trHintEl.textContent = canViewSolutions
                 ? 'Lời thoại song ngữ có dẫn chứng đáp án: mở để kiểm tra lại, học từ vựng và nói đuổi'
-                : 'Hoàn thành bài và bấm Nộp bài để mở khóa lời thoại song ngữ cùng đáp án giải thích';
+                : 'Hoàn thành bài và bấm Nộp bài để mở khóa lời thoại song ngữ';
         }
 
         // --- PRE-LISTENING WORD BANK (Accordion #left-pane-pre) ---
@@ -2581,7 +2576,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (wsExTitle) wsExTitle.textContent = ex.title;
         if (wsExTitleVi) wsExTitleVi.textContent = ex.titleVi || '';
         if (wsExInst) wsExInst.textContent = ex.instruction;
-        if (audioPartLabel) audioPartLabel.innerHTML = `<i class="fas fa-volume-up"></i><span>${esc(shortPart)}</span>`;
+        if (audioPartLabel) audioPartLabel.innerHTML = `<span>${esc(shortPart)}</span>`;
         if (wsWordLimit) {
             if (ex.wordLimit) {
                 wsWordLimit.textContent = ex.wordLimit;
@@ -2591,9 +2586,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Reset accordions cleanly for each new exercise
-        setWordbankOpen(false);
+        // Keep Pre-Listening always open, reset Transcript closed for each new exercise
         setTranscriptOpen(false);
+        document.querySelectorAll('[data-sb-lesson-id]').forEach(btn => {
+            btn.classList.toggle('is-current', btn.getAttribute('data-sb-lesson-id') === ex.id);
+        });
 
         // Load audio & timer
         loadAudioForExercise(ex);

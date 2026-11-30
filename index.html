@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.9">
-    <link rel="stylesheet" href="speaking.css?v=2.9">
+    <link rel="stylesheet" href="style.css?v=3.0">
+    <link rel="stylesheet" href="speaking.css?v=3.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -70,10 +70,10 @@
                         </button>
                     </div>
                     <div class="vs-sb-card-list" id="sb-list-listening">
-                        <button type="button" class="vs-sb-lesson-btn" data-open-view="ly-thuyet"><span class="vs-sb-topic-text">Chiến thuật &amp; Mục lục</span></button>
-                        <div class="vs-sb-subdivider">Phần 1 - Tình huống Đời sống</div>
+                        <button type="button" class="vs-sb-lesson-btn vs-sb-guide-btn" data-open-view="ly-thuyet" data-sb-view="ly-thuyet"><span class="vs-sb-num"><i class="fas fa-compass"></i></span><span class="vs-sb-topic-text">Chiến thuật &amp; Mục lục</span></button>
+                        <div class="vs-sb-subdivider">PHẦN 1 · ĐỜI SỐNG &amp; BẢN ĐỒ</div>
                         <div id="sb-list-sec1"></div>
-                        <div class="vs-sb-subdivider">Phần 2 - Văn hóa &amp; Học thuật</div>
+                        <div class="vs-sb-subdivider">PHẦN 2 · VĂN HÓA &amp; HỌC THUẬT</div>
                         <div id="sb-list-sec2"></div>
                     </div>
                 </div>
@@ -568,14 +568,6 @@
                                 </div>
 
                                 <div class="tej-studio-topbar-right">
-                                    <button type="button" class="tej-tool-btn tej-timer-btn" id="studio-timer-btn" title="Bấm để bắt đầu / tạm dừng đồng hồ đếm ngược">
-                                        <i class="far fa-clock"></i>
-                                        <span id="studio-timer-display">05:00</span>
-                                    </button>
-                                    <button type="button" class="tej-tool-btn tej-vocab-toggle-btn" id="btn-toggle-wordbank" title="Mở / ẩn từ vựng Pre-Listening & IPA">
-                                        <i class="fas fa-book-open"></i>
-                                        <span>Từ vựng</span>
-                                    </button>
                                     <button type="button" class="tej-tool-btn highlight-toggle-btn" id="btn-highlight-toggle" title="Bật/tắt bút nhớ đánh dấu từ khóa">
                                         <i class="fas fa-highlighter"></i>
                                         <span class="tej-tool-hide-sm">Highlight</span>
@@ -611,7 +603,6 @@
                                     <div class="il-audio-bar tej-audio-card" id="il-audio-bar">
                                         <div class="il-audio-left">
                                             <span class="tej-audio-part-tag" id="tej-audio-part-label">
-                                                <i class="fas fa-volume-up"></i>
                                                 <span>Part 1</span>
                                             </span>
                                             <button type="button" class="il-audio-play-btn" id="audio-play-btn" title="Phát / Tạm dừng (Space)" aria-label="Phát / Tạm dừng">
@@ -650,38 +641,29 @@
                                         <audio id="studio-audio-el" preload="metadata"></audio>
                                     </div>
 
-                                    <!-- 2. Collapsible Pre-Listening Word Bank Drawer -->
-                                    <section class="tej-accordion-card" id="tej-wordbank-accordion">
-                                        <button type="button" class="tej-accordion-trigger" id="tej-wordbank-trigger" aria-expanded="false">
-                                            <span class="tej-acc-left">
-                                                <i class="fas fa-volume-up tej-acc-icon"></i>
-                                                <strong class="tej-acc-title">Pre-Listening Word Bank &amp; IPA</strong>
-                                                <span class="tej-acc-hint">Bấm nghe phát âm 2–3 lần trước khi nghe để tai quen mặt âm</span>
-                                            </span>
-                                            <i class="fas fa-chevron-down tej-acc-chevron"></i>
-                                        </button>
-                                        <div class="tej-accordion-body" id="tej-wordbank-body" style="display: none;">
+                                    <!-- 2. Always-Visible Pre-Listening Word Bank Card -->
+                                    <section class="tej-accordion-card tej-prelistening-card" id="tej-wordbank-accordion">
+                                        <div class="tej-static-card-head">
+                                            <strong class="tej-acc-title">Pre-Listening</strong>
+                                            <span class="tej-acc-hint">Bấm vào từng từ để nghe phát âm 2–3 lần trước khi nghe bài</span>
+                                        </div>
+                                        <div class="tej-accordion-body" id="tej-wordbank-body">
                                             <div id="left-pane-pre"></div>
                                         </div>
                                     </section>
 
-                                    <!-- 3. Collapsible Transcript & Answer Key Accordion -->
+                                    <!-- 3. Collapsible Transcript Accordion -->
                                     <section class="tej-accordion-card" id="tej-transcript-accordion">
                                         <button type="button" class="tej-accordion-trigger" id="tej-transcript-trigger" aria-expanded="false">
                                             <span class="tej-acc-left">
                                                 <i class="far fa-file-alt tej-acc-icon"></i>
-                                                <strong class="tej-acc-title" id="tej-transcript-title">Hiện transcript &amp; đáp án</strong>
+                                                <strong class="tej-acc-title" id="tej-transcript-title">Hiện transcript</strong>
                                                 <span class="tej-acc-hint" id="tej-transcript-hint">Lời thoại song ngữ có dẫn chứng đáp án: mở khóa ngay sau khi nộp bài</span>
                                             </span>
                                             <i class="fas fa-chevron-down tej-acc-chevron"></i>
                                         </button>
                                         <div class="tej-accordion-body" id="tej-transcript-body" style="display: none;">
-                                            <div class="tej-acc-subtabs" role="tablist">
-                                                <button type="button" class="tej-acc-subtab active" data-left-tab="script" role="tab">Tapescript song ngữ</button>
-                                                <button type="button" class="tej-acc-subtab" data-left-tab="key" role="tab">Đáp án chi tiết</button>
-                                            </div>
                                             <div id="left-pane-script" class="il-left-tab-panel"></div>
-                                            <div id="left-pane-key" class="il-left-tab-panel" style="display: none;"></div>
                                         </div>
                                     </section>
 
@@ -754,11 +736,11 @@
     <div id="speaking-modal-root"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=2.9"></script>
-    <script src="supabase-client.js?v=2.9"></script>
-    <script src="listening-data.js?v=2.9"></script>
-    <script src="speaking-part1-data.js?v=2.9"></script>
-    <script src="speaking-studio.js?v=2.9"></script>
-    <script src="script.js?v=2.9"></script>
+    <script src="supabase-config.js?v=3.0"></script>
+    <script src="supabase-client.js?v=3.0"></script>
+    <script src="listening-data.js?v=3.0"></script>
+    <script src="speaking-part1-data.js?v=3.0"></script>
+    <script src="speaking-studio.js?v=3.0"></script>
+    <script src="script.js?v=3.0"></script>
 </body>
 </html>
