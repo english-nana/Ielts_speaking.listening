@@ -1513,11 +1513,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const uniqueSpeakers = new Set(ex.tapescript.map(t => String(t.speaker || '').trim()));
                 const isGenericMonologue = uniqueSpeakers.size === 1 && uniqueSpeakers.has('Speaker');
-                const dialogueSpeakers = ex.tapescript
-                    .map(t => String(t.speaker || '').trim())
-                    .filter(s => s && !isGenericMonologue && s.length <= 22 && !/^CONVERSATION\s+\d+/i.test(s));
-                const maxSpkLen = dialogueSpeakers.reduce((mx, s) => Math.max(mx, s.length), 0);
-                const spkColPx = maxSpkLen > 0 ? Math.min(148, Math.max(40, Math.round(maxSpkLen * 8.4 + 18))) : 0;
 
                 const passageHtml = ex.tapescript.map((turn, idx) => {
                     const spk = String(turn.speaker || '').trim();
@@ -1526,12 +1521,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     const timeBtn = `<button type="button" class="tej-script-time-btn" data-seek-turn="${idx}" title="Bấm để tua file nghe tới đoạn này"><span class="tej-play-tri" aria-hidden="true">▷</span><span>${esc(timeText)}</span></button>`;
 
                     if (isGenericMonologue) {
-                        return `<div class="tej-script-row is-monologue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
+                        return `<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
                     if (isSectionHeader) {
-                        return `<div class="tej-script-subhead">${esc(spk)}</div><div class="tej-script-row is-monologue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
+                        return `<div class="tej-script-subhead">${esc(spk)}</div><div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
-                    return `<div class="tej-script-row is-dialogue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-speaker-cell">${esc(spk)}:</div><div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
+                    return `<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell"><strong class="tej-script-speaker">${esc(spk)}:</strong> ${renderTurnSentencesHtml(turn)}</div></div>`;
                 }).join('');
 
                 scriptEl.innerHTML = `
@@ -1550,7 +1545,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         💡 Bấm <strong>▷ mốc thời gian</strong> để tua file nghe tới đúng câu đó · Bấm trực tiếp vào câu để hiện nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> kế bên.
                     </p>
 
-                    <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}" style="${spkColPx ? `--tej-spk-w:${spkColPx}px;` : ''}">
+                    <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}">
                         ${passageHtml}
                     </div>
                 `;

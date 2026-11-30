@@ -6089,19 +6089,12 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-script-row {
     display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
     align-items: baseline;
     column-gap: 12px;
     padding: 6px 8px;
     border-radius: 8px;
     transition: background-color 0.16s ease;
-}
-
-.tej-script-row.is-dialogue {
-    grid-template-columns: 60px var(--tej-spk-w, 84px) minmax(0, 1fr);
-}
-
-.tej-script-row.is-monologue {
-    grid-template-columns: 60px minmax(0, 1fr);
 }
 
 .tej-script-row.is-playing-row {
