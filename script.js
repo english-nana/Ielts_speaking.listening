@@ -654,6 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const LISTENING_VIEWS = new Set(['listening-hub', 'section1-hub', 'section2-hub', 'ly-thuyet', 'vocab-bank', 'listening-studio']);
     const SPEAKING_VIEWS = new Set(['speaking-hub', 'speaking-studio']);
+    let currentActiveViewId = 'home-dashboard';
 
     function setSidebarAccordionState(cardId, expanded) {
         const cardEl = document.getElementById(cardId);
@@ -663,17 +664,61 @@ document.addEventListener('DOMContentLoaded', () => {
         if (toggleBtn) toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     }
 
+    function updateSidebarProgressForActiveSkill() {
+        const subs = Object.values(authState.submissionsByExId || {}).filter(s => s && s.is_submitted);
+        const totalEx = EXERCISES.length || 15;
+        const spStats = SPEAKING && typeof SPEAKING.getStats === 'function'
+            ? SPEAKING.getStats()
+            : { totalTopics: 10, totalQuestions: 30, submittedCount: 0, vocabCount: 0 };
+
+        const labelEl = document.getElementById('sb-progress-label');
+        const ratioEl = document.getElementById('sb-progress-ratio');
+        const fillEl = document.getElementById('sb-progress-fill');
+
+        if (LISTENING_VIEWS.has(currentActiveViewId)) {
+            const pct = totalEx > 0 ? Math.min(100, Math.round((subs.length / totalEx) * 100)) : 0;
+            if (labelEl) labelEl.textContent = 'Tiến độ Listening';
+            if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} bài`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        } else if (SPEAKING_VIEWS.has(currentActiveViewId)) {
+            const pct = spStats.totalQuestions > 0 ? Math.min(100, Math.round((spStats.submittedCount / spStats.totalQuestions) * 100)) : 0;
+            if (labelEl) labelEl.textContent = 'Tiến độ Speaking';
+            if (ratioEl) ratioEl.textContent = `${spStats.submittedCount}/${spStats.totalQuestions} câu`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        } else {
+            const totalCombined = totalEx + spStats.totalQuestions;
+            const doneCombined = subs.length + spStats.submittedCount;
+            const pct = totalCombined > 0 ? Math.min(100, Math.round((doneCombined / totalCombined) * 100)) : 0;
+            if (labelEl) labelEl.textContent = 'Listening | Speaking';
+            if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} | ${spStats.submittedCount}/${spStats.totalQuestions}`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        }
+    }
+
     function syncSidebarSkillAccordion(viewId) {
-        if (LISTENING_VIEWS.has(viewId)) {
+        currentActiveViewId = viewId || 'home-dashboard';
+        const isListening = LISTENING_VIEWS.has(viewId);
+        const isSpeaking = SPEAKING_VIEWS.has(viewId);
+
+        document.querySelectorAll('[data-sb-skill="listening"]').forEach(el => {
+            el.style.display = isSpeaking ? 'none' : '';
+        });
+        document.querySelectorAll('[data-sb-skill="speaking"]').forEach(el => {
+            el.style.display = isListening ? 'none' : '';
+        });
+
+        if (isListening) {
             setSidebarAccordionState('sb-card-listening', true);
             setSidebarAccordionState('sb-card-speaking', false);
-        } else if (SPEAKING_VIEWS.has(viewId)) {
+        } else if (isSpeaking) {
             setSidebarAccordionState('sb-card-speaking', true);
             setSidebarAccordionState('sb-card-listening', false);
         } else if (viewId === 'home-dashboard') {
             setSidebarAccordionState('sb-card-listening', false);
             setSidebarAccordionState('sb-card-speaking', false);
         }
+
+        updateSidebarProgressForActiveSkill();
     }
 
     const viewHistory = ['home-dashboard'];
@@ -1426,7 +1471,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         : [{ en: turn.en, vi: turn.vi }];
 
                     return pairs.map(pair => `
-                        <span class="tej-script-sent ${showAllVi ? 'is-translated' : ''}" data-sent-toggle="1" title="Bấm để hiện/ẩn nghĩa tiếng Việt"><span class="tej-script-en">${decorateScriptText(pair.en, ex.scriptVocab, turn.evidence)}</span><span class="tej-script-vi"> (${esc(pair.vi)})</span></span>
+                        <span class="tej-script-sent" data-sent-toggle="1" title="Bấm để hiện/ẩn nghĩa tiếng Việt"><span class="tej-script-en">${decorateScriptText(pair.en, ex.scriptVocab, turn.evidence)}</span><span class="tej-script-vi"> ${esc(pair.vi)}</span></span>
                     `).join(' ');
                 };
 
@@ -1451,20 +1496,14 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="fas fa-file-alt"></i> Tapescript
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#DCFCE7;border-color:#16A34A;color:#166534;' : ''}">
+                            <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#DBEAFE;border-color:#2563EB;color:#1E40AF;' : ''}">
                                 <i class="fas fa-highlighter"></i> ${showEv ? 'Đang hiện dẫn chứng' : 'Hiện dẫn chứng đáp án'}
-                            </button>
-                            <button type="button" class="draft-mini-btn" id="btn-toggle-all-vi" style="${showAllVi ? 'background:#FFE55C;' : ''}">
-                                <i class="fas fa-language"></i> ${showAllVi ? 'Ẩn dịch tiếng Việt' : 'Dịch toàn bộ'}
-                            </button>
-                            <button type="button" class="draft-mini-btn" id="btn-lock-script" title="Ẩn lại lời thoại">
-                                <i class="fas fa-eye-slash"></i>
                             </button>
                         </div>
                     </div>
 
                     <p style="font-size:12px;color:#71717A;margin-bottom:10px;">
-                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <strong style="color:#991B1B;">màu đỏ đậm</strong> ngay kế bên, hoặc bấm vào <span style="border-bottom:2px solid #D97706;background:#FEF3C7;padding:0 4px;font-weight:700;color:#92400E;">từ gạch chân màu vàng</span> để tra nhanh.
+                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> ngay kế bên, hoặc bấm vào <span style="border-bottom:2px solid #D97706;background:#FEF3C7;padding:0 4px;font-weight:700;color:#92400E;">từ gạch chân màu vàng</span> để tra nhanh.
                     </p>
 
                     <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}">
@@ -1508,17 +1547,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (btnEv) btnEv.onclick = () => {
                     if (showEvidenceSet.has(ex.id)) showEvidenceSet.delete(ex.id);
                     else showEvidenceSet.add(ex.id);
-                    renderLeftPanes(ex);
-                };
-                const btnAllVi = document.getElementById('btn-toggle-all-vi');
-                if (btnAllVi) btnAllVi.onclick = () => {
-                    if (showAllViSet.has(ex.id)) showAllViSet.delete(ex.id);
-                    else showAllViSet.add(ex.id);
-                    renderLeftPanes(ex);
-                };
-                const btnLock = document.getElementById('btn-lock-script');
-                if (btnLock) btnLock.onclick = () => {
-                    unlockedScriptSet.delete(ex.id);
                     renderLeftPanes(ex);
                 };
 
@@ -1574,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 keyEl.innerHTML = `
                     <div class="il-card-box">
                         <div class="il-card-box-head">
-                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#16A34A;"></i> Answer Key &amp; Giải thích</span>
+                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#2563EB;"></i> Answer Key &amp; Giải thích</span>
                             <span class="il-card-box-sub">${ex.questions.length} mục chấm điểm</span>
                         </div>
                         <div class="ej-table-wrap">
@@ -1590,7 +1618,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     ${ex.questions.map(q => `
                                         <tr>
                                             <td style="font-family:'JetBrains Mono',monospace;font-weight:800;">${esc(q.label)}</td>
-                                            <td style="font-weight:800;color:#166534;">${esc(q.answerDisplay)}</td>
+                                            <td style="font-weight:800;color:#1D4ED8;">${esc(q.answerDisplay)}</td>
                                             <td style="font-size:13px;color:#3F3F46;">${esc(q.explanation || '')}</td>
                                         </tr>
                                     `).join('')}
@@ -2436,50 +2464,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function renderResultAndFeedbackBoxes(ex, gradeRes, cloudSub, cloudSyncNote) {
+    function renderResultAndFeedbackBoxes() {
         const scoreBox = document.getElementById('ws-result-summary-box');
-
         if (scoreBox) {
-            if (!gradeRes) {
-                scoreBox.style.display = 'none';
-                scoreBox.innerHTML = '';
-            } else {
-                const bandClass = CLOUD ? CLOUD.getBandColorClass(gradeRes.scorePercent) : 'band-mid';
-                scoreBox.innerHTML = `
-                    <div class="il-score-card tej-score-compact">
-                        <div class="il-score-top">
-                            <div>
-                                <div style="font-size:15.5px;font-weight:800;color:#18181B;">
-                                    🎯 Kết quả: ${esc(ex.title)}
-                                </div>
-                                <div style="font-size:12.5px;color:#52525B;margin-top:2px;">
-                                    ${cloudSyncNote ? esc(cloudSyncNote) : 'Đã chấm điểm tự động và mở khóa Tapescript + Đáp án giải thích.'}
-                                </div>
-                            </div>
-                            <div class="il-score-pills">
-                                <span class="il-band-pill ${bandClass}">${gradeRes.correctCount}/${gradeRes.totalQuestions} (${gradeRes.scorePercent}%)</span>
-                                <span class="il-band-pill ${bandClass}">${esc(gradeRes.estimatedBand)}</span>
-                                <button type="button" class="draft-mini-btn" id="btn-jump-script-evidence">
-                                    <i class="fas fa-highlighter"></i> Xem dẫn chứng Script
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                scoreBox.style.display = 'block';
-                const jumpBtn = document.getElementById('btn-jump-script-evidence');
-                if (jumpBtn) {
-                    jumpBtn.onclick = () => {
-                        unlockedScriptSet.add(ex.id);
-                        showEvidenceSet.add(ex.id);
-                        renderLeftPanes(ex);
-                        switchLeftTab('script');
-                        setTranscriptOpen(true);
-                        const trCard = document.getElementById('tej-transcript-accordion');
-                        if (trCard) trCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    };
-                }
-            }
+            scoreBox.style.display = 'none';
+            scoreBox.innerHTML = '';
         }
     }
 
@@ -2716,9 +2705,6 @@ document.addEventListener('DOMContentLoaded', () => {
             authState.isSubmitting = false;
             wsSubmitBtn.disabled = false;
             wsSubmitBtn.innerHTML = `<span>Nộp lại</span><i class="fas fa-arrow-right"></i>`;
-
-            const scoreBox = document.getElementById('ws-result-summary-box');
-            if (scoreBox) scoreBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
     }
 
@@ -2764,15 +2750,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const doneCombined = subs.length + spStats.submittedCount;
         const pct = totalCombined > 0 ? Math.min(100, Math.round((doneCombined / totalCombined) * 100)) : 0;
 
-        const ratioEl = document.getElementById('sb-progress-ratio');
-        const fillEl = document.getElementById('sb-progress-fill');
         const sbCountEl = document.getElementById('sb-submissions-count');
         const sbSpVocabEl = document.getElementById('sb-sp-vocab-count');
         const sbLsHeadEl = document.getElementById('sb-listening-head-label');
         const sbSpHeadEl = document.getElementById('sb-speaking-head-label');
 
-        if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} | ${spStats.submittedCount}/${spStats.totalQuestions}`;
-        if (fillEl) fillEl.style.width = `${pct}%`;
+        updateSidebarProgressForActiveSkill();
         if (sbCountEl) {
             sbCountEl.textContent = String(doneCombined);
             sbCountEl.style.display = doneCombined > 0 ? 'inline-block' : 'none';
@@ -2909,9 +2892,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="ej-history-card">
                         <div class="ej-history-left">
                             <div class="ej-history-badges">
-                                <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FFE55C;color:#18181B;border:1px solid #18181B;">🎧 Listening</span>
+                                <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#69A9FF;color:#18181B;border:1px solid #18181B;">🎧 Listening</span>
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
-                                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">
+                                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DBEAFE;color:#1E40AF;border:1px solid #60A5FA;">
                                     ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}
                                 </span>
                             </div>

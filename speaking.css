@@ -34,21 +34,28 @@
   text-align: left;
   width: 100%;
   background: #FFFFFF;
-  border: 2.5px solid #18181B;
-  box-shadow: 5px 5px 0px #18181B;
-  padding: 26px 26px 22px;
+  border: 3px solid #18181B;
+  border-radius: 0;
+  box-shadow: 4px 4px 0px #18181B;
+  padding: 22px 24px 20px;
   cursor: pointer;
+  font-family: 'Lexend', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
 
 .skill-entry-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0px #18181B;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #18181B;
+}
+
+.skill-entry-card:hover .skill-card-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .skill-entry-card:active {
-  transform: translate(0, 0);
-  box-shadow: 3px 3px 0px #18181B;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #18181B;
 }
 
 .skill-card-top {
@@ -56,24 +63,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .skill-icon-box {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border: 2px solid #18181B;
-  box-shadow: 3px 3px 0px #18181B;
+  border-radius: 0;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 19px;
   color: #18181B;
   flex-shrink: 0;
 }
 
 .skill-icon-box.listening {
-  background: #FFE55C;
+  background: #69A9FF;
 }
 
 .skill-icon-box.speaking {
@@ -82,34 +90,42 @@
 
 .skill-status-pill {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  padding: 5px 11px;
-  border: 1.5px solid #18181B;
-  background: #F4F1EA;
+  padding: 4px 10px;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  background: #69A9FF;
   color: #18181B;
   white-space: nowrap;
 }
 
-.skill-status-pill.has-progress {
-  background: #DCFCE7;
-  color: #166534;
+.skill-entry-card.is-speaking .skill-status-pill {
+  background: #FED7AA;
+}
+
+.skill-status-pill.has-progress,
+.skill-entry-card.is-speaking .skill-status-pill.has-progress {
+  background: #FFE156;
+  color: #18181B;
 }
 
 .skill-card-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #71717A;
-  margin-bottom: 4px;
+  color: #E05252;
+  margin-bottom: 5px;
 }
 
 .skill-card-title {
-  font-size: 24px;
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 22px;
   font-weight: 900;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: #18181B;
   margin-bottom: 8px;
 }
@@ -117,20 +133,20 @@
 .skill-card-sub {
   font-size: 14px;
   color: #52525B;
-  line-height: 1.6;
-  margin-bottom: 18px;
+  line-height: 1.58;
+  margin-bottom: 16px;
 }
 
 .skill-feature-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
   padding: 14px 15px;
   background: #FAF9F6;
-  border: 1.5px solid #E4E4E7;
-  border-radius: 6px;
-  margin-bottom: 20px;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  margin-bottom: 18px;
   flex: 1;
 }
 
@@ -148,21 +164,22 @@
   font-size: 11px;
   font-weight: 800;
   padding: 2px 6px;
-  background: #18181B;
-  color: #FFE55C;
-  border-radius: 4px;
+  background: #69A9FF;
+  color: #18181B;
+  border: 1.5px solid #18181B;
+  border-radius: 0;
   flex-shrink: 0;
   margin-top: 1px;
 }
 
 .skill-entry-card.is-speaking .skill-bullet {
-  background: #9A3412;
-  color: #FFF7ED;
+  background: #FED7AA;
+  color: #18181B;
 }
 
 .skill-card-footer {
   padding-top: 14px;
-  border-top: 1.5px dashed #D4D4D8;
+  border-top: 2px dashed rgba(24, 24, 27, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -172,8 +189,10 @@
 
 .skill-meta-note {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: #71717A;
 }
 
@@ -181,13 +200,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
-  font-weight: 800;
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 12.5px;
+  font-weight: 900;
+  text-transform: uppercase;
   color: #18181B;
-  padding: 6px 12px;
-  background: #FFE55C;
-  border: 1.5px solid #18181B;
-  box-shadow: 2px 2px 0px #18181B;
+  padding: 7px 13px;
+  background: #69A9FF;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  box-shadow: 3px 3px 0px #18181B;
 }
 
 .skill-entry-card.is-speaking .skill-cta-text {
@@ -202,7 +224,7 @@
 }
 
 .vs-sb-task-pill.ls {
-  background: #FFE55C;
+  background: #69A9FF;
   color: #18181B;
   border-color: #18181B;
 }
