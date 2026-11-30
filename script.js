@@ -1407,6 +1407,44 @@ document.addEventListener('DOMContentLoaded', () => {
                 const btn = document.getElementById('btn-unlock-script');
                 if (btn) btn.onclick = () => { unlockedScriptSet.add(ex.id); renderLeftPanes(ex); };
             } else {
+                const splitScriptSentences = (text) => {
+                    const raw = String(text || '').trim();
+                    if (!raw) return [];
+                    const protectedText = raw.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|No|vs|etc|e\.g|i\.e|a\.m|p\.m|U\.K|U\.S)\./gi, (m) => m.replace(/\./g, '__DOT__'));
+                    const parts = protectedText
+                        .split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ỹ0-9"'“‘(\[])/)
+                        .map(s => s.replace(/__DOT__/g, '.').trim())
+                        .filter(Boolean);
+                    return parts.length > 0 ? parts : [raw];
+                };
+
+                const renderTurnSentencesHtml = (turn) => {
+                    const enSents = splitScriptSentences(turn.en);
+                    const viSents = splitScriptSentences(turn.vi);
+                    const pairs = (enSents.length > 1 && enSents.length === viSents.length)
+                        ? enSents.map((en, i) => ({ en, vi: viSents[i] }))
+                        : [{ en: turn.en, vi: turn.vi }];
+
+                    return pairs.map(pair => `
+                        <span class="tej-script-sent ${showAllVi ? 'is-translated' : ''}" data-sent-toggle="1" title="Bấm để hiện/ẩn nghĩa tiếng Việt"><span class="tej-script-en">${decorateScriptText(pair.en, ex.scriptVocab, turn.evidence)}</span><span class="tej-script-vi"> (${esc(pair.vi)})</span></span>
+                    `).join(' ');
+                };
+
+                const uniqueSpeakers = new Set(ex.tapescript.map(t => String(t.speaker || '').trim()));
+                const isGenericMonologue = uniqueSpeakers.size === 1 && uniqueSpeakers.has('Speaker');
+
+                const passageHtml = ex.tapescript.map((turn) => {
+                    const spk = String(turn.speaker || '').trim();
+                    const isSectionHeader = !isGenericMonologue && (spk.length > 22 || /^CONVERSATION\s+\d+/i.test(spk));
+                    if (isGenericMonologue) {
+                        return `<p class="tej-script-para">${renderTurnSentencesHtml(turn)}</p>`;
+                    }
+                    if (isSectionHeader) {
+                        return `<div class="tej-script-subhead">${esc(spk)}</div><p class="tej-script-para">${renderTurnSentencesHtml(turn)}</p>`;
+                    }
+                    return `<p class="tej-script-para"><strong class="tej-script-speaker">${esc(spk)}:</strong> ${renderTurnSentencesHtml(turn)}</p>`;
+                }).join('');
+
                 scriptEl.innerHTML = `
                     <div class="il-script-controls">
                         <div style="font-size:12.5px;font-weight:800;color:#18181B;">
@@ -1426,27 +1464,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                     <p style="font-size:12px;color:#71717A;margin-bottom:10px;">
-                        💡 Bấm vào các <span style="border-bottom:2px solid #D97706;background:#FEF3C7;padding:0 4px;font-weight:700;color:#92400E;">từ gạch chân màu vàng</span> để xem nghĩa nhanh, hoặc bấm <strong>Dịch</strong> / <strong>🔊</strong> trên từng lượt thoại.
+                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <strong style="color:#991B1B;">màu đỏ đậm</strong> ngay kế bên, hoặc bấm vào <span style="border-bottom:2px solid #D97706;background:#FEF3C7;padding:0 4px;font-weight:700;color:#92400E;">từ gạch chân màu vàng</span> để tra nhanh.
                     </p>
 
-                    <div class="il-script-lines ${showEv ? 'il-show-evidence' : ''}">
-                        ${ex.tapescript.map((turn, idx) => `
-                            <div class="il-script-turn ${showAllVi ? 'show-vi' : ''}" data-turn-idx="${idx}">
-                                <div class="il-script-turn-head">
-                                    <span class="il-speaker-tag">${esc(turn.speaker)}</span>
-                                    <div class="il-turn-actions">
-                                        <button type="button" class="il-turn-mini-btn" data-speak-turn="${idx}" title="Nghe đọc lượt này">🔊 Nghe</button>
-                                        <button type="button" class="il-turn-mini-btn" data-toggle-vi="${idx}">Dịch</button>
-                                    </div>
-                                </div>
-                                <div>${decorateScriptText(turn.en, ex.scriptVocab, turn.evidence)}</div>
-                                <div class="il-script-vi">🇻🇳 ${esc(turn.vi)}</div>
-                            </div>
-                        `).join('')}
+                    <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}">
+                        ${passageHtml}
                     </div>
 
                     ${(ex.scriptVocab && ex.scriptVocab.length > 0) ? `
-                        <div class="il-card-box">
+                        <div class="il-card-box" style="margin-top:16px;">
                             <div class="il-card-box-head">
                                 <span class="il-card-box-title"><i class="fas fa-bookmark" style="color:#D97706;"></i> ${esc(ex.scriptVocabTitle || 'Từ vựng trong Script')}</span>
                             </div>
@@ -1496,16 +1522,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderLeftPanes(ex);
                 };
 
-                scriptEl.querySelectorAll('[data-toggle-vi]').forEach(btn => {
-                    btn.onclick = () => {
-                        const turnEl = btn.closest('.il-script-turn');
-                        if (turnEl) turnEl.classList.toggle('show-vi');
-                    };
-                });
-                scriptEl.querySelectorAll('[data-speak-turn]').forEach(btn => {
-                    btn.onclick = () => {
-                        const idx = parseInt(btn.getAttribute('data-speak-turn'), 10);
-                        if (ex.tapescript[idx]) speakEnglish(ex.tapescript[idx].en, audioState.rate);
+                scriptEl.querySelectorAll('[data-sent-toggle]').forEach(sent => {
+                    sent.onclick = (e) => {
+                        if (e.target.closest('.il-vocab-underline')) return;
+                        sent.classList.toggle('is-translated');
                     };
                 });
                 scriptEl.querySelectorAll('[data-speak-sv]').forEach(btn => {
@@ -2426,7 +2446,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 const bandClass = CLOUD ? CLOUD.getBandColorClass(gradeRes.scorePercent) : 'band-mid';
                 scoreBox.innerHTML = `
-                    <div class="il-score-card">
+                    <div class="il-score-card tej-score-compact">
                         <div class="il-score-top">
                             <div>
                                 <div style="font-size:15.5px;font-weight:800;color:#18181B;">
@@ -2444,7 +2464,6 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </button>
                             </div>
                         </div>
-                        ${CLOUD ? CLOUD.renderResultsBreakdownHtml(gradeRes.results) : ''}
                     </div>
                 `;
                 scoreBox.style.display = 'block';
@@ -2550,8 +2569,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderExerciseStudio(ex) {
         if (!ex) return;
 
-        const exSelect = document.getElementById('studio-ex-select');
-        if (exSelect) exSelect.value = ex.id;
+        const topbarTitle = document.getElementById('studio-topbar-title');
+        if (topbarTitle) topbarTitle.textContent = ex.title;
 
         const partPill = document.getElementById('studio-part-pill');
         const typeHeading = document.getElementById('studio-type-heading');
