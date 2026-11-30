@@ -6481,3 +6481,97 @@ body.highlight-mode-active mark.custom-highlight:hover {
         padding: 8px 12px;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   v3.2 REFINEMENTS: Single Ultra-Compact Audio + Actions Bar (saves ~130px)
+   Maximizes vertical breathing room for the 50/50 Worksheet & Tapescript panes
+   --------------------------------------------------------------------------- */
+
+#listening-studio .il-audio-bar.tej-unified-bar {
+    flex-shrink: 0;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    gap: 10px;
+    background: #FFFFFF;
+    border: none;
+    border-bottom: 1px solid #E4E4E7;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+}
+
+#listening-studio .tej-unified-bar .il-audio-play-btn {
+    width: 32px;
+    height: 32px;
+}
+
+#listening-studio .tej-unified-bar .il-audio-skip-btn.il-audio-icon-btn,
+#listening-studio .tej-unified-bar .il-audio-tool-btn,
+#listening-studio .tej-unified-bar .tej-tool-btn,
+#listening-studio .tej-unified-bar .tej-submit-cta {
+    height: 32px;
+    font-size: 12.5px;
+}
+
+#listening-studio .tej-unified-bar .tej-icon-btn {
+    width: 32px;
+}
+
+.tej-unified-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.tej-bar-divider {
+    width: 1px;
+    height: 20px;
+    background: #E4E4E7;
+    margin: 0 3px;
+}
+
+.tej-paper-top-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tej-paper-top-badges .tej-q-pill {
+    margin-bottom: 0;
+}
+
+#listening-studio .tej-studio-bottombar {
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+}
+
+#listening-studio .tej-bnav-pill {
+    min-width: 28px;
+    height: 28px;
+}
+
+#listening-studio .tej-bnav-arrow {
+    width: 32px;
+    height: 32px;
+}
+
+#listening-studio .tej-split-pane {
+    padding: 14px 18px 28px;
+}
+
+@media (max-width: 720px) {
+    #listening-studio .il-audio-bar.tej-unified-bar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    .tej-bar-divider {
+        display: none;
+    }
+}
