@@ -6238,8 +6238,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 1px 6px;
 }
 
-/* Flat, Uncluttered Listening Course Section */
-.ej-sidebar.is-listening-sidebar #sb-card-listening {
+/* Flat, Uncluttered Course Sections (Listening & Speaking) */
+.ej-sidebar.is-listening-sidebar #sb-card-listening,
+.ej-sidebar.is-listening-sidebar #sb-card-speaking {
     background: transparent;
     border: none;
     border-radius: 0;
@@ -6247,14 +6248,16 @@ body.highlight-mode-active mark.custom-highlight:hover {
     overflow: visible;
 }
 
-.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-card-head {
+.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-card-head,
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-card-head {
     background: transparent;
     border-bottom: none;
     padding: 0;
     margin-bottom: 8px;
 }
 
-.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-task-pill.ls {
+.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-task-pill.ls,
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-task-pill.sp {
     border-radius: 0;
     width: 24px;
     height: 24px;
@@ -6268,13 +6271,15 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-size: 11px;
 }
 
-.ej-sidebar.is-listening-sidebar #sb-card-listening .ej-sb-item.active .vs-sb-task-pill.ls {
+.ej-sidebar.is-listening-sidebar #sb-card-listening .ej-sb-item.active .vs-sb-task-pill.ls,
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .ej-sb-item.active .vs-sb-task-pill.sp {
     background: #FAF9F6;
     border-color: #FAF9F6;
     color: #18181B;
 }
 
-.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-card-list {
+.ej-sidebar.is-listening-sidebar #sb-card-listening .vs-sb-card-list,
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-card-list {
     background: transparent;
     padding: 4px 0 0;
     gap: 3px;
@@ -6311,7 +6316,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-weight: 600;
 }
 
-.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current {
+.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current,
+.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.active {
     background: #F4F1EA;
     border-color: #18181B;
     color: #18181B;
@@ -6335,7 +6341,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn:hover .vs-sb-num,
-.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current .vs-sb-num {
+.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current .vs-sb-num,
+.ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.active .vs-sb-num {
     background: #18181B;
     border-color: #18181B;
     color: #FFFFFF;
@@ -6355,6 +6362,29 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-size: 11px;
     font-weight: 800;
     flex-shrink: 0;
+}
+
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-lesson-btn.submitted::after {
+    display: none;
+}
+
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-mini-prog {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #F4F4F5;
+    border: 1px solid #E4E4E7;
+    color: #52525B;
+    flex-shrink: 0;
+}
+
+.ej-sidebar.is-listening-sidebar #sb-card-speaking .vs-sb-lesson-btn.submitted .vs-sb-mini-prog {
+    background: #18181B;
+    border-color: #18181B;
+    color: #FFFFFF;
 }
 
 /* Clean Neo-Brutalist Footer in Listening Mode */

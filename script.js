@@ -702,7 +702,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const sidebarEl = document.getElementById('ej-sidebar');
         if (sidebarEl) {
-            sidebarEl.classList.toggle('is-listening-sidebar', isListening);
+            sidebarEl.classList.add('is-listening-sidebar');
         }
 
         document.querySelectorAll('[data-sb-skill="listening"]').forEach(el => {
@@ -1324,7 +1324,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function decorateScriptText(enText, scriptVocab, evidenceList) {
         let html = esc(enText);
 
-        // Highlight Answer Evidence first with placeholder tokens
+        // Highlight Answer Evidence when "Hiện dẫn chứng đáp án" is toggled on
         const evidenceTokens = [];
         if (Array.isArray(evidenceList) && evidenceList.length > 0) {
             evidenceList.forEach(ev => {
@@ -1336,17 +1336,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     evidenceTokens.push(`<span class="il-evidence-mark">${m}</span>`);
                     return `__EV_TOK_${idx}__`;
                 });
-            });
-        }
-
-        // Highlight Underlined Vocabulary (matches PDF Part 2)
-        if (Array.isArray(scriptVocab) && scriptVocab.length > 0) {
-            scriptVocab.forEach(v => {
-                const needle = esc(v.match || v.word);
-                if (!needle) return;
-                const re = new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i');
-                const gloss = `${v.pos ? `(${v.pos}) ` : ''}${v.vi}`;
-                html = html.replace(re, `<span class="il-vocab-underline" title="${esc(gloss)}">$1<span class="il-vocab-pop">${esc(gloss)}</span></span>`);
             });
         }
 
@@ -1490,44 +1479,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                     <p style="font-size:12px;color:#71717A;margin-bottom:10px;">
-                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> ngay kế bên, hoặc bấm vào <span style="border-bottom:2px solid #D97706;background:#FEF3C7;padding:0 4px;font-weight:700;color:#92400E;">từ gạch chân màu vàng</span> để tra nhanh.
+                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> ngay kế bên.
                     </p>
 
                     <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}">
                         ${passageHtml}
                     </div>
-
-                    ${(ex.scriptVocab && ex.scriptVocab.length > 0) ? `
-                        <div class="il-card-box" style="margin-top:16px;">
-                            <div class="il-card-box-head">
-                                <span class="il-card-box-title"><i class="fas fa-bookmark" style="color:#D97706;"></i> ${esc(ex.scriptVocabTitle || 'Từ vựng trong Script')}</span>
-                            </div>
-                            <div class="ej-table-wrap">
-                                <table class="ej-vocab-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Từ / Cụm từ</th>
-                                            <th style="width:74px;">Từ loại</th>
-                                            <th>Nghĩa tiếng Việt</th>
-                                            <th style="width:52px;">Nghe</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        ${ex.scriptVocab.map(v => `
-                                            <tr>
-                                                <td style="font-weight:800;color:#92400E;">${esc(v.word)}</td>
-                                                <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#52525B;">${esc(v.pos || '')}</td>
-                                                <td>${esc(v.vi)}</td>
-                                                <td style="text-align:center;">
-                                                    <button type="button" class="il-turn-mini-btn" data-speak-sv="${esc(v.word)}">🔊</button>
-                                                </td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    ` : ''}
                 `;
 
                 const btnEv = document.getElementById('btn-toggle-evidence');
@@ -1538,18 +1495,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
 
                 scriptEl.querySelectorAll('[data-sent-toggle]').forEach(sent => {
-                    sent.onclick = (e) => {
-                        if (e.target.closest('.il-vocab-underline')) return;
+                    sent.onclick = () => {
                         sent.classList.toggle('is-translated');
-                    };
-                });
-                scriptEl.querySelectorAll('[data-speak-sv]').forEach(btn => {
-                    btn.onclick = () => speakEnglish(btn.getAttribute('data-speak-sv'));
-                });
-                scriptEl.querySelectorAll('.il-vocab-underline').forEach(span => {
-                    span.onclick = (e) => {
-                        e.stopPropagation();
-                        span.classList.toggle('open');
                     };
                 });
             }

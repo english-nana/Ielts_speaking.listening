@@ -1614,7 +1614,7 @@
     const listEl = document.getElementById("sb-list-speaking");
     if (!listEl) return;
 
-    listEl.innerHTML = ALL_TOPICS.map(topic => {
+    listEl.innerHTML = `<div class="vs-sb-subdivider">PART 1 · 10 CHỦ ĐỀ PHỎNG VẤN</div>` + ALL_TOPICS.map(topic => {
       const doneInTopic = topic.questions.filter(q => {
         const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
         return qd && qd.submittedTakeId;
