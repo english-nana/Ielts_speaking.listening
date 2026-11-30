@@ -530,7 +530,7 @@ h1, h2, h3, h4 {
     margin-left: auto;
     font-size: 11px;
     font-weight: 800;
-    color: #2563EB;
+    color: #B45309;
 }
 
 /* Sidebar Footer */
@@ -578,7 +578,7 @@ h1, h2, h3, h4 {
 
 .vs-sb-progress-fill {
     height: 100%;
-    background: #69A9FF;
+    background: #FFE55C;
     transition: width 0.25s ease;
 }
 
@@ -2197,12 +2197,12 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .il-show-evidence .il-evidence-mark {
-    background: #DBEAFE;
-    color: #1E3A8A;
+    background: #FFE55C;
+    color: #18181B;
     padding: 1px 4px;
     border-radius: 4px;
     font-weight: 700;
-    box-shadow: 0 0 0 1px #60A5FA;
+    box-shadow: 0 0 0 1px #D97706;
 }
 
 /* Underlined Vocab Table */
@@ -4608,11 +4608,11 @@ body.highlight-mode-active mark.custom-highlight:hover {
     --tej-ink: #18181B;
     --tej-canvas: #FAF9F6;
     --tej-card: #FFFFFF;
-    --tej-info: #69A9FF;
-    --tej-info-soft: #EFF6FF;
+    --tej-info: #FFE55C;
+    --tej-info-soft: #FFFBEB;
     --tej-primary: #F26D6D;
-    --tej-accent: #FFE156;
-    --tej-done: #FFE156;
+    --tej-accent: #FFE55C;
+    --tej-done: #18181B;
     --tej-muted: #52525B;
 }
 
@@ -5092,8 +5092,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-status-pill.is-done {
     border: 2px solid var(--tej-ink);
-    background: var(--tej-done);
-    color: var(--tej-ink);
+    background: #18181B;
+    color: #FFE55C;
     text-transform: uppercase;
 }
 
@@ -5564,8 +5564,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 #listening-studio .il-wb-chip:hover {
-    background: #EFF6FF;
-    border-color: #93C5FD;
+    background: #FEF9C3;
+    border-color: #EAB308;
     transform: none;
     box-shadow: none;
 }
@@ -5705,27 +5705,27 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 #listening-studio .il-blank-input.is-correct {
-    border-color: #2563EB;
-    background: #EFF6FF;
-    color: #1E40AF;
+    border-color: #D97706;
+    background: #FFFBEB;
+    color: #92400E;
 }
 
 #listening-studio .il-inline-correction.ok {
-    background: #DBEAFE;
-    color: #1E40AF;
+    background: #FEF3C7;
+    color: #92400E;
 }
 
 #listening-studio .il-mcq-opt.is-correct {
-    border-color: #2563EB;
-    background: #EFF6FF;
-    color: #1E40AF;
+    border-color: #D97706;
+    background: #FFFBEB;
+    color: #92400E;
 }
 
 #listening-studio .il-tf-btn.is-correct,
 #listening-studio .il-tick-btn.res-correct {
-    background: #2563EB;
-    border-color: #1E40AF;
-    color: #FFFFFF;
+    background: #18181B;
+    border-color: #18181B;
+    color: #FFE55C;
 }
 
 #listening-studio .il-blank-input.is-wrong {
@@ -5930,9 +5930,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-bnav-pill.is-answered {
-    background: #EFF6FF;
-    border-color: #93C5FD;
-    color: #1D4ED8;
+    background: #FEF9C3;
+    border-color: #EAB308;
+    color: #713F12;
 }
 
 .tej-bnav-pill.is-active {
@@ -5943,9 +5943,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-bnav-pill.is-correct {
-    background: #DBEAFE;
-    border-color: #60A5FA;
-    color: #1E40AF;
+    background: #FFE55C;
+    border-color: #18181B;
+    color: #18181B;
 }
 
 .tej-bnav-pill.is-wrong {
@@ -5964,7 +5964,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-bnav-counter.ready {
-    color: #1D4ED8;
+    color: #92400E;
     font-weight: 700;
 }
 
@@ -6180,7 +6180,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .ej-sidebar.is-listening-sidebar .ej-sb-logo-badge {
-    background: #69A9FF;
+    background: #FFE55C;
     color: #18181B;
     border: 2px solid #18181B;
     border-radius: 0;
@@ -6216,7 +6216,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .ej-sidebar.is-listening-sidebar .ej-sb-item.active {
-    background: #69A9FF;
+    background: #FFE55C;
     color: #18181B;
     border: 2px solid #18181B;
     box-shadow: 3px 3px 0 #18181B;
@@ -6261,7 +6261,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #69A9FF;
+    background: #FFE55C;
     border: 2px solid #18181B;
     color: #18181B;
     font-size: 11px;
@@ -6298,15 +6298,15 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn:hover {
-    background: #EFF6FF;
-    border-color: #93C5FD;
+    background: #FFFBEB;
+    border-color: #FCD34D;
     color: #18181B;
     font-weight: 600;
 }
 
 .ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current {
-    background: #DBEAFE;
-    border-color: #2563EB;
+    background: #FEF3C7;
+    border-color: #18181B;
     color: #18181B;
     font-weight: 700;
 }
@@ -6329,13 +6329,13 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn:hover .vs-sb-num,
 .ej-sidebar.is-listening-sidebar .vs-sb-lesson-btn.is-current .vs-sb-num {
-    background: #69A9FF;
+    background: #FFE55C;
     border-color: #18181B;
     color: #18181B;
 }
 
 .ej-sidebar.is-listening-sidebar .vs-sb-guide-btn .vs-sb-num {
-    background: #FFE156;
+    background: #FFE55C;
     border-color: #18181B;
     color: #18181B;
 }
@@ -6346,8 +6346,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
     width: 19px;
     height: 19px;
     border-radius: 4px;
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #18181B;
+    color: #FFE55C;
     display: inline-flex;
     align-items: center;
     justify-content: center;
