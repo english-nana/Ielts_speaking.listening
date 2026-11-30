@@ -6072,15 +6072,41 @@ body.highlight-mode-active mark.custom-highlight:hover {
     text-overflow: ellipsis;
 }
 
-/* Unified Single-Passage Tapescript (no per-turn boxes, no per-sentence audio) */
+/* Unified Single-Passage Tapescript (crisp left-aligned 2-column dialogue grid) */
 .tej-script-passage {
     background: #FFFFFF;
     border: 1px solid #E4E4E7;
     border-radius: 10px;
     padding: 18px 22px;
     font-size: 14.8px;
-    line-height: 1.85;
+    line-height: 1.8;
     color: #18181B;
+    text-align: left;
+}
+
+.tej-script-passage.is-dialogue {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 10px;
+    align-items: baseline;
+}
+
+.tej-script-speaker-cell {
+    font-weight: 800;
+    color: #18181B;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tej-script-text-cell {
+    text-align: left;
+    min-width: 0;
+}
+
+.tej-script-passage.is-dialogue .tej-script-subhead,
+.tej-script-passage.is-dialogue .tej-script-para {
+    grid-column: 1 / -1;
 }
 
 .tej-script-subhead {

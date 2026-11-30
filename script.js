@@ -1453,6 +1453,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const uniqueSpeakers = new Set(ex.tapescript.map(t => String(t.speaker || '').trim()));
                 const isGenericMonologue = uniqueSpeakers.size === 1 && uniqueSpeakers.has('Speaker');
+                const hasDialogueRows = !isGenericMonologue && ex.tapescript.some(t => {
+                    const spk = String(t.speaker || '').trim();
+                    return spk && spk.length <= 22 && !/^CONVERSATION\s+\d+/i.test(spk);
+                });
 
                 const passageHtml = ex.tapescript.map((turn) => {
                     const spk = String(turn.speaker || '').trim();
@@ -1463,7 +1467,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (isSectionHeader) {
                         return `<div class="tej-script-subhead">${esc(spk)}</div><p class="tej-script-para">${renderTurnSentencesHtml(turn)}</p>`;
                     }
-                    return `<p class="tej-script-para"><strong class="tej-script-speaker">${esc(spk)}:</strong> ${renderTurnSentencesHtml(turn)}</p>`;
+                    return `<div class="tej-script-speaker-cell">${esc(spk)}:</div><div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div>`;
                 }).join('');
 
                 scriptEl.innerHTML = `
@@ -1482,7 +1486,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> ngay kế bên.
                     </p>
 
-                    <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}">
+                    <div class="tej-script-passage ${hasDialogueRows ? 'is-dialogue' : ''} ${showEv ? 'il-show-evidence' : ''}">
                         ${passageHtml}
                     </div>
                 `;
