@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3.0">
-    <link rel="stylesheet" href="speaking.css?v=3.0">
+    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="speaking.css?v=3.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -70,7 +70,6 @@
                         </button>
                     </div>
                     <div class="vs-sb-card-list" id="sb-list-listening">
-                        <button type="button" class="vs-sb-lesson-btn vs-sb-guide-btn" data-open-view="ly-thuyet" data-sb-view="ly-thuyet"><span class="vs-sb-num"><i class="fas fa-compass"></i></span><span class="vs-sb-topic-text">Chiến thuật &amp; Mục lục</span></button>
                         <div class="vs-sb-subdivider">PHẦN 1 · ĐỜI SỐNG &amp; BẢN ĐỒ</div>
                         <div id="sb-list-sec1"></div>
                         <div class="vs-sb-subdivider">PHẦN 2 · VĂN HÓA &amp; HỌC THUẬT</div>
@@ -595,116 +594,125 @@
                                 </div>
                             </div>
 
-                            <!-- Scrollable Centered Exam Workspace -->
-                            <div class="tej-studio-scroll" id="studio-right-scroll">
-                                <div class="tej-exam-column">
-
-                                    <!-- 1. Clean White Rounded Audio Player Bar -->
-                                    <div class="il-audio-bar tej-audio-card" id="il-audio-bar">
-                                        <div class="il-audio-left">
-                                            <span class="tej-audio-part-tag" id="tej-audio-part-label">
-                                                <span>Part 1</span>
-                                            </span>
-                                            <button type="button" class="il-audio-play-btn" id="audio-play-btn" title="Phát / Tạm dừng (Space)" aria-label="Phát / Tạm dừng">
-                                                <i class="fas fa-play" id="audio-play-icon"></i>
-                                            </button>
-                                            <button type="button" class="il-audio-skip-btn il-audio-icon-btn" id="audio-back-btn" title="Tua lùi 5 giây" aria-label="Tua lùi 5 giây">
-                                                <i class="fas fa-undo-alt"></i>
-                                            </button>
-                                            <button type="button" class="il-audio-skip-btn il-audio-icon-btn" id="audio-fwd-btn" title="Tua tới 5 giây" aria-label="Tua tới 5 giây">
-                                                <i class="fas fa-redo-alt"></i>
-                                            </button>
-                                        </div>
-
-                                        <div class="il-audio-center" id="audio-seek-group">
-                                            <span class="il-audio-time" id="audio-cur-time">00:00</span>
-                                            <div class="il-audio-seek-wrap">
-                                                <input type="range" id="audio-seek-slider" class="il-audio-slider" min="0" max="100" step="0.1" value="0" aria-label="Tiến độ bài nghe" />
-                                            </div>
-                                            <span class="il-audio-time" id="audio-dur-time">00:00</span>
-                                        </div>
-
-                                        <div class="il-audio-tts-status" id="audio-tts-status" style="display: none;">
-                                            <span class="il-tts-badge"><i class="fas fa-robot"></i> Giọng đọc AI</span>
-                                            <span class="il-tts-progress" id="audio-tts-progress">Sẵn sàng đọc hội thoại Sam &amp; Mrs. Tiger</span>
-                                        </div>
-
-                                        <div class="il-audio-right">
-                                            <button type="button" class="il-audio-tool-btn" id="audio-speed-btn" title="Đổi tốc độ phát (0.75x – 1.25x)">
-                                                <span id="audio-speed-label">1.0x</span>
-                                            </button>
-                                            <button type="button" class="il-audio-tool-btn" id="audio-mute-btn" title="Tắt / Bật âm thanh">
-                                                <i class="fas fa-volume-up" id="audio-mute-icon"></i>
-                                            </button>
-                                        </div>
-
-                                        <audio id="studio-audio-el" preload="metadata"></audio>
+                            <!-- Pinned Full-Width Clean Audio Player Strip -->
+                            <div class="tej-audio-bar-wrap">
+                                <div class="il-audio-bar tej-audio-card" id="il-audio-bar">
+                                    <div class="il-audio-left">
+                                        <span class="tej-audio-part-tag" id="tej-audio-part-label">
+                                            <span>Part 1</span>
+                                        </span>
+                                        <button type="button" class="il-audio-play-btn" id="audio-play-btn" title="Phát / Tạm dừng (Space)" aria-label="Phát / Tạm dừng">
+                                            <i class="fas fa-play" id="audio-play-icon"></i>
+                                        </button>
+                                        <button type="button" class="il-audio-skip-btn il-audio-icon-btn" id="audio-back-btn" title="Tua lùi 5 giây" aria-label="Tua lùi 5 giây">
+                                            <i class="fas fa-undo-alt"></i>
+                                        </button>
+                                        <button type="button" class="il-audio-skip-btn il-audio-icon-btn" id="audio-fwd-btn" title="Tua tới 5 giây" aria-label="Tua tới 5 giây">
+                                            <i class="fas fa-redo-alt"></i>
+                                        </button>
                                     </div>
 
-                                    <!-- 2. Always-Visible Pre-Listening Word Bank Card -->
-                                    <section class="tej-accordion-card tej-prelistening-card" id="tej-wordbank-accordion">
-                                        <div class="tej-static-card-head">
-                                            <strong class="tej-acc-title">Pre-Listening</strong>
-                                            <span class="tej-acc-hint">Bấm vào từng từ để nghe phát âm 2–3 lần trước khi nghe bài</span>
+                                    <div class="il-audio-center" id="audio-seek-group">
+                                        <span class="il-audio-time" id="audio-cur-time">00:00</span>
+                                        <div class="il-audio-seek-wrap">
+                                            <input type="range" id="audio-seek-slider" class="il-audio-slider" min="0" max="100" step="0.1" value="0" aria-label="Tiến độ bài nghe" />
                                         </div>
-                                        <div class="tej-accordion-body" id="tej-wordbank-body">
-                                            <div id="left-pane-pre"></div>
-                                        </div>
-                                    </section>
+                                        <span class="il-audio-time" id="audio-dur-time">00:00</span>
+                                    </div>
 
-                                    <!-- 3. Collapsible Transcript Accordion -->
-                                    <section class="tej-accordion-card" id="tej-transcript-accordion">
-                                        <button type="button" class="tej-accordion-trigger" id="tej-transcript-trigger" aria-expanded="false">
-                                            <span class="tej-acc-left">
-                                                <i class="far fa-file-alt tej-acc-icon"></i>
-                                                <strong class="tej-acc-title" id="tej-transcript-title">Hiện transcript</strong>
-                                                <span class="tej-acc-hint" id="tej-transcript-hint">Lời thoại song ngữ có dẫn chứng đáp án: mở khóa ngay sau khi nộp bài</span>
-                                            </span>
-                                            <i class="fas fa-chevron-down tej-acc-chevron"></i>
+                                    <div class="il-audio-tts-status" id="audio-tts-status" style="display: none;">
+                                        <span class="il-tts-badge"><i class="fas fa-robot"></i> Giọng đọc AI</span>
+                                        <span class="il-tts-progress" id="audio-tts-progress">Sẵn sàng đọc hội thoại Sam &amp; Mrs. Tiger</span>
+                                    </div>
+
+                                    <div class="il-audio-right">
+                                        <button type="button" class="il-audio-tool-btn" id="audio-speed-btn" title="Đổi tốc độ phát (0.75x – 1.25x)">
+                                            <span id="audio-speed-label">1.0x</span>
                                         </button>
-                                        <div class="tej-accordion-body" id="tej-transcript-body" style="display: none;">
-                                            <div id="left-pane-script" class="il-left-tab-panel"></div>
-                                        </div>
-                                    </section>
+                                        <button type="button" class="il-audio-tool-btn" id="audio-mute-btn" title="Tắt / Bật âm thanh">
+                                            <i class="fas fa-volume-up" id="audio-mute-icon"></i>
+                                        </button>
+                                    </div>
 
-                                    <!-- 4. Clean IELTS Exam Question Paper Card -->
-                                    <section class="tej-paper-card il-worksheet-card" aria-label="Phiếu bài tập nghe tương tác">
-                                        <div class="tej-paper-top">
-                                            <span class="tej-q-pill" id="ws-q-pill">Questions 1–7</span>
-                                            <p class="tej-paper-instruction" id="ws-ex-instruction"></p>
-                                        </div>
-
-                                        <div class="tej-paper-divider"></div>
-
-                                        <header class="tej-paper-title-block">
-                                            <h2 class="tej-paper-title" id="ws-ex-title">Health problems</h2>
-                                            <div class="tej-paper-vi" id="ws-ex-title-vi">Các vấn đề sức khỏe &amp; lời khuyên</div>
-                                        </header>
-
-                                        <div class="tej-paper-body il-worksheet-body" id="ws-body-container">
-                                            <!-- Interactive worksheet rendered here -->
-                                        </div>
-                                    </section>
-
-                                    <!-- 5. Instant Score Result Box (shown after submit) -->
-                                    <div id="ws-result-summary-box" style="display: none;"></div>
-
-                                    <!-- 6. Warm Amber Strategy & Tips Card -->
-                                    <section class="tej-tips-wrapper" id="tej-tips-accordion">
-                                        <div class="tej-tips-banner-head">
-                                            <i class="far fa-lightbulb"></i>
-                                            <span>Chiến thuật &amp; mẹo cho dạng câu trong phần này</span>
-                                        </div>
-                                        <div class="tej-tips-inner-card">
-                                            <button type="button" class="tej-tips-trigger" id="tej-tips-trigger" aria-expanded="true">
-                                                <strong id="tej-tips-type-title">Note Completion</strong>
-                                                <i class="fas fa-chevron-up tej-tips-chevron"></i>
-                                            </button>
-                                            <div class="tej-tips-body" id="left-pane-tips"></div>
-                                        </div>
-                                    </section>
-
+                                    <audio id="studio-audio-el" preload="metadata"></audio>
                                 </div>
+                            </div>
+
+                            <!-- 50/50 Side-by-Side Split Workspace (Left: Worksheet | Right: Tapescript) -->
+                            <div class="tej-split-workspace" id="tej-split-workspace">
+
+                                <!-- LEFT HALF (50%): Pre-Listening + Interactive Worksheet + Strategy Tips -->
+                                <section class="tej-split-pane tej-pane-worksheet" id="studio-right-scroll" aria-label="Phiếu bài tập nghe tương tác">
+                                    <div class="tej-pane-inner">
+
+                                        <!-- Always-Visible Pre-Listening Word Bank Card -->
+                                        <section class="tej-accordion-card tej-prelistening-card" id="tej-wordbank-accordion">
+                                            <div class="tej-static-card-head">
+                                                <strong class="tej-acc-title">Pre-Listening</strong>
+                                                <span class="tej-acc-hint">Bấm vào từng từ để nghe phát âm 2–3 lần trước khi nghe bài</span>
+                                            </div>
+                                            <div class="tej-accordion-body" id="tej-wordbank-body">
+                                                <div id="left-pane-pre"></div>
+                                            </div>
+                                        </section>
+
+                                        <!-- Clean IELTS Exam Question Paper Card -->
+                                        <section class="tej-paper-card il-worksheet-card">
+                                            <div class="tej-paper-top">
+                                                <span class="tej-q-pill" id="ws-q-pill">Questions 1–7</span>
+                                                <p class="tej-paper-instruction" id="ws-ex-instruction"></p>
+                                            </div>
+
+                                            <div class="tej-paper-divider"></div>
+
+                                            <header class="tej-paper-title-block">
+                                                <h2 class="tej-paper-title" id="ws-ex-title">Health problems</h2>
+                                                <div class="tej-paper-vi" id="ws-ex-title-vi">Các vấn đề sức khỏe &amp; lời khuyên</div>
+                                            </header>
+
+                                            <div class="tej-paper-body il-worksheet-body" id="ws-body-container">
+                                                <!-- Interactive worksheet rendered here -->
+                                            </div>
+                                        </section>
+
+                                        <div id="ws-result-summary-box" style="display: none;"></div>
+
+                                        <!-- Warm Amber Strategy & Tips Card -->
+                                        <section class="tej-tips-wrapper" id="tej-tips-accordion">
+                                            <div class="tej-tips-banner-head">
+                                                <i class="far fa-lightbulb"></i>
+                                                <span>Chiến thuật &amp; mẹo cho dạng câu trong phần này</span>
+                                            </div>
+                                            <div class="tej-tips-inner-card">
+                                                <button type="button" class="tej-tips-trigger" id="tej-tips-trigger" aria-expanded="true">
+                                                    <strong id="tej-tips-type-title">Note Completion</strong>
+                                                    <i class="fas fa-chevron-up tej-tips-chevron"></i>
+                                                </button>
+                                                <div class="tej-tips-body" id="left-pane-tips"></div>
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                </section>
+
+                                <!-- RIGHT HALF (50%): Side-by-Side Tapescript Pane -->
+                                <section class="tej-split-pane tej-pane-transcript" id="studio-left-scroll" aria-label="Lời thoại Tapescript song ngữ">
+                                    <div class="tej-pane-inner">
+                                        <div class="tej-transcript-pane-card" id="tej-transcript-accordion">
+                                            <div class="tej-transcript-pane-head">
+                                                <div class="tej-acc-left">
+                                                    <i class="far fa-file-alt tej-acc-icon"></i>
+                                                    <strong class="tej-acc-title" id="tej-transcript-title">Tapescript</strong>
+                                                </div>
+                                                <span class="tej-acc-hint" id="tej-transcript-hint">Lời thoại song ngữ đối chiếu trực tiếp</span>
+                                            </div>
+                                            <div class="tej-transcript-pane-body" id="tej-transcript-body">
+                                                <div id="left-pane-script" class="il-left-tab-panel"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
                             </div>
 
                             <!-- Fixed Bottom Question Navigator Bar -->
@@ -736,11 +744,11 @@
     <div id="speaking-modal-root"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=3.0"></script>
-    <script src="supabase-client.js?v=3.0"></script>
-    <script src="listening-data.js?v=3.0"></script>
-    <script src="speaking-part1-data.js?v=3.0"></script>
-    <script src="speaking-studio.js?v=3.0"></script>
-    <script src="script.js?v=3.0"></script>
+    <script src="supabase-config.js?v=3.1"></script>
+    <script src="supabase-client.js?v=3.1"></script>
+    <script src="listening-data.js?v=3.1"></script>
+    <script src="speaking-part1-data.js?v=3.1"></script>
+    <script src="speaking-studio.js?v=3.1"></script>
+    <script src="script.js?v=3.1"></script>
 </body>
 </html>

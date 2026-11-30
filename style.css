@@ -6390,3 +6390,94 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .ej-sidebar.is-listening-sidebar .vs-sb-collapse-footer-btn:hover {
     background: #FFE156;
 }
+
+/* ---------------------------------------------------------------------------
+   v3.1 REFINEMENTS: 50/50 Side-by-Side Listening Studio
+   Left Half (50%): Pre-Listening + Worksheet + Tips
+   Right Half (50%): Tapescript (always visible alongside worksheet)
+   --------------------------------------------------------------------------- */
+
+.tej-audio-bar-wrap {
+    flex-shrink: 0;
+    background: #FAFAFA;
+    border-bottom: 1px solid #E4E4E7;
+    padding: 10px 20px;
+}
+
+.tej-split-workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: #FAFAFA;
+    overflow: hidden;
+}
+
+.tej-split-pane {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 20px 40px;
+}
+
+.tej-pane-worksheet {
+    background: #FAFAFA;
+    border-right: 1px solid #E4E4E7;
+}
+
+.tej-pane-transcript {
+    background: #FFFFFF;
+}
+
+.tej-pane-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.tej-transcript-pane-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tej-transcript-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E4E4E7;
+}
+
+.tej-transcript-pane-body {
+    display: block;
+}
+
+.tej-pane-transcript .tej-script-passage {
+    border: none;
+    padding: 4px 2px;
+    border-radius: 0;
+}
+
+@media (max-width: 960px) {
+    .tej-split-workspace {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .tej-split-pane {
+        height: auto;
+        overflow-y: visible;
+        padding: 14px 14px 24px;
+    }
+    .tej-pane-worksheet {
+        border-right: none;
+        border-bottom: 1px solid #E4E4E7;
+    }
+    .tej-audio-bar-wrap {
+        padding: 8px 12px;
+    }
+}

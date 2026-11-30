@@ -1262,13 +1262,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (topBtn) topBtn.classList.toggle('active', open);
     }
 
-    function setTranscriptOpen(open) {
-        const card = document.getElementById('tej-transcript-accordion');
-        const trigger = document.getElementById('tej-transcript-trigger');
+    function setTranscriptOpen() {
+        // Right half Tapescript pane is always displayed side-by-side with the worksheet
         const body = document.getElementById('tej-transcript-body');
-        if (card) card.classList.toggle('is-open', open);
-        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (body) body.style.display = open ? 'block' : 'none';
+        if (body) body.style.display = 'block';
     }
 
     const wbTrigger = document.getElementById('tej-wordbank-trigger');
@@ -1371,13 +1368,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (trTitleEl) {
             trTitleEl.innerHTML = canViewSolutions
-                ? 'Hiện transcript'
-                : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Hiện transcript';
+                ? 'Tapescript'
+                : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Tapescript';
         }
         if (trHintEl) {
             trHintEl.textContent = canViewSolutions
-                ? 'Lời thoại song ngữ có dẫn chứng đáp án: mở để kiểm tra lại, học từ vựng và nói đuổi'
-                : 'Hoàn thành bài và bấm Nộp bài để mở khóa lời thoại song ngữ';
+                ? 'Bấm vào từng câu để hiện nghĩa tiếng Việt'
+                : 'Mở khóa sau khi nộp bài ở khung bên trái';
         }
 
         // --- PRE-LISTENING WORD BANK (Accordion #left-pane-pre) ---
@@ -1425,14 +1422,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="il-script-guard">
                         <div style="font-size:28px;margin-bottom:8px;">🔒</div>
                         <h3>Lời thoại (Tapescript) đang bị khóa</h3>
-                        <p>Để đảm bảo hiệu quả luyện nghe, bạn cần hoàn thành phiếu bài tập ở khung bên phải và bấm <strong>Kiểm tra &amp; Nộp bài</strong> trước khi xem Tapescript và dẫn chứng đáp án.</p>
-                        <button type="button" class="nb-back-btn" id="btn-back-to-pre-from-script">
-                            <i class="fas fa-arrow-left"></i> Quay lại Từ vựng &amp; Mẹo
-                        </button>
+                        <p>Để đảm bảo hiệu quả luyện nghe, bạn cần hoàn thành phiếu bài tập ở khung bên trái và bấm <strong>Nộp bài</strong> trước khi xem Tapescript và dẫn chứng đáp án.</p>
                     </div>
                 `;
-                const btnBack = document.getElementById('btn-back-to-pre-from-script');
-                if (btnBack) btnBack.onclick = () => { setTranscriptOpen(false); setWordbankOpen(true); };
             } else if (!unlocked) {
                 scriptEl.innerHTML = `
                     <div class="il-script-guard">
