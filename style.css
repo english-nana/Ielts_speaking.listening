@@ -6072,24 +6072,74 @@ body.highlight-mode-active mark.custom-highlight:hover {
     text-overflow: ellipsis;
 }
 
-/* Unified Single-Passage Tapescript (crisp left-aligned 2-column dialogue grid) */
+/* Unified Single-Passage Tapescript (Timestamp Seek + Left-Aligned Grid + Active Row Highlight) */
 .tej-script-passage {
     background: #FFFFFF;
     border: 1px solid #E4E4E7;
     border-radius: 10px;
-    padding: 18px 22px;
+    padding: 14px 16px;
     font-size: 14.8px;
-    line-height: 1.8;
+    line-height: 1.78;
     color: #18181B;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.tej-script-passage.is-dialogue {
+.tej-script-row {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 16px;
-    row-gap: 10px;
     align-items: baseline;
+    column-gap: 12px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: background-color 0.16s ease;
+}
+
+.tej-script-row.is-dialogue {
+    grid-template-columns: 60px var(--tej-spk-w, 84px) minmax(0, 1fr);
+}
+
+.tej-script-row.is-monologue {
+    grid-template-columns: 60px minmax(0, 1fr);
+}
+
+.tej-script-row.is-playing-row {
+    background: #FEF9C3;
+}
+
+.tej-script-time-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    margin-left: -4px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #71717A;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.tej-script-time-btn:hover {
+    color: #18181B;
+    background: #F4F1EA;
+}
+
+.tej-script-row.is-playing-row .tej-script-time-btn {
+    color: #18181B;
+    font-weight: 700;
+}
+
+.tej-play-tri {
+    font-size: 10px;
+    line-height: 1;
 }
 
 .tej-script-speaker-cell {
@@ -6102,11 +6152,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .tej-script-text-cell {
     text-align: left;
     min-width: 0;
-}
-
-.tej-script-passage.is-dialogue .tej-script-subhead,
-.tej-script-passage.is-dialogue .tej-script-para {
-    grid-column: 1 / -1;
 }
 
 .tej-script-subhead {

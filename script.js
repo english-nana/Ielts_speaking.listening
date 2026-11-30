@@ -186,6 +186,64 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${m}:${s}`;
     }
 
+    function formatShortTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    function highlightActiveScriptRow(activeIdx) {
+        document.querySelectorAll('[data-script-row-idx]').forEach(row => {
+            const rIdx = parseInt(row.getAttribute('data-script-row-idx'), 10);
+            row.classList.toggle('is-playing-row', activeIdx !== null && rIdx === activeIdx);
+        });
+    }
+
+    function syncActiveScriptRowFromTime(currentSec) {
+        const ex = DATA.byId[currentExerciseId];
+        if (!ex || !Array.isArray(ex.tapescript)) return;
+        let activeIdx = null;
+        for (let i = 0; i < ex.tapescript.length; i++) {
+            const tVal = ex.tapescript[i].time;
+            if (typeof tVal === 'number' && currentSec + 0.15 >= tVal) {
+                activeIdx = i;
+            }
+        }
+        highlightActiveScriptRow(activeIdx);
+    }
+
+    function seekAudioToTurn(ex, turnIdx) {
+        if (!ex || !Array.isArray(ex.tapescript) || !ex.tapescript[turnIdx]) return;
+        const turn = ex.tapescript[turnIdx];
+
+        if (audioState.useTtsFallback || typeof turn.time !== 'number') {
+            playTtsFromIndex(ex, turnIdx);
+            return;
+        }
+        if (!audioEl) return;
+
+        const targetSec = Math.max(0, turn.time);
+        const doSeekAndPlay = () => {
+            try {
+                audioEl.currentTime = targetSec;
+                audioEl.playbackRate = audioState.rate;
+            } catch (e) {}
+            if (curTimeEl) curTimeEl.textContent = formatClock(targetSec);
+            if (seekSlider) seekSlider.value = targetSec;
+            highlightActiveScriptRow(turnIdx);
+            const p = audioEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+
+        if (audioEl.readyState >= 1) {
+            doSeekAndPlay();
+        } else {
+            audioEl.addEventListener('loadedmetadata', doSeekAndPlay, { once: true });
+            audioEl.load();
+        }
+    }
+
     function stopTtsPlayback() {
         audioState.ttsPlaying = false;
         if ('speechSynthesis' in window) {
@@ -263,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
         audioState.ttsPlaying = true;
         audioState.ttsIndex = idx;
         updatePlayIcon(true);
+        highlightActiveScriptRow(idx);
 
         const turn = ex.tapescript[idx];
         if (ttsProgressEl) {
@@ -329,6 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const t = audioEl.currentTime || 0;
             if (curTimeEl) curTimeEl.textContent = formatClock(t);
             if (seekSlider) seekSlider.value = t;
+            syncActiveScriptRowFromTime(t);
             if (audioState.pointA !== null && audioState.pointB !== null && t >= audioState.pointB) {
                 audioEl.currentTime = audioState.pointA;
             }
@@ -1453,21 +1513,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const uniqueSpeakers = new Set(ex.tapescript.map(t => String(t.speaker || '').trim()));
                 const isGenericMonologue = uniqueSpeakers.size === 1 && uniqueSpeakers.has('Speaker');
-                const hasDialogueRows = !isGenericMonologue && ex.tapescript.some(t => {
-                    const spk = String(t.speaker || '').trim();
-                    return spk && spk.length <= 22 && !/^CONVERSATION\s+\d+/i.test(spk);
-                });
+                const dialogueSpeakers = ex.tapescript
+                    .map(t => String(t.speaker || '').trim())
+                    .filter(s => s && !isGenericMonologue && s.length <= 22 && !/^CONVERSATION\s+\d+/i.test(s));
+                const maxSpkLen = dialogueSpeakers.reduce((mx, s) => Math.max(mx, s.length), 0);
+                const spkColPx = maxSpkLen > 0 ? Math.min(148, Math.max(40, Math.round(maxSpkLen * 8.4 + 18))) : 0;
 
-                const passageHtml = ex.tapescript.map((turn) => {
+                const passageHtml = ex.tapescript.map((turn, idx) => {
                     const spk = String(turn.speaker || '').trim();
                     const isSectionHeader = !isGenericMonologue && (spk.length > 22 || /^CONVERSATION\s+\d+/i.test(spk));
+                    const timeText = typeof turn.time === 'number' ? formatShortTime(turn.time) : `#${idx + 1}`;
+                    const timeBtn = `<button type="button" class="tej-script-time-btn" data-seek-turn="${idx}" title="Bấm để tua file nghe tới đoạn này"><span class="tej-play-tri" aria-hidden="true">▷</span><span>${esc(timeText)}</span></button>`;
+
                     if (isGenericMonologue) {
-                        return `<p class="tej-script-para">${renderTurnSentencesHtml(turn)}</p>`;
+                        return `<div class="tej-script-row is-monologue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
                     if (isSectionHeader) {
-                        return `<div class="tej-script-subhead">${esc(spk)}</div><p class="tej-script-para">${renderTurnSentencesHtml(turn)}</p>`;
+                        return `<div class="tej-script-subhead">${esc(spk)}</div><div class="tej-script-row is-monologue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
-                    return `<div class="tej-script-speaker-cell">${esc(spk)}:</div><div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div>`;
+                    return `<div class="tej-script-row is-dialogue" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-speaker-cell">${esc(spk)}:</div><div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                 }).join('');
 
                 scriptEl.innerHTML = `
@@ -1483,10 +1547,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                     <p style="font-size:12px;color:#71717A;margin-bottom:10px;">
-                        💡 Bấm trực tiếp vào từng câu trong đoạn để hiện/ẩn nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> ngay kế bên.
+                        💡 Bấm <strong>▷ mốc thời gian</strong> để tua file nghe tới đúng câu đó · Bấm trực tiếp vào câu để hiện nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> kế bên.
                     </p>
 
-                    <div class="tej-script-passage ${hasDialogueRows ? 'is-dialogue' : ''} ${showEv ? 'il-show-evidence' : ''}">
+                    <div class="tej-script-passage ${showEv ? 'il-show-evidence' : ''}" style="${spkColPx ? `--tej-spk-w:${spkColPx}px;` : ''}">
                         ${passageHtml}
                     </div>
                 `;
@@ -1497,6 +1561,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     else showEvidenceSet.add(ex.id);
                     renderLeftPanes(ex);
                 };
+
+                scriptEl.querySelectorAll('[data-seek-turn]').forEach(btn => {
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(btn.getAttribute('data-seek-turn'), 10);
+                        if (!isNaN(idx)) seekAudioToTurn(ex, idx);
+                    };
+                });
 
                 scriptEl.querySelectorAll('[data-sent-toggle]').forEach(sent => {
                     sent.onclick = () => {
