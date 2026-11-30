@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Trang Giáo Viên — Quản lý Học viên, Listening &amp; Speaking Part 1</title>
+  <title>IELTS Basic - Quản lý Học viên</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,21 +13,23 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=2.0" />
-  <link rel="stylesheet" href="./speaking.css?v=2.1" />
+  <link rel="stylesheet" href="./style.css?v=2.4" />
+  <link rel="stylesheet" href="./speaking.css?v=2.4" />
 </head>
-<body>
+<body class="teacher-clean-page">
   <div id="teacher-app"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-config.js?v=2.0"></script>
-  <script src="./supabase-client.js?v=2.0"></script>
-  <script src="./speaking-part1-data.js?v=2.0"></script>
+  <script src="./supabase-config.js?v=2.4"></script>
+  <script src="./supabase-client.js?v=2.4"></script>
+  <script src="./speaking-part1-data.js?v=2.4"></script>
   <script>
     (function () {
       const CLOUD = window.ListeningCloud;
       const EXERCISES = CLOUD.EXERCISES_CATALOG || [];
       const SP_TOPICS = (window.SPEAKING_TOPICS || []).filter(t => !t.part || t.part === "part1");
       const escapeHtml = CLOUD.escapeHtml;
+      const formatDuration = CLOUD.formatDuration;
+      const RELEASE_HOURS = CLOUD.RELEASE_DELAY_HOURS || 6;
 
       const exById = {};
       EXERCISES.forEach(item => { exById[item.id] = item; });
@@ -60,23 +62,52 @@
         authError: "",
         dbError: "",
         speakingNotice: "",
-        activeTab: "submissions", // "submissions" | "speaking" | "students"
+        localPreviewMode: false,
+
+        // Streamlined student-first drill-down state (matches VSTEP Speaking)
+        selectedStudentId: "",
+        infoModalStudentId: "",
+        accountMenuOpen: false,
+        signingAudioStudentId: "",
+        loadingVocabStudentId: "",
+        vocabCacheByStudentId: {},
+
         students: [],
-        submissions: [],
-        speakingSubmissions: [],
-        filterClass: "all",
-        searchNameQuery: "",
-        filterStudent: "all",
-        filterSection: "all",
-        filterExercise: "all",
-        filterSpTopic: "all",
-        filterStatus: "all",
+        listeningSubs: [],
+        speakingSubs: [],
+        listeningByStudentId: {},
+        speakingByStudentId: {},
+
+        // Multi-criteria filters
+        filterClass: "all",       // "all" | "IELTS Basic" | "unassigned"
+        filterSkill: "all",       // "all" | "listening" | "speaking"
+        filterItem: "all",        // "all" | exerciseId (when listening) | topicId (when speaking)
+        filterStatus: "all",      // "all" | "unread_review" | "ungraded" | "graded"
+
         savedToastId: "",
         gradingAttemptId: "",
         releasingAttemptId: "",
         flushingQueue: false,
         deletingAttemptId: ""
       };
+
+      function isHiddenAdminAccount(email, rawName) {
+        const lowerEmail = String(email || "").trim().toLowerCase();
+        const lowerName = String(rawName || "").trim().toLowerCase();
+        return (
+          lowerEmail === "mtung0208@gmail.com" ||
+          lowerEmail.startsWith("mtung0208@") ||
+          lowerName === "mtung0208"
+        );
+      }
+
+      function getTeacherDisplayName(email) {
+        const lower = String(email || "").trim().toLowerCase();
+        if (lower === "mtung0208@gmail.com" || lower.startsWith("mtung0208@")) {
+          return "admin";
+        }
+        return email ? email.split("@")[0] : "admin";
+      }
 
       function speakEnglishText(rawText) {
         if (!("speechSynthesis" in window) || !rawText) return;
@@ -94,6 +125,11 @@
         if (speakBtn) {
           e.stopPropagation();
           speakEnglishText(speakBtn.getAttribute("data-speak-word"));
+          return;
+        }
+        if (tState.accountMenuOpen && !e.target.closest("#teacher-account-menu-wrap")) {
+          tState.accountMenuOpen = false;
+          renderTeacherApp();
         }
       });
 
@@ -124,7 +160,26 @@
         await refreshCloudDashboardData();
       }
 
+      function rebuildSubmissionsByStudentId() {
+        const lsMap = {};
+        const spMap = {};
+        tState.listeningSubs.forEach(s => {
+          if (!lsMap[s.studentId]) lsMap[s.studentId] = [];
+          lsMap[s.studentId].push(s);
+        });
+        tState.speakingSubs.forEach(s => {
+          if (!spMap[s.studentId]) spMap[s.studentId] = [];
+          spMap[s.studentId].push(s);
+        });
+        tState.listeningByStudentId = lsMap;
+        tState.speakingByStudentId = spMap;
+      }
+
       async function refreshCloudDashboardData() {
+        if (tState.localPreviewMode) {
+          renderTeacherApp();
+          return;
+        }
         const client = CLOUD.getClient();
         if (!client) return;
 
@@ -159,13 +214,13 @@
             "Không thể đọc dữ liệu từ Supabase (" +
             (firstErr.code ? firstErr.code + ": " : "") +
             firstErr.message +
-            "). Vui lòng mở Supabase SQL Editor và chạy file supabase-setup.sql.";
+            "). Vui lòng kiểm tra file supabase-setup.sql.";
         }
         if (spAttRes && spAttRes.error) {
           tState.speakingNotice =
             "Chưa khởi tạo bảng Speaking Part 1 trên Supabase (" +
             spAttRes.error.message +
-            "). Hãy chạy file supabase-setup.sql mới nhất trong SQL Editor để kích hoạt lưu bài nói Speaking Part 1.";
+            "). Hãy chạy file supabase-setup.sql trong SQL Editor.";
         }
 
         const profiles = Array.isArray(profilesRes.data) ? profilesRes.data : [];
@@ -180,30 +235,21 @@
           parsedById[p.id] = CLOUD.parseFullNameAndClass(p.full_name || "");
         });
 
-        // Listening submissions
-        const submittedCountByUser = {};
-        const scoreSumByUser = {};
-        const sec1CountByUser = {};
-        const sec2CountByUser = {};
-        const submissions = [];
-
+        const listeningSubs = [];
         subRows.forEach(row => {
-          const prof = profileById[row.user_id] || { id: row.user_id, full_name: "Học viên", email: "", auth_provider: "email" };
+          if (!row.is_submitted) return;
+          const prof = profileById[row.user_id] || { id: row.user_id, full_name: "Học viên", email: "" };
+          if (isHiddenAdminAccount(prof.email, prof.full_name)) return;
           const parsedProf = parsedById[row.user_id] || CLOUD.parseFullNameAndClass(prof.full_name || "");
           const catalogItem = exById[row.exercise_id];
           const sectionGroup = row.section_group || (catalogItem ? catalogItem.sectionGroup : "section1");
           const exerciseTitle = (catalogItem && catalogItem.title) || row.exercise_title || row.exercise_id;
           const trackName = row.track_name || (catalogItem ? catalogItem.track : "");
-
-          if (row.is_submitted) {
-            submittedCountByUser[row.user_id] = (submittedCountByUser[row.user_id] || 0) + 1;
-            scoreSumByUser[row.user_id] = (scoreSumByUser[row.user_id] || 0) + (row.score_percent || 0);
-            if (sectionGroup === "section1") sec1CountByUser[row.user_id] = (sec1CountByUser[row.user_id] || 0) + 1;
-            else sec2CountByUser[row.user_id] = (sec2CountByUser[row.user_id] || 0) + 1;
-          }
-
           const ts = row.submitted_at || row.updated_at || row.created_at;
-          submissions.push({
+
+          listeningSubs.push({
+            kind: "listening",
+            id: row.id,
             submissionId: row.id,
             studentId: row.user_id,
             studentName: parsedProf.fullName || prof.email || "Học viên",
@@ -219,16 +265,15 @@
             estimatedBand: row.estimated_band || "",
             attemptsCount: row.attempts_count || 1,
             resultsJson: Array.isArray(row.results_json) ? row.results_json : [],
-            isSubmitted: Boolean(row.is_submitted),
             submittedAt: CLOUD.formatDateTime(ts),
             rawTime: new Date(ts || 0).getTime(),
             teacherFeedback: row.teacher_feedback || "",
-            teacherScore: row.teacher_score || ""
+            teacherScore: row.teacher_score || "",
+            studentSeenFeedbackAt: row.student_seen_feedback_at || null
           });
         });
-        submissions.sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
+        listeningSubs.sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
 
-        // Speaking Part 1 reviews map
         const spRevByAttempt = {};
         const spRevByUserQ = {};
         spRevRows.forEach(r => {
@@ -236,21 +281,24 @@
           if (r && r.user_id && r.question_id) spRevByUserQ[`${r.user_id}__${r.question_id}`] = r;
         });
 
-        // Speaking Part 1 submissions (only Part 1 questions)
-        const spCountByUser = {};
-        const speakingSubmissions = [];
+        const speakingSubs = [];
         spAttRows.forEach(row => {
           const meta = spQuestionMeta[row.question_id];
           if (!meta) return;
-          const prof = profileById[row.user_id] || { id: row.user_id, full_name: "Học viên", email: "", auth_provider: "email" };
+          const prof = profileById[row.user_id] || { id: row.user_id, full_name: "Học viên", email: "" };
+          if (isHiddenAdminAccount(prof.email, prof.full_name)) return;
           const parsedProf = parsedById[row.user_id] || CLOUD.parseFullNameAndClass(prof.full_name || "");
-          spCountByUser[row.user_id] = (spCountByUser[row.user_id] || 0) + 1;
-
           const aiRev = spRevByAttempt[row.id] || spRevByUserQ[`${row.user_id}__${row.question_id}`] || null;
           const matchedRev = aiRev && aiRev.attempt_id === row.id ? aiRev : null;
+          const rj = matchedRev && matchedRev.status === "ready" && matchedRev.review_json ? matchedRev.review_json : null;
+          const evaluatedBand = rj
+            ? CLOUD.formatCleanBandLabel(rj.estimated_band, rj.level_assessment, rj.overall_band ?? rj.internal_score)
+            : "";
           const ts = row.submitted_at || row.created_at;
 
-          speakingSubmissions.push({
+          speakingSubs.push({
+            kind: "speaking",
+            id: row.id,
             attemptId: row.id,
             studentId: row.user_id,
             studentName: parsedProf.fullName || prof.email || "Học viên",
@@ -264,9 +312,12 @@
             questionNum: meta.questionNum,
             prompt: row.prompt_text || meta.prompt,
             targetLevel: String(row.target_level || "B1").toUpperCase(),
-            takeNumber: row.take_number || 1,
+            takeNum: row.take_number || 1,
             durationSec: row.duration_sec || 0,
-            transcript: row.transcript || "",
+            transcript: (rj && rj.recognized_transcript) || row.transcript || "",
+            browserTranscript: row.transcript || "",
+            transcriptSource: (rj && rj.transcript_source) || "",
+            audioFallbackReason: (rj && rj.audio_fallback_reason) || "",
             audioPath: row.audio_path || "",
             audioUrl: "",
             submittedAt: CLOUD.formatDateTime(ts),
@@ -275,123 +326,152 @@
             teacherScore: row.teacher_score || "",
             aiStatus: row.ai_status || "",
             aiReleaseAt: row.ai_release_at || "",
-            aiReview: matchedRev
+            aiReview: matchedRev,
+            evaluatedBand
           });
         });
-        speakingSubmissions.sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
+        speakingSubs.sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
 
-        tState.students = profiles.map(p => {
-          const parsedProf = parsedById[p.id] || CLOUD.parseFullNameAndClass(p.full_name || "");
-          const count = submittedCountByUser[p.id] || 0;
-          const avgScore = count > 0 ? Math.round((scoreSumByUser[p.id] || 0) / count) : null;
-          return {
-            id: p.id,
-            name: parsedProf.fullName || p.email,
-            className: parsedProf.className || "",
-            email: p.email,
-            authProvider: p.auth_provider || "email",
-            createdAt: CLOUD.formatDateTime(p.created_at),
-            lastActiveAt: CLOUD.formatDateTime(p.last_active_at),
-            submittedCount: count,
-            avgScore,
-            sec1Count: sec1CountByUser[p.id] || 0,
-            sec2Count: sec2CountByUser[p.id] || 0,
-            spCount: spCountByUser[p.id] || 0
-          };
-        });
+        tState.students = profiles
+          .filter(p => !isHiddenAdminAccount(p.email, p.full_name))
+          .map(p => {
+            const parsedProf = parsedById[p.id] || CLOUD.parseFullNameAndClass(p.full_name || "");
+            return {
+              id: p.id,
+              name: parsedProf.fullName || p.email,
+              className: parsedProf.className || "",
+              email: p.email,
+              authProvider: p.auth_provider || "email",
+              createdAt: CLOUD.formatDateTime(p.created_at),
+              lastActiveAt: CLOUD.formatDateTime(p.last_active_at)
+            };
+          });
 
-        tState.submissions = submissions;
-        tState.speakingSubmissions = speakingSubmissions;
+        tState.listeningSubs = listeningSubs;
+        tState.speakingSubs = speakingSubs;
+        rebuildSubmissionsByStudentId();
+
+        if (tState.selectedStudentId && !tState.students.some(s => s.id === tState.selectedStudentId)) {
+          tState.selectedStudentId = "";
+        }
+
         tState.loading = false;
         renderTeacherApp();
 
-        if (tState.activeTab === "speaking") {
-          ensureSignedUrlsForVisibleSpeaking();
+        if (tState.selectedStudentId) {
+          ensureSignedUrlsForStudent(tState.selectedStudentId);
         }
       }
 
-      async function ensureSignedUrlsForVisibleSpeaking() {
-        const visible = getFilteredSpeakingSubmissions();
-        const paths = visible.filter(s => s.audioPath && !s.audioUrl).map(s => s.audioPath);
+      async function ensureSignedUrlsForStudent(studentId) {
+        if (!studentId || tState.localPreviewMode) return;
+        const list = tState.speakingByStudentId[studentId] || [];
+        const paths = list.filter(s => s.audioPath && !s.audioUrl).map(s => s.audioPath);
         if (paths.length === 0) return;
-        const urlMap = await CLOUD.getSignedAudioUrls(paths);
-        visible.forEach(s => {
-          if (s.audioPath && urlMap[s.audioPath]) {
-            s.audioUrl = urlMap[s.audioPath];
-            const el = document.querySelector(`audio[data-sp-att="${s.attemptId}"]`);
-            if (el && !el.getAttribute("src")) el.setAttribute("src", s.audioUrl);
-          }
-        });
+
+        tState.signingAudioStudentId = studentId;
+        renderTeacherApp();
+        try {
+          const urlMap = await CLOUD.getSignedAudioUrls(paths);
+          list.forEach(s => {
+            if (s.audioPath && urlMap[s.audioPath]) s.audioUrl = urlMap[s.audioPath];
+          });
+        } finally {
+          if (tState.signingAudioStudentId === studentId) tState.signingAudioStudentId = "";
+          renderTeacherApp();
+        }
       }
 
-      async function saveCloudGrade(submissionId, scoreVal, feedbackVal) {
+      async function openStudentInfoModal(studentId) {
+        tState.infoModalStudentId = studentId;
+        renderTeacherApp();
+        if (tState.localPreviewMode || tState.vocabCacheByStudentId[studentId]) return;
+        const client = CLOUD.getClient();
+        if (!client) return;
+        tState.loadingVocabStudentId = studentId;
+        renderTeacherApp();
+        try {
+          const { data } = await client
+            .from("student_vocab")
+            .select("word,meaning,topic")
+            .eq("user_id", studentId)
+            .order("created_at", { ascending: false })
+            .limit(60);
+          tState.vocabCacheByStudentId[studentId] = Array.isArray(data) ? data : [];
+        } catch (_e) {
+          tState.vocabCacheByStudentId[studentId] = [];
+        } finally {
+          if (tState.loadingVocabStudentId === studentId) tState.loadingVocabStudentId = "";
+          if (tState.infoModalStudentId === studentId) renderTeacherApp();
+        }
+      }
+
+      // ======================================================================
+      // TEACHER ACTIONS (GRADE, AI GRADE, RELEASE, DELETE, FLUSH QUEUE)
+      // ======================================================================
+      async function saveListeningGrade(submissionId, scoreVal, feedbackVal) {
+        if (tState.localPreviewMode) {
+          const item = tState.listeningSubs.find(s => s.submissionId === submissionId);
+          if (item) { item.teacherScore = scoreVal; item.teacherFeedback = feedbackVal; }
+          flashSavedToast(submissionId);
+          return;
+        }
         const client = CLOUD.getClient();
         if (!client) return;
         const { error } = await client
           .from("ielts_listening_submissions")
           .update({ teacher_score: scoreVal, teacher_feedback: feedbackVal })
           .eq("id", submissionId);
-
-        if (!error) {
-          const item = tState.submissions.find(s => s.submissionId === submissionId);
-          if (item) {
-            item.teacherScore = scoreVal;
-            item.teacherFeedback = feedbackVal;
-          }
-          tState.savedToastId = submissionId;
-          renderTeacherApp();
-          setTimeout(() => {
-            if (tState.savedToastId === submissionId) {
-              tState.savedToastId = "";
-              renderTeacherApp();
-            }
-          }, 2200);
-        } else {
-          alert("Lỗi lưu nhận xét: " + error.message);
-        }
+        if (error) { alert("Lỗi lưu nhận xét Listening: " + error.message); return; }
+        const item = tState.listeningSubs.find(s => s.submissionId === submissionId);
+        if (item) { item.teacherScore = scoreVal; item.teacherFeedback = feedbackVal; }
+        flashSavedToast(submissionId);
       }
 
       async function saveSpeakingGrade(attemptId, scoreVal, feedbackVal) {
+        if (tState.localPreviewMode) {
+          const item = tState.speakingSubs.find(s => s.attemptId === attemptId);
+          if (item) { item.teacherScore = scoreVal; item.teacherFeedback = feedbackVal; }
+          flashSavedToast(attemptId);
+          return;
+        }
         const client = CLOUD.getClient();
         if (!client) return;
         const { error } = await client
           .from("speaking_attempts")
           .update({ teacher_score: scoreVal, teacher_feedback: feedbackVal })
           .eq("id", attemptId);
+        if (error) { alert("Lỗi lưu nhận xét Speaking: " + error.message); return; }
+        const item = tState.speakingSubs.find(s => s.attemptId === attemptId);
+        if (item) { item.teacherScore = scoreVal; item.teacherFeedback = feedbackVal; }
+        flashSavedToast(attemptId);
+      }
 
-        if (!error) {
-          const item = tState.speakingSubmissions.find(s => s.attemptId === attemptId);
-          if (item) {
-            item.teacherScore = scoreVal;
-            item.teacherFeedback = feedbackVal;
+      function flashSavedToast(id) {
+        tState.savedToastId = id;
+        renderTeacherApp();
+        setTimeout(() => {
+          if (tState.savedToastId === id) {
+            tState.savedToastId = "";
+            renderTeacherApp();
           }
-          tState.savedToastId = attemptId;
-          renderTeacherApp();
-          setTimeout(() => {
-            if (tState.savedToastId === attemptId) {
-              tState.savedToastId = "";
-              renderTeacherApp();
-            }
-          }, 2200);
-        } else {
-          alert("Lỗi lưu nhận xét Speaking: " + error.message);
-        }
+        }, 2000);
       }
 
       async function triggerSpeakingAiGrade(attemptId) {
-        const item = tState.speakingSubmissions.find(s => s.attemptId === attemptId);
-        if (!item || tState.gradingAttemptId) return;
+        const item = tState.speakingSubs.find(s => s.attemptId === attemptId);
+        if (!item || tState.gradingAttemptId || tState.localPreviewMode) return;
         tState.gradingAttemptId = attemptId;
         renderTeacherApp();
         const res = await CLOUD.invokeGradeSpeaking(attemptId, {
           promptText: item.prompt,
-          topicTitle: `${item.topicNumber} · ${item.topicTitle}`,
+          topicTitle: `${item.topicNumber} - ${item.topicTitle}`,
           targetLevel: item.targetLevel,
           forceTeacher: true
         });
         tState.gradingAttemptId = "";
         if (!res || !res.ok) {
-          alert("Chưa thể chấm AI (đảm bảo đã deploy Edge Function grade-speaking): " + ((res && res.error) || "Lỗi kết nối"));
+          alert("Chưa thể tạo bài sửa AI: " + ((res && res.error) || "Lỗi kết nối"));
           renderTeacherApp();
           return;
         }
@@ -400,7 +480,7 @@
 
       async function releaseSpeakingReviewNow(attemptId) {
         const client = CLOUD.getClient();
-        if (!client || tState.releasingAttemptId) return;
+        if (!client || tState.releasingAttemptId || tState.localPreviewMode) return;
         tState.releasingAttemptId = attemptId;
         renderTeacherApp();
         const { error } = await client.rpc("teacher_release_speaking_review_now", { p_attempt_id: attemptId });
@@ -415,9 +495,9 @@
 
       async function deleteSpeakingSubmissionForRetry(attemptId) {
         const client = CLOUD.getClient();
-        const item = tState.speakingSubmissions.find(s => s.attemptId === attemptId);
-        if (!client || !item || tState.deletingAttemptId) return;
-        if (!confirm(`Xóa bản nộp Speaking của "${item.studentName}" (Đề ${item.topicNumber} · Câu ${item.questionNum}) để học viên làm lại?`)) {
+        const item = tState.speakingSubs.find(s => s.attemptId === attemptId);
+        if (!client || !item || tState.deletingAttemptId || tState.localPreviewMode) return;
+        if (!confirm(`Xoá bài nộp Speaking của "${item.studentName}" (Đề ${item.topicNumber} - Câu ${item.questionNum}) để học viên làm lại?`)) {
           return;
         }
         tState.deletingAttemptId = attemptId;
@@ -425,11 +505,8 @@
         try {
           await client.from("speaking_ai_reviews").delete().eq("attempt_id", attemptId);
           const { error } = await client.from("speaking_attempts").delete().eq("id", attemptId);
-          if (error) {
-            alert("Lỗi xóa bài nói: " + error.message);
-          } else if (item.audioPath) {
-            await CLOUD.deleteRecording(item.audioPath);
-          }
+          if (error) alert("Lỗi xoá bài nói: " + error.message);
+          else if (item.audioPath) await CLOUD.deleteRecording(item.audioPath);
         } finally {
           tState.deletingAttemptId = "";
         }
@@ -437,7 +514,7 @@
       }
 
       async function flushSpeakingQueue() {
-        if (tState.flushingQueue) return;
+        if (tState.flushingQueue || tState.localPreviewMode) return;
         tState.flushingQueue = true;
         renderTeacherApp();
         const res = await CLOUD.invokeProcessSpeakingQueue(8);
@@ -452,13 +529,13 @@
 
       async function deleteStudentAccount(studentId, studentName, studentEmail) {
         const client = CLOUD.getClient();
-        if (!client || !studentId || tState.deletingUserId) return;
+        if (!client || !studentId || tState.deletingUserId || tState.localPreviewMode) return;
         if (studentId === tState.teacherUserId) {
           alert("Không thể tự xoá tài khoản Giáo viên đang đăng nhập.");
           return;
         }
         const label = studentName ? `${studentName} (${studentEmail || ""})` : studentEmail || studentId;
-        if (!confirm(`Bạn có chắc muốn XOÁ VĨNH VIỄN tài khoản "${label}"?\n\nToàn bộ dữ liệu Listening & Speaking của học viên này trên Supabase sẽ bị xoá.`)) {
+        if (!confirm(`Bạn có chắc muốn XOÁ VĨNH VIỄN tài khoản "${label}"?\n\nToàn bộ bài làm Listening & Speaking của học viên này trên Supabase sẽ bị xoá.`)) {
           return;
         }
         tState.deletingUserId = studentId;
@@ -471,9 +548,8 @@
             alert("Không xoá được tài khoản: " + error.message);
             return;
           }
-          if (tState.filterStudent && studentEmail && tState.filterStudent === studentEmail) {
-            tState.filterStudent = "all";
-          }
+          if (tState.selectedStudentId === studentId) tState.selectedStudentId = "";
+          if (tState.infoModalStudentId === studentId) tState.infoModalStudentId = "";
           tState.deletingUserId = "";
           await refreshCloudDashboardData();
         } catch (err) {
@@ -484,59 +560,7 @@
       }
 
       // ======================================================================
-      // EXPORT CSV
-      // ======================================================================
-      function exportCsvReport() {
-        const csvCell = v => `"${String(v || "").replace(/"/g, '""')}"`;
-        let header = [];
-        let lines = [];
-        let fileName = "";
-
-        if (tState.activeTab === "speaking") {
-          const rows = getFilteredSpeakingSubmissions();
-          header = ["Học viên", "Lớp", "Email", "Chủ đề Part 1", "Câu hỏi", "Level", "Thời lượng", "Transcript", "Đánh giá AI", "Thời gian nộp", "Điểm GV", "Nhận xét GV"];
-          lines = [header.map(csvCell).join(",")];
-          rows.forEach(s => {
-            const band = s.aiReview && s.aiReview.review_json
-              ? CLOUD.formatCleanBandLabel(s.aiReview.review_json.estimated_band, s.aiReview.review_json.level_assessment, s.aiReview.review_json.internal_score)
-              : "";
-            lines.push([
-              s.studentName, s.studentClass || "Chưa chọn", s.studentEmail,
-              `${s.topicNumber} · ${s.topicTitle}`, `Q${s.questionNum}: ${s.prompt}`,
-              s.targetLevel, CLOUD.formatDuration(s.durationSec), s.transcript,
-              band, s.submittedAt, s.teacherScore, s.teacherFeedback
-            ].map(csvCell).join(","));
-          });
-          fileName = `bao-cao-speaking-part1-${new Date().toISOString().slice(0, 10)}.csv`;
-        } else {
-          const rows = getFilteredSubmissions();
-          header = ["Học viên", "Lớp", "Email", "Phần học", "Bài nghe", "Track", "Số câu đúng", "Tổng số câu", "Tỷ lệ %", "Band ước lượng", "Số lần nộp", "Thời gian nộp", "Điểm giáo viên", "Nhận xét giáo viên"];
-          lines = [header.map(csvCell).join(",")];
-          rows.forEach(sub => {
-            lines.push([
-              sub.studentName, sub.studentClass || "Chưa chọn", sub.studentEmail,
-              sub.sectionGroup === "section1" ? "Phần 1 (Ex 01–08)" : "Phần 2 (Ex 09–15)",
-              sub.exerciseTitle, sub.trackName, sub.correctCount, sub.totalQuestions,
-              sub.scorePercent + "%", sub.estimatedBand, sub.attemptsCount, sub.submittedAt,
-              sub.teacherScore, sub.teacherFeedback
-            ].map(csvCell).join(","));
-          });
-          fileName = `bao-cao-ielts-listening-${new Date().toISOString().slice(0, 10)}.csv`;
-        }
-
-        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      // ======================================================================
-      // FILTERS
+      // FILTERING & SCOPED STUDENT METRICS
       // ======================================================================
       function matchesClassFilter(clsName) {
         if (tState.filterClass === "all") return true;
@@ -544,51 +568,819 @@
         return clsName === tState.filterClass;
       }
 
-      function matchesNameFilter(name, email) {
-        const q = tState.searchNameQuery.trim().toLowerCase();
-        if (!q) return true;
-        return String(name || "").toLowerCase().includes(q) || String(email || "").toLowerCase().includes(q);
+      function hasAnyFeedbackOrReview(sub) {
+        if (sub.teacherFeedback || sub.teacherScore) return true;
+        if (sub.kind === "speaking" && sub.aiReview && sub.aiReview.status === "ready") return true;
+        return false;
+      }
+
+      function isUnreadReviewForStudent(sub) {
+        if (sub.kind === "speaking") {
+          const rev = sub.aiReview;
+          if (!rev || rev.status !== "ready" || !rev.review_json) return false;
+          const relMs = rev.release_at ? new Date(rev.release_at).getTime() : 0;
+          return relMs > 0 && relMs <= Date.now() && !rev.student_seen_at;
+        }
+        return Boolean((sub.teacherScore || sub.teacherFeedback) && !sub.studentSeenFeedbackAt);
+      }
+
+      function matchesSubmissionFilters(sub, includeStatus) {
+        if (tState.filterSkill !== "all" && sub.kind !== tState.filterSkill) return false;
+        if (tState.filterItem !== "all") {
+          if (sub.kind === "listening" && sub.exerciseId !== tState.filterItem) return false;
+          if (sub.kind === "speaking" && sub.topicId !== tState.filterItem) return false;
+        }
+        if (includeStatus) {
+          if (tState.filterStatus === "unread_review" && !isUnreadReviewForStudent(sub)) return false;
+          if (tState.filterStatus === "ungraded" && hasAnyFeedbackOrReview(sub)) return false;
+          if (tState.filterStatus === "graded" && !hasAnyFeedbackOrReview(sub)) return false;
+        }
+        return true;
+      }
+
+      function getStudentScopedMetrics(studentId) {
+        const allLs = tState.listeningByStudentId[studentId] || [];
+        const allSp = tState.speakingByStudentId[studentId] || [];
+        const matchedLs = allLs.filter(s => matchesSubmissionFilters(s, false));
+        const matchedSp = allSp.filter(s => matchesSubmissionFilters(s, false));
+
+        const nowMs = Date.now();
+        let releasedCount = 0;
+        let seenCount = 0;
+        let pendingCount = 0;
+
+        matchedSp.forEach(s => {
+          const rev = s.aiReview;
+          if (rev && rev.status === "ready" && rev.review_json) {
+            const relMs = rev.release_at ? new Date(rev.release_at).getTime() : 0;
+            if (relMs > nowMs) pendingCount++;
+            else {
+              releasedCount++;
+              if (rev.student_seen_at) seenCount++;
+            }
+          } else if (s.aiStatus !== "no_audio") {
+            pendingCount++;
+          }
+        });
+
+        matchedLs.forEach(s => {
+          if (s.teacherFeedback || s.teacherScore) {
+            releasedCount++;
+            if (s.studentSeenFeedbackAt) seenCount++;
+          }
+        });
+
+        const avgLs = allLs.length > 0
+          ? Math.round(allLs.reduce((acc, s) => acc + (s.scorePercent || 0), 0) / allLs.length)
+          : null;
+
+        return {
+          lsCount: matchedLs.length,
+          spCount: matchedSp.length,
+          allLsCount: allLs.length,
+          allSpCount: allSp.length,
+          avgLs,
+          matchedTotal: matchedLs.length + matchedSp.length,
+          releasedCount,
+          seenCount,
+          pendingCount
+        };
       }
 
       function getFilteredStudents() {
-        return tState.students.filter(st => matchesClassFilter(st.className) && matchesNameFilter(st.name, st.email));
+        return tState.students
+          .filter(st => matchesClassFilter(st.className))
+          .map(st => ({ ...st, metrics: getStudentScopedMetrics(st.id) }))
+          .filter(st => {
+            if (tState.filterItem !== "all") return st.metrics.matchedTotal > 0;
+            return true;
+          });
       }
 
-      function getFilteredSubmissions() {
-        return tState.submissions.filter(sub => {
-          if (!matchesClassFilter(sub.studentClass)) return false;
-          if (!matchesNameFilter(sub.studentName, sub.studentEmail)) return false;
-          if (tState.filterStudent !== "all" && sub.studentEmail !== tState.filterStudent) return false;
-          if (tState.filterSection !== "all" && sub.sectionGroup !== tState.filterSection) return false;
-          if (tState.filterExercise !== "all" && sub.exerciseId !== tState.filterExercise) return false;
-          if (tState.filterStatus === "ungraded" && (sub.teacherFeedback || sub.teacherScore)) return false;
-          if (tState.filterStatus === "graded" && !sub.teacherFeedback && !sub.teacherScore) return false;
-          return true;
-        });
+      function getFilteredSubmissionsForStudent(studentId) {
+        const ls = (tState.listeningByStudentId[studentId] || []).filter(s => matchesSubmissionFilters(s, true));
+        const sp = (tState.speakingByStudentId[studentId] || []).filter(s => matchesSubmissionFilters(s, true));
+        return [...ls, ...sp].sort((a, b) => (b.rawTime || 0) - (a.rawTime || 0));
       }
 
-      function getFilteredSpeakingSubmissions() {
-        return tState.speakingSubmissions.filter(sub => {
-          if (!matchesClassFilter(sub.studentClass)) return false;
-          if (!matchesNameFilter(sub.studentName, sub.studentEmail)) return false;
-          if (tState.filterStudent !== "all" && sub.studentEmail !== tState.filterStudent) return false;
-          if (tState.filterSpTopic !== "all" && sub.topicId !== tState.filterSpTopic) return false;
-          const hasGrade = Boolean(sub.teacherFeedback || sub.teacherScore || (sub.aiReview && sub.aiReview.status === "ready"));
-          if (tState.filterStatus === "ungraded" && hasGrade) return false;
-          if (tState.filterStatus === "graded" && !hasGrade) return false;
-          return true;
-        });
+      function hasActiveFilters() {
+        return (
+          tState.filterClass !== "all" ||
+          tState.filterSkill !== "all" ||
+          tState.filterItem !== "all" ||
+          (tState.selectedStudentId && tState.filterStatus !== "all")
+        );
       }
 
+      // ======================================================================
+      // EXPORT EXCEL (.CSV)
+      // ======================================================================
+      function exportCsvReport() {
+        const csvCell = v => `"${String(v || "").replace(/"/g, '""')}"`;
+        const rows = [];
+        const targetStudents = tState.selectedStudentId
+          ? tState.students.filter(s => s.id === tState.selectedStudentId)
+          : getFilteredStudents();
+        const studentIds = new Set(targetStudents.map(s => s.id));
+
+        const header = [
+          "Kỹ năng", "Học viên", "Lớp", "Email", "Bài / Chủ đề",
+          "Kết quả / Đánh giá", "Chi tiết / Transcript", "Thời gian nộp",
+          "Điểm / Mức đạt GV", "Nhận xét GV"
+        ];
+        rows.push(header.map(csvCell).join(","));
+
+        tState.listeningSubs
+          .filter(s => studentIds.has(s.studentId) && matchesSubmissionFilters(s, Boolean(tState.selectedStudentId)))
+          .forEach(s => {
+            rows.push([
+              "Listening", s.studentName, s.studentClass || "—", s.studentEmail,
+              s.exerciseTitle, `${s.correctCount}/${s.totalQuestions} (${s.scorePercent}%)${s.estimatedBand ? ` - ${s.estimatedBand}` : ""}`,
+              `Lần nộp #${s.attemptsCount}`, s.submittedAt, s.teacherScore, s.teacherFeedback
+            ].map(csvCell).join(","));
+          });
+
+        tState.speakingSubs
+          .filter(s => studentIds.has(s.studentId) && matchesSubmissionFilters(s, Boolean(tState.selectedStudentId)))
+          .forEach(s => {
+            rows.push([
+              "Speaking Part 1", s.studentName, s.studentClass || "—", s.studentEmail,
+              `Đề ${s.topicNumber} - ${s.topicTitle} (Câu ${s.questionNum})`,
+              s.evaluatedBand || "Chưa chấm",
+              s.transcript, s.submittedAt, s.teacherScore, s.teacherFeedback
+            ].map(csvCell).join(","));
+          });
+
+        const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bao-cao-ielts-listening-speaking-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // ======================================================================
+      // RENDERING COMPONENTS (MATCHES VSTEP SPEAKING STREAMLINED PORTAL)
+      // ======================================================================
       function renderClassBadge(className) {
         return className
-          ? `<span class="class-badge-pill">Lớp ${escapeHtml(className)}</span>`
-          : `<span class="class-badge-pill unassigned">Chưa chọn lớp</span>`;
+          ? `<span class="class-badge-pill">${escapeHtml(className)}</span>`
+          : `<span class="class-badge-pill unassigned">—</span>`;
       }
 
-      // ======================================================================
-      // VIEWS
-      // ======================================================================
+      function renderReadReviewBadge(metrics) {
+        if (!metrics || (metrics.releasedCount === 0 && metrics.pendingCount === 0)) {
+          return `<span class="review-read-pill neutral">Chưa có bài sửa</span>`;
+        }
+        if (metrics.releasedCount === 0 && metrics.pendingCount > 0) {
+          return `<span class="review-read-pill waiting">⏳ Chờ trả (${metrics.pendingCount})</span>`;
+        }
+        if (metrics.seenCount === metrics.releasedCount) {
+          return `<span class="review-read-pill read">✓ Đã đọc (${metrics.seenCount}/${metrics.releasedCount})</span>`;
+        }
+        if (metrics.seenCount === 0) {
+          return `<span class="review-read-pill unread">● Chưa đọc (0/${metrics.releasedCount})</span>`;
+        }
+        return `<span class="review-read-pill partial">Đã đọc ${metrics.seenCount}/${metrics.releasedCount}</span>`;
+      }
+
+      function renderAccountMenuHtml() {
+        const displayName = getTeacherDisplayName(tState.teacherEmail);
+        const initials = displayName === "admin" ? "AD" : CLOUD.getInitials(displayName);
+        return `
+          <div class="account-menu-wrap" id="teacher-account-menu-wrap">
+            <button
+              type="button"
+              class="user-account-pill"
+              id="btn-toggle-account-menu"
+              aria-expanded="${tState.accountMenuOpen ? "true" : "false"}"
+              title="Tài khoản quản trị"
+            >
+              <span class="user-initials">${escapeHtml(initials)}</span>
+              <span>${escapeHtml(displayName)}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            ${
+              tState.accountMenuOpen
+                ? `
+                <div class="account-dropdown" id="teacher-account-dropdown">
+                  <div class="account-dropdown-meta">
+                    <div class="account-dropdown-role">${escapeHtml(displayName)}</div>
+                    <div class="account-dropdown-email">${escapeHtml(tState.teacherEmail || "")}</div>
+                  </div>
+                  <button type="button" class="account-logout-item" id="btn-teacher-logout">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Đăng xuất</span>
+                  </button>
+                </div>
+              `
+                : ""
+            }
+          </div>
+        `;
+      }
+
+      function renderSharedFilterBar(countLabel, isStudentDrilldown) {
+        const showReset = hasActiveFilters();
+
+        let itemSelectHtml = "";
+        if (tState.filterSkill === "listening") {
+          itemSelectHtml = `
+            <select id="sel-filter-item" class="form-input teacher-filter-item" aria-label="Lọc theo bài nghe">
+              <option value="all" ${tState.filterItem === "all" ? "selected" : ""}>Tất cả bài nghe (${EXERCISES.length})</option>
+              ${EXERCISES.map(ex => `<option value="${escapeHtml(ex.id)}" ${tState.filterItem === ex.id ? "selected" : ""}>Ex ${ex.num}: ${escapeHtml(ex.shortTitle)}</option>`).join("")}
+            </select>
+          `;
+        } else if (tState.filterSkill === "speaking") {
+          itemSelectHtml = `
+            <select id="sel-filter-item" class="form-input teacher-filter-item" aria-label="Lọc theo chủ đề Speaking">
+              <option value="all" ${tState.filterItem === "all" ? "selected" : ""}>Tất cả chủ đề Part 1 (${SP_TOPICS.length})</option>
+              ${SP_TOPICS.map(t => `<option value="${escapeHtml(t.id)}" ${tState.filterItem === t.id ? "selected" : ""}>Đề ${t.number}: ${escapeHtml(t.title)}</option>`).join("")}
+            </select>
+          `;
+        }
+
+        return `
+          <div class="teacher-filter-bar">
+            <div class="teacher-filter-top">
+              <div style="font-size:13.5px;font-weight:700;color:#18181B;">${countLabel}</div>
+              ${showReset ? `<button type="button" class="teacher-reset-filter-btn" id="btn-reset-filters">↺ Đặt lại bộ lọc</button>` : ""}
+            </div>
+
+            <div class="teacher-filter-controls">
+              ${
+                !isStudentDrilldown
+                  ? `
+                  <select id="sel-filter-class" class="form-input teacher-filter-item" aria-label="Lọc theo lớp">
+                    <option value="all" ${tState.filterClass === "all" ? "selected" : ""}>Tất cả lớp</option>
+                    ${CLOUD.CLASS_LIST.map(cls => `<option value="${cls}" ${tState.filterClass === cls ? "selected" : ""}>${cls}</option>`).join("")}
+                    <option value="unassigned" ${tState.filterClass === "unassigned" ? "selected" : ""}>Chưa chọn lớp</option>
+                  </select>
+                `
+                  : ""
+              }
+
+              <select id="sel-filter-skill" class="form-input teacher-filter-item" aria-label="Lọc theo kỹ năng">
+                <option value="all" ${tState.filterSkill === "all" ? "selected" : ""}>Cả 2 kỹ năng</option>
+                <option value="listening" ${tState.filterSkill === "listening" ? "selected" : ""}>🎧 Kỹ năng Listening</option>
+                <option value="speaking" ${tState.filterSkill === "speaking" ? "selected" : ""}>🎙️ Kỹ năng Speaking</option>
+              </select>
+
+              ${itemSelectHtml}
+
+              ${
+                isStudentDrilldown
+                  ? `
+                  <select id="sel-filter-status" class="form-input teacher-filter-item" aria-label="Lọc theo trạng thái">
+                    <option value="all" ${tState.filterStatus === "all" ? "selected" : ""}>Mọi trạng thái</option>
+                    <option value="unread_review" ${tState.filterStatus === "unread_review" ? "selected" : ""}>Bài sửa học viên chưa đọc</option>
+                    <option value="ungraded" ${tState.filterStatus === "ungraded" ? "selected" : ""}>Chưa có bài sửa / nhận xét</option>
+                    <option value="graded" ${tState.filterStatus === "graded" ? "selected" : ""}>Đã có bài sửa / nhận xét</option>
+                  </select>
+                `
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStudentsTableSection() {
+        const filteredStudents = getFilteredStudents();
+        const filterBarHtml = renderSharedFilterBar(
+          `Danh sách học viên (<strong>${filteredStudents.length}</strong> / ${tState.students.length})`,
+          false
+        );
+
+        if (filteredStudents.length === 0) {
+          return `
+            ${filterBarHtml}
+            <div style="padding:36px 20px;text-align:center;border:2px dashed #D4D4D8;background:#FFFFFF;color:#52525B;border-radius:10px;">
+              <p style="font-size:15px;font-weight:700;margin-bottom:4px;">Chưa có học viên nào khớp bộ lọc hiện tại.</p>
+            </div>
+          `;
+        }
+
+        return `
+          ${filterBarHtml}
+          <div class="teacher-table-wrap">
+            <table class="teacher-students-table">
+              <thead>
+                <tr>
+                  <th>Học viên</th>
+                  <th>Lớp</th>
+                  <th>Tiến độ nộp bài</th>
+                  <th>Đã đọc bài sửa</th>
+                  <th style="text-align:right;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredStudents
+                  .map(st => {
+                    const m = st.metrics;
+                    const progressHtml =
+                      tState.filterSkill === "listening"
+                        ? `<span class="prog-mini-badge ls">L: ${m.lsCount}/${EXERCISES.length}${m.avgLs !== null ? ` (${m.avgLs}%)` : ""}</span>`
+                        : tState.filterSkill === "speaking"
+                          ? `<span class="prog-mini-badge sp">S: ${m.spCount}/${spTotalQuestions} câu</span>`
+                          : `<div class="prog-pill-row">
+                               <span class="prog-mini-badge ls">L ${m.lsCount}/${EXERCISES.length}</span>
+                               <span class="prog-mini-badge sp">S ${m.spCount}/${spTotalQuestions}</span>
+                             </div>`;
+
+                    return `
+                      <tr>
+                        <td data-label="Học viên">
+                          <div class="student-name-with-info">
+                            <span class="student-name-text">${escapeHtml(st.name)}</span>
+                            <button
+                              type="button"
+                              class="student-info-icon-btn"
+                              data-open-student-info="${escapeHtml(st.id)}"
+                              title="Xem thông tin chi tiết học viên"
+                              aria-label="Thông tin học viên ${escapeHtml(st.name)}"
+                            >
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                        <td data-label="Lớp">${renderClassBadge(st.className)}</td>
+                        <td data-label="Tiến độ nộp bài">${progressHtml}</td>
+                        <td data-label="Đã đọc bài sửa">${renderReadReviewBadge(m)}</td>
+                        <td data-label="Thao tác" class="td-actions-right">
+                          <button
+                            type="button"
+                            class="top-pill-btn student-view-subs-btn"
+                            data-view-student-subs="${escapeHtml(st.id)}"
+                          >
+                            <span>Xem bài làm (${m.matchedTotal}) →</span>
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderListeningCard(sub) {
+        const isSec1 = sub.sectionGroup === "section1";
+        const badgeStyle = isSec1 ? "color:#92400E;background:#FEF3C7;" : "color:#3730A3;background:#EEF2FF;";
+        const bandClass = CLOUD.getBandColorClass(sub.scorePercent);
+        return `
+          <div class="submission-review-card" style="border:2px solid #18181B;box-shadow:3px 3px 0px #18181B;border-radius:10px;">
+            <div class="submission-review-top">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span style="font-size:11.5px;font-weight:800;color:#18181B;background:#FFE55C;border:1px solid #18181B;padding:2px 7px;border-radius:4px;">🎧 Listening</span>
+                <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;${badgeStyle}">${escapeHtml(sub.exerciseTitle)}</span>
+                <span class="il-band-pill ${bandClass}" style="font-size:11.5px;padding:2px 8px;">
+                  ${sub.correctCount}/${sub.totalQuestions} (${sub.scorePercent}%)${sub.estimatedBand ? ` - ${escapeHtml(sub.estimatedBand)}` : ""}
+                </span>
+              </div>
+              <div>
+                <span class="submitted-badge">✓ Lần #${sub.attemptsCount} (${escapeHtml(sub.submittedAt || "")})</span>
+              </div>
+            </div>
+
+            <details class="teacher-details-box" style="margin-bottom:10px;">
+              <summary>📋 Xem chi tiết câu trả lời (${sub.correctCount}/${sub.totalQuestions} câu đúng)</summary>
+              <div style="padding:10px 12px;background:#FFFFFF;">${CLOUD.renderResultsBreakdownHtml(sub.resultsJson)}</div>
+            </details>
+
+            <div class="grade-row">
+              <input
+                type="text"
+                class="form-input grade-score-input"
+                placeholder="Điểm GV (VD: 8.0)"
+                value="${escapeHtml(sub.teacherScore)}"
+                id="inp-ls-score-${escapeHtml(sub.submissionId)}"
+              />
+              <input
+                type="text"
+                class="form-input grade-fb-input"
+                placeholder="Nhận xét thêm của Giáo viên..."
+                value="${escapeHtml(sub.teacherFeedback)}"
+                id="inp-ls-fb-${escapeHtml(sub.submissionId)}"
+              />
+              <button type="button" class="save-grade-btn" data-save-ls-grade="${escapeHtml(sub.submissionId)}">
+                ${tState.savedToastId === sub.submissionId ? "✓ Đã lưu!" : "Lưu nhận xét"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSpeakingCard(sub) {
+        const rev = sub.aiReview;
+        const isGrading = tState.gradingAttemptId === sub.attemptId;
+        const isReleasing = tState.releasingAttemptId === sub.attemptId;
+        const hasReadyReview = Boolean(rev && rev.status === "ready" && rev.review_json);
+        const relMs = rev && rev.release_at ? new Date(rev.release_at).getTime() : 0;
+        const isWaitingRelease = hasReadyReview && relMs > Date.now();
+        const remain = isWaitingRelease ? CLOUD.formatRemainingTime(rev.release_at) : "";
+        const rj = hasReadyReview ? rev.review_json : null;
+        const totalFixCount = rj
+          ? (Array.isArray(rj.pronunciation_fixes) ? rj.pronunciation_fixes.length : 0) +
+            (Array.isArray(rj.language_corrections) ? rj.language_corrections.length : 0) +
+            (Array.isArray(rj.idea_expansions) ? rj.idea_expansions.length : 0)
+          : 0;
+
+        const transcriptWordCount = String(sub.transcript || "").trim().split(/\s+/).filter(Boolean).length;
+        const isNoAudioSubmission =
+          sub.aiStatus === "no_audio" ||
+          (rev && rev.status === "no_audio") ||
+          (!sub.audioPath && !sub.audioUrl && transcriptWordCount < 2);
+        const scheduledReleaseMs = sub.aiReleaseAt
+          ? new Date(sub.aiReleaseAt).getTime()
+          : sub.rawTime
+            ? sub.rawTime + RELEASE_HOURS * 3600 * 1000
+            : 0;
+        const isOverdueUngraded =
+          !hasReadyReview && !isNoAudioSubmission && scheduledReleaseMs > 0 && scheduledReleaseMs <= Date.now();
+
+        let statusHtml = `<span style="font-size:12.5px;color:#52525B;">Chưa có bài sửa chi tiết.</span>`;
+        if (hasReadyReview && isWaitingRelease) {
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#92400E;">⏳ Đã chấm xong - Hẹn trả lúc ${escapeHtml(CLOUD.formatDateTime(rev.release_at))} (còn ${escapeHtml(remain)})</span>`;
+        } else if (hasReadyReview) {
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#166534;">✅ Đã trả bài sửa (${escapeHtml(CLOUD.formatDateTime(rev.release_at))}) - ${rev.student_seen_at ? "✓ Học viên đã đọc" : "● Học viên chưa đọc"}</span>`;
+        } else if (isNoAudioSubmission) {
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#B91C1C;">⚠️ Bài nộp thiếu tệp âm thanh &amp; transcript. Nhắc học viên mở Chrome/Safari, bật Micro và nộp lại.</span>`;
+        } else if (rev && rev.status === "error") {
+          const tries = rev.retry_count || 1;
+          const errDetail = rev.error_message ? ` — ${escapeHtml(String(rev.error_message).slice(0, 120))}` : "";
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#B45309;">🔄 Đang chờ chấm lại (lần ${tries}/20)${errDetail}</span>`;
+        } else if (isOverdueUngraded) {
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#B91C1C;">⚠️ Đã quá hạn ${RELEASE_HOURS} tiếng — bấm “Tạo bài sửa” để chấm ngay.</span>`;
+        } else if (sub.aiStatus === "pending" || sub.aiStatus === "pending_retry" || sub.aiStatus === "grading") {
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#92400E;">⏳ Đang trong hàng đợi chấm tự động (trả sau ${RELEASE_HOURS} tiếng).</span>`;
+        }
+
+        return `
+          <div class="submission-review-card" style="border:2px solid #18181B;box-shadow:3px 3px 0px #18181B;border-radius:10px;">
+            <div class="submission-review-top">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span style="font-size:11.5px;font-weight:800;color:#9A3412;background:#FED7AA;border:1px solid #18181B;padding:2px 7px;border-radius:4px;">🎙️ Speaking Part 1</span>
+                <span style="font-size:12px;font-weight:700;color:#92400E;background:#FEF3C7;padding:2px 8px;border-radius:4px;">
+                  Đề ${escapeHtml(sub.topicNumber)}: ${escapeHtml(sub.topicTitle)} (Câu ${sub.questionNum})
+                </span>
+                <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#27272A;background:#F4F4F5;padding:2px 8px;border-radius:4px;">
+                  ${formatDuration(sub.durationSec)}
+                </span>
+                ${
+                  sub.evaluatedBand
+                    ? `<span class="ai-band-badge ${CLOUD.getBandToneClass ? CLOUD.getBandToneClass(sub.evaluatedBand) : "band-achieved"}">${escapeHtml(sub.evaluatedBand)}</span>`
+                    : ""
+                }
+              </div>
+              <div>
+                <span class="submitted-badge">✓ Đã nộp (${escapeHtml(sub.submittedAt || "")})</span>
+              </div>
+            </div>
+
+            <div style="font-size:15px;font-weight:700;color:#18181B;margin-bottom:10px;">
+              Câu hỏi: “${escapeHtml(sub.prompt)}”
+            </div>
+
+            <div style="margin-bottom:10px;">
+              ${
+                sub.audioUrl
+                  ? `<audio controls preload="metadata" src="${escapeHtml(sub.audioUrl)}" class="student-audio-player"></audio>`
+                  : sub.audioPath
+                    ? tState.signingAudioStudentId === sub.studentId
+                      ? `<div style="font-size:12.5px;color:#52525B;margin-bottom:6px;"><em>⏳ Đang tải tệp âm thanh...</em></div>`
+                      : `<div style="font-size:12.5px;color:#B45309;margin-bottom:6px;"><em>(Có tệp âm thanh — thử bấm Làm mới nếu chưa hiện)</em></div>`
+                    : `<div style="font-size:12.5px;color:#71717A;margin-bottom:6px;"><em>(Không có tệp âm thanh đính kèm)</em></div>`
+              }
+
+              <div class="transcript-result-box">
+                <div class="transcript-box-header">
+                  <span class="transcript-box-label">
+                    ${
+                      hasReadyReview && sub.transcriptSource === "browser_fallback"
+                        ? `⚠️ Transcript trình duyệt (Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
+                        : hasReadyReview
+                          ? `Transcript từ file ghi âm (AI nghe trực tiếp, Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
+                          : `Transcript sơ bộ từ trình duyệt (Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
+                    }
+                  </span>
+                </div>
+                <p class="transcript-text-content">${sub.transcript ? `“${escapeHtml(sub.transcript)}”` : "<em>(Chưa có transcript)</em>"}</p>
+              </div>
+            </div>
+
+            <div class="teacher-ai-bar">
+              <div>${statusHtml}</div>
+              <div class="teacher-ai-actions">
+                ${
+                  isWaitingRelease
+                    ? `<button type="button" class="top-pill-btn yellow" data-release-now="${escapeHtml(sub.attemptId)}" ${isReleasing ? "disabled" : ""}>
+                        ${isReleasing ? "Đang trả..." : "⚡ Trả bài sửa ngay"}
+                      </button>`
+                    : ""
+                }
+                <button type="button" class="top-pill-btn" data-ai-grade="${escapeHtml(sub.attemptId)}" ${isGrading || isNoAudioSubmission ? "disabled" : ""}>
+                  ${isGrading ? "⏳ Đang chấm..." : hasReadyReview ? "↻ Chấm lại" : "✨ Tạo bài sửa"}
+                </button>
+                <button
+                  type="button"
+                  class="top-pill-btn"
+                  style="color:#B91C1C;border-color:#FCA5A5;background:#FEF2F2;"
+                  data-delete-submission="${escapeHtml(sub.attemptId)}"
+                  ${tState.deletingAttemptId === sub.attemptId ? "disabled" : ""}
+                  title="Xoá bài nộp câu này để học viên làm lại"
+                >
+                  ${tState.deletingAttemptId === sub.attemptId ? "Đang xoá..." : "🗑️ Xoá bài nộp"}
+                </button>
+              </div>
+            </div>
+
+            ${
+              hasReadyReview
+                ? `
+                  <details class="teacher-ai-details">
+                    <summary>
+                      📝 Xem chi tiết bài sửa (${totalFixCount} mục góp ý${sub.evaluatedBand ? ` - ${escapeHtml(sub.evaluatedBand)}` : ""})
+                    </summary>
+                    ${CLOUD.renderSpeakingReviewHtml(sub.transcript || "", rj, {
+                      targetLevel: rev.target_level || sub.targetLevel,
+                      isTeacherView: true,
+                      studentClass: sub.studentClass
+                    })}
+                  </details>
+                `
+                : ""
+            }
+
+            <div class="grade-row">
+              <input
+                type="text"
+                class="form-input grade-score-input"
+                placeholder="Band GV (VD: Band 6.5)"
+                value="${escapeHtml(sub.teacherScore)}"
+                id="inp-sp-score-${escapeHtml(sub.attemptId)}"
+              />
+              <input
+                type="text"
+                class="form-input grade-fb-input"
+                placeholder="Nhận xét thêm của Giáo viên..."
+                value="${escapeHtml(sub.teacherFeedback)}"
+                id="inp-sp-fb-${escapeHtml(sub.attemptId)}"
+              />
+              <button type="button" class="save-grade-btn" data-save-sp-grade="${escapeHtml(sub.attemptId)}">
+                ${tState.savedToastId === sub.attemptId ? "✓ Đã lưu!" : "Lưu nhận xét"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStudentSubmissionsSection(studentObj) {
+        const studentSubs = getFilteredSubmissionsForStudent(studentObj.id);
+        const totalLs = (tState.listeningByStudentId[studentObj.id] || []).length;
+        const totalSp = (tState.speakingByStudentId[studentObj.id] || []).length;
+
+        return `
+          <div class="student-drilldown-bar">
+            <div class="student-drilldown-left">
+              <button type="button" class="nb-back-btn" id="btn-back-to-students">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Danh sách học viên</span>
+              </button>
+
+              <div class="student-drilldown-meta">
+                <span style="font-size:15.5px;font-weight:800;color:#18181B;">${escapeHtml(studentObj.name)}</span>
+                ${renderClassBadge(studentObj.className)}
+                <button
+                  type="button"
+                  class="student-info-icon-btn"
+                  data-open-student-info="${escapeHtml(studentObj.id)}"
+                  title="Thông tin học viên"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="drilldown-skill-pills">
+              <button type="button" class="drilldown-skill-pill ${tState.filterSkill === "all" ? "active" : ""}" data-quick-skill="all">Tất cả (${totalLs + totalSp})</button>
+              <button type="button" class="drilldown-skill-pill ${tState.filterSkill === "listening" ? "active" : ""}" data-quick-skill="listening">🎧 Listening (${totalLs})</button>
+              <button type="button" class="drilldown-skill-pill ${tState.filterSkill === "speaking" ? "active" : ""}" data-quick-skill="speaking">🎙️ Speaking (${totalSp})</button>
+            </div>
+          </div>
+
+          ${renderSharedFilterBar(
+            `Bài làm của <strong>${escapeHtml(studentObj.name)}</strong> (<strong>${studentSubs.length}</strong> bài)`,
+            true
+          )}
+
+          ${
+            studentSubs.length === 0
+              ? `
+              <div style="padding:36px 20px;text-align:center;border:2px dashed #D4D4D8;background:#FFFFFF;color:#52525B;border-radius:10px;">
+                <p style="font-size:15px;font-weight:700;margin-bottom:4px;">Học viên chưa có bài nộp nào khớp bộ lọc.</p>
+              </div>
+            `
+              : studentSubs
+                  .map(sub => (sub.kind === "listening" ? renderListeningCard(sub) : renderSpeakingCard(sub)))
+                  .join("")
+          }
+        `;
+      }
+
+      function renderStudentInfoModal() {
+        if (!tState.infoModalStudentId) return "";
+        const st = tState.students.find(s => s.id === tState.infoModalStudentId);
+        if (!st) return "";
+
+        const m = getStudentScopedMetrics(st.id);
+        const cachedVocab = tState.vocabCacheByStudentId[st.id];
+        const isLoadingVocab = tState.loadingVocabStudentId === st.id && !cachedVocab;
+        const vocabItems = Array.isArray(cachedVocab) ? cachedVocab : [];
+        const vocabCountText = isLoadingVocab ? "Đang tải..." : `<strong>${vocabItems.length}</strong> từ Speaking đã lưu`;
+
+        return `
+          <div class="modal-backdrop" id="student-info-backdrop">
+            <div class="modal-panel student-info-modal-panel" onclick="event.stopPropagation()">
+              <div class="modal-header" style="background:#FAF8F3;">
+                <div>
+                  <h2 style="font-size:16.5px;font-weight:900;color:#18181B;">Thông tin học viên</h2>
+                </div>
+                <button type="button" class="close-modal-btn" id="btn-close-student-info">✕</button>
+              </div>
+
+              <div class="modal-body">
+                <div class="student-info-list">
+                  <div class="student-info-row">
+                    <span class="student-info-label">Họ và tên</span>
+                    <span class="student-info-value">
+                      <strong>${escapeHtml(st.name)}</strong>
+                      ${st.className ? ` ${renderClassBadge(st.className)}` : ""}
+                    </span>
+                  </div>
+                  <div class="student-info-row">
+                    <span class="student-info-label">Địa chỉ Email</span>
+                    <span class="student-info-value" style="word-break:break-all;">${escapeHtml(st.email || "—")}</span>
+                  </div>
+                  <div class="student-info-row">
+                    <span class="student-info-label">Tiến độ Listening</span>
+                    <span class="student-info-value"><strong>${m.allLsCount}</strong> / ${EXERCISES.length} bài${m.avgLs !== null ? ` (TB ${m.avgLs}%)` : ""}</span>
+                  </div>
+                  <div class="student-info-row">
+                    <span class="student-info-label">Tiến độ Speaking</span>
+                    <span class="student-info-value"><strong>${m.allSpCount}</strong> / ${spTotalQuestions} câu Part 1</span>
+                  </div>
+                  <div class="student-info-row">
+                    <span class="student-info-label">Hoạt động gần nhất</span>
+                    <span class="student-info-value">${escapeHtml(st.lastActiveAt || "—")}</span>
+                  </div>
+                  <div class="student-info-row">
+                    <span class="student-info-label">Kho từ vựng</span>
+                    <span class="student-info-value">${vocabCountText}</span>
+                  </div>
+                </div>
+
+                ${
+                  vocabItems.length > 0
+                    ? `
+                    <details class="student-vocab-peek">
+                      <summary>Xem danh sách từ vựng đã lưu (${vocabItems.length})</summary>
+                      <div class="student-vocab-peek-list">
+                        ${vocabItems
+                          .slice(0, 40)
+                          .map(v => `<div class="student-vocab-peek-item"><strong>${escapeHtml(v.word)}</strong>${v.meaning ? ` — <span>${escapeHtml(v.meaning)}</span>` : ""}</div>`)
+                          .join("")}
+                      </div>
+                    </details>
+                  `
+                    : ""
+                }
+
+                <div class="student-info-danger-box">
+                  <button
+                    type="button"
+                    class="btn-danger-outline"
+                    style="width:100%;justify-content:center;height:38px;"
+                    data-delete-student="${escapeHtml(st.id)}"
+                    data-delete-student-name="${escapeHtml(st.name)}"
+                    data-delete-student-email="${escapeHtml(st.email)}"
+                    ${tState.deletingUserId === st.id ? "disabled" : ""}
+                  >
+                    ${tState.deletingUserId === st.id ? "Đang xoá tài khoản..." : "🗑️ Xoá tài khoản học viên"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTeacherDashboard() {
+        const totalLs = tState.listeningSubs.length;
+        const totalSp = tState.speakingSubs.length;
+        const totalSubmitted = totalLs + totalSp;
+        const totalUngraded =
+          tState.listeningSubs.filter(s => !hasAnyFeedbackOrReview(s)).length +
+          tState.speakingSubs.filter(s => !hasAnyFeedbackOrReview(s)).length;
+
+        const pendingAiCount = tState.speakingSubs.filter(s => {
+          if (s.aiReview && (s.aiReview.status === "ready" || s.aiReview.status === "no_audio")) return false;
+          if (s.aiStatus === "no_audio") return false;
+          const wc = String(s.transcript || "").trim().split(/\s+/).filter(Boolean).length;
+          if (!s.audioPath && !s.audioUrl && wc < 2) return false;
+          return true;
+        }).length;
+
+        const selectedStudentObj = tState.selectedStudentId
+          ? tState.students.find(s => s.id === tState.selectedStudentId)
+          : null;
+
+        return `
+          <div class="home-shell">
+            <header class="dt-topbar teacher-clean-topbar">
+              <div class="dt-topbar-inner">
+                <div class="dt-topbar-left-group">
+                  <button type="button" class="ej-sb-logo-btn" id="btn-brand-reset-view" title="Về danh sách học viên">
+                    <span class="ej-sb-logo-badge">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <div class="ej-sb-logo-text">
+                      <span class="ej-sb-logo-main">IELTS Basic</span>
+                      <span class="ej-sb-logo-sub">IELTS with Mr. Tung</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="dt-topbar-right-group teacher-topbar-right">
+                  <a href="./index.html?mode=practice" class="top-pill-btn" style="text-decoration:none;" title="Xem giao diện luyện tập của học viên">
+                    <span>← <span class="topbar-vocab-label-full">Trang học</span></span>
+                  </a>
+
+                  ${
+                    pendingAiCount > 0 && !tState.speakingNotice
+                      ? `<button type="button" class="top-pill-btn yellow" id="btn-flush-queue" ${tState.flushingQueue ? "disabled" : ""}>
+                          <span>${tState.flushingQueue ? "⏳..." : `🔄 Chấm chờ (${pendingAiCount})`}</span>
+                        </button>`
+                      : ""
+                  }
+
+                  <button type="button" class="top-pill-btn" id="btn-refresh-data" title="Làm mới dữ liệu">
+                    <span>${tState.loading ? "⏳" : "↻"} <span class="topbar-vocab-label-full">Làm mới</span></span>
+                  </button>
+
+                  <button type="button" class="top-pill-btn yellow" id="btn-export-csv" title="Xuất báo cáo Excel (.csv)">
+                    <span>📊 <span class="topbar-vocab-label-full">Xuất Excel</span></span>
+                  </button>
+
+                  ${renderAccountMenuHtml()}
+                </div>
+              </div>
+            </header>
+
+            <main class="home-container teacher-compact-container">
+              ${tState.dbError ? `<div style="padding:12px 16px;border:2px solid #DC2626;background:#FEF2F2;color:#B91C1C;font-size:13.5px;font-weight:700;margin-bottom:16px;border-radius:8px;">⚠️ ${escapeHtml(tState.dbError)}</div>` : ""}
+              ${tState.speakingNotice ? `<div style="padding:12px 16px;border:2px solid #D97706;background:#FFFBEB;color:#92400E;font-size:13px;font-weight:600;margin-bottom:16px;border-radius:8px;">💡 ${escapeHtml(tState.speakingNotice)}</div>` : ""}
+
+              <div class="teacher-stats-grid teacher-stats-3col">
+                <div class="teacher-stat-card">
+                  <div class="teacher-stat-label">Tổng số học viên</div>
+                  <div class="teacher-stat-value">${tState.students.length}</div>
+                </div>
+                <div class="teacher-stat-card">
+                  <div class="teacher-stat-label">Bài đã nộp chính thức</div>
+                  <div class="teacher-stat-value" style="color:#15803D;">${totalSubmitted}</div>
+                  <div class="teacher-stat-sub">Listening ${totalLs} | Speaking ${totalSp}</div>
+                </div>
+                <div class="teacher-stat-card">
+                  <div class="teacher-stat-label">Bài chờ chấm / nhận xét</div>
+                  <div class="teacher-stat-value" style="color:#B45309;">${totalUngraded}</div>
+                </div>
+              </div>
+
+              ${
+                selectedStudentObj
+                  ? renderStudentSubmissionsSection(selectedStudentObj)
+                  : renderStudentsTableSection()
+              }
+            </main>
+          </div>
+          ${renderStudentInfoModal()}
+        `;
+      }
+
       function renderUnauthorizedView() {
         return `
           <div class="auth-wrapper">
@@ -609,10 +1401,10 @@
         return `
           <div class="auth-wrapper">
             <div class="auth-card-box">
-              <div style="margin-bottom:10px;"><span class="auth-badge-tag green">TRANG GIÁO VIÊN · LISTENING &amp; SPEAKING</span></div>
+              <div style="margin-bottom:10px;"><span class="auth-badge-tag green">IELTS BASIC - QUẢN LÝ HỌC VIÊN</span></div>
               <h1 style="font-size:22px;font-weight:900;color:#18181B;margin-bottom:6px;">Đăng nhập Quản trị Giáo viên</h1>
               <p style="font-size:13.5px;color:#52525B;line-height:1.55;margin-bottom:16px;">
-                Đăng nhập bằng tài khoản <strong>Gmail Giáo viên</strong> để quản lý học viên, bài nghe Listening (15 bài) và bài nói Speaking Part 1 (10 chủ đề).
+                Đăng nhập bằng tài khoản <strong>Gmail Giáo viên</strong> để quản lý học viên, bài nghe Listening và bài nói Speaking Part 1.
               </p>
               ${tState.authError ? `<div style="padding:8px 12px;border:1.5px solid #DC2626;background:#FEF2F2;color:#B91C1C;font-size:12.5px;font-weight:700;margin-bottom:12px;">⚠️ ${escapeHtml(tState.authError)}</div>` : ""}
               <button type="button" class="google-auth-btn" id="btn-teacher-google-login" ${tState.loading ? "disabled" : ""}>
@@ -637,359 +1429,6 @@
         `;
       }
 
-      function renderSharedClassAndNameControls(countLabel) {
-        const classStudents = tState.students.filter(st => matchesClassFilter(st.className));
-        const visibleExercises = tState.filterSection === "all" ? EXERCISES : EXERCISES.filter(item => item.sectionGroup === tState.filterSection);
-
-        return `
-          <div class="teacher-filter-bar">
-            <div style="font-size:13.5px;font-weight:700;color:#18181B;">${countLabel}</div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <input type="text" id="inp-filter-name" class="form-input" style="height:36px;width:205px;font-size:13px;" placeholder="🔍 Tìm theo họ tên học viên..." value="${escapeHtml(tState.searchNameQuery)}" />
-              <select id="sel-filter-class" class="form-input" style="height:36px;width:auto;font-size:13px;font-weight:700;">
-                <option value="all" ${tState.filterClass === "all" ? "selected" : ""}>Tất cả các lớp</option>
-                ${CLOUD.CLASS_LIST.map(cls => `<option value="${cls}" ${tState.filterClass === cls ? "selected" : ""}>Lớp ${cls}</option>`).join("")}
-                <option value="unassigned" ${tState.filterClass === "unassigned" ? "selected" : ""}>Chưa chọn lớp</option>
-              </select>
-
-              ${
-                tState.activeTab === "submissions" || tState.activeTab === "speaking"
-                  ? `
-                  <select id="sel-filter-student" class="form-input" style="height:36px;width:auto;font-size:13px;font-weight:600;">
-                    <option value="all">Tất cả học viên (${classStudents.length})</option>
-                    ${classStudents.map(a => `<option value="${escapeHtml(a.email)}" ${tState.filterStudent === a.email ? "selected" : ""}>${a.className ? `[${escapeHtml(a.className)}] ` : ""}${escapeHtml(a.name)}</option>`).join("")}
-                  </select>
-                `
-                  : ""
-              }
-
-              ${
-                tState.activeTab === "submissions"
-                  ? `
-                  <select id="sel-filter-section" class="form-input" style="height:36px;width:auto;font-size:13px;font-weight:600;">
-                    <option value="all" ${tState.filterSection === "all" ? "selected" : ""}>Cả 2 Phần</option>
-                    <option value="section1" ${tState.filterSection === "section1" ? "selected" : ""}>Phần 1 · Ex 01–08</option>
-                    <option value="section2" ${tState.filterSection === "section2" ? "selected" : ""}>Phần 2 · Ex 09–15</option>
-                  </select>
-                  <select id="sel-filter-exercise" class="form-input" style="height:36px;width:auto;max-width:240px;font-size:13px;font-weight:600;">
-                    <option value="all">Tất cả 15 bài nghe</option>
-                    ${visibleExercises.map(ex => `<option value="${escapeHtml(ex.id)}" ${tState.filterExercise === ex.id ? "selected" : ""}>${escapeHtml(ex.title)}</option>`).join("")}
-                  </select>
-                `
-                  : ""
-              }
-
-              ${
-                tState.activeTab === "speaking"
-                  ? `
-                  <select id="sel-filter-sp-topic" class="form-input" style="height:36px;width:auto;max-width:240px;font-size:13px;font-weight:600;">
-                    <option value="all">Tất cả 10 chủ đề Part 1</option>
-                    ${SP_TOPICS.map(t => `<option value="${escapeHtml(t.id)}" ${tState.filterSpTopic === t.id ? "selected" : ""}>${escapeHtml(t.number)} · ${escapeHtml(t.title)}</option>`).join("")}
-                  </select>
-                `
-                  : ""
-              }
-
-              ${
-                tState.activeTab === "submissions" || tState.activeTab === "speaking"
-                  ? `
-                  <select id="sel-filter-status" class="form-input" style="height:36px;width:auto;font-size:13px;font-weight:600;">
-                    <option value="all" ${tState.filterStatus === "all" ? "selected" : ""}>Mọi trạng thái</option>
-                    <option value="ungraded" ${tState.filterStatus === "ungraded" ? "selected" : ""}>Chưa nhận xét / chấm</option>
-                    <option value="graded" ${tState.filterStatus === "graded" ? "selected" : ""}>Đã có nhận xét / chấm</option>
-                  </select>
-                `
-                  : ""
-              }
-            </div>
-          </div>
-        `;
-      }
-
-      function renderTeacherDashboard() {
-        const filteredSubs = getFilteredSubmissions();
-        const filteredSpSubs = getFilteredSpeakingSubmissions();
-        const totalListeningSubmitted = tState.submissions.filter(s => s.isSubmitted).length;
-        const avgPercent = totalListeningSubmitted > 0
-          ? Math.round(tState.submissions.reduce((acc, s) => acc + (s.scorePercent || 0), 0) / totalListeningSubmitted)
-          : 0;
-        const totalSpeakingSubmitted = tState.speakingSubmissions.length;
-
-        return `
-          <div class="teacher-page-shell">
-            <header class="teacher-topbar">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <div class="teacher-brand-title">👨‍🏫 TRANG GIÁO VIÊN · LISTENING &amp; SPEAKING</div>
-                <span class="cloud-mode-pill">☁️ SUPABASE CLOUD (LISTENING DB)</span>
-              </div>
-
-              <div class="teacher-topbar-actions">
-                <a href="./index.html?mode=practice" class="top-pill-btn">← Về trang luyện tập</a>
-                <button type="button" class="top-pill-btn" id="btn-refresh-data">${tState.loading ? "⏳ Đang tải..." : "↻ Làm mới"}</button>
-                <button type="button" class="top-pill-btn yellow" id="btn-export-csv">📊 Xuất Excel (.csv)</button>
-                <button type="button" class="user-account-pill" id="btn-teacher-logout">
-                  <span>${escapeHtml(tState.teacherEmail || "Giáo viên")} · Đăng xuất</span>
-                </button>
-              </div>
-            </header>
-
-            <main class="teacher-container">
-              ${tState.dbError ? `<div style="padding:12px 16px;border:2px solid #DC2626;background:#FEF2F2;color:#B91C1C;font-size:13.5px;font-weight:700;margin-bottom:16px;">⚠️ ${escapeHtml(tState.dbError)}</div>` : ""}
-              ${tState.speakingNotice ? `<div style="padding:12px 16px;border:2px solid #D97706;background:#FFFBEB;color:#92400E;font-size:13.5px;font-weight:700;margin-bottom:16px;">ℹ️ ${escapeHtml(tState.speakingNotice)}</div>` : ""}
-
-              <div class="teacher-stats-grid">
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Tổng số học viên</div>
-                  <div class="teacher-stat-value">${tState.students.length}</div>
-                </div>
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Bài nghe Listening đã nộp</div>
-                  <div class="teacher-stat-value" style="color:#15803D;">${totalListeningSubmitted}</div>
-                </div>
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Điểm TB Listening</div>
-                  <div class="teacher-stat-value" style="color:#B45309;">${totalListeningSubmitted > 0 ? avgPercent + "%" : "—"}</div>
-                </div>
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Bài nói Speaking Part 1</div>
-                  <div class="teacher-stat-value" style="color:#4F46E5;">${totalSpeakingSubmitted}</div>
-                </div>
-              </div>
-
-              <div class="teacher-tabs-bar">
-                <button type="button" class="teacher-tab-btn ${tState.activeTab === "submissions" ? "active" : ""}" data-teacher-tab="submissions">
-                  🎧 Bài làm Listening (${tState.submissions.length})
-                </button>
-                <button type="button" class="teacher-tab-btn ${tState.activeTab === "speaking" ? "active" : ""}" data-teacher-tab="speaking">
-                  🎙️ Bài nói Speaking Part 1 (${tState.speakingSubmissions.length})
-                </button>
-                <button type="button" class="teacher-tab-btn ${tState.activeTab === "students" ? "active" : ""}" data-teacher-tab="students">
-                  👥 Quản lý Tài khoản Học viên (${tState.students.length})
-                </button>
-              </div>
-
-              ${
-                tState.activeTab === "students"
-                  ? renderStudentsManagementTab()
-                  : tState.activeTab === "speaking"
-                    ? renderSpeakingSubmissionsTab(filteredSpSubs)
-                    : renderSubmissionsTab(filteredSubs)
-              }
-            </main>
-          </div>
-        `;
-      }
-
-      function renderStudentsManagementTab() {
-        const filteredStudents = getFilteredStudents();
-        const totalExercises = EXERCISES.length || 15;
-        const filterBarHtml = renderSharedClassAndNameControls(`Đang hiển thị <strong>${filteredStudents.length}</strong> / ${tState.students.length} học viên`);
-
-        if (filteredStudents.length === 0) {
-          return `${filterBarHtml}<div style="padding:36px;text-align:center;border:2px dashed #D4D4D8;background:#FFFFFF;color:#52525B;"><p style="font-size:15.5px;font-weight:700;">Chưa có tài khoản học viên nào khớp bộ lọc.</p></div>`;
-        }
-
-        return `
-          ${filterBarHtml}
-          <div style="overflow-x:auto;">
-            <table class="teacher-students-table">
-              <thead>
-                <tr>
-                  <th>Học viên</th>
-                  <th>Lớp</th>
-                  <th>Đăng nhập</th>
-                  <th>Listening</th>
-                  <th>Speaking Part 1</th>
-                  <th>Hoạt động gần nhất</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filteredStudents
-                  .map(
-                    st => `
-                    <tr>
-                      <td>
-                        <div style="font-weight:800;color:#18181B;">${escapeHtml(st.name)}</div>
-                        <div style="font-size:12px;color:#71717A;">${escapeHtml(st.email)}</div>
-                      </td>
-                      <td>${renderClassBadge(st.className)}</td>
-                      <td><span class="provider-pill ${st.authProvider === "google" ? "google" : ""}">${st.authProvider === "google" ? "Google" : "Email"}</span></td>
-                      <td>
-                        <div><strong>${st.submittedCount}</strong> / ${totalExercises} bài ${st.avgScore !== null ? `· <span style="font-family:'JetBrains Mono',monospace;">${st.avgScore}%</span>` : ""}</div>
-                        <div style="font-size:11.5px;color:#71717A;">P1: ${st.sec1Count}/8 · P2: ${st.sec2Count}/7</div>
-                      </td>
-                      <td>
-                        <div><strong>${st.spCount}</strong> / ${spTotalQuestions} câu</div>
-                      </td>
-                      <td style="font-size:12.5px;color:#52525B;">${escapeHtml(st.lastActiveAt || "—")}</td>
-                      <td>
-                        <div class="teacher-row-actions">
-                          <button type="button" class="top-pill-btn" style="height:30px;font-size:11.5px;" data-view-student-ls="${escapeHtml(st.email)}">Listening →</button>
-                          <button type="button" class="top-pill-btn" style="height:30px;font-size:11.5px;" data-view-student-sp="${escapeHtml(st.email)}">Speaking →</button>
-                          ${
-                            st.id !== tState.teacherUserId
-                              ? `<button type="button" class="btn-danger-outline" data-delete-student="${escapeHtml(st.id)}" data-delete-student-name="${escapeHtml(st.name)}" data-delete-student-email="${escapeHtml(st.email)}" ${tState.deletingUserId === st.id ? "disabled" : ""}>${tState.deletingUserId === st.id ? "Đang xoá..." : "Xoá"}</button>`
-                              : ""
-                          }
-                        </div>
-                      </td>
-                    </tr>
-                  `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-      }
-
-      function renderSubmissionsTab(filteredSubs) {
-        return `
-          ${renderSharedClassAndNameControls(`Đang hiển thị <strong>${filteredSubs.length}</strong> bài nghe`)}
-          ${
-            filteredSubs.length === 0
-              ? `<div style="padding:36px;text-align:center;border:2px dashed #D4D4D8;background:#FFFFFF;color:#52525B;"><p style="font-size:16px;font-weight:700;margin-bottom:6px;">Chưa có bài nghe nào khớp bộ lọc.</p></div>`
-              : filteredSubs
-                  .map(sub => {
-                    const isSec1 = sub.sectionGroup === "section1";
-                    const badgeStyle = isSec1 ? "color:#92400E;background:#FEF3C7;" : "color:#3730A3;background:#EEF2FF;";
-                    const bandClass = CLOUD.getBandColorClass(sub.scorePercent);
-                    return `
-                      <div class="submission-review-card">
-                        <div class="submission-review-top">
-                          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-                            <span style="font-size:14.5px;font-weight:800;color:#18181B;">👤 ${escapeHtml(sub.studentName)}</span>
-                            ${renderClassBadge(sub.studentClass)}
-                            <span style="font-size:12.5px;color:#71717A;">(${escapeHtml(sub.studentEmail)})</span>
-                            <span style="color:#D4D4D8;">|</span>
-                            <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;${badgeStyle}">${escapeHtml(sub.exerciseTitle)}</span>
-                            <span class="il-band-pill ${bandClass}" style="font-size:11.5px;padding:2px 8px;">${sub.correctCount}/${sub.totalQuestions} (${sub.scorePercent}%) · ${escapeHtml(sub.estimatedBand)}</span>
-                          </div>
-                          <div><span class="submitted-badge">✓ Lần #${sub.attemptsCount} (${escapeHtml(sub.submittedAt || "")})</span></div>
-                        </div>
-
-                        <details class="teacher-details-box">
-                          <summary>📋 Xem chi tiết câu trả lời của học viên (${sub.correctCount}/${sub.totalQuestions} câu đúng)</summary>
-                          <div style="padding:10px 12px;background:#FFFFFF;">${CLOUD.renderResultsBreakdownHtml(sub.resultsJson)}</div>
-                        </details>
-
-                        <div class="grade-row">
-                          <input type="text" class="form-input" style="height:36px;font-size:13px;width:145px;font-weight:700;" placeholder="Điểm GV (VD: 8.0)" value="${escapeHtml(sub.teacherScore)}" id="inp-score-${escapeHtml(sub.submissionId)}" />
-                          <input type="text" class="form-input" style="height:36px;font-size:13px;flex:1;min-width:220px;" placeholder="Nhận xét của Giáo viên..." value="${escapeHtml(sub.teacherFeedback)}" id="inp-fb-${escapeHtml(sub.submissionId)}" />
-                          <button type="button" class="save-grade-btn" data-save-grade="${escapeHtml(sub.submissionId)}">${tState.savedToastId === sub.submissionId ? "✓ Đã lưu!" : "Lưu nhận xét"}</button>
-                        </div>
-                      </div>
-                    `;
-                  })
-                  .join("")
-          }
-        `;
-      }
-
-      function renderSpeakingSubmissionsTab(filteredSpSubs) {
-        return `
-          ${renderSharedClassAndNameControls(`Đang hiển thị <strong>${filteredSpSubs.length}</strong> bài nói Speaking Part 1`)}
-          <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
-            <button type="button" class="top-pill-btn" id="btn-flush-sp-queue" ${tState.flushingQueue ? "disabled" : ""}>
-              ${tState.flushingQueue ? "⏳ Đang chấm hàng đợi AI..." : "⚡ Chấm hàng đợi Speaking AI"}
-            </button>
-          </div>
-          ${
-            filteredSpSubs.length === 0
-              ? `<div style="padding:36px;text-align:center;border:2px dashed #D4D4D8;background:#FFFFFF;color:#52525B;"><p style="font-size:16px;font-weight:700;margin-bottom:6px;">Chưa có bài nói Speaking Part 1 nào khớp bộ lọc.</p><p style="font-size:13.5px;">Khi học viên ghi âm và nộp bài trong mục <strong>Kỹ năng Speaking</strong>, bản ghi âm, transcript và bài sửa AI sẽ hiển thị tại đây.</p></div>`
-              : filteredSpSubs
-                  .map(sub => {
-                    const rev = sub.aiReview;
-                    const revReady = Boolean(rev && rev.status === "ready" && rev.review_json);
-                    const releaseMs = rev && rev.release_at ? new Date(rev.release_at).getTime() : 0;
-                    const isReleasedToStudent = revReady && releaseMs > 0 && releaseMs <= Date.now();
-                    const cleanBand = revReady
-                      ? CLOUD.formatCleanBandLabel(rev.review_json.estimated_band, rev.review_json.level_assessment, rev.review_json.internal_score)
-                      : "";
-
-                    return `
-                      <div class="submission-review-card">
-                        <div class="submission-review-top">
-                          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-                            <span style="font-size:14.5px;font-weight:800;color:#18181B;">👤 ${escapeHtml(sub.studentName)}</span>
-                            ${renderClassBadge(sub.studentClass)}
-                            <span style="font-size:12.5px;color:#71717A;">(${escapeHtml(sub.studentEmail)})</span>
-                            <span style="color:#D4D4D8;">|</span>
-                            <span style="font-size:12px;font-weight:800;padding:2px 8px;border-radius:4px;background:#FED7AA;color:#9A3412;">
-                              Part 1 · ${escapeHtml(sub.topicNumber)} · ${escapeHtml(sub.topicTitle)} · Q${sub.questionNum}
-                            </span>
-                            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;background:#F4F4F5;color:#18181B;">
-                              Level ${escapeHtml(sub.targetLevel)} · ${CLOUD.formatDuration(sub.durationSec)}
-                            </span>
-                          </div>
-                          <div style="display:flex;align-items:center;gap:6px;">
-                            <span class="submitted-badge">✓ Nộp lúc ${escapeHtml(sub.submittedAt || "")}</span>
-                            <button type="button" class="btn-danger-outline" data-delete-sp-att="${escapeHtml(sub.attemptId)}" ${tState.deletingAttemptId === sub.attemptId ? "disabled" : ""}>
-                              ${tState.deletingAttemptId === sub.attemptId ? "Đang xóa..." : "Xóa để làm lại"}
-                            </button>
-                          </div>
-                        </div>
-
-                        <div style="font-size:13.5px;font-weight:700;color:#18181B;margin-bottom:8px;">
-                          Câu hỏi: “${escapeHtml(sub.prompt)}”
-                        </div>
-
-                        ${
-                          sub.audioPath
-                            ? `<audio controls preload="metadata" ${sub.audioUrl ? `src="${escapeHtml(sub.audioUrl)}"` : ""} data-sp-att="${escapeHtml(sub.attemptId)}" class="student-audio-player"></audio>`
-                            : `<div style="font-size:12px;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:6px 10px;border-radius:6px;margin-bottom:8px;">⚠️ Không có tệp âm thanh</div>`
-                        }
-
-                        <div class="transcript-result-box" style="margin-bottom:10px;">
-                          <div class="transcript-box-header"><span class="transcript-box-label">Transcript học viên</span></div>
-                          <p class="transcript-text-content ${sub.transcript ? "" : "placeholder"}">${sub.transcript ? `“${escapeHtml(sub.transcript)}”` : "(Chưa có transcript trình duyệt)"}</p>
-                        </div>
-
-                        <div class="teacher-ai-bar">
-                          <div style="font-size:12.5px;font-weight:700;color:#3F3F46;">
-                            ${
-                              revReady
-                                ? `✅ Đã chấm AI${cleanBand ? ` (${escapeHtml(cleanBand)})` : ""} · ${isReleasedToStudent ? "Đã trả học viên" : `Hẹn trả lúc ${escapeHtml(CLOUD.formatDateTime(rev.release_at))}`}`
-                                : `⏳ Trạng thái AI: ${escapeHtml(sub.aiStatus || "chờ chấm")}`
-                            }
-                          </div>
-                          <div class="teacher-ai-actions">
-                            <button type="button" class="top-pill-btn" style="height:30px;font-size:12px;" data-sp-ai-grade="${escapeHtml(sub.attemptId)}" ${tState.gradingAttemptId === sub.attemptId ? "disabled" : ""}>
-                              ${tState.gradingAttemptId === sub.attemptId ? "⏳ Đang chấm..." : revReady ? "↻ Chấm lại AI" : "✨ Chấm AI ngay"}
-                            </button>
-                            ${
-                              revReady && !isReleasedToStudent
-                                ? `<button type="button" class="top-pill-btn yellow" style="height:30px;font-size:12px;" data-sp-release-now="${escapeHtml(sub.attemptId)}" ${tState.releasingAttemptId === sub.attemptId ? "disabled" : ""}>
-                                    ${tState.releasingAttemptId === sub.attemptId ? "Đang trả..." : "📬 Trả bài sửa ngay"}
-                                  </button>`
-                                : ""
-                            }
-                          </div>
-                        </div>
-
-                        ${
-                          revReady
-                            ? `<details class="teacher-ai-details">
-                                <summary>📋 Xem chi tiết bài sửa Speaking AI</summary>
-                                <div style="padding-top:8px;">${CLOUD.renderSpeakingReviewHtml(sub.transcript, rev.review_json, { targetLevel: sub.targetLevel, studentClass: sub.studentClass, isTeacherView: true })}</div>
-                              </details>`
-                            : ""
-                        }
-
-                        <div class="grade-row">
-                          <input type="text" class="form-input" style="height:36px;font-size:13px;width:145px;font-weight:700;" placeholder="Điểm GV (VD: B2)" value="${escapeHtml(sub.teacherScore)}" id="inp-sp-score-${escapeHtml(sub.attemptId)}" />
-                          <input type="text" class="form-input" style="height:36px;font-size:13px;flex:1;min-width:220px;" placeholder="Nhận xét của Giáo viên cho bài nói..." value="${escapeHtml(sub.teacherFeedback)}" id="inp-sp-fb-${escapeHtml(sub.attemptId)}" />
-                          <button type="button" class="save-grade-btn" data-save-sp-grade="${escapeHtml(sub.attemptId)}">${tState.savedToastId === sub.attemptId ? "✓ Đã lưu!" : "Lưu nhận xét"}</button>
-                        </div>
-                      </div>
-                    `;
-                  })
-                  .join("")
-          }
-        `;
-      }
-
       function renderTeacherApp() {
         const root = document.getElementById("teacher-app");
         if (!root) return;
@@ -999,6 +1438,9 @@
         bindTeacherEvents();
       }
 
+      // ======================================================================
+      // EVENT BINDING
+      // ======================================================================
       function bindTeacherEvents() {
         const btnGoogle = document.getElementById("btn-teacher-google-login");
         if (btnGoogle) {
@@ -1037,15 +1479,43 @@
           };
         }
 
+        const btnToggleAcc = document.getElementById("btn-toggle-account-menu");
+        if (btnToggleAcc) {
+          btnToggleAcc.onclick = e => {
+            e.stopPropagation();
+            tState.accountMenuOpen = !tState.accountMenuOpen;
+            renderTeacherApp();
+          };
+        }
+
         const btnLogout = document.getElementById("btn-teacher-logout");
         if (btnLogout) {
           btnLogout.onclick = async () => {
             const client = CLOUD.getClient();
-            if (client) { try { await client.auth.signOut(); } catch (e) {} }
+            if (client && !tState.localPreviewMode) { try { await client.auth.signOut(); } catch (e) {} }
             tState.authenticated = false;
             tState.unauthorizedEmail = "";
             tState.teacherEmail = "";
             tState.teacherUserId = "";
+            tState.accountMenuOpen = false;
+            renderTeacherApp();
+          };
+        }
+
+        const btnBrandReset = document.getElementById("btn-brand-reset-view");
+        if (btnBrandReset) {
+          btnBrandReset.onclick = () => {
+            tState.selectedStudentId = "";
+            tState.filterStatus = "all";
+            renderTeacherApp();
+          };
+        }
+
+        const btnBackStudents = document.getElementById("btn-back-to-students");
+        if (btnBackStudents) {
+          btnBackStudents.onclick = () => {
+            tState.selectedStudentId = "";
+            tState.filterStatus = "all";
             renderTeacherApp();
           };
         }
@@ -1056,37 +1526,68 @@
         const btnExportCsv = document.getElementById("btn-export-csv");
         if (btnExportCsv) btnExportCsv.onclick = () => exportCsvReport();
 
-        const btnFlushQueue = document.getElementById("btn-flush-sp-queue");
+        const btnFlushQueue = document.getElementById("btn-flush-queue");
         if (btnFlushQueue) btnFlushQueue.onclick = () => flushSpeakingQueue();
 
-        document.querySelectorAll("[data-teacher-tab]").forEach(btn => {
-          btn.onclick = () => {
-            tState.activeTab = btn.getAttribute("data-teacher-tab");
+        const btnResetFilters = document.getElementById("btn-reset-filters");
+        if (btnResetFilters) {
+          btnResetFilters.onclick = () => {
+            tState.filterClass = "all";
+            tState.filterSkill = "all";
+            tState.filterItem = "all";
+            tState.filterStatus = "all";
             renderTeacherApp();
-            if (tState.activeTab === "speaking") ensureSignedUrlsForVisibleSpeaking();
+          };
+        }
+
+        const selClass = document.getElementById("sel-filter-class");
+        if (selClass) selClass.onchange = e => { tState.filterClass = e.target.value; renderTeacherApp(); };
+
+        const selSkill = document.getElementById("sel-filter-skill");
+        if (selSkill) {
+          selSkill.onchange = e => {
+            tState.filterSkill = e.target.value;
+            tState.filterItem = "all";
+            renderTeacherApp();
+          };
+        }
+
+        const selItem = document.getElementById("sel-filter-item");
+        if (selItem) selItem.onchange = e => { tState.filterItem = e.target.value; renderTeacherApp(); };
+
+        const selStatus = document.getElementById("sel-filter-status");
+        if (selStatus) selStatus.onchange = e => { tState.filterStatus = e.target.value; renderTeacherApp(); };
+
+        document.querySelectorAll("[data-quick-skill]").forEach(btn => {
+          btn.onclick = () => {
+            tState.filterSkill = btn.getAttribute("data-quick-skill");
+            tState.filterItem = "all";
+            renderTeacherApp();
           };
         });
 
-        document.querySelectorAll("[data-view-student-ls]").forEach(btn => {
+        document.querySelectorAll("[data-view-student-subs]").forEach(btn => {
           btn.onclick = () => {
-            tState.filterStudent = btn.getAttribute("data-view-student-ls");
-            tState.filterClass = "all";
-            tState.searchNameQuery = "";
-            tState.activeTab = "submissions";
+            const sid = btn.getAttribute("data-view-student-subs");
+            tState.selectedStudentId = sid;
+            tState.filterStatus = "all";
             renderTeacherApp();
+            ensureSignedUrlsForStudent(sid);
+            window.scrollTo({ top: 0, behavior: "smooth" });
           };
         });
 
-        document.querySelectorAll("[data-view-student-sp]").forEach(btn => {
-          btn.onclick = () => {
-            tState.filterStudent = btn.getAttribute("data-view-student-sp");
-            tState.filterClass = "all";
-            tState.searchNameQuery = "";
-            tState.activeTab = "speaking";
-            renderTeacherApp();
-            ensureSignedUrlsForVisibleSpeaking();
+        document.querySelectorAll("[data-open-student-info]").forEach(btn => {
+          btn.onclick = e => {
+            e.stopPropagation();
+            openStudentInfoModal(btn.getAttribute("data-open-student-info"));
           };
         });
+
+        const infoBackdrop = document.getElementById("student-info-backdrop");
+        if (infoBackdrop) infoBackdrop.onclick = () => { tState.infoModalStudentId = ""; renderTeacherApp(); };
+        const btnCloseInfo = document.getElementById("btn-close-student-info");
+        if (btnCloseInfo) btnCloseInfo.onclick = () => { tState.infoModalStudentId = ""; renderTeacherApp(); };
 
         document.querySelectorAll("[data-delete-student]").forEach(btn => {
           btn.onclick = () => {
@@ -1098,86 +1599,104 @@
           };
         });
 
-        const inpFilterName = document.getElementById("inp-filter-name");
-        if (inpFilterName) {
-          inpFilterName.oninput = e => {
-            tState.searchNameQuery = e.target.value;
-            const pos = e.target.selectionStart;
-            renderTeacherApp();
-            const nextInp = document.getElementById("inp-filter-name");
-            if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
-          };
-        }
-
-        const selFilterClass = document.getElementById("sel-filter-class");
-        if (selFilterClass) {
-          selFilterClass.onchange = e => {
-            tState.filterClass = e.target.value;
-            if (tState.filterStudent !== "all") {
-              const stObj = tState.students.find(s => s.email === tState.filterStudent);
-              if (!stObj || !matchesClassFilter(stObj.className)) tState.filterStudent = "all";
-            }
-            renderTeacherApp();
-            if (tState.activeTab === "speaking") ensureSignedUrlsForVisibleSpeaking();
-          };
-        }
-
-        const selStudent = document.getElementById("sel-filter-student");
-        if (selStudent) selStudent.onchange = e => { tState.filterStudent = e.target.value; renderTeacherApp(); if (tState.activeTab === "speaking") ensureSignedUrlsForVisibleSpeaking(); };
-
-        const selSec = document.getElementById("sel-filter-section");
-        if (selSec) {
-          selSec.onchange = e => {
-            tState.filterSection = e.target.value;
-            if (tState.filterExercise !== "all") {
-              const exObj = exById[tState.filterExercise];
-              if (tState.filterSection !== "all" && exObj && exObj.sectionGroup !== tState.filterSection) tState.filterExercise = "all";
-            }
-            renderTeacherApp();
-          };
-        }
-
-        const selEx = document.getElementById("sel-filter-exercise");
-        if (selEx) selEx.onchange = e => { tState.filterExercise = e.target.value; renderTeacherApp(); };
-
-        const selSpTopic = document.getElementById("sel-filter-sp-topic");
-        if (selSpTopic) selSpTopic.onchange = e => { tState.filterSpTopic = e.target.value; renderTeacherApp(); ensureSignedUrlsForVisibleSpeaking(); };
-
-        const selStatus = document.getElementById("sel-filter-status");
-        if (selStatus) selStatus.onchange = e => { tState.filterStatus = e.target.value; renderTeacherApp(); if (tState.activeTab === "speaking") ensureSignedUrlsForVisibleSpeaking(); };
-
-        document.querySelectorAll("[data-save-grade]").forEach(btn => {
-          btn.onclick = async () => {
-            const subId = btn.getAttribute("data-save-grade");
-            const scoreInp = document.getElementById("inp-score-" + subId);
-            const fbInp = document.getElementById("inp-fb-" + subId);
-            await saveCloudGrade(subId, scoreInp ? scoreInp.value.trim() : "", fbInp ? fbInp.value.trim() : "");
+        document.querySelectorAll("[data-save-ls-grade]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-save-ls-grade");
+            const s = document.getElementById("inp-ls-score-" + id);
+            const f = document.getElementById("inp-ls-fb-" + id);
+            saveListeningGrade(id, s ? s.value.trim() : "", f ? f.value.trim() : "");
           };
         });
 
         document.querySelectorAll("[data-save-sp-grade]").forEach(btn => {
-          btn.onclick = async () => {
-            const attId = btn.getAttribute("data-save-sp-grade");
-            const scoreInp = document.getElementById("inp-sp-score-" + attId);
-            const fbInp = document.getElementById("inp-sp-fb-" + attId);
-            await saveSpeakingGrade(attId, scoreInp ? scoreInp.value.trim() : "", fbInp ? fbInp.value.trim() : "");
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-save-sp-grade");
+            const s = document.getElementById("inp-sp-score-" + id);
+            const f = document.getElementById("inp-sp-fb-" + id);
+            saveSpeakingGrade(id, s ? s.value.trim() : "", f ? f.value.trim() : "");
           };
         });
 
-        document.querySelectorAll("[data-sp-ai-grade]").forEach(btn => {
-          btn.onclick = () => triggerSpeakingAiGrade(btn.getAttribute("data-sp-ai-grade"));
+        document.querySelectorAll("[data-ai-grade]").forEach(btn => {
+          btn.onclick = () => triggerSpeakingAiGrade(btn.getAttribute("data-ai-grade"));
         });
 
-        document.querySelectorAll("[data-sp-release-now]").forEach(btn => {
-          btn.onclick = () => releaseSpeakingReviewNow(btn.getAttribute("data-sp-release-now"));
+        document.querySelectorAll("[data-release-now]").forEach(btn => {
+          btn.onclick = () => releaseSpeakingReviewNow(btn.getAttribute("data-release-now"));
         });
 
-        document.querySelectorAll("[data-delete-sp-att]").forEach(btn => {
-          btn.onclick = () => deleteSpeakingSubmissionForRetry(btn.getAttribute("data-delete-sp-att"));
+        document.querySelectorAll("[data-delete-submission]").forEach(btn => {
+          btn.onclick = () => deleteSpeakingSubmissionForRetry(btn.getAttribute("data-delete-submission"));
         });
       }
 
+      // ======================================================================
+      // BOOTSTRAP
+      // ======================================================================
       window.addEventListener("DOMContentLoaded", async () => {
+        // Localhost-only preview param strictly for local UI inspection
+        const params = new URLSearchParams(window.location.search);
+        const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+        if (isLocalhost && params.get("preview") === "teacher") {
+          tState.localPreviewMode = true;
+          tState.authenticated = true;
+          tState.teacherEmail = "mtung0208@gmail.com";
+          tState.students = [
+            { id: "stu-1", name: "Thắm Lê", className: "IELTS Basic", email: "thamle@gmail.com", authProvider: "google", lastActiveAt: "30/11/2026 21:15" },
+            { id: "stu-2", name: "Trần Quốc Bảo", className: "IELTS Basic", email: "quocbao@gmail.com", authProvider: "google", lastActiveAt: "30/11/2026 20:40" }
+          ];
+          tState.listeningSubs = [
+            {
+              kind: "listening", id: "ls-1", submissionId: "ls-1", studentId: "stu-1",
+              studentName: "Thắm Lê", studentClass: "IELTS Basic", studentEmail: "thamle@gmail.com",
+              sectionGroup: "section1", exerciseId: "ex-01", exerciseTitle: "Ex 01: Health problems (53.MP3)", trackName: "53.MP3",
+              correctCount: 6, totalQuestions: 7, scorePercent: 86, estimatedBand: "Band 8.0", attemptsCount: 1,
+              resultsJson: [{ label: "1", userAnswer: "headache", expected: "headache", isCorrect: true }],
+              submittedAt: "30/11/2026 21:05", rawTime: Date.now() - 600000, teacherFeedback: "Nghe tốt!", teacherScore: "8.0", studentSeenFeedbackAt: "2026-11-30T14:10:00Z"
+            }
+          ];
+          tState.speakingSubs = [
+            {
+              kind: "speaking", id: "sp-1", attemptId: "sp-1", studentId: "stu-1",
+              studentName: "Thắm Lê", studentClass: "IELTS Basic", studentEmail: "thamle@gmail.com",
+              topicId: "topic-travelling", topicNumber: "01", topicTitle: "Travelling", topicTitleVi: "Đi du lịch",
+              questionId: "travelling_q1", questionNum: 1, prompt: "Do you prefer traveling with friends or traveling alone?",
+              targetLevel: "B2", takeNum: 2, durationSec: 32, transcript: "I definitely prefer travelling with friends because it is much more enjoyable.",
+              audioPath: "", audioUrl: "", submittedAt: "30/11/2026 21:12", rawTime: Date.now() - 300000,
+              teacherFeedback: "", teacherScore: "", aiStatus: "ready", aiReleaseAt: new Date(Date.now() - 10000).toISOString(),
+              evaluatedBand: "Band 6.5",
+              aiReview: {
+                status: "ready", release_at: new Date(Date.now() - 10000).toISOString(), student_seen_at: null, target_level: "B2",
+                review_json: {
+                  scoring_system: "ielts_speaking_v1",
+                  criterion_scores: { fluency_coherence: 6, lexical_resource: 7, grammatical_range_accuracy: 6, pronunciation: 7 },
+                  overall_band: 6.5,
+                  internal_score: 6.5,
+                  estimated_band: "Band 6.5",
+                  suggested_band: "Band 7.5",
+                  level_assessment: "Diễn đạt mạch lạc, từ vựng linh hoạt cho chủ đề quen thuộc",
+                  overall_comment: "Bài nói đạt IELTS Band 6.5 với phát âm dễ hiểu và lựa chọn từ vựng tự nhiên. Để lên Band 7.0+, bạn nên mở rộng thêm ví dụ cụ thể và tăng tần suất câu phức chính xác.",
+                  next_level_tip: "Thêm 1 mệnh đề quan hệ (which/who) hoặc cụm nhượng bộ (even though) kèm ví dụ thực tế để nâng Grammatical range & Fluency lên Band 7.",
+                  criteria: {
+                    fluency_coherence: "Giữ mạch nói tốt, có ý thức kéo dài câu trả lời (Band 6). Cần dùng thêm discourse markers tự nhiên hơn và giảm ngập ngừng giữa câu để đạt Band 7.",
+                    lexical_resource: "Sử dụng từ vựng linh hoạt và tự nhiên cho chủ đề du lịch (Band 7), có nhận thức về collocation tốt.",
+                    grammatical_range_accuracy: "Kết hợp được câu ngắn và câu phức (Band 6). Tăng thêm tỷ lệ câu phức hoàn toàn chính xác (error-free complex sentences) để lên Band 7.",
+                    pronunciation: "Đạt trọn vẹn đặc điểm tích cực của Band 6 và thể hiện một số nét của Band 8 như nhịp điệu tự nhiên, dễ hiểu xuyên suốt (Band 7)."
+                  },
+                  pronunciation_fixes: [],
+                  language_corrections: [],
+                  idea_expansions: [],
+                  natural_spoken_version: "I definitely prefer travelling with friends because it's much more enjoyable, especially when we can explore new places and share travel expenses together."
+                }
+              }
+            }
+          ];
+          tState.vocabCacheByStudentId["stu-1"] = [{ word: "enjoyable", meaning: "thú vị, vui vẻ" }];
+          rebuildSubmissionsByStudentId();
+          renderTeacherApp();
+          return;
+        }
+
         const client = CLOUD.getClient();
         if (!client) { tState.authError = "Chưa cấu hình kết nối Supabase."; renderTeacherApp(); return; }
 

@@ -1546,7 +1546,7 @@
 
         <div class="home-header-block">
           <div>
-            <div class="home-eyebrow">SPEAKING PART 1 · PRACTICE TOPICS</div>
+            <div class="home-eyebrow">SPEAKING PART 1 - PRACTICE TOPICS</div>
             <h1 class="home-h1">DANH SÁCH ĐỀ LUYỆN SPEAKING PART 1</h1>
             <p class="home-desc">
               Chọn một chủ đề bên dưới để bắt đầu luyện nói. Bạn có thể ghi chú ý tưởng, ghi âm nhiều lần để chọn bản tốt nhất nộp bài, và xem bài sửa chi tiết ở chuông thông báo 🔔 sau ${RELEASE_HOURS} tiếng.
@@ -1596,7 +1596,7 @@
                 </ul>
 
                 <div class="topic-card-footer">
-                  <span>${topic.questions.length} câu hỏi · Level B1 &amp; B2</span>
+                  <span>${topic.questions.length} câu hỏi</span>
                   <span>Vào luyện đề →</span>
                 </div>
               </article>
@@ -1648,7 +1648,7 @@
           <div style="font-weight:800;margin-bottom:3px;">
             👨‍🏫 Nhận xét từ Giáo viên ${
               att.teacherScore
-                ? `· <span style="background:#16A34A;color:#FFF;padding:1px 7px;border-radius:4px;font-size:11.5px;">${escapeHtml(att.teacherScore)}</span>`
+                ? `<span style="background:#16A34A;color:#FFF;padding:1px 7px;border-radius:4px;font-size:11.5px;margin-left:6px;">${escapeHtml(att.teacherScore)}</span>`
                 : ""
             }
           </div>
@@ -1666,10 +1666,10 @@
       blocks.push(`
         <div class="speaking-ready-banner">
           <span style="font-weight:800;">
-            ✅ ${correctionOnlyMode ? "Bài sửa Speaking chi tiết đã sẵn sàng" : "Bài chấm &amp; sửa Speaking chi tiết đã sẵn sàng"}${relTime ? ` · Trả lúc ${escapeHtml(relTime)}` : ""}
+            ✅ ${correctionOnlyMode ? "Bài sửa Speaking chi tiết đã sẵn sàng" : "Bài chấm &amp; sửa Speaking chi tiết đã sẵn sàng"}${relTime ? ` (Trả lúc ${escapeHtml(relTime)})` : ""}
           </span>
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;">
-            ${correctionOnlyMode ? `Thời lượng ${formatDuration(att.durationSec)}` : `Thời lượng ${formatDuration(att.durationSec)} · Level ${escapeHtml(targetLevel)}`}
+            Thời lượng ${formatDuration(att.durationSec)}
           </span>
         </div>
         ${CLOUD.renderSpeakingReviewHtml(att.transcript || "", releasedReview.review_json, {
@@ -1762,7 +1762,7 @@
           <section class="left-pane" aria-label="Câu hỏi và ghi âm">
             <div class="left-pane-inner">
               <div class="question-step-tag">
-                SPEAKING PART 1 · QUESTION ${qIdx + 1} OF ${totalQ}
+                SPEAKING PART 1 - QUESTION ${qIdx + 1} OF ${totalQ}
               </div>
 
               <div class="question-topic-heading">${escapeHtml(topic.title)}</div>
@@ -1877,7 +1877,7 @@
                                       data-select-take="${escapeHtml(att.id)}"
                                     />
                                     <span>Bản ghi âm #${idx + 1} (${formatDuration(att.durationSec)})</span>
-                                    <span class="take-meta-time">· ${escapeHtml(att.createdAt || "")}</span>
+                                    <span class="take-meta-time">${escapeHtml(att.createdAt || "")}</span>
                                   </label>
 
                                   <div style="display:flex;align-items:center;gap:6px;">
@@ -1995,9 +1995,9 @@
                   <span>Gợi ý dàn bài</span>
                 </div>
 
-                <div class="level-switch-group" role="group" aria-label="Chọn Level B1 hoặc B2">
-                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Level B1</button>
-                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Level B2</button>
+                <div class="level-switch-group" role="group" aria-label="Chọn mẫu Cơ bản hoặc Nâng cao">
+                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Cơ bản</button>
+                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Nâng cao</button>
                 </div>
               </div>
 
@@ -2048,7 +2048,7 @@
               <section class="guide-section">
                 <div class="guide-section-header">
                   <h2 class="guide-section-title">V. Từ vựng nên dùng</h2>
-                  <span style="font-size:11.5px;color:#71717A;">Bấm vào từ để nghe phát âm · Bấm +Lưu từ vào kho</span>
+                  <span style="font-size:11.5px;color:#71717A;">Bấm vào từ để nghe phát âm, bấm +Lưu từ vào kho</span>
                 </div>
                 <div class="vocab-table-wrap">
                   <table class="vocab-table">
@@ -2114,7 +2114,7 @@
         <!-- BOTTOM QUESTION PROGRESS BAR -->
         <nav class="practice-bottom-nav" aria-label="Điều hướng câu hỏi Speaking Part 1">
           <div class="bottom-q-pills">
-            <span class="bottom-part-text">Part 1 · Đề ${escapeHtml(topic.number)}</span>
+            <span class="bottom-part-text">Part 1 - Đề ${escapeHtml(topic.number)}</span>
             ${topic.questions
               .map((qItem, idx) => {
                 const isActive = idx === qIdx;
@@ -2425,7 +2425,7 @@
 
         const res = await cloudSubmitAttempt(qId, takeObj, {
           targetLevel: state.selectedLevel.toUpperCase(),
-          topicTitle: `${topic.number} · ${topic.title}`,
+          topicTitle: `${topic.number} - ${topic.title}`,
           promptText: question.prompt
         });
 
@@ -2687,15 +2687,15 @@
           const rj = it.releasedReview.review_json || {};
           const cleanBand = isCorrectionOnlyStudent()
             ? ""
-            : CLOUD.formatCleanBandLabel(rj.estimated_band, rj.level_assessment, rj.internal_score);
+            : CLOUD.formatCleanBandLabel(rj.estimated_band, rj.level_assessment, rj.overall_band ?? rj.internal_score);
           notifs.push({
             kind: "speaking-ai",
             qId: it.qId,
             isUnread: !it.releasedReview.student_seen_at,
             timestamp: it.releasedReview.release_at || it.releasedReview.updated_at || "",
-            title: `Speaking · ${it.qMeta.topicNumber} ${it.qMeta.topicTitle} (Câu ${it.qMeta.questionNum})`,
-            subtitle: `${cleanBand ? `Đánh giá: ${cleanBand} · ` : ""}Bài sửa Speaking chi tiết đã sẵn sàng`,
-            tagLabel: !it.releasedReview.student_seen_at ? "Mới · Bài sửa Speaking" : "✅ Bài sửa Speaking"
+            title: `Speaking - ${it.qMeta.topicNumber} ${it.qMeta.topicTitle} (Câu ${it.qMeta.questionNum})`,
+            subtitle: `${cleanBand ? `Đánh giá: ${cleanBand} - ` : ""}Bài sửa Speaking chi tiết đã sẵn sàng`,
+            tagLabel: !it.releasedReview.student_seen_at ? "Mới - Bài sửa Speaking" : "✅ Bài sửa Speaking"
           });
         } else if (it.att && ((it.att.teacherScore && it.att.teacherScore.trim()) || (it.att.teacherFeedback && it.att.teacherFeedback.trim()))) {
           notifs.push({
@@ -2703,8 +2703,8 @@
             qId: it.qId,
             isUnread: false,
             timestamp: it.qData.submittedAtIso || "",
-            title: `Speaking · ${it.qMeta.topicNumber} ${it.qMeta.topicTitle} (Câu ${it.qMeta.questionNum})`,
-            subtitle: `${it.att.teacherScore ? `Điểm: ${it.att.teacherScore} · ` : ""}${(it.att.teacherFeedback || "").slice(0, 75)}`,
+            title: `Speaking - ${it.qMeta.topicNumber} ${it.qMeta.topicTitle} (Câu ${it.qMeta.questionNum})`,
+            subtitle: `${it.att.teacherScore ? `Điểm: ${it.att.teacherScore} - ` : ""}${(it.att.teacherFeedback || "").slice(0, 75)}`,
             tagLabel: "👨‍🏫 GV nhận xét Speaking"
           });
         }
@@ -2730,9 +2730,9 @@
           type: "speaking-topic",
           topicId: t.id,
           qIdx: 0,
-          tag: `SP · ${t.number}`,
+          tag: `SP ${t.number}`,
           title: `${t.title} — ${t.titleVi}`,
-          sub: `Speaking Part 1 · ${t.questions.length} câu hỏi`,
+          sub: `Speaking Part 1 (${t.questions.length} câu hỏi)`,
           searchHaystack: `${t.number} ${t.title} ${t.titleVi} ${t.description} speaking part 1`
         });
         (t.questions || []).forEach((q, idx) => {
@@ -2740,9 +2740,9 @@
             type: "speaking-question",
             topicId: t.id,
             qIdx: idx,
-            tag: `SP ${t.number}·Q${idx + 1}`,
+            tag: `SP ${t.number} Q${idx + 1}`,
             title: q.prompt,
-            sub: `Speaking Part 1 · ${t.title} (${t.titleVi})`,
+            sub: `Speaking Part 1 - ${t.title} (${t.titleVi})`,
             searchHaystack: `${t.number} ${t.title} ${t.titleVi} ${q.prompt} speaking part 1 q${idx + 1}`
           });
         });

@@ -4,26 +4,30 @@
 // ============================================================================
 
 (function () {
-  const CLASS_LIST = ["ONB204", "CB221"];
+  const CLASS_LIST = ["IELTS Basic"];
+  const LEGACY_CLASS_MAP = {
+    "onb204": "IELTS Basic",
+    "cb221": "IELTS Basic"
+  };
   const AUDIO_BUCKET = "speaking-recordings";
   const RELEASE_DELAY_HOURS = 6;
 
   const EXERCISES_CATALOG = [
-    { id: "ex-01", num: "01", sectionGroup: "section1", track: "53.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 01 · Health problems (53.MP3)", shortTitle: "Health problems" },
-    { id: "ex-02", num: "02", sectionGroup: "section1", track: "54.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 02 · In a camera shop (54.MP3)", shortTitle: "In a camera shop" },
-    { id: "ex-03", num: "03", sectionGroup: "section1", track: "55.MP3", ieltsPart: "IELTS Part 1", questionType: "Table / Matching", title: "Ex 03 · In the restaurant (55.MP3)", shortTitle: "In the restaurant" },
-    { id: "ex-04", num: "04", sectionGroup: "section1", track: "56.MP3", ieltsPart: "IELTS Part 1", questionType: "Form Completion", title: "Ex 04 · At the reception desk in a hotel (56.MP3)", shortTitle: "At the reception desk" },
-    { id: "ex-05", num: "05", sectionGroup: "section1", track: "57.MP3", ieltsPart: "IELTS Part 2", questionType: "Sentence Completion", title: "Ex 05 · Christmas (57.MP3)", shortTitle: "Christmas" },
-    { id: "ex-06", num: "06", sectionGroup: "section1", track: "58.MP3", ieltsPart: "IELTS Part 1/3", questionType: "Summary Completion", title: "Ex 06 · Trip to Stonehenge (58.MP3)", shortTitle: "Trip to Stonehenge" },
-    { id: "ex-07", num: "07", sectionGroup: "section1", track: "59.MP3", ieltsPart: "IELTS Part 3", questionType: "Summary Completion", title: "Ex 07 · Marriage (59.MP3)", shortTitle: "Marriage" },
-    { id: "ex-08", num: "08", sectionGroup: "section1", track: "60.MP3", ieltsPart: "IELTS Part 2", questionType: "Map Labelling", title: "Ex 08 · University campus (60.MP3)", shortTitle: "University campus" },
-    { id: "ex-09", num: "09", sectionGroup: "section2", track: "61.MP3", ieltsPart: "IELTS Part 3/4", questionType: "Summary Completion", title: "Ex 09 · Music in New Orleans (61.MP3)", shortTitle: "Music in New Orleans" },
-    { id: "ex-10", num: "10", sectionGroup: "section2", track: "62.MP3", ieltsPart: "IELTS Part 1", questionType: "Table Completion", title: "Ex 10 · Talking to a landlady (62.MP3)", shortTitle: "Talking to a landlady" },
-    { id: "ex-11", num: "11", sectionGroup: "section2", track: "63.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Pick from a List & Summary", title: "Ex 11 · The news (63.MP3)", shortTitle: "The news" },
-    { id: "ex-12", num: "12", sectionGroup: "section2", track: "64.MP3", ieltsPart: "IELTS Part 2", questionType: "Multiple Choice & Note Completion", title: "Ex 12 · Some interesting places to go (64.MP3)", shortTitle: "Some interesting places" },
-    { id: "ex-13", num: "13", sectionGroup: "section2", track: "65.MP3", ieltsPart: "IELTS Part 2", questionType: "Note & Table Completion", title: "Ex 13 · Trip to Belfast (65.MP3)", shortTitle: "Trip to Belfast" },
-    { id: "ex-14", num: "14", sectionGroup: "section2", track: "66.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Note, Table & Sentence Completion", title: "Ex 14 · TV and radio (66.MP3)", shortTitle: "TV and radio" },
-    { id: "ex-15", num: "15", sectionGroup: "section2", track: "67.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Table Completion & True/False", title: "Ex 15 · Sports (67.MP3)", shortTitle: "Sports" }
+    { id: "ex-01", num: "01", sectionGroup: "section1", track: "53.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 01 - Health problems (53.MP3)", shortTitle: "Health problems" },
+    { id: "ex-02", num: "02", sectionGroup: "section1", track: "54.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 02 - In a camera shop (54.MP3)", shortTitle: "In a camera shop" },
+    { id: "ex-03", num: "03", sectionGroup: "section1", track: "55.MP3", ieltsPart: "IELTS Part 1", questionType: "Table / Matching", title: "Ex 03 - In the restaurant (55.MP3)", shortTitle: "In the restaurant" },
+    { id: "ex-04", num: "04", sectionGroup: "section1", track: "56.MP3", ieltsPart: "IELTS Part 1", questionType: "Form Completion", title: "Ex 04 - At the reception desk in a hotel (56.MP3)", shortTitle: "At the reception desk" },
+    { id: "ex-05", num: "05", sectionGroup: "section1", track: "57.MP3", ieltsPart: "IELTS Part 2", questionType: "Sentence Completion", title: "Ex 05 - Christmas (57.MP3)", shortTitle: "Christmas" },
+    { id: "ex-06", num: "06", sectionGroup: "section1", track: "58.MP3", ieltsPart: "IELTS Part 1/3", questionType: "Summary Completion", title: "Ex 06 - Trip to Stonehenge (58.MP3)", shortTitle: "Trip to Stonehenge" },
+    { id: "ex-07", num: "07", sectionGroup: "section1", track: "59.MP3", ieltsPart: "IELTS Part 3", questionType: "Summary Completion", title: "Ex 07 - Marriage (59.MP3)", shortTitle: "Marriage" },
+    { id: "ex-08", num: "08", sectionGroup: "section1", track: "60.MP3", ieltsPart: "IELTS Part 2", questionType: "Map Labelling", title: "Ex 08 - University campus (60.MP3)", shortTitle: "University campus" },
+    { id: "ex-09", num: "09", sectionGroup: "section2", track: "61.MP3", ieltsPart: "IELTS Part 3/4", questionType: "Summary Completion", title: "Ex 09 - Music in New Orleans (61.MP3)", shortTitle: "Music in New Orleans" },
+    { id: "ex-10", num: "10", sectionGroup: "section2", track: "62.MP3", ieltsPart: "IELTS Part 1", questionType: "Table Completion", title: "Ex 10 - Talking to a landlady (62.MP3)", shortTitle: "Talking to a landlady" },
+    { id: "ex-11", num: "11", sectionGroup: "section2", track: "63.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Pick from a List & Summary", title: "Ex 11 - The news (63.MP3)", shortTitle: "The news" },
+    { id: "ex-12", num: "12", sectionGroup: "section2", track: "64.MP3", ieltsPart: "IELTS Part 2", questionType: "Multiple Choice & Note Completion", title: "Ex 12 - Some interesting places to go (64.MP3)", shortTitle: "Some interesting places" },
+    { id: "ex-13", num: "13", sectionGroup: "section2", track: "65.MP3", ieltsPart: "IELTS Part 2", questionType: "Note & Table Completion", title: "Ex 13 - Trip to Belfast (65.MP3)", shortTitle: "Trip to Belfast" },
+    { id: "ex-14", num: "14", sectionGroup: "section2", track: "66.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Note, Table & Sentence Completion", title: "Ex 14 - TV and radio (66.MP3)", shortTitle: "TV and radio" },
+    { id: "ex-15", num: "15", sectionGroup: "section2", track: "67.MP3", ieltsPart: "IELTS Part 2/4", questionType: "Table Completion & True/False", title: "Ex 15 - Sports (67.MP3)", shortTitle: "Sports" }
   ];
 
   let cachedClient = null;
@@ -132,12 +136,14 @@
     if (!trimmed) return "";
     const lowered = trimmed.toLowerCase();
     const found = CLASS_LIST.find(c => c.toLowerCase() === lowered);
-    return found || "";
+    if (found) return found;
+    if (LEGACY_CLASS_MAP[lowered]) return LEGACY_CLASS_MAP[lowered];
+    return "";
   }
 
   function parseFullNameAndClass(rawFullName) {
     const raw = String(rawFullName || "").trim();
-    const match = raw.match(/^\[([A-Za-z0-9_-]+)\]\s*(.*)$/);
+    const match = raw.match(/^\[([^\]]+)\]\s*(.*)$/);
     if (match) {
       const candidateClass = normalizeClassName(match[1]);
       if (candidateClass) {
@@ -756,40 +762,49 @@
     `;
   }
 
-  function roundQuarterStep(score) {
+  function roundIeltsBand(score) {
     const n = Number(score);
     if (!Number.isFinite(n)) return null;
-    const clamped = Math.max(0, Math.min(10, n));
-    return Math.round(clamped * 4) / 4;
+    const clamped = Math.max(0, Math.min(9, n));
+    return Math.round(clamped * 2) / 2;
   }
 
-  function scoreToBandLabel(score) {
-    const r = roundQuarterStep(score);
+  function formatIeltsBand(score) {
+    const r = roundIeltsBand(score);
     if (r === null) return "";
-    if (r >= 9.0) return "Đạt C1";
-    if (r >= 8.75) return "Xấp xỉ C1";
-    if (r >= 6.0) return "Đạt B2";
-    if (r >= 5.75) return "Xấp xỉ B2";
-    if (r >= 4.0) return "Đạt B1";
-    if (r >= 3.75) return "Xấp xỉ B1";
-    return "Chưa đạt B1";
+    return `Band ${r.toFixed(1)}`;
   }
 
-  function stripNumericScores(text) {
+  function extractIeltsBandNumber(text) {
+    const m = String(text || "").match(/band\s*([0-9](?:[.,][05])?)/i);
+    if (!m) return null;
+    const n = Number(m[1].replace(",", "."));
+    return Number.isFinite(n) && n >= 0 && n <= 9 ? roundIeltsBand(n) : null;
+  }
+
+  function stripLegacyVstepScores(text) {
     return String(text || "")
       .replace(/[·\-–—]?\s*\(?\s*\d+([.,]\d+)?\s*\/\s*10\s*\)?/gi, "")
-      .replace(/\(\s*\d+([.,]\d+)?\s*(?:điểm|đ|pts?)\s*\)/gi, "")
-      .replace(/\b(?:band|mức điểm|số điểm)\s*\d+([.,]\d+)?\b/gi, "")
       .replace(/\s{2,}/g, " ")
       .trim();
   }
 
   function formatCleanBandLabel(rawBand, rawAssess, rawScore) {
+    const fromRawBand = extractIeltsBandNumber(rawBand);
+    if (fromRawBand !== null) return `Band ${fromRawBand.toFixed(1)}`;
+
     if (rawScore !== null && rawScore !== undefined && rawScore !== "") {
-      const fromScore = scoreToBandLabel(rawScore);
-      if (fromScore) return fromScore;
+      const n = Number(rawScore);
+      if (Number.isFinite(n) && n >= 0 && n <= 9) {
+        return formatIeltsBand(n);
+      }
     }
-    const cleaned = stripNumericScores(rawBand);
+
+    const fromAssess = extractIeltsBandNumber(rawAssess);
+    if (fromAssess !== null) return `Band ${fromAssess.toFixed(1)}`;
+
+    // Fallback for any legacy VSTEP labels
+    const cleaned = stripLegacyVstepScores(rawBand);
     const combined = `${cleaned} ${rawAssess || ""}`.toLowerCase();
     if (/xấp xỉ\s*c1|gần\s*(đạt\s*)?(mức\s*)?c1/.test(combined)) return "Xấp xỉ C1";
     if (/đạt\s*(mức\s*)?c1|\bc1\b/.test(combined)) return "Đạt C1";
@@ -806,6 +821,14 @@
   }
 
   function getBandToneClass(bandLabel) {
+    const ieltsNum = extractIeltsBandNumber(bandLabel);
+    if (ieltsNum !== null) {
+      if (ieltsNum >= 7.5) return "band-achieved band-c1";
+      if (ieltsNum >= 6.5) return "band-achieved band-b2";
+      if (ieltsNum >= 5.5) return "band-achieved band-b1";
+      if (ieltsNum >= 4.5) return "band-approx";
+      return "band-below";
+    }
     const lower = String(bandLabel || "").toLowerCase();
     if (lower.includes("chưa đạt")) return "band-below";
     if (lower.includes("xấp xỉ")) return "band-approx";
@@ -847,56 +870,66 @@
         ? reviewJson.criterion_scores
         : null;
     const naturalVersion = String(reviewJson.natural_spoken_version || reviewJson.revised_version || "").trim();
-    const roundedInternalScore =
-      !hideBandAndScore &&
-      reviewJson.internal_score !== null &&
-      reviewJson.internal_score !== undefined &&
-      reviewJson.internal_score !== ""
-        ? roundQuarterStep(reviewJson.internal_score)
-        : null;
+
+    const isIeltsSchema = Boolean(
+      reviewJson.scoring_system === "ielts_speaking_v1" ||
+        criteria.fluency_coherence ||
+        criteria.lexical_resource ||
+        criteria.grammatical_range_accuracy ||
+        (criterionScores &&
+          (criterionScores.fluency_coherence !== undefined ||
+            criterionScores.lexical_resource !== undefined ||
+            criterionScores.grammatical_range_accuracy !== undefined)) ||
+        reviewJson.overall_band !== undefined ||
+        extractIeltsBandNumber(reviewJson.estimated_band) !== null
+    );
+
+    const rawScoreVal =
+      reviewJson.overall_band !== undefined && reviewJson.overall_band !== null && reviewJson.overall_band !== ""
+        ? reviewJson.overall_band
+        : reviewJson.internal_score;
+
     const cleanBand = hideBandAndScore
       ? ""
-      : formatCleanBandLabel(reviewJson.estimated_band, reviewJson.level_assessment, roundedInternalScore);
-    const rawAssessClean = hideBandAndScore ? "" : stripNumericScores(reviewJson.level_assessment);
-    const cleanOverallComment = stripNumericScores(reviewJson.overall_comment);
-    const cleanNextTip = stripNumericScores(reviewJson.next_level_tip);
+      : formatCleanBandLabel(reviewJson.estimated_band, reviewJson.level_assessment, rawScoreVal);
+
+    const rawAssessClean = hideBandAndScore
+      ? ""
+      : isIeltsSchema
+        ? String(reviewJson.level_assessment || "").trim()
+        : stripLegacyVstepScores(reviewJson.level_assessment);
+    const cleanOverallComment = isIeltsSchema
+      ? String(reviewJson.overall_comment || "").trim()
+      : stripLegacyVstepScores(reviewJson.overall_comment);
+    const cleanNextTip = isIeltsSchema
+      ? String(reviewJson.next_level_tip || "").trim()
+      : stripLegacyVstepScores(reviewJson.next_level_tip);
     const showAssessNote =
       !hideBandAndScore &&
       rawAssessClean &&
       rawAssessClean.toLowerCase() !== cleanBand.toLowerCase() &&
       rawAssessClean.length > cleanBand.length + 4;
 
-    const rawSuggestedLevel = String(reviewJson.suggested_level || "").trim().toUpperCase();
-    const suggestedLevelLabel = hideBandAndScore
+    const suggestedLabel = hideBandAndScore
       ? ""
-      : rawSuggestedLevel === "C1" || rawSuggestedLevel === "B2" || rawSuggestedLevel === "B1"
-        ? rawSuggestedLevel
-        : cleanBand.includes("C1")
-          ? "C1"
-          : cleanBand.includes("B2")
-            ? "B2"
-            : targetLevel;
-
-    const hasFiveCriterionSchema = Boolean(
-      criteria.vocabulary || criteria.pronunciation || criteria.fluency || criteria.discourse_management
-    );
+      : String(reviewJson.suggested_band || reviewJson.suggested_level || "").trim();
 
     const criteriaItems = (
-      hasFiveCriterionSchema
+      isIeltsSchema
         ? [
-            { key: "grammar", scoreKey: "grammar", label: "📐 Ngữ pháp (Grammar)" },
-            { key: "vocabulary", scoreKey: "vocabulary", label: "💬 Từ vựng (Vocabulary)" },
-            { key: "pronunciation", scoreKey: "pronunciation", label: "🎙️ Phát âm (Pronunciation)" },
-            { key: "fluency", scoreKey: "fluency", label: "⚡ Độ trôi chảy (Fluency)" },
-            { key: "discourse_management", scoreKey: "discourse_management", label: "🧭 Tổ chức & Phát triển ý (Discourse Management)" }
+            { key: "fluency_coherence", scoreKey: "fluency_coherence", shortCode: "FC", label: "⚡ Fluency and coherence (Độ trôi chảy & Mạch lạc)" },
+            { key: "lexical_resource", scoreKey: "lexical_resource", shortCode: "LR", label: "💬 Lexical resource (Nguồn từ vựng)" },
+            { key: "grammatical_range_accuracy", scoreKey: "grammatical_range_accuracy", shortCode: "GRA", label: "📐 Grammatical range and accuracy (Ngữ pháp)" },
+            { key: "pronunciation", scoreKey: "pronunciation", shortCode: "P", label: "🎙️ Pronunciation (Phát âm)" }
           ]
         : [
-            { key: "pronunciation_intonation", scoreKey: "pronunciation", label: "🎙️ Phát âm & Ngữ điệu" },
-            { key: "grammar", scoreKey: "grammar", label: "📐 Ngữ pháp & Chia thì" },
-            { key: "vocabulary_vietlish", scoreKey: "vocabulary", label: "💬 Dùng từ tự nhiên & Lỗi Vietlish" },
-            { key: "coherence_logic", scoreKey: "discourse_management", label: "🧭 Sắp xếp ý logic & Dễ theo dõi" }
+            { key: "grammar", scoreKey: "grammar", shortCode: "G", label: "📐 Ngữ pháp (Grammar)" },
+            { key: "vocabulary", scoreKey: "vocabulary", shortCode: "V", label: "💬 Từ vựng (Vocabulary)" },
+            { key: "pronunciation", scoreKey: "pronunciation", shortCode: "P", label: "🎙️ Phát âm (Pronunciation)" },
+            { key: "fluency", scoreKey: "fluency", shortCode: "F", label: "⚡ Độ trôi chảy (Fluency)" },
+            { key: "discourse_management", scoreKey: "discourse_management", shortCode: "DM", label: "🧭 Tổ chức & Phát triển ý (Discourse Management)" }
           ]
-    ).filter(item => criteria[item.key]);
+    ).filter(item => criteria[item.key] || (criterionScores && criterionScores[item.scoreKey] !== null && criterionScores[item.scoreKey] !== undefined));
 
     return `
       <div class="ai-review-panel">
@@ -906,13 +939,8 @@
               hideBandAndScore
                 ? `<span class="ai-level-badge">Chỉnh sửa &amp; Góp ý bài nói</span>`
                 : `
-                  ${cleanBand ? `<span class="ai-band-badge ${getBandToneClass(cleanBand)}">Đánh giá: ${escapeHtml(cleanBand)}</span>` : ""}
-                  <span class="ai-level-badge">Bài luyện: Level ${escapeHtml(targetLevel)}</span>
-                  ${
-                    isTeacherView && roundedInternalScore !== null
-                      ? `<span class="ai-level-badge" style="background:#FEF3C7;color:#92400E;border-color:#D97706;">Điểm quy đổi (GV): ${escapeHtml(roundedInternalScore.toFixed(2))}/10</span>`
-                      : ""
-                  }
+                  ${cleanBand ? `<span class="ai-band-badge ${getBandToneClass(cleanBand)}">${isIeltsSchema ? `IELTS Overall: ${escapeHtml(cleanBand)}` : `Đánh giá: ${escapeHtml(cleanBand)}`}</span>` : ""}
+                  <span class="ai-level-badge">${isIeltsSchema ? "IELTS Band Descriptors" : "IELTS Speaking Part 1"}</span>
                   ${showAssessNote ? `<span class="ai-assess-text">${escapeHtml(rawAssessClean)}</span>` : ""}
                 `
             }
@@ -920,7 +948,7 @@
           ${cleanOverallComment ? `<p class="ai-overall-comment">${escapeHtml(cleanOverallComment)}</p>` : ""}
           ${
             cleanNextTip
-              ? `<div class="ai-next-step-tip"><strong>💡 Hướng nâng cấp tiếp theo:</strong> ${escapeHtml(cleanNextTip)}</div>`
+              ? `<div class="ai-next-step-tip"><strong>💡 Hướng nâng band tiếp theo:</strong> ${escapeHtml(cleanNextTip)}</div>`
               : ""
           }
 
@@ -932,23 +960,29 @@
                   .map(item => {
                     const rawCritScore = criterionScores ? Number(criterionScores[item.scoreKey]) : NaN;
                     const showCritScore =
-                      isTeacherView &&
+                      (isIeltsSchema || isTeacherView) &&
                       criterionScores &&
                       criterionScores[item.scoreKey] !== null &&
                       criterionScores[item.scoreKey] !== undefined &&
                       criterionScores[item.scoreKey] !== "" &&
                       Number.isFinite(rawCritScore);
+                    const scoreTagText = isIeltsSchema
+                      ? `Band ${Math.round(rawCritScore)}`
+                      : `${rawCritScore.toFixed(1)}/10`;
+                    const bodyText = isIeltsSchema
+                      ? String(criteria[item.key] || "").trim()
+                      : stripLegacyVstepScores(criteria[item.key]);
                     return `
                     <div class="ai-criteria-item">
                       <div class="ai-criteria-head">
                         <div class="ai-criteria-label">${escapeHtml(item.label)}</div>
                         ${
                           showCritScore
-                            ? `<span class="ai-criteria-score-tag">${escapeHtml(rawCritScore.toFixed(1))}/10</span>`
+                            ? `<span class="ai-criteria-score-tag">${escapeHtml(scoreTagText)}</span>`
                             : ""
                         }
                       </div>
-                      <div class="ai-criteria-text">${escapeHtml(stripNumericScores(criteria[item.key]))}</div>
+                      <div class="ai-criteria-text">${escapeHtml(bodyText)}</div>
                     </div>
                   `;
                   })
@@ -1080,7 +1114,7 @@
             ? `
             <details class="ai-revised-details" open>
               <summary class="ai-revised-summary">
-                <span>✨ Phiên bản diễn đạt hoàn chỉnh, tự nhiên (giữ nguyên ý của bạn${!hideBandAndScore && suggestedLevelLabel ? ` · Gợi ý mức ${escapeHtml(suggestedLevelLabel)}` : ""})</span>
+                <span>✨ Phiên bản diễn đạt hoàn chỉnh, tự nhiên (giữ nguyên ý của bạn${!hideBandAndScore && suggestedLabel ? ` - Gợi ý mức ${escapeHtml(suggestedLabel)}` : ""})</span>
               </summary>
               <div class="ai-revised-body">
                 <div style="margin-bottom:8px;">“${escapeHtml(naturalVersion)}”</div>

@@ -35,10 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
         isTeacher: false,
         needsProfileSetup: false,
         profileFormName: '',
-        profileFormClass: CLOUD && CLOUD.CLASS_LIST ? CLOUD.CLASS_LIST[0] : 'ONB204',
+        profileFormClass: CLOUD && CLOUD.CLASS_LIST ? CLOUD.CLASS_LIST[0] : 'IELTS Basic',
         profileFormError: '',
         profileSaving: false,
-        regSelectedClass: CLOUD && CLOUD.CLASS_LIST ? CLOUD.CLASS_LIST[0] : 'ONB204',
+        regSelectedClass: CLOUD && CLOUD.CLASS_LIST ? CLOUD.CLASS_LIST[0] : 'IELTS Basic',
         submissionsByExId: {},
         notifOpen: false,
         notifPollTimer: null,
@@ -614,24 +614,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ========================================================================
-    // 5. NAVIGATION, SIDEBAR, FOCUS LESSON MODE & QUICK SEARCH (⌘K)
+    // 5. NAVIGATION, SIDEBAR & FOCUS LESSON MODE
     // ========================================================================
     const appLayout = document.getElementById('main-app-layout');
     const tabContents = document.querySelectorAll('.tab-content');
     const sidebarCollapseBtn = document.getElementById('ej-sidebar-collapse-btn');
     const mobileMenuBtn = document.getElementById('ej-mobile-menu-btn');
     const sidebarBackdrop = document.getElementById('ej-sidebar-backdrop');
-    const topbarSearchWrap = document.getElementById('ej-topbar-search-wrap');
     const focusNavGroup = document.getElementById('ej-focus-nav-group');
-    const dashboardCrumbEl = document.getElementById('vs-dashboard-crumb');
     const topbarBackBtn = document.getElementById('topbar-back-btn');
     const topbarBackText = document.getElementById('topbar-back-text');
     const brandTagEl = document.getElementById('topbar-brand-tag');
     const brandTitleEl = document.getElementById('topbar-brand-title');
     const contextDividerEl = document.getElementById('topbar-context-divider');
     const contextLabelEl = document.getElementById('topbar-context-label');
-    const quickSearchInput = document.getElementById('ej-quick-search-input');
-    const quickSearchDropdown = document.getElementById('ej-search-dropdown');
 
     const DASHBOARD_SIDEBAR_VIEWS = new Set([
         'home-dashboard',
@@ -645,10 +641,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const VIEW_META = {
         'home-dashboard': { mode: 'home', label: '', parent: null },
-        'listening-hub': { mode: 'listening', label: 'Kỹ năng Listening · Unit Three', parent: 'home-dashboard' },
-        'speaking-hub': { mode: 'speaking', label: 'Kỹ năng Speaking · Part 1', parent: 'home-dashboard' },
-        'section1-hub': { mode: 'sec1', label: 'Phần 1 · Tình huống Đời sống', parent: 'listening-hub' },
-        'section2-hub': { mode: 'sec2', label: 'Phần 2 · Văn hóa & Học thuật', parent: 'listening-hub' },
+        'listening-hub': { mode: 'listening', label: 'Kỹ năng Listening - Unit Three', parent: 'home-dashboard' },
+        'speaking-hub': { mode: 'speaking', label: 'Kỹ năng Speaking - Part 1', parent: 'home-dashboard' },
+        'section1-hub': { mode: 'sec1', label: 'Phần 1 - Tình huống Đời sống', parent: 'listening-hub' },
+        'section2-hub': { mode: 'sec2', label: 'Phần 2 - Văn hóa & Học thuật', parent: 'listening-hub' },
         'my-submissions': { mode: 'home', label: 'Lịch sử bài đã nộp', parent: 'home-dashboard' },
         'vocab-bank': { mode: 'listening', label: 'Kho Từ vựng Survival English', parent: 'listening-hub' },
         'ly-thuyet': { mode: 'sec1', label: 'Chiến thuật Nghe & Mục lục 15 Bài', parent: 'listening-hub' },
@@ -723,18 +719,7 @@ document.addEventListener('DOMContentLoaded', () => {
             appLayout.classList.toggle('focus-lesson-mode', !isDashboardView);
             appLayout.classList.toggle('split-tab-active', isSplitView);
         }
-        if (topbarSearchWrap) topbarSearchWrap.style.display = isDashboardView ? 'flex' : 'none';
         if (focusNavGroup) focusNavGroup.style.display = isDashboardView ? 'none' : 'flex';
-
-        if (dashboardCrumbEl) {
-            if (viewId === 'listening-hub') dashboardCrumbEl.textContent = 'Kỹ năng Listening · 15 Bài nghe';
-            else if (viewId === 'speaking-hub') dashboardCrumbEl.textContent = 'Kỹ năng Speaking · 10 Chủ đề Part 1';
-            else if (viewId === 'section1-hub') dashboardCrumbEl.textContent = 'Listening · Phần 1 (Ex 01–08)';
-            else if (viewId === 'section2-hub') dashboardCrumbEl.textContent = 'Listening · Phần 2 (Ex 09–15)';
-            else if (viewId === 'my-submissions') dashboardCrumbEl.textContent = 'Lịch sử bài đã nộp';
-            else if (viewId === 'vocab-bank') dashboardCrumbEl.textContent = 'Từ vựng Listening & IPA';
-            else dashboardCrumbEl.textContent = 'Tổng quan · 2 Kỹ năng';
-        }
 
         document.querySelectorAll('.ej-sb-item[data-sb-view]').forEach(item => {
             const sbView = item.getAttribute('data-sb-view');
@@ -754,15 +739,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (brandTagEl && brandTitleEl) {
             if (viewId === 'speaking-studio' && spMeta) {
-                brandTagEl.textContent = `SPEAKING PART 1 · ĐỀ ${spMeta.topicNumber}`;
+                brandTagEl.textContent = `SPEAKING PART 1 - ĐỀ ${spMeta.topicNumber}`;
                 brandTitleEl.textContent = spMeta.topicTitle;
                 if (brandIconEl) brandIconEl.className = 'fas fa-microphone-alt';
             } else if (viewId === 'listening-studio' && ex) {
-                brandTagEl.textContent = `UNIT THREE · ${ex.trackLabel}`;
+                brandTagEl.textContent = `UNIT THREE - ${ex.trackLabel}`;
                 brandTitleEl.textContent = `Exercise ${ex.num}`;
                 if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             } else {
-                brandTagEl.textContent = 'BASIC IELTS LISTENING · UNIT 3';
+                brandTagEl.textContent = 'BASIC IELTS LISTENING - UNIT 3';
                 brandTitleEl.textContent = 'Survival English';
                 if (brandIconEl) brandIconEl.className = 'fas fa-headphones-alt';
             }
@@ -771,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const contextText = viewId === 'speaking-studio' && spMeta
             ? `Câu ${spMeta.questionNum}/${spMeta.totalQuestions} — ${spMeta.topicTitleVi}`
             : viewId === 'listening-studio' && ex
-                ? `${ex.title} — ${ex.ieltsPart} · ${ex.shortType}`
+                ? `${ex.title} — ${ex.ieltsPart} (${ex.shortType})`
                 : meta.label;
 
         if (contextDividerEl && contextLabelEl) {
@@ -887,108 +872,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Quick Search (⌘K / Ctrl+K)
+    // Helper to normalize Vietnamese text for Vocabulary Bank filtering
     function normalizeSearchText(str) {
         return String(str || '')
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/đ/g, 'd');
-    }
-
-    const SPEAKING_SEARCH_ITEMS = SPEAKING && typeof SPEAKING.getSearchCatalog === 'function'
-        ? SPEAKING.getSearchCatalog()
-        : [];
-
-    const SEARCH_ITEMS = [
-        { title: 'Kỹ năng Listening · Unit Three: Survival English', sub: '15 bài luyện nghe IELTS (Tracks 53–67) & Kho từ vựng IPA', tag: 'Listening', view: 'listening-hub' },
-        { title: 'Kỹ năng Speaking · Speaking Part 1 (10 Chủ đề)', sub: '30 câu hỏi thực tế, ghi âm nhiều lần, dàn bài B1–B2 & bài sửa AI', tag: 'Speaking', view: 'speaking-hub' },
-        { title: 'Chiến thuật Nghe IELTS & Mục lục 15 Bài', sub: 'Quy trình 3 bước, 7 dạng câu hỏi & lưu ý tránh bẫy', tag: 'Lý thuyết', view: 'ly-thuyet' },
-        { title: 'Kho Từ vựng Survival English & Phát âm IPA', sub: '141 cụm từ Pre-Listening & Script kèm chế độ ẩn nghĩa', tag: 'Từ vựng', view: 'vocab-bank' },
-        ...EXERCISES.map(ex => ({
-            title: `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})`,
-            sub: `${ex.titleVi} · ${ex.ieltsPart} · ${ex.shortType}`,
-            tag: ex.trackLabel,
-            exerciseId: ex.id,
-            extra: ex.wordBank.map(w => `${w.word} ${w.vi}`).join(' ')
-        })),
-        ...SPEAKING_SEARCH_ITEMS.map(item => ({
-            title: item.title,
-            sub: item.sub,
-            tag: item.tag,
-            speakingTopicId: item.topicId,
-            speakingQIdx: item.qIdx,
-            extra: item.searchHaystack
-        }))
-    ];
-
-    function renderQuickSearchResults(query) {
-        if (!quickSearchDropdown) return;
-        const normQ = normalizeSearchText(query).trim();
-        const matches = normQ
-            ? SEARCH_ITEMS.filter(item =>
-                normalizeSearchText(`${item.title} ${item.sub} ${item.tag} ${item.extra || ''}`).includes(normQ)
-            ).slice(0, 14)
-            : SEARCH_ITEMS.slice(0, 10);
-
-        if (matches.length === 0) {
-            quickSearchDropdown.innerHTML = `<div class="ej-search-empty">Không tìm thấy bài học khớp với “${esc(query)}”.</div>`;
-        } else {
-            quickSearchDropdown.innerHTML = matches.map((item, idx) => `
-                <button type="button" class="ej-search-result-btn" data-qs-idx="${idx}">
-                    <div>
-                        <div class="ej-search-res-title">${esc(item.title)}</div>
-                        <div class="ej-search-res-sub">${esc(item.sub)}</div>
-                    </div>
-                    <span class="ej-search-res-tag">${esc(item.tag)}</span>
-                </button>
-            `).join('');
-
-            quickSearchDropdown.querySelectorAll('[data-qs-idx]').forEach(btn => {
-                btn.onclick = () => {
-                    const chosen = matches[parseInt(btn.getAttribute('data-qs-idx'), 10)];
-                    if (!chosen) return;
-                    quickSearchDropdown.style.display = 'none';
-                    if (quickSearchInput) quickSearchInput.value = '';
-                    if (chosen.speakingTopicId && SPEAKING) {
-                        SPEAKING.openTopicAndQuestion(chosen.speakingTopicId, chosen.speakingQIdx || 0, false);
-                    } else if (chosen.exerciseId) {
-                        openExercise(chosen.exerciseId);
-                    } else if (chosen.view) {
-                        navigateToView(chosen.view);
-                    }
-                };
-            });
-        }
-        quickSearchDropdown.style.display = 'block';
-    }
-
-    if (quickSearchInput && quickSearchDropdown) {
-        quickSearchInput.addEventListener('focus', () => renderQuickSearchResults(quickSearchInput.value));
-        quickSearchInput.addEventListener('input', () => renderQuickSearchResults(quickSearchInput.value));
-        quickSearchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                quickSearchDropdown.style.display = 'none';
-                quickSearchInput.blur();
-            } else if (e.key === 'Enter') {
-                const firstBtn = quickSearchDropdown.querySelector('.ej-search-result-btn');
-                if (firstBtn) { e.preventDefault(); firstBtn.click(); }
-            }
-        });
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('#ej-topbar-search-wrap')) {
-                quickSearchDropdown.style.display = 'none';
-            }
-        });
-        document.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-                if (topbarSearchWrap && topbarSearchWrap.style.display !== 'none') {
-                    e.preventDefault();
-                    quickSearchInput.focus();
-                    renderQuickSearchResults(quickSearchInput.value);
-                }
-            }
-        });
     }
 
     // ========================================================================
@@ -1021,14 +911,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (exSelect) {
             exSelect.innerHTML = EXERCISES.map(ex => `
-                <option value="${ex.id}">Ex ${ex.num} · ${esc(ex.title)} (${ex.trackLabel})</option>
+                <option value="${ex.id}">Ex ${ex.num}: ${esc(ex.title)} (${ex.trackLabel})</option>
             `).join('');
             exSelect.onchange = () => openExercise(exSelect.value);
         }
 
         if (vocabFilterEx) {
             vocabFilterEx.innerHTML = `<option value="all">Tất cả 15 bài nghe</option>` + EXERCISES.map(ex => `
-                <option value="${ex.id}">Ex ${ex.num} · ${esc(ex.title)} (${ex.trackLabel})</option>
+                <option value="${ex.id}">Ex ${ex.num}: ${esc(ex.title)} (${ex.trackLabel})</option>
             `).join('');
         }
 
@@ -1058,8 +948,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderExerciseCardHtml(ex) {
         const sub = getCloudSub(ex.id);
         const badgeHtml = sub && sub.is_submitted
-            ? `<span class="nb-status-badge status-done">✓ ${sub.correct_count}/${sub.total_questions} (${sub.score_percent}%) · ${esc(sub.estimated_band || '')}</span>`
-            : `<span class="nb-status-badge status-ready">${esc(ex.trackLabel)} · ${ex.questions.length} câu</span>`;
+            ? `<span class="nb-status-badge status-done">✓ ${sub.correct_count}/${sub.total_questions} (${sub.score_percent}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}</span>`
+            : `<span class="nb-status-badge status-ready">${esc(ex.trackLabel)} (${ex.questions.length} câu)</span>`;
 
         return `
             <button type="button" class="nb-unit-card" data-open-exercise="${ex.id}">
@@ -1069,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <h3 class="nb-card-title">${esc(ex.title)}</h3>
                 <div class="nb-card-vi">${esc(ex.titleVi)}</div>
-                <p class="nb-card-desc">${esc(ex.ieltsPart)} · <strong>${esc(ex.shortType)}</strong> · ${ex.wordBank.length} từ vựng &amp; Tapescript đối chiếu.</p>
+                <p class="nb-card-desc">${esc(ex.ieltsPart)} - <strong>${esc(ex.shortType)}</strong> (${ex.wordBank.length} từ vựng &amp; Tapescript đối chiếu).</p>
                 <div class="nb-card-footer">
                     <div class="nb-card-meta">
                         <span><i class="fas fa-headphones"></i> ${esc(ex.trackLabel)} (${esc(ex.duration)})</span>
@@ -1160,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gridEl.innerHTML = filtered.map((v, i) => `
             <div class="il-vocab-card" data-vc-word="${esc(v.word)}" data-vc-idx="${i}">
                 <div class="il-vc-top">
-                    <span class="il-vc-ex-tag">Ex ${v.exNum} · ${esc(v.pos)}</span>
+                    <span class="il-vc-ex-tag">Ex ${v.exNum} - ${esc(v.pos)}</span>
                     <i class="fas fa-volume-up" style="color:#52525B;font-size:13px;"></i>
                 </div>
                 <div class="il-vc-word">${esc(v.word)}</div>
@@ -1276,7 +1166,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="il-theme-left">
                         <div class="il-theme-ico"><i class="fas ${ex.icon || 'fa-headphones'}"></i></div>
                         <div>
-                            <div class="il-theme-kicker">${esc(ex.themeBadge)} · ${esc(ex.trackLabel)}</div>
+                            <div class="il-theme-kicker">${esc(ex.themeBadge)} - ${esc(ex.trackLabel)}</div>
                             <div class="il-theme-title">Exercise ${ex.num}: ${esc(ex.title)}</div>
                             <div class="il-theme-vi">${esc(ex.titleVi)}</div>
                         </div>
@@ -1286,7 +1176,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="il-card-box">
                     <div class="il-card-box-head">
                         <span class="il-card-box-title"><i class="fas fa-lightbulb" style="color:#D97706;"></i> Pre-Listening Word Bank &amp; Pronunciation</span>
-                        <span class="il-card-box-sub">Bấm vào từng từ để nghe phát âm · Đọc to 2–3 lần</span>
+                        <span class="il-card-box-sub">Bấm vào từng từ để nghe phát âm, đọc to 2–3 lần</span>
                     </div>
                     <div class="il-wordbank-chips">
                         ${ex.wordBank.map(w => `
@@ -1294,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <i class="fas fa-volume-up il-wb-speak"></i>
                                 <span class="il-wb-word">${esc(w.word)}</span>
                                 <span class="il-wb-ipa">${esc(w.ipa)}</span>
-                                <span class="il-wb-vi">· ${esc(w.vi)}</span>
+                                <span class="il-wb-vi">- ${esc(w.vi)}</span>
                             </button>
                         `).join('')}
                     </div>
@@ -1339,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 scriptEl.innerHTML = `
                     <div class="il-script-guard">
                         <div style="font-size:28px;margin-bottom:8px;">👨‍🏫</div>
-                        <h3>Chế độ Giáo viên · Mở xem Tapescript</h3>
+                        <h3>Chế độ Giáo viên - Mở xem Tapescript</h3>
                         <p>Học viên chỉ xem được Tapescript sau khi nộp bài. Tài khoản Giáo viên có thể mở xem trước bất cứ lúc nào.</p>
                         <button type="button" class="nb-back-btn" id="btn-unlock-script">
                             <i class="fas fa-eye"></i> Mở xem Tapescript
@@ -1352,7 +1242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 scriptEl.innerHTML = `
                     <div class="il-script-controls">
                         <div style="font-size:12.5px;font-weight:800;color:#18181B;">
-                            <i class="fas fa-file-alt"></i> Tapescript · ${esc(ex.trackLabel)}
+                            <i class="fas fa-file-alt"></i> Tapescript (${esc(ex.trackLabel)})
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
                             <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#DCFCE7;border-color:#16A34A;color:#166534;' : ''}">
@@ -1483,7 +1373,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 keyEl.innerHTML = `
                     <div class="il-script-guard">
                         <div style="font-size:28px;margin-bottom:8px;">👨‍🏫</div>
-                        <h3>Chế độ Giáo viên · Mở xem Đáp án</h3>
+                        <h3>Chế độ Giáo viên - Mở xem Đáp án</h3>
                         <p>Học viên chỉ xem được đáp án sau khi nộp bài. Tài khoản Giáo viên có thể mở xem trước bất cứ lúc nào.</p>
                         <button type="button" class="nb-back-btn" id="btn-unlock-key">
                             <i class="fas fa-key"></i> Mở xem Đáp án ngay
@@ -1496,7 +1386,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 keyEl.innerHTML = `
                     <div class="il-card-box">
                         <div class="il-card-box-head">
-                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#16A34A;"></i> Answer Key &amp; Giải thích · Ex ${ex.num}</span>
+                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#16A34A;"></i> Answer Key &amp; Giải thích (Ex ${ex.num})</span>
                             <span class="il-card-box-sub">${ex.questions.length} mục chấm điểm</span>
                         </div>
                         <div class="ej-table-wrap">
@@ -2157,7 +2047,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const [who, item] = wrongKey.split('-');
                 results.push({
                     id: wrongKey,
-                    label: `${who === 'wife' ? 'Wife' : 'Husband'} · Chọn thừa`,
+                    label: `${who === 'wife' ? 'Wife' : 'Husband'} - Chọn thừa`,
                     userAnswer: `✗ ${item}`,
                     expected: 'Không gọi món này',
                     isCorrect: false
@@ -2352,7 +2242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 fbBox.innerHTML = `
                     <div class="writing-teacher-feedback-box">
                         <div class="writing-tf-head">
-                            <span class="writing-tf-title">👨‍🏫 Nhận xét từ Giáo viên · Nộp lúc ${esc(fmtTime(cloudSub.submitted_at || cloudSub.updated_at))}</span>
+                            <span class="writing-tf-title">👨‍🏫 Nhận xét từ Giáo viên (Nộp lúc ${esc(fmtTime(cloudSub.submitted_at || cloudSub.updated_at))})</span>
                             ${cloudSub.teacher_score ? `<span class="writing-tf-score">Điểm GV: ${esc(cloudSub.teacher_score)}</span>` : ''}
                         </div>
                         ${cloudSub.teacher_feedback ? `<p class="writing-tf-comment">${esc(cloudSub.teacher_feedback)}</p>` : ''}
@@ -2385,7 +2275,7 @@ document.addEventListener('DOMContentLoaded', () => {
             user_id: currentAccount ? currentAccount.id : 'local',
             section_group: ex.sectionGroup,
             exercise_id: ex.id,
-            exercise_title: `Ex ${ex.num} · ${ex.title} (${ex.trackLabel})`,
+            exercise_title: `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})`,
             track_name: ex.trackLabel,
             answers_json: answers,
             results_json: gradeRes.results,
@@ -2641,7 +2531,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const sbLsHeadEl = document.getElementById('sb-listening-head-label');
         const sbSpHeadEl = document.getElementById('sb-speaking-head-label');
 
-        if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} · ${spStats.submittedCount}/${spStats.totalQuestions}`;
+        if (ratioEl) ratioEl.textContent = `${subs.length}/${totalEx} | ${spStats.submittedCount}/${spStats.totalQuestions}`;
         if (fillEl) fillEl.style.width = `${pct}%`;
         if (sbCountEl) {
             sbCountEl.textContent = String(doneCombined);
@@ -2655,13 +2545,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const homeLsPill = document.getElementById('home-listening-pill');
         const homeSpPill = document.getElementById('home-speaking-pill');
         if (homeLsPill) {
-            homeLsPill.textContent = subs.length > 0 ? `Đã nộp ${subs.length}/${totalEx} bài` : `Sẵn sàng · ${totalEx} Bài nghe`;
+            homeLsPill.textContent = subs.length > 0 ? `Đã nộp ${subs.length}/${totalEx} bài` : `Sẵn sàng (${totalEx} Bài nghe)`;
             homeLsPill.classList.toggle('has-progress', subs.length > 0);
         }
         if (homeSpPill) {
             homeSpPill.textContent = spStats.submittedCount > 0
                 ? `Đã nộp ${spStats.submittedCount}/${spStats.totalQuestions} câu`
-                : `Sẵn sàng · ${spStats.totalTopics} Chủ đề`;
+                : `Sẵn sàng (${spStats.totalTopics} Chủ đề)`;
             homeSpPill.classList.toggle('has-progress', spStats.submittedCount > 0);
         }
 
@@ -2684,7 +2574,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 const avgPct = Math.round(subs.reduce((acc, s) => acc + (s.score_percent || 0), 0) / subs.length);
                 const band = CLOUD ? CLOUD.estimateIeltsBand(avgPct, 100) : '';
-                homeAvgEl.textContent = `${avgPct}% · ${band}`;
+                homeAvgEl.textContent = band ? `${avgPct}% (${band})` : `${avgPct}%`;
             }
         }
         const sec1Done = subs.filter(s => s.section_group === 'section1').length;
@@ -2739,7 +2629,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : historyFilter === 'speaking'
                     ? 'Bài nói Speaking Part 1 đã nộp'
                     : 'Tổng bài đã nộp (Listening & Speaking)';
-            headingEl.textContent = `${scopeLabel} · ${visibleItems.length} bài`;
+            headingEl.textContent = `${scopeLabel} (${visibleItems.length} bài)`;
         }
         if (!listEl) return;
 
@@ -2761,7 +2651,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.kind === 'listening') {
                 const sub = entry.sub;
                 const ex = DATA.byId[sub.exercise_id];
-                const title = ex ? `Ex ${ex.num} · ${ex.title} (${ex.trackLabel})` : (sub.exercise_title || sub.exercise_id);
+                const title = ex ? `Ex ${ex.num}: ${ex.title} (${ex.trackLabel})` : (sub.exercise_title || sub.exercise_id);
                 const hasTeacher = Boolean((sub.teacher_score && sub.teacher_score.trim()) || (sub.teacher_feedback && sub.teacher_feedback.trim()));
                 const isSec1 = sub.section_group === 'section1';
                 const secStyle = isSec1
@@ -2775,12 +2665,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FFE55C;color:#18181B;border:1px solid #18181B;">🎧 Listening</span>
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
                                 <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">
-                                    ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%) · ${esc(sub.estimated_band || '')}
+                                    ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}
                                 </span>
                                 ${hasTeacher ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${sub.teacher_score ? ` (${esc(sub.teacher_score)})` : ''}</span>` : ''}
                             </div>
                             <div class="ej-history-title">${esc(title)}</div>
-                            <div class="ej-history-meta">Đã nộp lúc ${esc(fmtTime(sub.submitted_at || sub.updated_at))} · Lần nộp #${sub.attempts_count || 1}</div>
+                            <div class="ej-history-meta">Đã nộp lúc ${esc(fmtTime(sub.submitted_at || sub.updated_at))} (Lần nộp #${sub.attempts_count || 1})</div>
                         </div>
                         <button type="button" class="nb-back-btn" data-open-exercise="${esc(sub.exercise_id)}">
                             <span>Mở bài &amp; Tapescript</span>
@@ -2802,11 +2692,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isUnread = !rev.student_seen_at;
                 const rjHist = rev.review_json || {};
                 const cleanBandHist = CLOUD
-                    ? CLOUD.formatCleanBandLabel(rjHist.estimated_band, rjHist.level_assessment, rjHist.internal_score)
+                    ? CLOUD.formatCleanBandLabel(rjHist.estimated_band, rjHist.level_assessment, rjHist.overall_band ?? rjHist.internal_score)
                     : '';
-                const band = cleanBandHist ? ` · ${cleanBandHist}` : '';
+                const band = cleanBandHist ? ` (${cleanBandHist})` : '';
                 statusPillHtml = isUnread
-                    ? `<span class="notif-item-tag new-dot">Mới · Đã có bài sửa${esc(band)}</span>`
+                    ? `<span class="notif-item-tag new-dot">Mới: Đã có bài sửa${esc(band)}</span>`
                     : `<span class="notif-item-tag">✅ Đã có bài sửa${esc(band)}</span>`;
             } else {
                 const remain = it.aiReleaseAt && CLOUD ? CLOUD.formatRemainingTime(it.aiReleaseAt) : '';
@@ -2821,11 +2711,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="ej-history-badges">
                             <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FED7AA;color:#9A3412;border:1px solid #18181B;">🎙️ Speaking</span>
                             <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;">
-                                Part 1 · ${esc(it.qMeta.topicNumber)} · Câu ${it.qMeta.questionNum}
+                                Part 1 - Đề ${esc(it.qMeta.topicNumber)} - Câu ${it.qMeta.questionNum}
                             </span>
-                            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:#F4F4F5;color:#18181B;">
-                                Level ${esc(it.targetLevel)}${att && CLOUD ? ` · ${CLOUD.formatDuration(att.durationSec)}` : ''}
-                            </span>
+                            ${att && CLOUD ? `
+                                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:#F4F4F5;color:#18181B;">
+                                    ${CLOUD.formatDuration(att.durationSec)}
+                                </span>
+                            ` : ''}
                             ${statusPillHtml}
                             ${hasTeacherGrade ? `<span class="notif-item-tag">👨‍🏫 GV đã nhận xét${att.teacherScore ? ` (${esc(att.teacherScore)})` : ''}</span>` : ''}
                         </div>
@@ -2877,9 +2769,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 exId: sub.exercise_id,
                 isUnread: !sub.student_seen_feedback_at,
                 timestamp: sub.teacher_updated_at || sub.updated_at || '',
-                title: `Listening · ${sub.exercise_title || sub.exercise_id}`,
-                subtitle: `${sub.teacher_score ? `Điểm: ${sub.teacher_score} · ` : ''}${(sub.teacher_feedback || '').slice(0, 75)}`,
-                tagLabel: !sub.student_seen_feedback_at ? 'Mới · GV nhận xét' : '👨‍🏫 Đã xem'
+                title: `Listening - ${sub.exercise_title || sub.exercise_id}`,
+                subtitle: `${sub.teacher_score ? `Điểm: ${sub.teacher_score} - ` : ''}${(sub.teacher_feedback || '').slice(0, 75)}`,
+                tagLabel: !sub.student_seen_feedback_at ? 'Mới - GV nhận xét' : '👨‍🏫 Đã xem'
             }));
 
         const speakingNotifs = SPEAKING && typeof SPEAKING.getNotificationItems === 'function'
@@ -2997,7 +2889,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="auth-wrapper">
                 <div class="auth-card-box">
                     <div style="margin-bottom:10px;">
-                        <span class="auth-badge-tag">IELTS LISTENING &amp; SPEAKING · TÀI KHOẢN HỌC VIÊN</span>
+                        <span class="auth-badge-tag">IELTS BASIC - TÀI KHOẢN HỌC VIÊN</span>
                     </div>
 
                     <h1 style="font-size:22px;font-weight:900;color:#18181B;margin-bottom:6px;">
@@ -3033,7 +2925,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="form-field">
                                 <label class="form-label">Chọn lớp học của bạn *</label>
                                 <div class="class-select-grid">
-                                    ${(CLOUD ? CLOUD.CLASS_LIST : ['ONB204', 'CB221']).map(cls => `
+                                    ${(CLOUD ? CLOUD.CLASS_LIST : ['IELTS Basic']).map(cls => `
                                         <button type="button" class="class-option-btn ${authState.regSelectedClass === cls ? 'active' : ''}" data-reg-class="${cls}">Lớp ${cls}</button>
                                     `).join('')}
                                 </div>
@@ -3064,7 +2956,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="auth-wrapper">
                 <div class="auth-card-box">
                     <div style="margin-bottom:10px;">
-                        <span class="auth-badge-tag">THÔNG TIN HỌC VIÊN · BẮT BUỘC</span>
+                        <span class="auth-badge-tag">THÔNG TIN HỌC VIÊN - BẮT BUỘC</span>
                     </div>
                     <h1 style="font-size:21px;font-weight:900;color:#18181B;margin-bottom:6px;">Hoàn tất thông tin học viên</h1>
                     <p style="font-size:13.5px;color:#52525B;line-height:1.5;margin-bottom:16px;">
@@ -3089,7 +2981,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="form-field" style="margin-bottom:16px;">
                             <label class="form-label">Chọn lớp của bạn *</label>
                             <div class="class-select-grid">
-                                ${(CLOUD ? CLOUD.CLASS_LIST : ['ONB204', 'CB221']).map(cls => `
+                                ${(CLOUD ? CLOUD.CLASS_LIST : ['IELTS Basic']).map(cls => `
                                     <button type="button" class="class-option-btn ${authState.profileFormClass === cls ? 'active' : ''}" data-setup-class="${cls}">Lớp ${cls}</button>
                                 `).join('')}
                             </div>
@@ -3227,7 +3119,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!client || !currentAccount) return;
                 const nameInp = document.getElementById('inp-setup-fullname');
                 const cleanName = (nameInp ? nameInp.value : authState.profileFormName).trim();
-                const chosenClass = String(authState.profileFormClass || '').trim().toUpperCase();
+                const chosenClass = CLOUD && typeof CLOUD.normalizeClassName === 'function'
+                    ? CLOUD.normalizeClassName(authState.profileFormClass)
+                    : String(authState.profileFormClass || '').trim();
 
                 authState.profileFormName = cleanName;
                 if (!cleanName) {
@@ -3235,8 +3129,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderAuthGate();
                     return;
                 }
-                if (!CLOUD.CLASS_LIST.includes(chosenClass)) {
-                    authState.profileFormError = 'Vui lòng chọn lớp của bạn (ONB204 hoặc CB221).';
+                if (!chosenClass || !CLOUD.CLASS_LIST.includes(chosenClass)) {
+                    authState.profileFormError = `Vui lòng chọn lớp của bạn (${CLOUD.CLASS_LIST.join(', ')}).`;
                     renderAuthGate();
                     return;
                 }
@@ -3335,8 +3229,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const rawStoredName = (profileRes && profileRes.data && profileRes.data.full_name) || fallbackName;
         const parsed = CLOUD.parseFullNameAndClass(rawStoredName);
-        const metaClass = String(meta.class_name || '').trim().toUpperCase();
-        const resolvedClass = parsed.className || (CLOUD.CLASS_LIST.includes(metaClass) ? metaClass : '');
+        const normalizedMetaClass = CLOUD && typeof CLOUD.normalizeClassName === 'function'
+            ? CLOUD.normalizeClassName(meta.class_name || '')
+            : '';
+        const resolvedClass = parsed.className || normalizedMetaClass || '';
         const resolvedName = parsed.fullName || fallbackName;
         const storedFullName = CLOUD.formatStoredFullName(resolvedName, resolvedClass);
 
@@ -3410,7 +3306,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         if (isLocalhost && params.get('preview') === 'student') {
             authState.localPreviewMode = true;
-            currentAccount = { id: 'preview-local', name: 'Nguyễn Văn An', className: 'ONB204', email: 'hocvien@demo.local' };
+            currentAccount = { id: 'preview-local', name: 'Thắm Lê', className: 'IELTS Basic', email: 'hocvien@demo.local' };
             authState.submissionsByExId = loadLocalFallbackSubs();
             if (SPEAKING) SPEAKING.initForUser(currentAccount, false, true);
             renderAuthGate();

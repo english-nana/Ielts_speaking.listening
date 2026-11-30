@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IELTS Listening &amp; Speaking — Luyện thi tương tác</title>
+    <title>IELTS Basic - IELTS with Mr. Tung</title>
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.0">
-    <link rel="stylesheet" href="speaking.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=2.4">
+    <link rel="stylesheet" href="speaking.css?v=2.4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -29,8 +29,8 @@
                 <button type="button" class="ej-sb-logo-btn" data-open-view="home-dashboard" title="Về Tổng quan 2 kỹ năng">
                     <span class="ej-sb-logo-badge"><i class="fas fa-graduation-cap"></i></span>
                     <div class="ej-sb-logo-text">
-                        <span class="ej-sb-logo-main">IELTS Studio</span>
-                        <span class="ej-sb-logo-sub">Listening &amp; Speaking</span>
+                        <span class="ej-sb-logo-main">IELTS Basic</span>
+                        <span class="ej-sb-logo-sub">IELTS with Mr. Tung</span>
                     </div>
                 </button>
             </div>
@@ -71,9 +71,9 @@
                     </div>
                     <div class="vs-sb-card-list" id="sb-list-listening">
                         <button type="button" class="vs-sb-lesson-btn" data-open-view="ly-thuyet"><span class="vs-sb-num">00</span><span class="vs-sb-topic-text">Chiến thuật &amp; Mục lục</span></button>
-                        <div class="vs-sb-subdivider">Phần 1 · Tình huống Đời sống</div>
+                        <div class="vs-sb-subdivider">Phần 1 - Tình huống Đời sống</div>
                         <div id="sb-list-sec1"></div>
-                        <div class="vs-sb-subdivider">Phần 2 · Văn hóa &amp; Học thuật</div>
+                        <div class="vs-sb-subdivider">Phần 2 - Văn hóa &amp; Học thuật</div>
                         <div id="sb-list-sec2"></div>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                 <!-- SKILL 2: KỸ NĂNG SPEAKING (PART 1) -->
                 <div class="vs-sb-card collapsed" id="sb-card-speaking">
                     <div class="vs-sb-card-head">
-                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="speaking-hub" data-sb-view="speaking-hub" title="Kỹ năng Speaking (Part 1 · 10 Chủ đề)">
+                        <button type="button" class="ej-sb-item vs-sb-head-btn" data-open-view="speaking-hub" data-sb-view="speaking-hub" title="Kỹ năng Speaking (Part 1 - 10 Chủ đề)">
                             <span class="vs-sb-task-pill sp">S</span>
                             <span class="ej-sb-label" id="sb-speaking-head-label">Kỹ năng Speaking</span>
                         </button>
@@ -99,8 +99,8 @@
             <div class="vs-sb-footer">
                 <div class="vs-sb-progress-card">
                     <div class="vs-sb-progress-top">
-                        <span>Listening · Speaking</span>
-                        <strong id="sb-progress-ratio">0/15 · 0/30</strong>
+                        <span>Listening | Speaking</span>
+                        <strong id="sb-progress-ratio">0/15 | 0/30</strong>
                     </div>
                     <div class="vs-sb-progress-track">
                         <div class="vs-sb-progress-fill" id="sb-progress-fill" style="width: 0%;"></div>
@@ -124,22 +124,6 @@
                             <i class="fas fa-bars"></i>
                         </button>
 
-                        <!-- Dashboard Breadcrumb + Rounded Search Pill (Visible with Sidebar) -->
-                        <div class="vs-dashboard-topbar-left" id="ej-topbar-search-wrap">
-                            <span class="vs-section-crumb" id="vs-dashboard-crumb">Tổng quan · 2 Kỹ năng</span>
-                            <div class="ej-topbar-search-wrap">
-                                <i class="fas fa-search ej-search-ico"></i>
-                                <input
-                                    type="text"
-                                    id="ej-quick-search-input"
-                                    class="ej-quick-search-input"
-                                    placeholder="Tìm bài nghe, chủ đề Speaking, câu hỏi... (⌘K)"
-                                    autocomplete="off"
-                                />
-                                <div class="ej-search-dropdown" id="ej-search-dropdown" style="display: none;"></div>
-                            </div>
-                        </div>
-
                         <!-- Focus Lesson Header (Visible ONLY inside a specific lesson when Sidebar hides) -->
                         <div class="ej-focus-nav-group" id="ej-focus-nav-group" style="display: none;">
                             <button type="button" class="nb-back-btn" id="topbar-back-btn">
@@ -149,7 +133,7 @@
                             <button type="button" class="dt-topbar-brand dt-brand-btn" id="topbar-home-btn" data-open-view="home-dashboard" title="Về trang Tổng quan">
                                 <span class="dt-brand-badge" id="topbar-brand-badge"><i class="fas fa-headphones-alt" id="topbar-brand-icon"></i></span>
                                 <div class="dt-brand-meta">
-                                    <span class="dt-brand-tag" id="topbar-brand-tag">BASIC IELTS LISTENING · UNIT 3</span>
+                                    <span class="dt-brand-tag" id="topbar-brand-tag">IELTS BASIC - UNIT 3</span>
                                     <span class="dt-brand-title" id="topbar-brand-title">Survival English</span>
                                 </div>
                             </button>
@@ -178,7 +162,7 @@
                         <button type="button" class="user-account-pill" id="topbar-account-pill" style="display: none;" title="Bấm để đăng xuất">
                             <span class="user-initials" id="topbar-user-initials">HV</span>
                             <span id="topbar-user-name">Học viên</span>
-                            <span class="topbar-logout-hint">· Đăng xuất</span>
+                            <span class="topbar-logout-hint">Đăng xuất</span>
                         </button>
                     </div>
                 </div>
@@ -192,7 +176,7 @@
                     <div class="tab-content active" id="home-dashboard">
                         <div class="nb-page-container">
                             <header class="nb-course-header nb-home-header">
-                                <div class="nb-course-code">IELTS LISTENING &amp; SPEAKING · INTERACTIVE STUDIO</div>
+                                <div class="nb-course-code">IELTS BASIC - IELTS WITH MR. TUNG</div>
                                 <h1 class="nb-course-title">CHỌN KỸ NĂNG LUYỆN TẬP</h1>
                                 <p class="nb-course-subtitle">Chọn một trong hai bài học chính bên dưới để mở toàn bộ nội dung luyện tập tương tác, ghi âm, tự chấm và nhận xét từ Giáo viên.</p>
                             </header>
@@ -202,20 +186,20 @@
                                 <button type="button" class="skill-entry-card is-listening" data-open-view="listening-hub">
                                     <div class="skill-card-top">
                                         <span class="skill-icon-box listening"><i class="fas fa-headphones-alt"></i></span>
-                                        <span class="skill-status-pill" id="home-listening-pill">Sẵn sàng · 15 Bài nghe</span>
+                                        <span class="skill-status-pill" id="home-listening-pill">Sẵn sàng (15 Bài nghe)</span>
                                     </div>
-                                    <div class="skill-card-kicker">BÀI HỌC 01 · UNIT THREE: SURVIVAL ENGLISH</div>
+                                    <div class="skill-card-kicker">BÀI HỌC 01 - UNIT THREE: SURVIVAL ENGLISH</div>
                                     <h2 class="skill-card-title">Kỹ năng Listening</h2>
                                     <p class="skill-card-sub">
                                         Trọn bộ 15 bài luyện nghe IELTS (Tracks 53.MP3 – 67.MP3) kèm Word Bank phát âm IPA, phiếu bài tập tự chấm và Tapescript dịch nghĩa đối chiếu.
                                     </p>
                                     <ul class="skill-feature-list">
-                                        <li><span class="skill-bullet">01</span><span><strong>Phần 1 · Tình huống Đời sống &amp; Bản đồ</strong> — 8 bài nghe (Ex 01–08 · 53–60.MP3)</span></li>
-                                        <li><span class="skill-bullet">02</span><span><strong>Phần 2 · Văn hóa, Truyền thông &amp; Học thuật</strong> — 7 bài nghe (Ex 09–15 · 61–67.MP3)</span></li>
+                                        <li><span class="skill-bullet">01</span><span><strong>Phần 1 - Tình huống Đời sống &amp; Bản đồ</strong> — 8 bài nghe (Ex 01–08, 53–60.MP3)</span></li>
+                                        <li><span class="skill-bullet">02</span><span><strong>Phần 2 - Văn hóa, Truyền thông &amp; Học thuật</strong> — 7 bài nghe (Ex 09–15, 61–67.MP3)</span></li>
                                         <li><span class="skill-bullet">03</span><span><strong>Chiến thuật 3 Bước &amp; Kho 141 Từ vựng IPA</strong> — chế độ ẩn nghĩa &amp; tự chấm Band</span></li>
                                     </ul>
                                     <div class="skill-card-footer">
-                                        <span class="skill-meta-note">15 Bài nghe · 7 Dạng bài · Tracks 53–67</span>
+                                        <span class="skill-meta-note">15 Bài nghe | 7 Dạng bài | Tracks 53–67</span>
                                         <span class="skill-cta-text">Vào học Listening <i class="fas fa-arrow-right"></i></span>
                                     </div>
                                 </button>
@@ -224,20 +208,20 @@
                                 <button type="button" class="skill-entry-card is-speaking" data-open-view="speaking-hub">
                                     <div class="skill-card-top">
                                         <span class="skill-icon-box speaking"><i class="fas fa-microphone-alt"></i></span>
-                                        <span class="skill-status-pill" id="home-speaking-pill">Sẵn sàng · 10 Chủ đề</span>
+                                        <span class="skill-status-pill" id="home-speaking-pill">Sẵn sàng (10 Chủ đề)</span>
                                     </div>
-                                    <div class="skill-card-kicker">BÀI HỌC 02 · SPEAKING PART 1 (SOCIAL INTERACTION)</div>
+                                    <div class="skill-card-kicker">BÀI HỌC 02 - SPEAKING PART 1 (INTERVIEW)</div>
                                     <h2 class="skill-card-title">Kỹ năng Speaking</h2>
                                     <p class="skill-card-sub">
-                                        Trọn bộ 10 chủ đề Speaking Part 1 (30 câu hỏi thực tế) với phòng luyện chia đôi 50/50, ghi âm nhiều lần, dàn bài mẫu B1–B2 và kho từ vựng cá nhân.
+                                        Trọn bộ 10 chủ đề Speaking Part 1 (30 câu hỏi thực tế) với phòng luyện chia đôi 50/50, ghi âm nhiều lần, dàn bài mẫu chi tiết và kho từ vựng cá nhân.
                                     </p>
                                     <ul class="skill-feature-list">
                                         <li><span class="skill-bullet">01</span><span><strong>10 Chủ đề Part 1 quen thuộc</strong> — Travelling, Trips, Weather, AI tools, Mobile phones, Email...</span></li>
-                                        <li><span class="skill-bullet">02</span><span><strong>Gợi ý dàn bài Level B1 &amp; B2</strong> — phân tích câu hỏi, câu trả lời mẫu có loa đọc &amp; IPA</span></li>
-                                        <li><span class="skill-bullet">03</span><span><strong>Ghi chú ý tưởng, ghi âm nhiều bản &amp; nộp bài</strong> — lưu kho từ vựng riêng &amp; xem bài sửa 🔔</span></li>
+                                        <li><span class="skill-bullet">02</span><span><strong>Gợi ý dàn bài &amp; Câu trả lời mẫu</strong> — phân tích câu hỏi, câu trả lời mẫu có loa đọc &amp; IPA</span></li>
+                                        <li><span class="skill-bullet">03</span><span><strong>Ghi chú ý tưởng, ghi âm nhiều bản &amp; nộp bài</strong> — chấm điểm theo IELTS Speaking Band Descriptors 🔔</span></li>
                                     </ul>
                                     <div class="skill-card-footer">
-                                        <span class="skill-meta-note">10 Chủ đề · 30 Câu hỏi · Level B1 &amp; B2</span>
+                                        <span class="skill-meta-note">10 Chủ đề | 30 Câu hỏi | IELTS Band 0–9</span>
                                         <span class="skill-cta-text">Vào học Speaking <i class="fas fa-arrow-right"></i></span>
                                     </div>
                                 </button>
@@ -253,7 +237,7 @@
                             </button>
 
                             <header class="nb-course-header nb-home-header">
-                                <div class="nb-course-code">KỸ NĂNG LISTENING · BASIC IELTS · UNIT THREE</div>
+                                <div class="nb-course-code">KỸ NĂNG LISTENING - IELTS BASIC - UNIT THREE</div>
                                 <h1 class="nb-course-title">SURVIVAL ENGLISH — LUYỆN NGHE IELTS</h1>
                                 <p class="nb-course-subtitle">Trọn bộ 15 bài tập thực hành (53.MP3 – 67.MP3) kèm Word Bank phát âm IPA, phiếu bài tập chấm tự động và Tapescript dịch nghĩa.</p>
                             </header>
@@ -270,7 +254,7 @@
                                 <div class="il-stat-pill-card">
                                     <span class="dt-num-badge"><i class="fas fa-bullseye"></i></span>
                                     <div class="il-stat-pill-meta">
-                                        <span class="il-stat-pill-label">ĐỘ CHÍNH XÁC · BAND</span>
+                                        <span class="il-stat-pill-label">ĐỘ CHÍNH XÁC - BAND</span>
                                         <strong class="il-stat-pill-val" id="home-stat-avg">—</strong>
                                     </div>
                                 </div>
@@ -278,7 +262,7 @@
                                     <span class="dt-num-badge"><i class="fas fa-layer-group"></i></span>
                                     <div class="il-stat-pill-meta">
                                         <span class="il-stat-pill-label">DẠNG BÀI TRỌNG TÂM</span>
-                                        <strong class="il-stat-pill-val">7 Dạng · Part 1–4</strong>
+                                        <strong class="il-stat-pill-val">7 Dạng (Part 1–4)</strong>
                                     </div>
                                 </div>
                             </div>
@@ -295,7 +279,7 @@
                                         <span class="nb-unit-num">01</span>
                                         <span class="nb-status-badge status-ready" id="home-sec1-badge">0/8 đã nộp</span>
                                     </div>
-                                    <h3 class="nb-card-title">Section 1 · Daily Survival &amp; Dialogues</h3>
+                                    <h3 class="nb-card-title">Section 1 - Daily Survival &amp; Dialogues</h3>
                                     <div class="nb-card-vi">Tình huống Đời sống &amp; Bản đồ (Ex 01 – 08)</div>
                                     <p class="nb-card-desc">Health, Camera shop, Restaurant, Hotel reception, Christmas, Stonehenge, Marriage &amp; Campus Map.</p>
                                     <div class="nb-card-footer">
@@ -313,7 +297,7 @@
                                         <span class="nb-unit-num">02</span>
                                         <span class="nb-status-badge status-ready" id="home-sec2-badge">0/7 đã nộp</span>
                                     </div>
-                                    <h3 class="nb-card-title">Section 2 · Culture, Media &amp; Academic</h3>
+                                    <h3 class="nb-card-title">Section 2 - Culture, Media &amp; Academic</h3>
                                     <div class="nb-card-vi">Văn hóa, Truyền thông &amp; Chuyên đề (Ex 09 – 15)</div>
                                     <p class="nb-card-desc">New Orleans Jazz, Landlady rules, The news, London West End, Trip to Belfast, UK TV/Radio &amp; Sports.</p>
                                     <div class="nb-card-footer">
@@ -382,13 +366,13 @@
                             </button>
 
                             <header class="nb-course-header">
-                                <div class="nb-course-code">UNIT THREE · SECTION 01 · TRACKS 53–60</div>
+                                <div class="nb-course-code">UNIT THREE - SECTION 01 - TRACKS 53–60</div>
                                 <h1 class="nb-course-title">TÌNH HUỐNG ĐỜI SỐNG &amp; BẢN ĐỒ</h1>
                                 <p class="nb-course-subtitle">Chiến thuật chung và 8 bài luyện nghe giao tiếp sinh tồn (Exercises 01 – 08: Health, Shopping, Restaurant, Hotel, Christmas, Stonehenge, Marriage, Campus Map).</p>
                             </header>
 
                             <div class="nb-section-bar">
-                                <h2 class="nb-section-title">Danh sách bài học · 1 Lý thuyết + 8 Bài nghe</h2>
+                                <h2 class="nb-section-title">Danh sách bài học (1 Lý thuyết + 8 Bài nghe)</h2>
                                 <span class="nb-section-meta">53.MP3 – 60.MP3</span>
                             </div>
 
@@ -406,13 +390,13 @@
                             </button>
 
                             <header class="nb-course-header">
-                                <div class="nb-course-code">UNIT THREE · SECTION 02 · TRACKS 61–67</div>
+                                <div class="nb-course-code">UNIT THREE - SECTION 02 - TRACKS 61–67</div>
                                 <h1 class="nb-course-title">VĂN HÓA, TRUYỀN THÔNG &amp; HỌC THUẬT</h1>
                                 <p class="nb-course-subtitle">7 bài luyện nghe nâng cao về âm nhạc, nội quy nhà trọ, bản tin thời sự, du lịch London – Belfast, hệ thống BBC/IBA và thể thao Anh Quốc (Exercises 09 – 15).</p>
                             </header>
 
                             <div class="nb-section-bar">
-                                <h2 class="nb-section-title">Danh sách bài học · 7 Bài nghe</h2>
+                                <h2 class="nb-section-title">Danh sách bài học (7 Bài nghe)</h2>
                                 <span class="nb-section-meta">61.MP3 – 67.MP3</span>
                             </div>
 
@@ -430,7 +414,7 @@
                             </button>
 
                             <header class="nb-course-header">
-                                <div class="nb-course-code">IELTS LISTENING &amp; SPEAKING · SUBMISSION HISTORY</div>
+                                <div class="nb-course-code">IELTS LISTENING &amp; SPEAKING - SUBMISSION HISTORY</div>
                                 <h1 class="nb-course-title">LỊCH SỬ BÀI ĐÃ NỘP</h1>
                                 <p class="nb-course-subtitle">Theo dõi toàn bộ bài luyện nghe Listening (điểm, Band ước lượng, nhận xét GV) và bài ghi âm Speaking Part 1 (thời gian trả bài sửa sau 6 tiếng &amp; nhận xét chi tiết).</p>
                             </header>
@@ -442,7 +426,7 @@
                             </div>
 
                             <div class="nb-section-bar">
-                                <h2 class="nb-section-title" id="my-submissions-heading">Bài đã nộp · 0 bài</h2>
+                                <h2 class="nb-section-title" id="my-submissions-heading">Bài đã nộp (0 bài)</h2>
                                 <span class="nb-section-meta">Đồng bộ Supabase Cloud</span>
                             </div>
 
@@ -458,7 +442,7 @@
                             </button>
 
                             <header class="nb-course-header">
-                                <div class="nb-course-code">UNIT THREE · PRE-LISTENING &amp; SCRIPT VOCABULARY</div>
+                                <div class="nb-course-code">UNIT THREE - PRE-LISTENING &amp; SCRIPT VOCABULARY</div>
                                 <h1 class="nb-course-title">KHO TỪ VỰNG SURVIVAL ENGLISH</h1>
                                 <p class="nb-course-subtitle">Đọc to 2–3 lần trước khi nghe để tai quen mặt âm. Bấm vào biểu tượng loa để nghe phát âm tiếng Anh hoặc bật chế độ Ẩn nghĩa để tự kiểm tra.</p>
                             </header>
@@ -497,7 +481,7 @@
                     <div class="tab-content" id="ly-thuyet">
                         <div class="dt-overview-container">
                             <header class="dt-hero-header">
-                                <div class="dt-code-tag">BASIC IELTS LISTENING · UNIT THREE · OVERVIEW</div>
+                                <div class="dt-code-tag">BASIC IELTS LISTENING - UNIT THREE - OVERVIEW</div>
                                 <h1 class="dt-h1">Chiến Thuật Luyện Nghe &amp; Mục Lục 15 Bài Tập</h1>
                                 <p class="dt-subtitle">Nắm chắc quy trình nghe 3 bước chuẩn IELTS (Pre – While – Post Listening), các bẫy thường gặp trong đề và truy cập nhanh từng bài từ Track 53.MP3 đến 67.MP3.</p>
                             </header>
@@ -541,7 +525,7 @@
                                     <div class="dt-q-item">
                                         <div class="dt-q-num">1</div>
                                         <div class="dt-q-body">
-                                            <h3 class="dt-q-title">Trước khi nghe (Pre-Listening · 1–2 phút)</h3>
+                                            <h3 class="dt-q-title">Trước khi nghe (Pre-Listening, 1–2 phút)</h3>
                                             <p class="dt-q-text">Bấm đọc to toàn bộ <strong>Pre-Listening Word Bank &amp; Pronunciation</strong> 2–3 lần để não nhận diện âm thanh trước. Sau đó đọc lướt phiếu bài tập, chú ý <strong>Word Limit</strong> (ví dụ: <em>NO MORE THAN THREE WORDS</em>) và dự đoán từ loại cần điền (danh từ số ít/nhiều, số tiền, giờ, địa danh, tính từ).</p>
                                         </div>
                                     </div>
@@ -549,7 +533,7 @@
                                     <div class="dt-q-item">
                                         <div class="dt-q-num">2</div>
                                         <div class="dt-q-body">
-                                            <h3 class="dt-q-title">Trong khi nghe (While-Listening · 7 dạng câu hỏi trọng tâm) <span class="dt-q-sub">— bấm để mở bài tiêu biểu</span></h3>
+                                            <h3 class="dt-q-title">Trong khi nghe (While-Listening, 7 dạng câu hỏi trọng tâm) <span class="dt-q-sub">— bấm để mở bài tiêu biểu</span></h3>
                                             <div class="dt-purpose-grid">
                                                 <button type="button" class="dt-purpose-card" data-open-exercise="ex-01">
                                                     <span class="dt-p-index">01</span>
@@ -562,7 +546,7 @@
                                                     <span class="dt-p-index">02</span>
                                                     <span class="dt-p-text">
                                                         <strong>Form Completion</strong>
-                                                        <em>Ex 04 · Hotel Check-in</em>
+                                                        <em>Ex 04 - Hotel Check-in</em>
                                                     </span>
                                                 </button>
                                                 <button type="button" class="dt-purpose-card" data-open-exercise="ex-03">
@@ -590,7 +574,7 @@
                                                     <span class="dt-p-index">06</span>
                                                     <span class="dt-p-text">
                                                         <strong>Map Labelling</strong>
-                                                        <em>Ex 08 · Campus Map</em>
+                                                        <em>Ex 08 - Campus Map</em>
                                                     </span>
                                                 </button>
                                                 <button type="button" class="dt-purpose-card" data-open-exercise="ex-12">
@@ -607,7 +591,7 @@
                                     <div class="dt-q-item">
                                         <div class="dt-q-num">3</div>
                                         <div class="dt-q-body">
-                                            <h3 class="dt-q-title">Sau khi nghe (Post-Listening · Chữa bài &amp; Nghe sâu)</h3>
+                                            <h3 class="dt-q-title">Sau khi nghe (Post-Listening, Chữa bài &amp; Nghe sâu)</h3>
                                             <p class="dt-q-text">Bấm <strong>Kiểm tra &amp; Nộp bài</strong> để xem câu đúng/sai, sau đó mở tab <strong>Tapescript</strong>, bật chế độ <strong>Hiện dẫn chứng đáp án</strong> và dùng chức năng <strong>Lặp đoạn A–B</strong> + điều chỉnh tốc độ (0.75x – 1.25x) để nghe lại những chỗ bạn nghe hụt hoặc bị dính bẫy.</p>
                                         </div>
                                     </div>
@@ -623,7 +607,7 @@
                             <section class="dt-neo-card">
                                 <div class="dt-card-head">
                                     <span class="dt-head-badge"><i class="fas fa-headphones-alt"></i> MỤC LỤC CÁC BÀI NGHE (TRACK OVERVIEW)</span>
-                                    <h2 class="dt-card-title">Trọn Bộ 15 Bài Tập · Survival English (53.MP3 – 67.MP3)</h2>
+                                    <h2 class="dt-card-title">Trọn Bộ 15 Bài Tập - Survival English (53.MP3 – 67.MP3)</h2>
                                 </div>
                                 <div class="ej-table-wrap">
                                     <table class="ej-vocab-table il-track-overview-table">
@@ -799,11 +783,11 @@
     <div id="speaking-modal-root"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=2.0"></script>
-    <script src="supabase-client.js?v=2.0"></script>
-    <script src="listening-data.js?v=2.0"></script>
-    <script src="speaking-part1-data.js?v=2.0"></script>
-    <script src="speaking-studio.js?v=2.0"></script>
-    <script src="script.js?v=2.0"></script>
+    <script src="supabase-config.js?v=2.4"></script>
+    <script src="supabase-client.js?v=2.4"></script>
+    <script src="listening-data.js?v=2.4"></script>
+    <script src="speaking-part1-data.js?v=2.4"></script>
+    <script src="speaking-studio.js?v=2.4"></script>
+    <script src="script.js?v=2.4"></script>
 </body>
 </html>

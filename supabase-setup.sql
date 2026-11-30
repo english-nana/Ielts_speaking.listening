@@ -708,6 +708,12 @@ grant execute on function public.mark_speaking_review_seen(text) to authenticate
 grant execute on function public.teacher_release_speaking_review_now(text) to authenticated, service_role;
 grant execute on function public.claim_speaking_attempt_lock(text, int, boolean) to authenticated, service_role;
 
+-- 6B. CHUYỂN ĐỔI LỚP CŨ (ONB204 / CB221, BAO GỒM HỌC VIÊN THẮM LÊ) SANG LỚP "IELTS Basic"
+update public.profiles
+set full_name = '[IELTS Basic] ' || trim(regexp_replace(full_name, '^\[[^\]]+\]\s*', ''))
+where full_name ~* '^\[(ONB204|CB221)\]\s*'
+   or full_name ilike '%Thắm Lê%';
+
 -- 7. (TÙY CHỌN) BẬT HÀNG ĐỢI TỰ ĐỘNG CHẤM SPEAKING MỖI 2 PHÚT SAU KHI DEPLOY EDGE FUNCTION
 -- create extension if not exists pg_cron;
 -- create extension if not exists pg_net;

@@ -1,5 +1,5 @@
 // ============================================================================
-// BASIC IELTS LISTENING · UNIT THREE: SURVIVAL ENGLISH
+// BASIC IELTS LISTENING - UNIT THREE: SURVIVAL ENGLISH
 // COMPLETE DATASET FOR EXERCISES 1 – 15 (TRACKS 53.MP3 – 67.MP3)
 // ============================================================================
 
@@ -230,16 +230,16 @@ window.IELTS_LISTENING_DATA = (function () {
         }
       },
       questions: [
-        { id: "wife-Apple juice", label: "Wife · Starter", answerDisplay: "Apple juice", accepted: ["true"], explanation: "Vợ nói: 'I think I'll start with some apple juice...'" },
-        { id: "wife-Roast beef", label: "Wife · Main course", answerDisplay: "Roast beef", accepted: ["true"], explanation: "Vợ phân vân salmon/roast beef rồi chọn: '...so I'll try the roast beef...'" },
-        { id: "wife-Carrots", label: "Wife · Vegetable", answerDisplay: "Carrots", accepted: ["true"], explanation: "Vợ gọi thêm: '...and, yes, and some carrots.'" },
-        { id: "wife-Fruit salad", label: "Wife · Dessert", answerDisplay: "Fruit salad", accepted: ["true"], explanation: "Vợ chọn tráng miệng: '...I think I'll have some fruit salad.'" },
-        { id: "wife-Wine", label: "Wife · Drink", answerDisplay: "Wine", accepted: ["true"], explanation: "Chồng hỏi gọi rượu vang dùng kèm bữa ăn và vợ đồng ý: 'Yes, that would be nice.'" },
-        { id: "husband-Chicken soup", label: "Husband · Starter", answerDisplay: "Chicken soup", accepted: ["true"], explanation: "Chồng nói: 'I'll start with chicken soup.'" },
-        { id: "husband-Salmon", label: "Husband · Main course", answerDisplay: "Salmon", accepted: ["true"], explanation: "Chồng nói: 'And I love fish, so I think I'll have salmon...'" },
-        { id: "husband-Peas", label: "Husband · Vegetable", answerDisplay: "Peas", accepted: ["true"], explanation: "Chồng gọi kèm: '...salmon and some peas.'" },
-        { id: "husband-Chocolate cake", label: "Husband · Dessert", answerDisplay: "Chocolate cake", accepted: ["true"], explanation: "Chồng chọn tráng miệng: 'I think I'll have chocolate cake.'" },
-        { id: "husband-Wine", label: "Husband · Drink", answerDisplay: "Wine", accepted: ["true"], explanation: "Chồng đề nghị: 'Shall I order some wine to go with the meal?'" }
+        { id: "wife-Apple juice", label: "Wife - Starter", answerDisplay: "Apple juice", accepted: ["true"], explanation: "Vợ nói: 'I think I'll start with some apple juice...'" },
+        { id: "wife-Roast beef", label: "Wife - Main course", answerDisplay: "Roast beef", accepted: ["true"], explanation: "Vợ phân vân salmon/roast beef rồi chọn: '...so I'll try the roast beef...'" },
+        { id: "wife-Carrots", label: "Wife - Vegetable", answerDisplay: "Carrots", accepted: ["true"], explanation: "Vợ gọi thêm: '...and, yes, and some carrots.'" },
+        { id: "wife-Fruit salad", label: "Wife - Dessert", answerDisplay: "Fruit salad", accepted: ["true"], explanation: "Vợ chọn tráng miệng: '...I think I'll have some fruit salad.'" },
+        { id: "wife-Wine", label: "Wife - Drink", answerDisplay: "Wine", accepted: ["true"], explanation: "Chồng hỏi gọi rượu vang dùng kèm bữa ăn và vợ đồng ý: 'Yes, that would be nice.'" },
+        { id: "husband-Chicken soup", label: "Husband - Starter", answerDisplay: "Chicken soup", accepted: ["true"], explanation: "Chồng nói: 'I'll start with chicken soup.'" },
+        { id: "husband-Salmon", label: "Husband - Main course", answerDisplay: "Salmon", accepted: ["true"], explanation: "Chồng nói: 'And I love fish, so I think I'll have salmon...'" },
+        { id: "husband-Peas", label: "Husband - Vegetable", answerDisplay: "Peas", accepted: ["true"], explanation: "Chồng gọi kèm: '...salmon and some peas.'" },
+        { id: "husband-Chocolate cake", label: "Husband - Dessert", answerDisplay: "Chocolate cake", accepted: ["true"], explanation: "Chồng chọn tráng miệng: 'I think I'll have chocolate cake.'" },
+        { id: "husband-Wine", label: "Husband - Drink", answerDisplay: "Wine", accepted: ["true"], explanation: "Chồng đề nghị: 'Shall I order some wine to go with the meal?'" }
       ],
       tapescript: [
         { speaker: "Waiter", en: "Good evening. Would you like to order now?", vi: "Chào buổi tối. Quý khách đã muốn gọi món chưa ạ?" },
@@ -278,7 +278,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "56.MP3",
       duration: "01:22",
       icon: "fa-concierge-bell",
-      themeBadge: "HOTEL CHECK-IN · 405",
+      themeBadge: "HOTEL CHECK-IN - 405",
       themeColor: "#DBEAFE",
       instruction: "Listen to the conversation and fill in the missing information.",
       wordLimit: "",
@@ -878,7 +878,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "63.MP3",
       duration: "03:02",
       icon: "fa-newspaper",
-      themeBadge: "6:00 NEWS · QUAKE 6.8",
+      themeBadge: "6:00 NEWS - QUAKE 6.8",
       themeColor: "#FEE2E2",
       instruction: "Question 1: Tick (✓) the three items mentioned in the news headlines. Questions 2–14: Fill in the gaps by writing NO MORE THAN THREE WORDS.",
       wordLimit: "NO MORE THAN THREE WORDS",
@@ -1219,7 +1219,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "66.MP3",
       duration: "02:17",
       icon: "fa-tv",
-      themeBadge: "UK TV & RADIO · BBC",
+      themeBadge: "UK TV & RADIO - BBC",
       themeColor: "#FEF9C3",
       instruction: "Listen to the talk and complete the notes, table, and sentences below.",
       wordLimit: "",
