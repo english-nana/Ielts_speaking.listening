@@ -1483,7 +1483,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="fas fa-file-alt"></i> Tapescript
                         </div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#FFE55C;border-color:#18181B;color:#18181B;' : ''}">
+                            <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#18181B;border-color:#18181B;color:#FFFFFF;' : ''}">
                                 <i class="fas fa-highlighter"></i> ${showEv ? 'Đang hiện dẫn chứng' : 'Hiện dẫn chứng đáp án'}
                             </button>
                         </div>
@@ -2881,9 +2881,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="ej-history-card">
                         <div class="ej-history-left">
                             <div class="ej-history-badges">
-                                <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FFE55C;color:#18181B;border:1px solid #18181B;">🎧 Listening</span>
+                                <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#18181B;color:#FFFFFF;border:1px solid #18181B;">🎧 Listening</span>
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
-                                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#18181B;color:#FFE55C;border:1px solid #18181B;">
+                                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#F4F1EA;color:#18181B;border:1px solid #18181B;">
                                     ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}
                                 </span>
                             </div>

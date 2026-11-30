@@ -81,7 +81,7 @@
 }
 
 .skill-icon-box.listening {
-  background: #FFE55C;
+  background: #F4F1EA;
 }
 
 .skill-icon-box.speaking {
@@ -107,7 +107,7 @@
 .skill-status-pill.has-progress,
 .skill-entry-card.is-speaking .skill-status-pill.has-progress {
   background: #18181B;
-  color: #FFE55C;
+  color: #FFFFFF;
 }
 
 .skill-card-kicker {
@@ -116,7 +116,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #E05252;
+  color: #52525B;
   margin-bottom: 5px;
 }
 
@@ -164,7 +164,7 @@
   font-size: 11px;
   font-weight: 800;
   padding: 2px 6px;
-  background: #FFE55C;
+  background: #F4F1EA;
   color: #18181B;
   border: 1.5px solid #18181B;
   border-radius: 0;
@@ -204,16 +204,18 @@
   font-size: 12.5px;
   font-weight: 900;
   text-transform: uppercase;
-  color: #18181B;
-  padding: 7px 13px;
-  background: #FFE55C;
+  color: #FFFFFF;
+  padding: 7px 14px;
+  background: #18181B;
   border: 2px solid #18181B;
   border-radius: 0;
-  box-shadow: 3px 3px 0px #18181B;
+  box-shadow: 3px 3px 0px #D4D4D8;
 }
 
 .skill-entry-card.is-speaking .skill-cta-text {
   background: #FED7AA;
+  color: #18181B;
+  box-shadow: 3px 3px 0px #18181B;
 }
 
 /* Sidebar Skill Pills & Mini Progress */
@@ -224,7 +226,7 @@
 }
 
 .vs-sb-task-pill.ls {
-  background: #FFE55C;
+  background: #F4F1EA;
   color: #18181B;
   border-color: #18181B;
 }
