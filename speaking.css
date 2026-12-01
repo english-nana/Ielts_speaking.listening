@@ -183,7 +183,7 @@
 }
 
 .skill-entry-card.is-speaking .skill-feature-list {
-  background: #F0F9FF;
+  background: #FAF9F6;
 }
 
 .skill-entry-card.is-speaking .skill-bullet {
@@ -2840,9 +2840,9 @@
    Distinct, cool, refreshing tone contrasting gently with Listening's Warm Cream
    ============================================================================ */
 
-/* 1. Speaking Hub — Cool Ice Mist Canvas & Ice Sky Accents */
+/* 1. Speaking Hub — Keep original #FAF9F6 paper canvas, Ice Sky accents */
 #speaking-hub {
-  background: #F7FBFE;
+  background: #FAF9F6;
 }
 
 #speaking-hub .tej-eyebrow {
@@ -2905,10 +2905,10 @@
   color: #0C4A6E;
 }
 
-/* 2. Speaking Sidebar — Cool Ice Sky Theme (.ej-sidebar.is-speaking-sidebar) */
+/* 2. Speaking Sidebar — Keep #FAF9F6 header/footer, Ice Sky accents */
 .ej-sidebar.is-speaking-sidebar .ej-sidebar-header,
 .ej-sidebar.is-speaking-sidebar .vs-sb-footer {
-  background: #F0F9FF;
+  background: #FAF9F6;
 }
 
 .ej-sidebar.is-speaking-sidebar .ej-sb-logo-badge {
@@ -3004,14 +3004,14 @@
   background: #E0F2FE;
 }
 
-/* 3. Speaking Practice Studio — Cool Ice Sky Accents */
+/* 3. Speaking Practice Studio — Keep #FAFAFA canvas, Ice Sky accents */
 #speaking-studio .speaking-studio-root,
 #speaking-studio .left-pane {
-  background: #F7FBFE;
+  background: #FAFAFA;
 }
 
 #speaking-studio .left-pane {
-  border-right-color: #E0F2FE;
+  border-right-color: #E4E4E7;
 }
 
 #speaking-studio .question-step-tag {
@@ -3024,7 +3024,7 @@
 }
 
 #speaking-studio .idea-notes-textarea {
-  background: #F7FBFE;
+  background: #FAFAFA;
 }
 
 #speaking-studio .idea-notes-textarea:focus {
