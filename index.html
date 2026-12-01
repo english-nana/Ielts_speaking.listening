@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4.7">
-    <link rel="stylesheet" href="speaking.css?v=4.7">
+    <link rel="stylesheet" href="style.css?v=4.8">
+    <link rel="stylesheet" href="speaking.css?v=4.8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -158,11 +158,27 @@
                                 <div class="notif-dropdown-list" id="topbar-notif-list"></div>
                             </div>
                         </div>
-                        <button type="button" class="user-account-pill" id="topbar-account-pill" style="display: none;" title="Bấm để đăng xuất">
-                            <span class="user-initials" id="topbar-user-initials">HV</span>
-                            <span id="topbar-user-name">Học viên</span>
-                            <span class="topbar-logout-hint">Đăng xuất</span>
-                        </button>
+                        <div class="account-menu-wrap" id="topbar-account-wrap" style="display: none;">
+                            <button type="button" class="user-account-pill" id="topbar-account-pill" aria-expanded="false" aria-haspopup="menu">
+                                <span id="topbar-user-name">Học viên</span>
+                                <i class="fas fa-chevron-down account-pill-caret" aria-hidden="true"></i>
+                            </button>
+                            <div class="account-dropdown" id="topbar-account-dropdown" style="display: none;" role="menu">
+                                <button type="button" class="account-dropdown-item" id="topbar-acc-vocab-ls" data-open-view="vocab-bank" role="menuitem">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Kho từ vựng Listening</span>
+                                </button>
+                                <button type="button" class="account-dropdown-item" id="topbar-acc-vocab-sp" data-sp-open-vocab="1" role="menuitem">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Kho từ vựng Speaking</span>
+                                </button>
+                                <div class="account-dropdown-divider"></div>
+                                <button type="button" class="account-dropdown-item is-danger" id="topbar-account-logout-btn" role="menuitem">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Đăng xuất</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -725,6 +741,6 @@
     <script src="listening-data.js?v=4.5"></script>
     <script src="speaking-part1-data.js?v=4.5"></script>
     <script src="speaking-studio.js?v=4.5"></script>
-    <script src="script.js?v=4.7"></script>
+    <script src="script.js?v=4.8"></script>
 </body>
 </html>

@@ -845,8 +845,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const brandIconEl = document.getElementById('topbar-brand-icon');
+        const brandBadgeEl = document.getElementById('topbar-brand-badge');
         const ex = DATA.byId[currentExerciseId];
         const spMeta = SPEAKING && typeof SPEAKING.getCurrentStudioMeta === 'function' ? SPEAKING.getCurrentStudioMeta() : null;
+
+        if (brandBadgeEl) {
+            brandBadgeEl.classList.toggle('is-speaking-badge', viewId === 'speaking-studio' || SPEAKING_VIEWS.has(viewId));
+        }
+
+        const accVocabLs = document.getElementById('topbar-acc-vocab-ls');
+        const accVocabSp = document.getElementById('topbar-acc-vocab-sp');
+        if (accVocabLs) accVocabLs.style.display = SPEAKING_VIEWS.has(viewId) ? 'none' : 'flex';
+        if (accVocabSp) accVocabSp.style.display = LISTENING_VIEWS.has(viewId) ? 'none' : 'flex';
 
         if (brandTagEl && brandTitleEl) {
             if (viewId === 'speaking-studio' && spMeta) {
@@ -3063,9 +3073,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================================================
     const authGateEl = document.getElementById('listening-auth-gate');
     const topbarTeacherLink = document.getElementById('topbar-teacher-link');
+    const topbarAccountWrap = document.getElementById('topbar-account-wrap');
     const topbarAccountPill = document.getElementById('topbar-account-pill');
-    const topbarUserInitials = document.getElementById('topbar-user-initials');
+    const topbarAccountDropdown = document.getElementById('topbar-account-dropdown');
+    const topbarAccountLogoutBtn = document.getElementById('topbar-account-logout-btn');
     const topbarUserName = document.getElementById('topbar-user-name');
+
+    function closeAccountDropdown() {
+        if (topbarAccountDropdown) topbarAccountDropdown.style.display = 'none';
+        if (topbarAccountPill) topbarAccountPill.setAttribute('aria-expanded', 'false');
+    }
 
     function isPrimaryAdminEmail(email) {
         const lower = String(email || '').trim().toLowerCase();
@@ -3076,14 +3093,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!currentAccount) {
             if (topbarTeacherLink) topbarTeacherLink.style.display = 'none';
             if (topbarNotifWrap) topbarNotifWrap.style.display = 'none';
-            if (topbarAccountPill) topbarAccountPill.style.display = 'none';
+            if (topbarAccountWrap) topbarAccountWrap.style.display = 'none';
+            closeAccountDropdown();
             return;
         }
         const isAdminAcc = isPrimaryAdminEmail(currentAccount.email);
         const displayName = isAdminAcc ? 'admin' : (currentAccount.name || currentAccount.email);
         if (topbarTeacherLink) topbarTeacherLink.style.display = authState.isTeacher ? 'inline-flex' : 'none';
-        if (topbarAccountPill) topbarAccountPill.style.display = 'inline-flex';
-        if (topbarUserInitials && CLOUD) topbarUserInitials.textContent = isAdminAcc ? 'AD' : CLOUD.getInitials(displayName);
+        if (topbarAccountWrap) topbarAccountWrap.style.display = 'inline-flex';
         if (topbarUserName) topbarUserName.textContent = displayName;
         refreshProgressAndHistoryUI();
     }
@@ -3110,8 +3127,32 @@ document.addEventListener('DOMContentLoaded', () => {
         renderAuthGate();
     }
 
-    if (topbarAccountPill) {
-        topbarAccountPill.addEventListener('click', () => handleSignOut(true));
+    if (topbarAccountPill && topbarAccountDropdown) {
+        topbarAccountPill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = topbarAccountDropdown.style.display === 'block';
+            if (topbarNotifDropdown) topbarNotifDropdown.style.display = 'none';
+            topbarAccountDropdown.style.display = isOpen ? 'none' : 'block';
+            topbarAccountPill.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+
+        topbarAccountDropdown.addEventListener('click', (e) => {
+            const item = e.target.closest('.account-dropdown-item');
+            if (item) closeAccountDropdown();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (topbarAccountWrap && !topbarAccountWrap.contains(e.target)) {
+                closeAccountDropdown();
+            }
+        });
+    }
+
+    if (topbarAccountLogoutBtn) {
+        topbarAccountLogoutBtn.addEventListener('click', () => {
+            closeAccountDropdown();
+            handleSignOut(true);
+        });
     }
 
     function renderAuthCardHtml() {

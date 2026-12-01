@@ -6670,3 +6670,102 @@ body.highlight-mode-active mark.custom-highlight:hover {
         display: none;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   v4.8 REFINEMENTS: Topbar Brand Badge (Cream for Listening, Terracotta for
+   Speaking) & Clean Name-Only Account Dropdown Menu (Kho từ vựng + Đăng xuất)
+   --------------------------------------------------------------------------- */
+
+.dt-brand-badge {
+    background: #F4F1EA !important;
+    color: #18181B !important;
+    border-radius: 0 !important;
+}
+
+.dt-brand-badge.is-speaking-badge {
+    background: #D98C62 !important;
+    color: #18181B !important;
+}
+
+.account-menu-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.account-menu-wrap .user-account-pill {
+    padding: 0 12px;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.account-pill-caret {
+    font-size: 10px;
+    color: #71717A;
+    transition: transform 0.14s ease;
+}
+
+.account-menu-wrap .user-account-pill[aria-expanded="true"] .account-pill-caret {
+    transform: rotate(180deg);
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 #18181B;
+    padding: 6px;
+    z-index: 400;
+}
+
+.account-dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #18181B;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.account-dropdown-item i {
+    width: 15px;
+    text-align: center;
+    color: #52525B;
+    font-size: 13px;
+}
+
+.account-dropdown-item:hover {
+    background: #F4F1EA;
+}
+
+.account-dropdown-item.is-danger {
+    color: #B91C1C;
+}
+
+.account-dropdown-item.is-danger i {
+    color: #B91C1C;
+}
+
+.account-dropdown-item.is-danger:hover {
+    background: #FEF2F2;
+}
+
+.account-dropdown-divider {
+    height: 1px;
+    background: #E4E4E7;
+    margin: 5px 4px;
+}

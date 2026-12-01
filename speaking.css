@@ -3015,7 +3015,7 @@
 }
 
 #speaking-studio .question-step-tag {
-  background: #9A4422;
+  background: #18181B;
   color: #FFFFFF;
 }
 
@@ -3035,17 +3035,37 @@
 
 #speaking-studio .record-btn,
 #speaking-studio .submit-take-btn {
-  background: #9A4422;
+  background: #18181B;
   color: #FFFFFF;
 }
 
 #speaking-studio .record-btn:hover:not(:disabled),
 #speaking-studio .submit-take-btn:hover:not(:disabled) {
-  background: #7C3418;
+  background: #27272A;
 }
 
 #speaking-studio .record-btn.recording {
   background: #DC2626;
+}
+
+/* Terracotta bottom-bar Kho từ vựng button inside Speaking Studio */
+#speaking-studio .practice-bottom-nav .top-pill-btn.yellow,
+#speaking-studio .sp-bottom-vocab-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid #18181B;
+  border-radius: 6px;
+  background: #9A4422;
+  color: #FFFFFF;
+  box-shadow: 2px 2px 0 #18181B;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+#speaking-studio .practice-bottom-nav .top-pill-btn.yellow:hover,
+#speaking-studio .sp-bottom-vocab-btn:hover {
+  background: #7C3418;
+  color: #FFFFFF;
 }
 
 #speaking-studio .take-item-card.selected-take {
