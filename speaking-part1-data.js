@@ -1,7 +1,7 @@
 // ==========================================================================
 // SPEAKING PART 1 — 10 STANDALONE TOPICS (TRAVELLING, TRIPS, TRAVEL PLANS, SEASONS, WEATHER, AI TOOLS, MOBILE PHONES, EMAIL, ADVERTISING, YOUR BIGGEST ACHIEVEMENT)
 // Áp dụng công thức A-R-E (Answer + Reason -> Example -> Feeling/Result)
-// Thiết kế ngắn gọn, dễ đọc cho học sinh yếu (B1: ~29–36 từ | B2: ~34–40 từ)
+// Thiết kế ngắn gọn, dễ đọc cho học sinh yếu (Band 5.0: ~29–36 từ | Band 6.5: ~34–40 từ)
 // Mục V: 8 từ/cụm từ mở rộng có đầy đủ IPA & ví dụ cho mỗi Level
 // ==========================================================================
 
@@ -25,7 +25,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi lựa chọn ('Do you prefer... or...'). Chọn rõ một phương án, nêu lý do, ví dụ hoạt động cùng nhau rồi chốt lại lựa chọn.",
           tense: "Hiện tại đơn ('I prefer travelling...' hoặc 'I definitely prefer travelling...').",
-          length: "4 câu mạch lạc (B1 ~49 từ | B2 ~64 từ), nêu hoạt động trải nghiệm, hỗ trợ lẫn nhau và chia sẻ chi phí."
+          length: "4 câu mạch lạc (Band 5.0 ~49 từ | Band 6.5 ~64 từ), nêu hoạt động trải nghiệm, hỗ trợ lẫn nhau và chia sẻ chi phí."
         },
         pitfalls: [
           "Quên dùng V-ing sau 'prefer' và 'enjoy' (đúng: 'prefer travelling', 'enjoy sharing', không nói 'prefer travel').",
@@ -194,7 +194,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi thói quen chuẩn bị ('What do you usually prepare...'). Liệt kê đồ dùng cá nhân thiết yếu, các bước đặt trước và thói quen sạc pin điện thoại.",
           tense: "Hiện tại đơn ('Before going on a trip, I usually prepare...' hoặc 'Well, I usually make a checklist...').",
-          length: "2–4 câu rõ ràng (B1 ~35 từ | B2 ~55 từ), đi từ đồ cá nhân, giấy tờ, đặt phòng đến chuẩn bị điện thoại."
+          length: "2–4 câu rõ ràng (Band 5.0 ~35 từ | Band 6.5 ~55 từ), đi từ đồ cá nhân, giấy tờ, đặt phòng đến chuẩn bị điện thoại."
         },
         pitfalls: [
           "Quên dạng V-ing sau giới từ 'Before' (đúng: 'Before going on a trip', không nói 'Before go on a trip').",
@@ -363,7 +363,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi lựa chọn mùa đẹp nhất ('Which season is the best...'). Nêu tên mùa, mô tả thời tiết thuận lợi rồi đưa ví dụ hoạt động nổi bật ở quê hương.",
           tense: "Hiện tại đơn ('I think the dry season is...' hoặc 'I would say the dry season is...').",
-          length: "2–3 câu súc tích (B1 ~30 từ | B2 ~56 từ), gắn với mùa khô, hoạt động ngoài trời và chợ nổi."
+          length: "2–3 câu súc tích (Band 5.0 ~30 từ | Band 6.5 ~56 từ), gắn với mùa khô, hoạt động ngoài trời và chợ nổi."
         },
         pitfalls: [
           "Quên mạo từ 'the' trước tên mùa cụ thể ('the dry season', không nói 'dry season is...').",
@@ -546,7 +546,7 @@ window.SPEAKING_TOPICS = [
         prompt: "Do you like going on trips?",
         analysis: {
           questionType: "Câu hỏi Yes/No ('Do you like...'). Áp dụng công thức Dạng 1 + A-R-E (Yes, I do → Reason → Example → Feeling).",
-          tense: "Hiện tại đơn. Trả lời thẳng 'Yes, I do' (B1) hoặc 'Yes, I really do' (B2).",
+          tense: "Hiện tại đơn. Trả lời thẳng 'Yes, I do' (Band 5.0) hoặc 'Yes, I really do' (Band 6.5).",
           length: "3 câu ngắn gọn (~31–37 từ), rất dễ nhớ và trôi chảy."
         },
         pitfalls: [
@@ -642,7 +642,7 @@ window.SPEAKING_TOPICS = [
                 text: "Đi chơi biển cuối tuần cùng bạn thân: taking a short weekend trip to the beach."
               },
               {
-                label: "Cảm xúc (Cụm B2 tự nhiên)",
+                label: "Cảm xúc (Cụm Band 6.5 tự nhiên)",
                 text: "Chốt bằng cụm 'a little reward' (phần thưởng nhỏ) và 'unwind'."
               }
             ],
@@ -883,7 +883,7 @@ window.SPEAKING_TOPICS = [
         num: 3,
         prompt: "What kind of trips do you enjoy the most?",
         analysis: {
-          questionType: "Câu hỏi sở thích cụ thể (Dạng 3: 'What kind of...'). Áp dụng mở đầu 'I like...' (B1) / 'I usually go for...' (B2) + A-R-E.",
+          questionType: "Câu hỏi sở thích cụ thể (Dạng 3: 'What kind of...'). Áp dụng mở đầu 'I like...' (Band 5.0) / 'I usually go for...' (Band 6.5) + A-R-E.",
           tense: "Hiện tại đơn.",
           length: "3 câu ngắn gọn (~31–39 từ)."
         },
@@ -980,7 +980,7 @@ window.SPEAKING_TOPICS = [
                 text: "Thăm thị trấn yên bình (peaceful town) nơi có thể uống cà phê và chụp ảnh."
               },
               {
-                label: "Cảm xúc (Cụm B2 tự nhiên)",
+                label: "Cảm xúc (Cụm Band 6.5 tự nhiên)",
                 text: "Chốt bằng 'affordable' và 'calm and recharged'."
               }
             ],
@@ -1758,7 +1758,7 @@ window.SPEAKING_TOPICS = [
         num: 2,
         prompt: "What is your favorite season?",
         analysis: {
-          questionType: "Câu hỏi sở thích mùa yêu thích (Dạng 1: 'What is your favorite...'). Áp dụng mẫu 'My favorite season is...' (B1) / 'Honestly, my go-to season is...' (B2) + A-R-E.",
+          questionType: "Câu hỏi sở thích mùa yêu thích (Dạng 1: 'What is your favorite...'). Áp dụng mẫu 'My favorite season is...' (Band 5.0) / 'Honestly, my go-to season is...' (Band 6.5) + A-R-E.",
           tense: "Hiện tại đơn.",
           length: "3 câu ngắn gọn (~33–37 từ)."
         },
@@ -2280,7 +2280,7 @@ window.SPEAKING_TOPICS = [
         num: 2,
         prompt: "What kind of weather do you like most? Why?",
         analysis: {
-          questionType: "Câu hỏi sở thích kèm lý do (Dạng 3: 'What kind of... Why?'). Áp dụng 'I like... because...' (B1) hoặc 'Honestly, I usually go for...' (B2) + A-R-E.",
+          questionType: "Câu hỏi sở thích kèm lý do (Dạng 3: 'What kind of... Why?'). Áp dụng 'I like... because...' (Band 5.0) hoặc 'Honestly, I usually go for...' (Band 6.5) + A-R-E.",
           tense: "Hiện tại đơn.",
           length: "3 câu ngắn gọn (~34–38 từ), trả lời thẳng kiểu thời tiết, lý do, ví dụ và cảm xúc."
         },
@@ -2635,7 +2635,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi Yes/No về thói quen sử dụng ('Do you use any...'). Khẳng định rõ ràng rồi nêu ứng dụng cụ thể, lý do và ví dụ cách dùng.",
           tense: "Hiện tại đơn ('Yes, of course. I use...' hoặc 'Yes, definitely. I mainly use...').",
-          length: "3–4 câu ngắn gọn (B1 ~36 từ | B2 ~50 từ), gắn với tình huống học tiếng Anh và công việc hằng ngày."
+          length: "3–4 câu ngắn gọn (Band 5.0 ~36 từ | Band 6.5 ~50 từ), gắn với tình huống học tiếng Anh và công việc hằng ngày."
         },
         pitfalls: [
           "Chỉ nói 'Yes, of course.' rồi dừng lại mà không nêu tên ứng dụng (ChatGPT) và mục đích sử dụng cụ thể.",
@@ -2804,7 +2804,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi lý do ('Why do you use them?'). Nêu 1–2 lý do rõ ràng kèm thao tác hoặc ví dụ thực tế.",
           tense: "Hiện tại đơn ('I use them because...' hoặc 'Well, the main reason is that...').",
-          length: "2–4 câu tự nhiên (B1 ~31 từ | B2 ~56 từ), tập trung vào tính tiện lợi, tiết kiệm thời gian và hỗ trợ tự học."
+          length: "2–4 câu tự nhiên (Band 5.0 ~31 từ | Band 6.5 ~56 từ), tập trung vào tính tiện lợi, tiết kiệm thời gian và hỗ trợ tự học."
         },
         pitfalls: [
           "Quên giới từ trong cụm động từ 'type in' (nhập vào) và 'search for' (tìm kiếm — không nói 'search information').",
@@ -2972,8 +2972,8 @@ window.SPEAKING_TOPICS = [
         prompt: "Is AI popular in your country?",
         analysis: {
           questionType: "Câu hỏi Yes/No về mức độ phổ biến ('Is AI popular...'). Khẳng định mức độ phổ biến rồi nêu ví dụ các nhóm người dùng ở Việt Nam.",
-          tense: "Hiện tại đơn (B1) kết hợp Hiện tại hoàn thành & Hiện tại tiếp diễn (B2: 'has become', 'are starting to realise').",
-          length: "3–5 câu rõ ý (B1 ~43 từ | B2 ~56 từ), đề cập sinh viên, giáo viên và nhân viên văn phòng."
+          tense: "Hiện tại đơn (Band 5.0) kết hợp Hiện tại hoàn thành & Hiện tại tiếp diễn (Band 6.5: 'has become', 'are starting to realise').",
+          length: "3–5 câu rõ ý (Band 5.0 ~43 từ | Band 6.5 ~56 từ), đề cập sinh viên, giáo viên và nhân viên văn phòng."
         },
         pitfalls: [
           "Quên chia động từ theo chủ ngữ số ít 'AI' ('AI is very popular', 'AI has become...').",
@@ -3157,7 +3157,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi Yes/No kèm lý do ('Do you use... Why?'). Khẳng định tần suất sử dụng mỗi ngày rồi nêu các công dụng chính.",
           tense: "Hiện tại đơn ('Yes, of course. I use...' hoặc 'Yes, definitely. I use... on a daily basis').",
-          length: "2–4 câu mạch lạc (B1 ~39 từ | B2 ~58 từ), nêu đủ lợi ích liên lạc, học tập và giải trí."
+          length: "2–4 câu mạch lạc (Band 5.0 ~39 từ | Band 6.5 ~58 từ), nêu đủ lợi ích liên lạc, học tập và giải trí."
         },
         pitfalls: [
           "Quên giới từ 'with' trong cụm 'stay in touch with somebody' (không nói 'stay in touch my family').",
@@ -3326,7 +3326,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi mục đích sử dụng nhiều nhất ('What do you use... for most?'). Nêu 1–2 mục đích chính rồi lấy ví dụ ứng dụng cụ thể (YouTube, TikTok).",
           tense: "Hiện tại đơn ('I mostly use my phone for...' hoặc 'I would say I use it mostly for...').",
-          length: "3–4 câu tự nhiên (B1 ~37 từ | B2 ~56 từ), kết hợp nhu cầu giải trí và học tiếng Anh."
+          length: "3–4 câu tự nhiên (Band 5.0 ~37 từ | Band 6.5 ~56 từ), kết hợp nhu cầu giải trí và học tiếng Anh."
         },
         pitfalls: [
           "Dùng sai giới từ sau 'use my phone' (đúng: 'use it for + N/V-ing', ví dụ 'for entertainment / for learning').",
@@ -3493,9 +3493,9 @@ window.SPEAKING_TOPICS = [
         num: 3,
         prompt: "Do you think people spend too much time on their mobile phones?",
         analysis: {
-          questionType: "Câu hỏi quan điểm Yes/No ('Do you think...'). Nêu quan điểm rõ ràng (B1: đồng tình; B2: đồng tình ở một mức độ) kèm thực trạng, hậu quả và lời khuyên.",
+          questionType: "Câu hỏi quan điểm Yes/No ('Do you think...'). Nêu quan điểm rõ ràng (Band 5.0: đồng tình; Band 6.5: đồng tình ở một mức độ) kèm thực trạng, hậu quả và lời khuyên.",
           tense: "Hiện tại đơn kết hợp động từ khuyết thiếu ('should', 'may', 'can').",
-          length: "4–5 câu chặt chẽ (B1 ~45 từ | B2 ~71 từ), nêu thực trạng lướt mạng xã hội và cách quản lý thời gian màn hình."
+          length: "4–5 câu chặt chẽ (Band 5.0 ~45 từ | Band 6.5 ~71 từ), nêu thực trạng lướt mạng xã hội và cách quản lý thời gian màn hình."
         },
         pitfalls: [
           "Dùng sai 'spend time to V' thay vì đúng là 'spend + thời gian + V-ing' ('spend hours using / scrolling').",
@@ -3679,7 +3679,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi tần suất ('How often...'). Nêu rõ tần suất, khung giờ kiểm tra và lý do không muốn bỏ lỡ thông tin quan trọng.",
           tense: "Hiện tại đơn ('I usually check...' hoặc 'I would say I check...').",
-          length: "2–4 câu tự nhiên (B1 ~31 từ | B2 ~68 từ), có thể so sánh thêm với ứng dụng nhắn tin ở mức B2."
+          length: "2–4 câu tự nhiên (Band 5.0 ~31 từ | Band 6.5 ~68 từ), có thể so sánh thêm với ứng dụng nhắn tin ở mức Band 6.5."
         },
         pitfalls: [
           "Dùng 'see my email' thay vì cụm chuẩn 'check my email'.",
@@ -3848,7 +3848,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi lựa chọn kèm lý do ('Do you prefer... or... Why?'). Nêu rõ lựa chọn, so sánh tốc độ/độ tiện lợi và ngữ cảnh sử dụng.",
           tense: "Hiện tại đơn ('I prefer...' hoặc 'I definitely prefer...').",
-          length: "3–4 câu mạch lạc (B1 ~43 từ | B2 ~56 từ), nhắc Messenger/Zalo và phân biệt giao tiếp hằng ngày vs trang trọng."
+          length: "3–4 câu mạch lạc (Band 5.0 ~43 từ | Band 6.5 ~56 từ), nhắc Messenger/Zalo và phân biệt giao tiếp hằng ngày vs trang trọng."
         },
         pitfalls: [
           "Quên so sánh hơn đúng dạng ('faster and easier to use', không nói 'more fast' hoặc 'more easy').",
@@ -4017,7 +4017,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi liệt kê loại hình ('What kind of emails...'). Nêu nhóm email nhận nhiều nhất rồi cho ví dụ cụ thể về nội dung.",
           tense: "Hiện tại đơn ('I mostly receive...' hoặc 'Most of the emails I receive are related to...').",
-          length: "2–3 câu rõ ràng (B1 ~25 từ | B2 ~47 từ), gắn với thông báo đại học, lịch học và email xác nhận tài khoản/mua sắm."
+          length: "2–3 câu rõ ràng (Band 5.0 ~25 từ | Band 6.5 ~47 từ), gắn với thông báo đại học, lịch học và email xác nhận tài khoản/mua sắm."
         },
         pitfalls: [
           "Quên giới từ 'to' trong cụm 'be related to' (đúng: 'are related to my studies').",
@@ -4201,7 +4201,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi Yes/No về tần suất chú ý ('Do you often notice...'). Khẳng định mức độ thường gặp, nêu nơi thấy và cảm nhận hai mặt (thú vị vs phiền toái).",
           tense: "Hiện tại đơn ('Yes, quite often. I see...' hoặc 'Yes, definitely. I come across...').",
-          length: "3–4 câu cân bằng (B1 ~38 từ | B2 ~45 từ), phản ánh thực tế quảng cáo trên Facebook, TikTok, YouTube."
+          length: "3–4 câu cân bằng (Band 5.0 ~38 từ | Band 6.5 ~45 từ), phản ánh thực tế quảng cáo trên Facebook, TikTok, YouTube."
         },
         pitfalls: [
           "Nhầm tính từ đuôi '-ing' và '-ed' ('annoying' dùng để mô tả quảng cáo gây phiền, không nói 'ads are annoyed').",
@@ -4370,7 +4370,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi nơi chốn & thói quen ('Where do you usually...'). Kể các kênh online (mạng xã hội, YouTube, TikTok) rồi mở rộng sang ngoài đời (biển quảng cáo, trung tâm thương mại).",
           tense: "Hiện tại đơn ('I usually see...' hoặc 'I mostly see...').",
-          length: "2–3 câu rõ ràng (B1 ~24 từ | B2 ~47 từ), liệt kê cụ thể địa điểm trực tuyến và ngoài trời."
+          length: "2–3 câu rõ ràng (Band 5.0 ~24 từ | Band 6.5 ~47 từ), liệt kê cụ thể địa điểm trực tuyến và ngoài trời."
         },
         pitfalls: [
           "Dùng sai giới từ địa điểm: 'on social media / websites', 'along the streets', 'in shopping malls'.",
@@ -4539,7 +4539,7 @@ window.SPEAKING_TOPICS = [
         analysis: {
           questionType: "Câu hỏi trải nghiệm quá khứ ('Have you ever bought...'). Xác nhận bằng Hiện tại hoàn thành rồi kể lại câu chuyện mua hàng bằng Quá khứ đơn.",
           tense: "Hiện tại hoàn thành mở đầu ('Yes, I have.') + Quá khứ đơn kể trải nghiệm ('bought', 'looked', 'were', 'showed', 'offered', 'decided', 'worked').",
-          length: "4–5 câu có cốt truyện rõ ràng (B1 ~42 từ | B2 ~61 từ), gồm món đồ đã mua, lý do bị thu hút và kết quả hài lòng."
+          length: "4–5 câu có cốt truyện rõ ràng (Band 5.0 ~42 từ | Band 6.5 ~61 từ), gồm món đồ đã mua, lý do bị thu hút và kết quả hài lòng."
         },
         pitfalls: [
           "Quên dùng V-ing sau 'remember' khi nhớ lại việc đã làm trong quá khứ ('I remember buying...', không dùng 'I remember to buy').",

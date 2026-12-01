@@ -1995,9 +1995,9 @@
                   <span>Gợi ý dàn bài</span>
                 </div>
 
-                <div class="level-switch-group" role="group" aria-label="Chọn mẫu Cơ bản hoặc Nâng cao">
-                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Cơ bản</button>
-                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Nâng cao</button>
+                <div class="level-switch-group" role="group" aria-label="Chọn mẫu Band 5.0 hoặc Band 6.5">
+                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Band 5.0</button>
+                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Band 6.5</button>
                 </div>
               </div>
 
