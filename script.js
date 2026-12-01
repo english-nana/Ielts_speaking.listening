@@ -1076,8 +1076,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let ctaHtml = `<span>LÀM BÀI</span> <i class="fas fa-arrow-right"></i>`;
 
         if (state === 'done' && sub) {
-            const bandTxt = sub.estimated_band ? ` · ${esc(sub.estimated_band)}` : ` · ${sub.score_percent}%`;
-            statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM${bandTxt}</span>`;
+            statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM</span>`;
             ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
         } else if (state === 'in_progress') {
             statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ</span>`;
@@ -2902,7 +2901,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#18181B;color:#FFFFFF;border:1px solid #18181B;">🎧 Listening</span>
                                 <span style="font-size:11px;font-weight:800;padding:2px 8px;${secStyle}">${isSec1 ? 'Phần 1' : 'Phần 2'}</span>
                                 <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;padding:2px 8px;background:#F4F1EA;color:#18181B;border:1px solid #18181B;">
-                                    ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)${sub.estimated_band ? ` - ${esc(sub.estimated_band)}` : ''}
+                                    ${sub.correct_count || 0}/${sub.total_questions || 0} (${sub.score_percent || 0}%)
                                 </span>
                             </div>
                             <div class="ej-history-title">${esc(title)}</div>
