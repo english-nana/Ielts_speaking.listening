@@ -2529,24 +2529,25 @@
 }
 
 #speaking-studio .practice-workspace {
-  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 #speaking-studio .left-pane {
   background: #FAFAFA;
   border-right: 1px solid #E4E4E7;
-  padding: 16px 20px 36px;
+  padding: 18px 22px 36px;
 }
 
 #speaking-studio .right-pane {
   background: #FFFFFF;
   border-left: none;
-  padding: 16px 26px 44px;
+  padding: 18px 24px 44px;
 }
 
 #speaking-studio .left-pane-inner,
 #speaking-studio .right-pane-inner {
-  max-width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
   padding: 0;
 }
 
