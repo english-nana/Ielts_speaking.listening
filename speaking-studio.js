@@ -58,6 +58,7 @@
     submitErrorMsg: "",
     vocabModalOpen: false,
     vocabSearchQuery: "",
+    hubStatusFilter: "all",
     isStudioActive: false
   };
 
@@ -1524,87 +1525,176 @@
   }
 
   // ==========================================================================
-  // RENDERING: SPEAKING PART 1 TOPICS HUB
+  // RENDERING: SPEAKING PART 1 TOPICS HUB (UNIFIED WITH LISTENING NEO-BRUTALIST STYLE)
   // ==========================================================================
+  function getTopicProgressState(topic) {
+    let submittedCount = 0;
+    let hasDraft = false;
+    topic.questions.forEach(q => {
+      const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
+      if (!qd) return;
+      if (qd.submittedTakeId) {
+        submittedCount++;
+      } else if ((qd.attempts && qd.attempts.length > 0) || (qd.ideaNote && qd.ideaNote.trim())) {
+        hasDraft = true;
+      }
+    });
+    const total = topic.questions.length;
+    if (submittedCount >= total && total > 0) return { key: "done", submittedCount, total };
+    if (submittedCount > 0 || hasDraft) return { key: "in_progress", submittedCount, total };
+    return { key: "todo", submittedCount: 0, total };
+  }
+
   function renderSpeakingHub() {
     const mount = document.getElementById("speaking-hub-mount");
     if (!mount) return;
-    const vocabCount = (accountRef && accountRef.savedVocab ? accountRef.savedVocab.length : 0);
+    const vocabCount = accountRef && accountRef.savedVocab ? accountRef.savedVocab.length : 0;
+
+    const topicEntries = ALL_TOPICS.map(topic => ({
+      topic,
+      prog: getTopicProgressState(topic)
+    }));
+
+    const totalAll = topicEntries.length;
+    const doneAll = topicEntries.filter(e => e.prog.key === "done").length;
+    const draftAll = topicEntries.filter(e => e.prog.key === "in_progress").length;
+    const todoAll = topicEntries.filter(e => e.prog.key === "todo").length;
+
+    const filterKey = state.hubStatusFilter || "all";
+    const visibleEntries =
+      filterKey === "all" ? topicEntries : topicEntries.filter(e => e.prog.key === filterKey);
+
+    const metaBits = [`${visibleEntries.length} chủ đề`];
+    if (doneAll > 0) metaBits.push(`đã làm ${doneAll}`);
+    if (draftAll > 0) metaBits.push(`đang làm ${draftAll}`);
 
     mount.innerHTML = `
-      <div class="home-container">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-          <button type="button" class="nb-back-btn" data-open-view="home-dashboard">
-            <i class="fas fa-arrow-left"></i>
-            <span>Về Tổng quan 2 kỹ năng</span>
+      <div class="tej-page-container">
+        <header class="tej-hero-header">
+          <button type="button" class="tej-back-link" data-open-view="home-dashboard">
+            <i class="fas fa-arrow-left"></i> Tổng quan IELTS Basic
           </button>
+          <div class="tej-eyebrow">LUYỆN THEO KỸ NĂNG · IELTS BASIC</div>
+          <h1 class="tej-page-title">IELTS SPEAKING</h1>
+          <p class="tej-page-subtitle">
+            Trọn bộ 10 chủ đề Speaking Part 1 (30 câu hỏi thực tế), ghi chú ý tưởng, ghi âm nhiều bản chọn bản tốt nhất để nộp và nhận bài sửa chi tiết sau ${RELEASE_HOURS} tiếng.
+          </p>
+        </header>
 
-          <button type="button" class="top-pill-btn yellow" data-sp-open-vocab="1">
-            <span>📚 Kho từ vựng Speaking (${vocabCount})</span>
-          </button>
-        </div>
-
-        <div class="home-header-block">
-          <div>
-            <div class="home-eyebrow">SPEAKING PART 1 - PRACTICE TOPICS</div>
-            <h1 class="home-h1">DANH SÁCH ĐỀ LUYỆN SPEAKING PART 1</h1>
-            <p class="home-desc">
-              Chọn một chủ đề bên dưới để bắt đầu luyện nói. Bạn có thể ghi chú ý tưởng, ghi âm nhiều lần để chọn bản tốt nhất nộp bài, và xem bài sửa chi tiết ở chuông thông báo 🔔 sau ${RELEASE_HOURS} tiếng.
-            </p>
+        <div class="tej-filter-row">
+          <div class="tej-filter-pills" role="group" aria-label="Lọc chủ đề Speaking theo trạng thái">
+            <button type="button" class="tej-filter-pill ${filterKey === "all" ? "active" : ""}" data-sp-hub-filter="all">
+              <span>Tất cả</span>
+              <span class="tej-pill-count">${totalAll}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${filterKey === "todo" ? "active" : ""}" data-sp-hub-filter="todo">
+              <span>Chưa làm</span>
+              <span class="tej-pill-count">${todoAll}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${filterKey === "in_progress" ? "active" : ""}" data-sp-hub-filter="in_progress">
+              <span>Đang làm</span>
+              <span class="tej-pill-count">${draftAll}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${filterKey === "done" ? "active" : ""}" data-sp-hub-filter="done">
+              <span>Đã làm</span>
+              <span class="tej-pill-count">${doneAll}</span>
+            </button>
           </div>
+
+          <button type="button" class="tej-sp-vocab-btn" data-sp-open-vocab="1">
+            <i class="fas fa-bookmark"></i>
+            <span>Kho từ vựng Speaking</span>
+            <span class="tej-sp-vocab-count">${vocabCount}</span>
+          </button>
         </div>
 
-        <div class="topics-grid">
-          ${ALL_TOPICS.map(topic => {
-            const submittedCount = topic.questions.filter(q => {
-              const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
-              return qd && qd.submittedTakeId;
-            }).length;
-            const isAllDone = submittedCount === topic.questions.length;
+        <section class="tej-section-block">
+          <div class="tej-section-head">
+            <div class="tej-section-head-main">
+              <div>
+                <h2 class="tej-section-heading">PART 1: EVERYDAY INTERVIEW TOPICS</h2>
+                <p class="tej-section-desc">Các chủ đề phỏng vấn quen thuộc kèm gợi ý dàn bài Band 5.0 / Band 6.5, câu trả lời mẫu phát âm chuẩn và kho từ vựng cá nhân.</p>
+              </div>
+              <span class="tej-section-count">${metaBits.join(" · ")}</span>
+            </div>
+          </div>
 
-            return `
-              <article class="topic-card" data-sp-open-topic="${escapeHtml(topic.id)}">
-                <div class="topic-card-top">
-                  <div class="topic-num-badge">${escapeHtml(topic.number)}</div>
-                  <span class="topic-progress-tag ${isAllDone ? "done" : ""}">
-                    ${isAllDone ? `Đã hoàn thành ${topic.questions.length}/${topic.questions.length} ✓` : `Đã nộp ${submittedCount}/${topic.questions.length} câu`}
-                  </span>
+          ${
+            visibleEntries.length === 0
+              ? `
+                <div class="tej-empty-state">
+                  Không có chủ đề Speaking nào khớp bộ lọc hiện tại. Hãy chọn <strong>Tất cả</strong> để xem toàn bộ ${totalAll} chủ đề.
                 </div>
+              `
+              : `
+                <div class="tej-cards-grid">
+                  ${visibleEntries
+                    .map(({ topic, prog }) => {
+                      let statusHtml = `<span class="tej-status-pill is-todo">Chưa làm</span>`;
+                      let ctaHtml = `<span>LÀM BÀI</span> <i class="fas fa-arrow-right"></i>`;
 
-                <h2 class="topic-card-title">${escapeHtml(topic.title)}</h2>
-                <div class="topic-card-vi">${escapeHtml(topic.titleVi)}</div>
-                <p class="topic-card-desc">${escapeHtml(topic.description)}</p>
+                      if (prog.key === "done") {
+                        statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM</span>`;
+                        ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
+                      } else if (prog.key === "in_progress") {
+                        const suffix = prog.submittedCount > 0 ? ` (${prog.submittedCount}/${prog.total})` : "";
+                        statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ${suffix}</span>`;
+                        ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM TIẾP</span> <i class="fas fa-arrow-right"></i>`;
+                      }
 
-                <ul class="topic-questions-preview">
-                  ${topic.questions
-                    .map((q, idx) => {
-                      const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
-                      const qDone = Boolean(qd && qd.submittedTakeId);
                       return `
-                        <li
-                          class="topic-q-jump-item ${qDone ? "done" : ""}"
-                          data-sp-open-topic="${escapeHtml(topic.id)}"
-                          data-sp-open-qidx="${idx}"
-                        >
-                          <span class="preview-q-num">Q${idx + 1}.</span>
-                          <span style="flex:1;">${escapeHtml(q.prompt)}</span>
-                          ${qDone ? `<span class="preview-q-done-tag">✓</span>` : ""}
-                        </li>
+                        <article class="tej-lesson-card tej-sp-topic-card" data-sp-open-topic="${escapeHtml(topic.id)}" role="button" tabindex="0">
+                          <div class="tej-card-top">
+                            <span class="tej-card-icon-box tej-sp-num-box">${escapeHtml(topic.number)}</span>
+                            <div class="tej-card-badges">
+                              <span class="tej-card-type-pill">Part 1 · ${topic.questions.length} câu</span>
+                            </div>
+                          </div>
+
+                          <h3 class="tej-card-title">${escapeHtml(topic.title)}</h3>
+                          <p class="tej-card-desc">${escapeHtml(topic.titleVi)}</p>
+
+                          <ul class="tej-sp-q-preview">
+                            ${topic.questions
+                              .map((q, idx) => {
+                                const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
+                                const qDone = Boolean(qd && qd.submittedTakeId);
+                                return `
+                                  <li
+                                    class="tej-sp-q-row ${qDone ? "is-done" : ""}"
+                                    data-sp-open-topic="${escapeHtml(topic.id)}"
+                                    data-sp-open-qidx="${idx}"
+                                  >
+                                    <span class="tej-sp-q-idx">Q${idx + 1}</span>
+                                    <span class="tej-sp-q-text">${escapeHtml(q.prompt)}</span>
+                                    ${qDone ? `<span class="tej-sp-q-check">✓</span>` : ""}
+                                  </li>
+                                `;
+                              })
+                              .join("")}
+                          </ul>
+
+                          <div class="tej-card-footer">
+                            ${statusHtml}
+                            <span class="tej-card-cta">${ctaHtml}</span>
+                          </div>
+                        </article>
                       `;
                     })
                     .join("")}
-                </ul>
-
-                <div class="topic-card-footer">
-                  <span>${topic.questions.length} câu hỏi</span>
-                  <span>Vào luyện đề →</span>
                 </div>
-              </article>
-            `;
-          }).join("")}
-        </div>
+              `
+          }
+        </section>
       </div>
     `;
+
+    mount.querySelectorAll("[data-sp-hub-filter]").forEach(btn => {
+      btn.onclick = () => {
+        state.hubStatusFilter = btn.getAttribute("data-sp-hub-filter") || "all";
+        renderSpeakingHub();
+      };
+    });
   }
 
   // ==========================================================================

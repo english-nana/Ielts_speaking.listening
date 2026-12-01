@@ -2944,8 +2944,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ej-history-card">
                     <div class="ej-history-left">
                         <div class="ej-history-badges">
-                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#FED7AA;color:#9A3412;border:1px solid #18181B;">🎙️ Speaking</span>
-                            <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;">
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#18181B;color:#FFFFFF;border:1px solid #18181B;">🎙️ Speaking</span>
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#F4F1EA;color:#18181B;border:1px solid #18181B;">
                                 Part 1 - Đề ${esc(it.qMeta.topicNumber)} - Câu ${it.qMeta.questionNum}
                             </span>
                             ${att && CLOUD ? `
