@@ -2222,10 +2222,6 @@
               .join("")}
             <span class="bottom-q-counter">Đã nộp ${submittedInTopicCount}/${totalQ}</span>
           </div>
-
-          <button type="button" class="top-pill-btn yellow" data-sp-open-vocab="1">
-            <span>📚 Kho từ vựng (${(accountRef && accountRef.savedVocab ? accountRef.savedVocab.length : 0)})</span>
-          </button>
         </nav>
       </div>
     `;

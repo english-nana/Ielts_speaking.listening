@@ -852,6 +852,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (brandBadgeEl) {
             brandBadgeEl.classList.toggle('is-speaking-badge', viewId === 'speaking-studio' || SPEAKING_VIEWS.has(viewId));
         }
+        if (topbarBackBtn) {
+            topbarBackBtn.classList.toggle('is-speaking-back', viewId === 'speaking-studio' || SPEAKING_VIEWS.has(viewId));
+        }
 
         const accVocabLs = document.getElementById('topbar-acc-vocab-ls');
         const accVocabSp = document.getElementById('topbar-acc-vocab-sp');

@@ -192,14 +192,20 @@ h1, h2, h3, h4 {
 }
 
 .nb-back-btn:hover {
-    background: #FFE55C;
+    background: #F4F1EA;
     transform: translate(-1px, -1px);
     box-shadow: 3px 3px 0px #18181B;
 }
 
+.nb-back-btn.is-speaking-back:hover {
+    background: #F3E2D5;
+    border-color: #9A4422;
+    color: #7C3418;
+}
+
 .nb-back-btn.active {
     background: #18181B;
-    color: #FFE55C;
+    color: #FFFFFF;
 }
 
 /* Warm Studio-Paper Left Sidebar */
