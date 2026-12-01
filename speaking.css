@@ -80,9 +80,13 @@
   flex-shrink: 0;
 }
 
-.skill-icon-box.listening,
-.skill-icon-box.speaking {
+.skill-icon-box.listening {
   background: #F4F1EA;
+}
+
+.skill-icon-box.speaking {
+  background: #E0F2FE;
+  color: #0C4A6E;
 }
 
 .skill-status-pill {
@@ -98,12 +102,17 @@
 }
 
 .skill-entry-card.is-speaking .skill-status-pill {
-  background: #FAF9F6;
+  background: #F0F9FF;
+  color: #0C4A6E;
 }
 
-.skill-status-pill.has-progress,
-.skill-entry-card.is-speaking .skill-status-pill.has-progress {
+.skill-status-pill.has-progress {
   background: #18181B;
+  color: #FFFFFF;
+}
+
+.skill-entry-card.is-speaking .skill-status-pill.has-progress {
+  background: #0369A1;
   color: #FFFFFF;
 }
 
@@ -115,6 +124,10 @@
   text-transform: uppercase;
   color: #52525B;
   margin-bottom: 5px;
+}
+
+.skill-entry-card.is-speaking .skill-card-kicker {
+  color: #0369A1;
 }
 
 .skill-card-title {
@@ -169,9 +182,13 @@
   margin-top: 1px;
 }
 
+.skill-entry-card.is-speaking .skill-feature-list {
+  background: #F0F9FF;
+}
+
 .skill-entry-card.is-speaking .skill-bullet {
-  background: #F4F1EA;
-  color: #18181B;
+  background: #E0F2FE;
+  color: #0C4A6E;
 }
 
 .skill-card-footer {
@@ -210,16 +227,21 @@
 }
 
 .skill-entry-card.is-speaking .skill-cta-text {
-  background: #18181B;
-  color: #FFFFFF;
-  box-shadow: 3px 3px 0px #D4D4D8;
+  background: #E0F2FE;
+  color: #0C4A6E;
+  box-shadow: 3px 3px 0px #18181B;
 }
 
 /* Sidebar Skill Pills & Mini Progress */
-.vs-sb-task-pill.sp,
 .vs-sb-task-pill.ls {
   background: #F4F1EA;
   color: #18181B;
+  border-color: #18181B;
+}
+
+.vs-sb-task-pill.sp {
+  background: #E0F2FE;
+  color: #0C4A6E;
   border-color: #18181B;
 }
 
@@ -2811,4 +2833,304 @@
 
 #speaking-studio .nav-step-btn.primary:hover:not(:disabled) {
   background: #27272A;
+}
+
+/* ============================================================================
+   ICE SKY COOL PALETTE FOR SPEAKING (#E0F2FE · #F0F9FF · #0369A1 · #0C4A6E) (v4.5)
+   Distinct, cool, refreshing tone contrasting gently with Listening's Warm Cream
+   ============================================================================ */
+
+/* 1. Speaking Hub — Cool Ice Mist Canvas & Ice Sky Accents */
+#speaking-hub {
+  background: #F7FBFE;
+}
+
+#speaking-hub .tej-eyebrow {
+  color: #0369A1;
+}
+
+#speaking-hub .tej-filter-pill.active {
+  background: #0C4A6E;
+  border-color: #0C4A6E;
+  color: #FFFFFF;
+}
+
+#speaking-hub .tej-sp-vocab-btn {
+  background: #FFFFFF;
+  color: #0C4A6E;
+}
+
+#speaking-hub .tej-sp-vocab-btn:hover {
+  background: #E0F2FE;
+}
+
+#speaking-hub .tej-sp-vocab-count {
+  background: #0369A1;
+  color: #FFFFFF;
+}
+
+#speaking-hub .tej-sp-num-box {
+  background: #E0F2FE;
+  color: #0C4A6E;
+}
+
+#speaking-hub .tej-card-type-pill {
+  background: #E0F2FE;
+  color: #0C4A6E;
+}
+
+#speaking-hub .tej-sp-q-row {
+  background: #F7FBFE;
+  border-color: #E0F2FE;
+}
+
+#speaking-hub .tej-sp-q-row:hover {
+  background: #E0F2FE;
+  border-color: #0369A1;
+  color: #0C4A6E;
+}
+
+#speaking-hub .tej-sp-q-row.is-done {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+}
+
+#speaking-hub .tej-sp-q-row.is-done .tej-sp-q-idx {
+  color: #0369A1;
+}
+
+#speaking-hub .tej-sp-q-check {
+  background: #BAE6FD;
+  border-color: #7DD3FC;
+  color: #0C4A6E;
+}
+
+/* 2. Speaking Sidebar — Cool Ice Sky Theme (.ej-sidebar.is-speaking-sidebar) */
+.ej-sidebar.is-speaking-sidebar .ej-sidebar-header,
+.ej-sidebar.is-speaking-sidebar .vs-sb-footer {
+  background: #F0F9FF;
+}
+
+.ej-sidebar.is-speaking-sidebar .ej-sb-logo-badge {
+  background: #0C4A6E;
+  color: #E0F2FE;
+  border-color: #0C4A6E;
+  box-shadow: 2px 2px 0 #BAE6FD;
+}
+
+.ej-sidebar.is-speaking-sidebar .ej-sb-item:hover {
+  background: #F0F9FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar .ej-sb-item.active {
+  background: #0C4A6E;
+  border-color: #0C4A6E;
+  color: #FFFFFF;
+  box-shadow: 3px 3px 0 #BAE6FD;
+}
+
+.ej-sidebar.is-speaking-sidebar .ej-sb-count {
+  background: #F0F9FF;
+  border-color: #0C4A6E;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-task-pill.sp {
+  background: #E0F2FE;
+  border-color: #0C4A6E;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .ej-sb-item.active .vs-sb-task-pill.sp {
+  background: #E0F2FE;
+  border-color: #E0F2FE;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-subdivider {
+  color: #0369A1;
+  border-bottom-color: #E0F2FE;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active {
+  background: #E0F2FE;
+  border-color: #0369A1;
+  color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-num {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  color: #0369A1;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover .vs-sb-num,
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active .vs-sb-num {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-mini-prog {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  color: #0369A1;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-lesson-btn.submitted .vs-sb-mini-prog {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-progress-track {
+  background: #E0F2FE;
+  border-color: #0C4A6E;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-progress-fill {
+  background: #0284C7;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-collapse-footer-btn:hover {
+  background: #E0F2FE;
+}
+
+/* 3. Speaking Practice Studio — Cool Ice Sky Accents */
+#speaking-studio .speaking-studio-root,
+#speaking-studio .left-pane {
+  background: #F7FBFE;
+}
+
+#speaking-studio .left-pane {
+  border-right-color: #E0F2FE;
+}
+
+#speaking-studio .question-step-tag {
+  background: #0C4A6E;
+  color: #FFFFFF;
+}
+
+#speaking-studio .question-prompt-card {
+  border-left: 3px solid #0284C7;
+}
+
+#speaking-studio .idea-notes-textarea {
+  background: #F7FBFE;
+}
+
+#speaking-studio .idea-notes-textarea:focus {
+  border-color: #0369A1;
+  background: #FFFFFF;
+  outline: 1px dashed #7DD3FC;
+}
+
+#speaking-studio .record-btn,
+#speaking-studio .submit-take-btn {
+  background: #0C4A6E;
+  color: #FFFFFF;
+}
+
+#speaking-studio .record-btn:hover:not(:disabled),
+#speaking-studio .submit-take-btn:hover:not(:disabled) {
+  background: #075985;
+}
+
+#speaking-studio .record-btn.recording {
+  background: #DC2626;
+}
+
+#speaking-studio .take-item-card.selected-take {
+  border-color: #0369A1;
+}
+
+#speaking-studio .take-item-card.submitted-take {
+  border-color: #7DD3FC;
+  background: #F0F9FF;
+}
+
+#speaking-studio .submitted-badge,
+#speaking-studio .submit-take-btn.is-submitted {
+  background: #E0F2FE;
+  border: 1px solid #7DD3FC;
+  color: #0369A1;
+}
+
+#speaking-studio .level-switch-group {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+}
+
+#speaking-studio .level-switch-btn {
+  color: #0369A1;
+}
+
+#speaking-studio .level-switch-btn.active {
+  background: #0C4A6E;
+  color: #FFFFFF;
+}
+
+#speaking-studio .sample-answer-blockquote {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  border-left: 3px solid #0284C7;
+  color: #0F172A;
+}
+
+#speaking-studio .listen-sample-btn {
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  color: #0C4A6E;
+}
+
+#speaking-studio .listen-sample-btn:hover {
+  background: #E0F2FE;
+  border-color: #0369A1;
+}
+
+#speaking-studio .vocab-table th {
+  background: #F0F9FF;
+  color: #0C4A6E;
+  border-bottom-color: #BAE6FD;
+}
+
+#speaking-studio .vocab-save-mini-btn.saved {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+  color: #0369A1;
+}
+
+#speaking-studio .q-pill-btn.active {
+  border-color: #0C4A6E;
+  box-shadow: 0 0 0 1.5px #0C4A6E;
+  color: #0C4A6E;
+}
+
+#speaking-studio .q-pill-btn.done {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+  color: #0369A1;
+}
+
+#speaking-studio .q-pill-btn.active.done {
+  border-color: #0C4A6E;
+  box-shadow: 0 0 0 1.5px #0C4A6E;
+}
+
+#speaking-studio .nav-step-btn.primary {
+  background: #0C4A6E;
+  border-color: #0C4A6E;
+  color: #FFFFFF;
+}
+
+#speaking-studio .nav-step-btn.primary:hover:not(:disabled) {
+  background: #075985;
 }

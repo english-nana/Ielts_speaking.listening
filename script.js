@@ -763,6 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const sidebarEl = document.getElementById('ej-sidebar');
         if (sidebarEl) {
             sidebarEl.classList.add('is-listening-sidebar');
+            sidebarEl.classList.toggle('is-speaking-sidebar', isSpeaking);
         }
 
         document.querySelectorAll('[data-sb-skill="listening"]').forEach(el => {
@@ -2944,8 +2945,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="ej-history-card">
                     <div class="ej-history-left">
                         <div class="ej-history-badges">
-                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#18181B;color:#FFFFFF;border:1px solid #18181B;">🎙️ Speaking</span>
-                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#F4F1EA;color:#18181B;border:1px solid #18181B;">
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#E0F2FE;color:#0C4A6E;border:1px solid #0369A1;">🎙️ Speaking</span>
+                            <span style="font-size:11px;font-weight:800;padding:2px 8px;background:#F0F9FF;color:#0369A1;border:1px solid #7DD3FC;">
                                 Part 1 - Đề ${esc(it.qMeta.topicNumber)} - Câu ${it.qMeta.questionNum}
                             </span>
                             ${att && CLOUD ? `
