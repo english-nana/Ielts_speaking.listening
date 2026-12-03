@@ -85,7 +85,7 @@
 }
 
 .skill-icon-box.speaking {
-  background: #D98C62;
+  background: #F4F1EA;
   color: #18181B;
 }
 
@@ -102,8 +102,8 @@
 }
 
 .skill-entry-card.is-speaking .skill-status-pill {
-  background: #F3E2D5;
-  color: #7C3418;
+  background: #FAF9F6;
+  color: #18181B;
 }
 
 .skill-status-pill.has-progress {
@@ -112,7 +112,7 @@
 }
 
 .skill-entry-card.is-speaking .skill-status-pill.has-progress {
-  background: #9A4422;
+  background: #18181B;
   color: #FFFFFF;
 }
 
@@ -127,7 +127,7 @@
 }
 
 .skill-entry-card.is-speaking .skill-card-kicker {
-  color: #9A4422;
+  color: #52525B;
 }
 
 .skill-card-title {
@@ -187,7 +187,7 @@
 }
 
 .skill-entry-card.is-speaking .skill-bullet {
-  background: #D98C62;
+  background: #F4F1EA;
   color: #18181B;
 }
 
@@ -227,9 +227,9 @@
 }
 
 .skill-entry-card.is-speaking .skill-cta-text {
-  background: #9A4422;
+  background: #18181B;
   color: #FFFFFF;
-  box-shadow: 3px 3px 0px #18181B;
+  box-shadow: 3px 3px 0px #D4D4D8;
 }
 
 /* Sidebar Skill Pills & Mini Progress */
@@ -240,7 +240,7 @@
 }
 
 .vs-sb-task-pill.sp {
-  background: #D98C62;
+  background: #F4F1EA;
   color: #18181B;
   border-color: #18181B;
 }
@@ -275,6 +275,8 @@
   color: #71717A;
   padding: 8px 8px 4px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Unified Submissions History Filter Tabs */
@@ -320,7 +322,7 @@
 }
 
 /* ============================================================================
-   2. SPEAKING PART 1 — TOPICS HUB (VERBATIM FROM VSTEP SPEAKING)
+   2. SHARED PAGE CONTAINER (USED BY TEACHER PORTAL)
    ============================================================================ */
 
 .home-container {
@@ -328,181 +330,6 @@
   width: 100%;
   margin: 0 auto;
   padding: 30px 24px 64px;
-}
-
-.home-header-block {
-  margin-bottom: 24px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.home-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #DC2626;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.home-h1 {
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: #18181B;
-  margin-bottom: 8px;
-}
-
-.home-desc {
-  font-size: 14.5px;
-  color: #52525B;
-  line-height: 1.6;
-  max-width: 720px;
-}
-
-.topics-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.topic-card {
-  border: 2.5px solid #18181B;
-  background: #FFFFFF;
-  padding: 22px 24px;
-  box-shadow: 4px 4px 0px #18181B;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
-}
-
-.topic-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #18181B;
-}
-
-.topic-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.topic-num-badge {
-  width: 38px;
-  height: 38px;
-  background: #FFE566;
-  border: 2px solid #18181B;
-  font-family: var(--font-mono);
-  font-size: 14.5px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #18181B;
-}
-
-.topic-progress-tag {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border: 1.5px solid #D4D4D8;
-  background: #FAFAFA;
-  color: #52525B;
-}
-
-.topic-progress-tag.done {
-  border-color: #18181B;
-  background: #DCFCE7;
-  color: #166534;
-}
-
-.topic-card-title {
-  font-size: 19px;
-  font-weight: 800;
-  color: #18181B;
-  margin-bottom: 5px;
-}
-
-.topic-card-vi {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #3F3F46;
-  padding-left: 9px;
-  border-left: 3px solid var(--primary-coral);
-  margin-bottom: 10px;
-}
-
-.topic-card-desc {
-  font-size: 13.5px;
-  color: #52525B;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-
-.topic-questions-preview {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 11px 13px;
-  background: #FAF9F6;
-  border: 1px solid #E4E4E7;
-  border-radius: 6px;
-  margin-bottom: 16px;
-  flex: 1;
-}
-
-.topic-questions-preview li {
-  font-size: 13px;
-  color: #27272A;
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  line-height: 1.45;
-}
-
-.topic-q-jump-item {
-  cursor: pointer;
-  border-radius: 4px;
-  padding: 3px 6px !important;
-  transition: background-color 0.12s ease;
-}
-
-.topic-q-jump-item:hover {
-  background: #FEF9C3;
-}
-
-.preview-q-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: #71717A;
-  flex-shrink: 0;
-}
-
-.preview-q-done-tag {
-  font-size: 11px;
-  font-weight: 800;
-  color: #15803D;
-  margin-left: 6px;
-}
-
-.topic-card-footer {
-  padding-top: 12px;
-  border-top: 1.5px dashed #E4E4E7;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 800;
-  color: #18181B;
 }
 
 /* ============================================================================
@@ -2289,10 +2116,7 @@
   }
   .right-pane {
     border-left: none;
-    border-top: 2px solid var(--accent-amber);
-  }
-  .topics-grid {
-    grid-template-columns: 1fr;
+    border-top: 1px solid #E4E4E7;
   }
   .ai-criteria-grid {
     grid-template-columns: 1fr;
@@ -2395,19 +2219,31 @@
 }
 
 /* ============================================================================
-   UNIFIED LISTENING-MATCHED SPEAKING DESIGN SYSTEM (v4.4)
-   Part A: Neo-Brutalist Speaking Hub (#speaking-hub) — Monochrome Ink & Cream
-           + Mint-Green Done (#6EE7B7) + Coral In-Progress (#F26D6D)
-   Part B: Clean Exam-Authentic Speaking Studio (#speaking-studio) — Matches
-           Listening Studio (#FAFAFA left / #FFFFFF right / Pastel Blue states)
+   UNIFIED LISTENING-MATCHED MONOCHROME DESIGN SYSTEM FOR SPEAKING
+   Crisp Ink (#18181B) · White (#FFFFFF) · Paper (#FAF9F6 / #F4F1EA / #F4F4F5)
    ============================================================================ */
 
+/* 1. Speaking Hub (#speaking-hub) */
 #speaking-hub {
   background: #FAF9F6;
   min-height: calc(100vh - 60px);
 }
 
-/* Speaking Vocab Quick Button in Hub Filter Row */
+#speaking-hub .tej-eyebrow {
+  color: #52525B;
+}
+
+#speaking-hub .tej-filter-pill.active {
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
+}
+
+#speaking-hub .tej-filter-pill.active .tej-pill-count {
+  background: #FFFFFF;
+  color: #18181B;
+}
+
 .tej-sp-vocab-btn {
   display: inline-flex;
   align-items: center;
@@ -2438,92 +2274,117 @@
   padding: 1px 6px;
   background: #18181B;
   color: #FFFFFF;
+  border: 1px solid #18181B;
 }
 
-/* Speaking Topic Card Additions on top of .tej-lesson-card */
 .tej-sp-num-box {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 14px;
   font-weight: 900;
+  background: #F4F1EA;
+  color: #18181B;
 }
 
-.tej-sp-topic-card .tej-card-desc {
-  flex: 0 0 auto;
-  margin-bottom: 12px;
+#speaking-hub .tej-card-type-pill {
+  background: #F4F1EA;
+  color: #18181B;
 }
 
-.tej-sp-q-preview {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.tej-sp-q-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 7px 9px;
+/* 2. Speaking Sidebar */
+.ej-sidebar.is-speaking-sidebar .ej-sidebar-header,
+.ej-sidebar.is-speaking-sidebar .vs-sb-footer {
   background: #FAF9F6;
-  border: 1px solid #E4E4E7;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #27272A;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
-.tej-sp-q-row:hover {
+.ej-sidebar.is-speaking-sidebar .ej-sb-logo-badge {
+  background: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+  box-shadow: 2px 2px 0 #D4D4D8;
+}
+
+.ej-sidebar.is-speaking-sidebar .ej-sb-item:hover {
   background: #F4F1EA;
   border-color: #18181B;
   color: #18181B;
 }
 
-.tej-sp-q-row.is-done {
-  background: #EFF6FF;
-  border-color: #93C5FD;
+.ej-sidebar.is-speaking-sidebar .ej-sb-item.active {
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
+  box-shadow: 3px 3px 0 #D4D4D8;
 }
 
-.tej-sp-q-idx {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  font-weight: 800;
+.ej-sidebar.is-speaking-sidebar .ej-sb-count {
+  background: #F4F1EA;
+  border-color: #18181B;
+  color: #18181B;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-task-pill.sp {
+  background: #F4F1EA;
+  border-color: #18181B;
+  color: #18181B;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .ej-sb-item.active .vs-sb-task-pill.sp {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #18181B;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-subdivider {
+  color: #71717A;
+  border-bottom-color: #E4E4E7;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover,
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active {
+  background: #F4F1EA;
+  border-color: #18181B;
+  color: #18181B;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-num {
+  background: #FAF9F6;
+  border-color: #D4D4D8;
+  color: #18181B;
+}
+
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover .vs-sb-num,
+.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active .vs-sb-num {
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
+}
+
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-mini-prog {
+  background: #FAF9F6;
+  border-color: #D4D4D8;
   color: #52525B;
-  padding-top: 1px;
-  flex-shrink: 0;
 }
 
-.tej-sp-q-row.is-done .tej-sp-q-idx {
-  color: #1E40AF;
+.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-lesson-btn.submitted .vs-sb-mini-prog {
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
 }
 
-.tej-sp-q-text {
-  flex: 1;
-  min-width: 0;
+.ej-sidebar.is-speaking-sidebar .vs-sb-progress-track {
+  background: #F4F1EA;
+  border-color: #18181B;
 }
 
-.tej-sp-q-check {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: #DBEAFE;
-  border: 1px solid #93C5FD;
-  color: #1E40AF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10.5px;
-  font-weight: 800;
-  flex-shrink: 0;
+.ej-sidebar.is-speaking-sidebar .vs-sb-progress-fill {
+  background: #18181B;
 }
 
-/* ============================================================================
-   SPEAKING PRACTICE STUDIO (#speaking-studio) — MATCHING LISTENING STUDIO
-   ============================================================================ */
+.ej-sidebar.is-speaking-sidebar .vs-sb-collapse-footer-btn:hover {
+  background: #F4F1EA;
+}
 
+/* 3. Speaking Practice Studio (#speaking-studio) */
 #speaking-studio .speaking-studio-root {
   background: #FAFAFA;
 }
@@ -2557,7 +2418,6 @@
   }
 }
 
-/* Dark Exam Pill matching Listening's Questions 1–N pill */
 #speaking-studio .question-step-tag {
   display: inline-block;
   background: #18181B;
@@ -2586,7 +2446,6 @@
   margin-bottom: 14px;
 }
 
-/* Clean White Rounded Cards matching Listening Studio */
 #speaking-studio .question-prompt-card,
 #speaking-studio .idea-notes-card,
 #speaking-studio .recorder-box-card {
@@ -2623,19 +2482,23 @@
   outline-offset: 3px;
 }
 
-/* Clean Record & Submit Buttons */
-#speaking-studio .record-btn {
+#speaking-studio .record-btn,
+#speaking-studio .submit-take-btn {
   background: #18181B;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
   box-shadow: none;
+}
+
+#speaking-studio .record-btn {
   font-family: 'Be Vietnam Pro', sans-serif;
   font-weight: 700;
   padding: 10px 18px;
 }
 
-#speaking-studio .record-btn:hover:not(:disabled) {
+#speaking-studio .record-btn:hover:not(:disabled),
+#speaking-studio .submit-take-btn:hover:not(:disabled) {
   background: #27272A;
   transform: none;
   box-shadow: none;
@@ -2664,34 +2527,17 @@
   background: #EFF6FF;
 }
 
-#speaking-studio .submitted-badge {
+#speaking-studio .submitted-badge,
+#speaking-studio .submit-take-btn.is-submitted {
   background: #DBEAFE;
   border: 1px solid #93C5FD;
   color: #1E40AF;
+}
+
+#speaking-studio .submitted-badge {
   border-radius: 6px;
 }
 
-#speaking-studio .submit-take-btn {
-  background: #18181B;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 8px;
-  box-shadow: none;
-}
-
-#speaking-studio .submit-take-btn:hover:not(:disabled) {
-  background: #27272A;
-  transform: none;
-  box-shadow: none;
-}
-
-#speaking-studio .submit-take-btn.is-submitted {
-  background: #DBEAFE;
-  color: #1E40AF;
-  border: 1px solid #93C5FD;
-}
-
-/* Right Guide Pane matching Listening Tapescript Pane */
 #speaking-studio .guide-top-bar {
   padding-bottom: 12px;
   margin-bottom: 16px;
@@ -2717,11 +2563,13 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 700;
+  color: #52525B;
 }
 
 #speaking-studio .level-switch-btn.active {
   background: #18181B;
   color: #FFFFFF;
+  border: none;
 }
 
 #speaking-studio .guide-section {
@@ -2758,8 +2606,9 @@
 }
 
 #speaking-studio .listen-sample-btn:hover {
-  background: #F4F1EA;
+  background: #E4E4E7;
   border-color: #18181B;
+  color: #18181B;
 }
 
 #speaking-studio .vocab-table-wrap {
@@ -2770,18 +2619,17 @@
 }
 
 #speaking-studio .vocab-table th {
-  background: #F4F4F5;
+  background: #FAF9F6;
   color: #18181B;
   border-bottom: 1px solid #E4E4E7;
 }
 
 #speaking-studio .vocab-save-mini-btn.saved {
-  background: #DBEAFE;
-  border-color: #93C5FD;
-  color: #1E40AF;
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
 }
 
-/* Slim 48px Bottom Question Navigator matching Listening's .tej-studio-bottombar */
 #speaking-studio .practice-bottom-nav {
   height: 48px;
   min-height: 48px;
@@ -2804,368 +2652,524 @@
   box-shadow: none;
 }
 
-#speaking-studio .q-pill-btn.active {
-  border-color: #18181B;
-  box-shadow: 0 0 0 1.5px #18181B;
-  background: #FFFFFF;
-  color: #18181B;
-  font-weight: 800;
-}
-
 #speaking-studio .q-pill-btn.done {
   background: #DBEAFE;
   border-color: #93C5FD;
   color: #1E40AF;
 }
 
+#speaking-studio .q-pill-btn.active,
 #speaking-studio .q-pill-btn.active.done {
   border-color: #18181B;
-  box-shadow: 0 0 0 1.5px #18181B;
-}
-
-#speaking-studio .nav-step-btn {
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid #E4E4E7;
-  background: #F4F4F5;
-  color: #18181B;
-  box-shadow: none;
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-#speaking-studio .nav-step-btn:hover:not(:disabled) {
-  background: #E4E4E7;
-  transform: none;
-  box-shadow: none;
-}
-
-#speaking-studio .nav-step-btn.primary {
   background: #18181B;
-  border-color: #18181B;
+  box-shadow: none;
   color: #FFFFFF;
+  font-weight: 800;
 }
 
-#speaking-studio .nav-step-btn.primary:hover:not(:disabled) {
-  background: #27272A;
-}
 
 /* ============================================================================
-   TERRACOTTA EARTH BROWN PALETTE FOR SPEAKING (#9A4422 · #D98C62 · #F3E2D5) (v4.7)
-   High-contrast Neo-Brutalist earth tone on original #FAF9F6 / #FAFAFA paper canvas
+   8. GROUP SHARED IDEAS (GỢI Ý CHUNG — ALWAYS OPEN, ALIGNED, MONOCHROME)
    ============================================================================ */
 
-/* 1. Speaking Hub — Original #FAF9F6 paper canvas + Terracotta accents */
-#speaking-hub {
-  background: #FAF9F6;
-}
-
-#speaking-hub .tej-eyebrow {
-  color: #9A4422;
-}
-
-#speaking-hub .tej-filter-pill.active {
-  background: #9A4422;
-  border-color: #18181B;
-  color: #FFFFFF;
-}
-
-#speaking-hub .tej-sp-vocab-btn {
+.sp-idea-bank-card {
   background: #FFFFFF;
-  color: #7C3418;
+  border: 3px solid #18181B;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #18181B;
+  padding: 16px 18px 18px;
+  margin-bottom: 22px;
 }
 
-#speaking-hub .tej-sp-vocab-btn:hover {
-  background: #F3E2D5;
+.sp-idea-bank-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed rgba(24, 24, 27, 0.18);
 }
 
-#speaking-hub .tej-sp-vocab-count {
-  background: #9A4422;
-  color: #FFFFFF;
+.sp-idea-bank-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-#speaking-hub .tej-sp-num-box {
-  background: #D98C62;
+.sp-idea-bank-heading {
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 15.5px;
+  font-weight: 900;
   color: #18181B;
+  margin: 0;
 }
 
-#speaking-hub .tej-card-type-pill {
-  background: #F3E2D5;
-  color: #7C3418;
+.sp-idea-bank-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #71717A;
 }
 
-#speaking-hub .tej-sp-q-row {
+.sp-idea-bank-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Language Switcher Bar inside Ý chính */
+.sp-pieces-lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.sp-pieces-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid #18181B;
   background: #FAF9F6;
-  border-color: #E7DED6;
 }
 
-#speaking-hub .tej-sp-q-row:hover {
-  background: #F3E2D5;
-  border-color: #9A4422;
+.sp-pieces-lang-btn {
+  padding: 5px 12px;
+  border: none;
+  background: transparent;
+  color: #52525B;
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sp-pieces-lang-btn:hover:not(.active) {
+  background: #F4F1EA;
   color: #18181B;
 }
 
-#speaking-hub .tej-sp-q-row.is-done {
-  background: #F3E2D5;
-  border-color: #C97A50;
-}
-
-#speaking-hub .tej-sp-q-row.is-done .tej-sp-q-idx {
-  color: #7C3418;
-}
-
-#speaking-hub .tej-sp-q-check {
-  background: #9A4422;
-  border-color: #9A4422;
-  color: #FFFFFF;
-}
-
-/* 2. Speaking Sidebar — Original #FAF9F6 header/footer + Terracotta accents */
-.ej-sidebar.is-speaking-sidebar .ej-sidebar-header,
-.ej-sidebar.is-speaking-sidebar .vs-sb-footer {
-  background: #FAF9F6;
-}
-
-.ej-sidebar.is-speaking-sidebar .ej-sb-logo-badge {
-  background: #9A4422;
-  color: #FFFFFF;
-  border-color: #18181B;
-  box-shadow: 2px 2px 0 #18181B;
-}
-
-.ej-sidebar.is-speaking-sidebar .ej-sb-item:hover {
-  background: #FAF3ED;
-  border-color: #9A4422;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar .ej-sb-item.active {
-  background: #9A4422;
-  border-color: #18181B;
-  color: #FFFFFF;
-  box-shadow: 3px 3px 0 #18181B;
-}
-
-.ej-sidebar.is-speaking-sidebar .ej-sb-count {
-  background: #FAF3ED;
-  border-color: #18181B;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-task-pill.sp {
-  background: #D98C62;
-  border-color: #18181B;
-  color: #18181B;
-}
-
-.ej-sidebar.is-speaking-sidebar #sb-card-speaking .ej-sb-item.active .vs-sb-task-pill.sp {
-  background: #F3E2D5;
-  border-color: #F3E2D5;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-subdivider {
-  color: #9A4422;
-  border-bottom-color: #E7DED6;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover {
-  background: #FAF3ED;
-  border-color: #D98C62;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active {
-  background: #F3E2D5;
-  border-color: #9A4422;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-num {
-  background: #FAF3ED;
-  border-color: #E6C8B4;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn:hover .vs-sb-num,
-.ej-sidebar.is-speaking-sidebar .vs-sb-lesson-btn.active .vs-sb-num {
-  background: #9A4422;
-  border-color: #9A4422;
-  color: #FFFFFF;
-}
-
-.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-mini-prog {
-  background: #FAF3ED;
-  border-color: #E6C8B4;
-  color: #7C3418;
-}
-
-.ej-sidebar.is-speaking-sidebar #sb-card-speaking .vs-sb-lesson-btn.submitted .vs-sb-mini-prog {
-  background: #9A4422;
-  border-color: #9A4422;
-  color: #FFFFFF;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-progress-track {
-  background: #F3E2D5;
-  border-color: #18181B;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-progress-fill {
-  background: #9A4422;
-}
-
-.ej-sidebar.is-speaking-sidebar .vs-sb-collapse-footer-btn:hover {
-  background: #F3E2D5;
-}
-
-/* 3. Speaking Practice Studio — Original #FAFAFA canvas + Terracotta accents */
-#speaking-studio .speaking-studio-root,
-#speaking-studio .left-pane {
-  background: #FAFAFA;
-}
-
-#speaking-studio .left-pane {
-  border-right-color: #E4E4E7;
-}
-
-#speaking-studio .question-step-tag {
+.sp-pieces-lang-btn.active {
   background: #18181B;
   color: #FFFFFF;
 }
 
-#speaking-studio .question-prompt-card {
-  border-left: 3px solid #9A4422;
+.sp-pieces-lang-hint {
+  font-size: 12px;
+  color: #71717A;
 }
 
-#speaking-studio .idea-notes-textarea {
-  background: #FAFAFA;
+/* Evenly distributed & horizontally aligned Ý chính cards */
+.sp-idea-pieces-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
 }
 
-#speaking-studio .idea-notes-textarea:focus {
-  border-color: #9A4422;
-  background: #FFFFFF;
-  outline: 1px dashed #D98C62;
+.sp-idea-pieces-grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-#speaking-studio .record-btn,
-#speaking-studio .submit-take-btn {
+.sp-idea-pieces-grid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sp-idea-pieces-grid[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sp-idea-pieces-grid[data-count="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .sp-idea-pieces-grid[data-count="5"],
+  .sp-idea-pieces-grid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-idea-pieces-grid,
+  .sp-idea-pieces-grid[data-count="2"],
+  .sp-idea-pieces-grid[data-count="3"],
+  .sp-idea-pieces-grid[data-count="4"],
+  .sp-idea-pieces-grid[data-count="5"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp-idea-piece-card {
+  background: #FAF9F6;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sp-idea-piece-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sp-idea-piece-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
   background: #18181B;
   color: #FFFFFF;
 }
 
-#speaking-studio .record-btn:hover:not(:disabled),
-#speaking-studio .submit-take-btn:hover:not(:disabled) {
-  background: #27272A;
+.sp-idea-piece-title {
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #18181B;
+  margin-bottom: 6px;
+  min-height: 2.7em;
 }
 
-#speaking-studio .record-btn.recording {
-  background: #DC2626;
-}
-
-/* Terracotta bottom-bar Kho từ vựng button inside Speaking Studio */
-#speaking-studio .practice-bottom-nav .top-pill-btn.yellow,
-#speaking-studio .sp-bottom-vocab-btn {
-  height: 32px;
-  padding: 0 12px;
-  border: 1.5px solid #18181B;
-  border-radius: 6px;
-  background: #9A4422;
-  color: #FFFFFF;
-  box-shadow: 2px 2px 0 #18181B;
+.sp-idea-piece-vi {
+  margin: 0 0 10px;
   font-size: 12.5px;
+  line-height: 1.54;
+  color: #3F3F46;
+  flex: 1;
+}
+
+.sp-idea-piece-vi.is-en {
+  color: #18181B;
+}
+
+.sp-idea-piece-vi.is-en strong {
+  background: #EFECE4;
+  padding: 1px 0;
   font-weight: 700;
 }
 
-#speaking-studio .practice-bottom-nav .top-pill-btn.yellow:hover,
-#speaking-studio .sp-bottom-vocab-btn:hover {
-  background: #7C3418;
-  color: #FFFFFF;
+.sp-piece-bullets {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
 }
 
-#speaking-studio .take-item-card.selected-take {
-  border-color: #9A4422;
+.sp-piece-bullets li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #3F3F46;
 }
 
-#speaking-studio .take-item-card.submitted-take {
-  border-color: #D98C62;
-  background: #FAF3ED;
+.sp-piece-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  background: #18181B;
 }
 
-#speaking-studio .submitted-badge,
-#speaking-studio .submit-take-btn.is-submitted {
-  background: #F3E2D5;
-  border: 1px solid #C97A50;
-  color: #7C3418;
+.sp-piece-bullets li strong {
+  color: #18181B;
+  font-weight: 700;
 }
 
-#speaking-studio .level-switch-group {
-  background: #FAF3ED;
-  border-color: #E6C8B4;
-}
-
-#speaking-studio .level-switch-btn {
-  color: #7C3418;
-}
-
-#speaking-studio .level-switch-btn.active {
-  background: #9A4422;
-  color: #FFFFFF;
-}
-
-#speaking-studio .sample-answer-blockquote {
-  background: #FAF3ED;
-  border-color: #E6C8B4;
-  border-left: 3px solid #9A4422;
+.sp-piece-bullets.is-en li {
   color: #18181B;
 }
 
-#speaking-studio .listen-sample-btn {
-  background: #FAF3ED;
-  border-color: #E6C8B4;
-  color: #7C3418;
+.sp-piece-bullets.is-en li strong {
+  background: #EFECE4;
+  padding: 1px 0;
+  font-weight: 700;
 }
 
-#speaking-studio .listen-sample-btn:hover {
-  background: #F3E2D5;
-  border-color: #9A4422;
+@media (max-width: 1100px) {
+  .sp-piece-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
 }
 
-#speaking-studio .vocab-table th {
-  background: #FAF3ED;
-  color: #7C3418;
-  border-bottom-color: #E6C8B4;
+.sp-idea-piece-use {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(24, 24, 27, 0.22);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #71717A;
+  min-height: calc(2.7em + 9px);
 }
 
-#speaking-studio .vocab-save-mini-btn.saved {
-  background: #F3E2D5;
-  border-color: #C97A50;
-  color: #7C3418;
+@media (max-width: 640px) {
+  .sp-idea-piece-title,
+  .sp-idea-piece-use {
+    min-height: auto;
+  }
 }
 
-#speaking-studio .q-pill-btn.active {
-  border-color: #9A4422;
-  box-shadow: 0 0 0 1.5px #9A4422;
-  color: #9A4422;
+/* Strategy frame & suggested structures in II. Cách trả lời */
+.sp-strategy-list li {
+  margin-bottom: 9px;
 }
 
-#speaking-studio .q-pill-btn.done {
-  background: #F3E2D5;
-  border-color: #C97A50;
-  color: #7C3418;
+.sp-strategy-list li:last-child {
+  margin-bottom: 0;
 }
 
-#speaking-studio .q-pill-btn.active.done {
-  border-color: #9A4422;
-  box-shadow: 0 0 0 1.5px #9A4422;
+.sp-strategy-main {
+  line-height: 1.55;
 }
 
-#speaking-studio .nav-step-btn.primary {
-  background: #9A4422;
-  border-color: #9A4422;
+.sp-strategy-phrases {
+  margin-top: 4px;
+  padding: 5px 9px;
+  background: #FAF9F6;
+  border-left: 2.5px solid #18181B;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #27272A;
+}
+
+.sp-strategy-cue-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #18181B;
+  color: #FFFFFF;
+  padding: 1px 5px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.sp-idea-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .sp-idea-vocab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-idea-vocab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp-idea-vocab-item {
+  background: #FAF9F6;
+  border: 1.5px solid #18181B;
+  border-radius: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-idea-vocab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sp-idea-vocab-pos {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #71717A;
+  flex-shrink: 0;
+}
+
+.sp-idea-vocab-ipa {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #52525B;
+  cursor: pointer;
+}
+
+.sp-idea-vocab-meaning {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.sp-idea-vocab-ex {
+  font-size: 12px;
+  line-height: 1.42;
+  color: #52525B;
+  flex: 1;
+}
+
+.sp-idea-grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .sp-idea-grammar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp-idea-grammar-card {
+  background: #FAF9F6;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-idea-grammar-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.sp-idea-grammar-pattern {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #18181B;
+  background: #FFFFFF;
+  border-left: 3px solid #18181B;
+  padding: 7px 10px;
+}
+
+.sp-idea-listen-mini {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1.5px solid #18181B;
+  background: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  color: #18181B;
+  cursor: pointer;
+}
+
+.sp-idea-listen-mini:hover {
+  background: #18181B;
   color: #FFFFFF;
 }
 
-#speaking-studio .nav-step-btn.primary:hover:not(:disabled) {
-  background: #7C3418;
+.sp-idea-grammar-note {
+  font-size: 12px;
+  color: #52525B;
+}
+
+/* Focus Studio: Quick Shared Ideas Button in Right Pane Top Bar */
+.guide-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sp-studio-idea-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: #F4F4F5;
+  color: #18181B;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sp-studio-idea-btn:hover {
+  background: #E4E4E7;
+  border-color: #18181B;
+}
+
+/* Shared Ideas Modal (Monochrome) */
+.sp-ideabank-modal-panel {
+  max-width: 1040px;
+  border-radius: 0;
+}
+
+.sp-ideabank-modal-panel .modal-header {
+  background: #FAF9F6;
+}
+
+.sp-ideabank-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sp-modal-idea-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-modal-idea-h3 {
+  margin: 0;
+  font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: #18181B;
+}
+
+.sp-modal-idea-hint {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Scrollable bottom question pills for 20-22 question topics */
+.bottom-q-pills {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.bottom-q-pills .bottom-part-text,
+.bottom-q-pills .bottom-q-counter,
+.bottom-q-pills .q-pill-btn {
+  flex-shrink: 0;
 }

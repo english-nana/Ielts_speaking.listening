@@ -3172,7 +3172,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </h1>
                     <p style="font-size:13.5px;color:#52525B;line-height:1.5;margin-bottom:16px;">
                         ${isReg
-                            ? 'Đăng nhập nhanh bằng Google hoặc tạo tài khoản để luyện Kỹ năng Listening (15 bài nghe) và Kỹ năng Speaking (10 chủ đề Part 1).'
+                            ? `Đăng nhập nhanh bằng Google hoặc tạo tài khoản để luyện Kỹ năng Listening (15 bài nghe) và Kỹ năng Speaking (${(window.SPEAKING_TOPICS || []).length} chủ đề Part 1).`
                             : 'Đăng nhập bằng tài khoản Google hoặc email của bạn để tiếp tục luyện IELTS Listening & Speaking và xem nhận xét từ Giáo viên.'}
                     </p>
 

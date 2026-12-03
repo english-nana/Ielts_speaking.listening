@@ -5,11 +5,25 @@
 
 (function () {
   const CLOUD = window.SpeakingCloud || window.ListeningCloud;
+  const ALL_GROUPS = Array.isArray(window.SPEAKING_GROUPS) ? window.SPEAKING_GROUPS : [];
   const ALL_TOPICS = (window.SPEAKING_TOPICS || []).filter(t => !t.part || t.part === "part1");
   const escapeHtml = CLOUD ? CLOUD.escapeHtml : s => String(s || "");
   const formatDuration = CLOUD ? CLOUD.formatDuration : s => `${Math.floor((s || 0) / 60)}:${String((s || 0) % 60).padStart(2, "0")}`;
   const RELEASE_HOURS = (CLOUD && CLOUD.RELEASE_DELAY_HOURS) || 6;
   const MAX_REC_SEC = 45;
+
+  function getGroupById(groupId) {
+    return ALL_GROUPS.find(g => g.id === groupId) || null;
+  }
+
+  function getGroupForTopic(topic) {
+    if (!topic) return ALL_GROUPS[0] || null;
+    if (topic.groupId) {
+      const found = getGroupById(topic.groupId);
+      if (found) return found;
+    }
+    return ALL_GROUPS[0] || null;
+  }
 
   // Build question lookup catalog (Part 1 only)
   const QUESTION_CATALOG = [];
@@ -45,7 +59,7 @@
   };
 
   const state = {
-    currentTopicId: ALL_TOPICS[0] ? ALL_TOPICS[0].id : "topic-travelling",
+    currentTopicId: ALL_TOPICS[0] ? ALL_TOPICS[0].id : "topic-home",
     currentQuestionIndex: 0,
     selectedLevel: "b1", // "b1" | "b2"
     reviewsByQuestionId: {},
@@ -58,6 +72,13 @@
     submitErrorMsg: "",
     vocabModalOpen: false,
     vocabSearchQuery: "",
+    ideaBankModalGroupId: null,
+    ideaBankHubTab: ALL_GROUPS.reduce((acc, g) => {
+      acc[g.id] = "pieces";
+      return acc;
+    }, {}),
+    ideaPiecesLang: "vi", // "vi" | "en"
+    hubGroupFilter: "all",
     hubStatusFilter: "all",
     isStudioActive: false
   };
@@ -208,6 +229,32 @@
     );
   }
 
+  let cachedEnVoice = null;
+  function resolveEnglishVoice() {
+    if (cachedEnVoice) return cachedEnVoice;
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices || !voices.length) return null;
+    cachedEnVoice =
+      voices.find(v => v.lang === "en-US" && /Google|Samantha|Alex|Natural/i.test(v.name)) ||
+      voices.find(v => v.lang.startsWith("en-US")) ||
+      voices.find(v => v.lang.startsWith("en")) ||
+      null;
+    return cachedEnVoice;
+  }
+  if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      cachedEnVoice = null;
+      resolveEnglishVoice();
+    });
+  }
+
+  function stopSpeakingTts() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_e) {}
+    }
+  }
+
   function speakEnglishText(rawText) {
     if (!("speechSynthesis" in window) || !rawText) return;
     const clean = String(rawText).replace(/<[^>]*>?/gm, "").trim();
@@ -216,11 +263,7 @@
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = "en-US";
     utter.rate = 0.92;
-    const voices = window.speechSynthesis.getVoices();
-    const enVoice =
-      voices.find(v => v.lang === "en-US" && /Google|Samantha|Alex|Natural/i.test(v.name)) ||
-      voices.find(v => v.lang.startsWith("en-US")) ||
-      voices.find(v => v.lang.startsWith("en"));
+    const enVoice = resolveEnglishVoice();
     if (enVoice) utter.voice = enVoice;
     window.speechSynthesis.speak(utter);
   }
@@ -443,6 +486,7 @@
 
   function resetForSignOut() {
     stopActiveRecordingIfAny();
+    stopSpeakingTts();
     stopNotificationPolling();
     clearAllNoteSaveTimers();
     revokeAllLocalBlobUrls();
@@ -453,6 +497,7 @@
     state.reviewsByQuestionId = {};
     state.vocabModalOpen = false;
     state.vocabSearchQuery = "";
+    state.ideaBankModalGroupId = null;
     state.submitErrorMsg = "";
     state.isSubmitting = false;
     state.isStudioActive = false;
@@ -1545,6 +1590,200 @@
     return { key: "todo", submittedCount: 0, total };
   }
 
+  function renderIdeaBankPiecesHtml(group) {
+    const pieces = group.pieces || [];
+    const lang = state.ideaPiecesLang === "en" ? "en" : "vi";
+    const hasEn = pieces.some(p => Boolean(p.en));
+
+    return `
+      ${
+        hasEn
+          ? `
+            <div class="sp-pieces-lang-bar">
+              <div class="sp-pieces-lang-switch" role="group" aria-label="Chuyển ngôn ngữ gợi ý ý chính">
+                <button type="button" class="sp-pieces-lang-btn ${lang === "vi" ? "active" : ""}" data-sp-pieces-lang="vi">Tiếng Việt</button>
+                <button type="button" class="sp-pieces-lang-btn ${lang === "en" ? "active" : ""}" data-sp-pieces-lang="en">Tiếng Anh</button>
+              </div>
+              <span class="sp-pieces-lang-hint">${
+                lang === "en"
+                  ? "Cách diễn đạt tiếng Anh dùng từ vựng & mẫu câu chung của nhóm."
+                  : "Bấm Tiếng Anh để xem cách diễn đạt dùng từ vựng & mẫu câu chung của nhóm."
+              }</span>
+            </div>
+          `
+          : ""
+      }
+      <div class="sp-idea-pieces-grid" data-count="${pieces.length}">
+        ${pieces
+          .map(p => {
+            const hasBullets =
+              lang === "en"
+                ? Array.isArray(p.bulletsEn) && p.bulletsEn.length > 0
+                : Array.isArray(p.bulletsVi) && p.bulletsVi.length > 0;
+            const bodyHtml = hasBullets
+              ? `<ul class="sp-piece-bullets ${lang === "en" ? "is-en" : ""}">${(lang === "en" ? p.bulletsEn : p.bulletsVi)
+                  .map(item => `<li>${item}</li>`)
+                  .join("")}</ul>`
+              : `<p class="sp-idea-piece-vi ${lang === "en" ? "is-en" : ""}">${
+                  lang === "en" && p.en ? p.en : escapeHtml(p.vi)
+                }</p>`;
+            return `
+              <div class="sp-idea-piece-card">
+                <div class="sp-idea-piece-top">
+                  <span class="sp-idea-piece-badge">${escapeHtml(p.badge)}</span>
+                </div>
+                <div class="sp-idea-piece-title">${escapeHtml(p.title)}</div>
+                ${bodyHtml}
+                <div class="sp-idea-piece-use">${escapeHtml(p.useFor)}</div>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderIdeaBankVocabHtml(group) {
+    return `
+      <div class="sp-idea-vocab-grid">
+        ${(group.backboneVocab || [])
+          .map(
+            row => `
+              <div class="sp-idea-vocab-item">
+                <div class="sp-idea-vocab-head">
+                  <button
+                    type="button"
+                    class="vocab-word-click-btn"
+                    data-speak-word="${escapeHtml(row.word)}"
+                    title="Bấm để nghe phát âm: ${escapeHtml(row.word)}"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>${escapeHtml(row.word)}</span>
+                  </button>
+                  <span class="sp-idea-vocab-pos">${escapeHtml(row.pos)}</span>
+                </div>
+                <div class="sp-idea-vocab-ipa" data-speak-word="${escapeHtml(row.word)}">${escapeHtml(row.ipa)}</div>
+                <div class="sp-idea-vocab-meaning">${escapeHtml(row.meaning)}</div>
+                <div class="sp-idea-vocab-ex">${row.example}</div>
+              </div>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderIdeaBankGrammarHtml(group) {
+    return `
+      <div class="sp-idea-grammar-grid">
+        ${(group.grammarFrames || [])
+          .map(
+            f => `
+            <div class="sp-idea-grammar-card">
+              <div class="sp-idea-grammar-label">${escapeHtml(f.label)}</div>
+              <div class="sp-idea-grammar-pattern">
+                <span>“${escapeHtml(f.pattern)}”</span>
+                <button
+                  type="button"
+                  class="sp-idea-listen-mini"
+                  data-speak-word="${escapeHtml(f.pattern)}"
+                  title="Nghe câu mẫu"
+                >
+                  <i class="fas fa-volume-up"></i> Nghe
+                </button>
+              </div>
+              <div class="sp-idea-grammar-note">${escapeHtml(f.note)}</div>
+            </div>
+          `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderGroupIdeaBankHubCard(group) {
+    if (!group) return "";
+    const activeTab = state.ideaBankHubTab[group.id] || "pieces";
+    const piecesCount = (group.pieces || []).length;
+    const vocabCount = (group.backboneVocab || []).length;
+    const grammarCount = (group.grammarFrames || []).length;
+
+    return `
+      <div class="sp-idea-bank-card">
+        <div class="sp-idea-bank-header">
+          <div class="sp-idea-bank-title-wrap">
+            <h3 class="sp-idea-bank-heading">Gợi ý chung cho cả nhóm</h3>
+            <span class="sp-idea-bank-meta">${piecesCount} ý chính · ${vocabCount} từ vựng chung · ${grammarCount} mẫu câu</span>
+          </div>
+          <div class="sp-idea-bank-tabs" role="tablist">
+            <button type="button" class="tej-filter-pill ${activeTab === "pieces" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:pieces">
+              <span>Ý chính</span>
+              <span class="tej-pill-count">${piecesCount}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${activeTab === "vocab" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:vocab">
+              <span>Từ vựng chung</span>
+              <span class="tej-pill-count">${vocabCount}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${activeTab === "grammar" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:grammar">
+              <span>Mẫu câu</span>
+              <span class="tej-pill-count">${grammarCount}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sp-idea-bank-body">
+          ${
+            activeTab === "vocab"
+              ? renderIdeaBankVocabHtml(group)
+              : activeTab === "grammar"
+              ? renderIdeaBankGrammarHtml(group)
+              : renderIdeaBankPiecesHtml(group)
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSpeakingTopicCardHtml({ topic, prog }) {
+    let statusHtml = `<span class="tej-status-pill is-todo">Chưa làm</span>`;
+    let ctaHtml = `<span>LÀM BÀI</span> <i class="fas fa-arrow-right"></i>`;
+
+    if (prog.key === "done") {
+      statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM</span>`;
+      ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
+    } else if (prog.key === "in_progress") {
+      const suffix = prog.submittedCount > 0 ? ` (${prog.submittedCount}/${prog.total})` : "";
+      statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ${suffix}</span>`;
+      ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM TIẾP</span> <i class="fas fa-arrow-right"></i>`;
+    }
+
+    const totalQ = topic.questions.length;
+
+    return `
+      <button type="button" class="tej-lesson-card" data-sp-open-topic="${escapeHtml(topic.id)}">
+        <div class="tej-card-top">
+          <span class="tej-card-icon-box tej-sp-num-box">${escapeHtml(topic.number)}</span>
+          <div class="tej-card-badges">
+            <span class="tej-card-type-pill">${totalQ} câu</span>
+          </div>
+        </div>
+
+        <h3 class="tej-card-title">${escapeHtml(topic.title)}</h3>
+        <p class="tej-card-desc">${escapeHtml(topic.titleVi)}</p>
+
+        <div class="tej-card-meta-row">
+          <span class="tej-card-meta-left">${prog.submittedCount}/${totalQ} đã nộp</span>
+          <span class="tej-card-part-tag">PART 1</span>
+        </div>
+
+        <div class="tej-card-footer">
+          ${statusHtml}
+          <span class="tej-card-cta">${ctaHtml}</span>
+        </div>
+      </button>
+    `;
+  }
+
   function renderSpeakingHub() {
     const mount = document.getElementById("speaking-hub-mount");
     if (!mount) return;
@@ -1556,17 +1795,66 @@
     }));
 
     const totalAll = topicEntries.length;
-    const doneAll = topicEntries.filter(e => e.prog.key === "done").length;
-    const draftAll = topicEntries.filter(e => e.prog.key === "in_progress").length;
-    const todoAll = topicEntries.filter(e => e.prog.key === "todo").length;
+    const totalQuestionsAll = QUESTION_CATALOG.length;
 
-    const filterKey = state.hubStatusFilter || "all";
+    const groupFilterKey = state.hubGroupFilter || "all";
+    const statusFilterKey = state.hubStatusFilter || "all";
     const visibleEntries =
-      filterKey === "all" ? topicEntries : topicEntries.filter(e => e.prog.key === filterKey);
+      statusFilterKey === "all" ? topicEntries : topicEntries.filter(e => e.prog.key === statusFilterKey);
 
-    const metaBits = [`${visibleEntries.length} chủ đề`];
-    if (doneAll > 0) metaBits.push(`đã làm ${doneAll}`);
-    if (draftAll > 0) metaBits.push(`đang làm ${draftAll}`);
+    const visibleGroups =
+      groupFilterKey === "all" ? ALL_GROUPS : ALL_GROUPS.filter(g => g.id === groupFilterKey);
+
+    const sectionsHtml =
+      ALL_GROUPS.length > 0
+        ? visibleGroups.map(group => {
+            const groupAllEntries = topicEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === group.id);
+            const groupVisible = visibleEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === group.id);
+            const groupQCount = groupAllEntries.reduce((s, e) => s + e.topic.questions.length, 0);
+            const metaBits = [`${groupVisible.length} chủ đề`, `${groupQCount} câu`];
+            return `
+              <section class="tej-section-block">
+                <div class="tej-section-head">
+                  <div class="tej-section-head-main">
+                    <div>
+                      <h2 class="tej-section-heading">${escapeHtml(group.title)}</h2>
+                      ${group.subtitle ? `<p class="tej-section-desc">${escapeHtml(group.subtitle)}</p>` : ""}
+                    </div>
+                    <span class="tej-section-count">${metaBits.join(" · ")}</span>
+                  </div>
+                </div>
+
+                ${renderGroupIdeaBankHubCard(group)}
+
+                ${
+                  groupVisible.length === 0
+                    ? `
+                      <div class="tej-empty-state">
+                        Không có chủ đề nào khớp bộ lọc hiện tại. Chọn <strong>Mọi trạng thái</strong> để xem lại.
+                      </div>
+                    `
+                    : `<div class="tej-cards-grid">${groupVisible.map(renderSpeakingTopicCardHtml).join("")}</div>`
+                }
+              </section>
+            `;
+          }).join("")
+        : `
+          <section class="tej-section-block">
+            <div class="tej-section-head">
+              <div class="tej-section-head-main">
+                <div>
+                  <h2 class="tej-section-heading">PART 1: EVERYDAY TOPICS</h2>
+                </div>
+                <span class="tej-section-count">${visibleEntries.length} chủ đề · ${totalQuestionsAll} câu</span>
+              </div>
+            </div>
+            ${
+              visibleEntries.length === 0
+                ? `<div class="tej-empty-state">Không có chủ đề nào khớp bộ lọc hiện tại.</div>`
+                : `<div class="tej-cards-grid">${visibleEntries.map(renderSpeakingTopicCardHtml).join("")}</div>`
+            }
+          </section>
+        `;
 
     mount.innerHTML = `
       <div class="tej-page-container">
@@ -1577,124 +1865,66 @@
           <div class="tej-eyebrow">LUYỆN THEO KỸ NĂNG · IELTS BASIC</div>
           <h1 class="tej-page-title">IELTS SPEAKING</h1>
           <p class="tej-page-subtitle">
-            Trọn bộ 10 chủ đề Speaking Part 1 (30 câu hỏi thực tế), ghi chú ý tưởng, ghi âm nhiều bản chọn bản tốt nhất để nộp và nhận bài sửa chi tiết sau ${RELEASE_HOURS} tiếng.
+            Luyện nói Speaking Part 1 theo nhóm chủ đề gần nhau, kèm gợi ý chung, câu mẫu phát âm IPA và ghi âm nộp bài.
           </p>
         </header>
 
         <div class="tej-filter-row">
-          <div class="tej-filter-pills" role="group" aria-label="Lọc chủ đề Speaking theo trạng thái">
-            <button type="button" class="tej-filter-pill ${filterKey === "all" ? "active" : ""}" data-sp-hub-filter="all">
+          <div class="tej-filter-pills" role="group" aria-label="Lọc chủ đề Speaking theo nhóm">
+            <button type="button" class="tej-filter-pill ${groupFilterKey === "all" ? "active" : ""}" data-sp-hub-group="all">
               <span>Tất cả</span>
               <span class="tej-pill-count">${totalAll}</span>
             </button>
-            <button type="button" class="tej-filter-pill ${filterKey === "todo" ? "active" : ""}" data-sp-hub-filter="todo">
-              <span>Chưa làm</span>
-              <span class="tej-pill-count">${todoAll}</span>
-            </button>
-            <button type="button" class="tej-filter-pill ${filterKey === "in_progress" ? "active" : ""}" data-sp-hub-filter="in_progress">
-              <span>Đang làm</span>
-              <span class="tej-pill-count">${draftAll}</span>
-            </button>
-            <button type="button" class="tej-filter-pill ${filterKey === "done" ? "active" : ""}" data-sp-hub-filter="done">
-              <span>Đã làm</span>
-              <span class="tej-pill-count">${doneAll}</span>
-            </button>
+            ${ALL_GROUPS.map(g => {
+              const gCount = topicEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === g.id).length;
+              return `
+                <button type="button" class="tej-filter-pill ${groupFilterKey === g.id ? "active" : ""}" data-sp-hub-group="${escapeHtml(g.id)}">
+                  <span>${escapeHtml(g.shortTitle || g.title)}</span>
+                  <span class="tej-pill-count">${gCount}</span>
+                </button>
+              `;
+            }).join("")}
           </div>
 
-          <button type="button" class="tej-sp-vocab-btn" data-sp-open-vocab="1">
-            <i class="fas fa-bookmark"></i>
-            <span>Kho từ vựng Speaking</span>
-            <span class="tej-sp-vocab-count">${vocabCount}</span>
-          </button>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="tej-status-wrap">
+              <select id="sp-hub-status-select" class="tej-status-select" aria-label="Lọc theo trạng thái làm bài">
+                <option value="all" ${statusFilterKey === "all" ? "selected" : ""}>Mọi trạng thái</option>
+                <option value="todo" ${statusFilterKey === "todo" ? "selected" : ""}>Chưa làm</option>
+                <option value="in_progress" ${statusFilterKey === "in_progress" ? "selected" : ""}>Đang làm dở</option>
+                <option value="done" ${statusFilterKey === "done" ? "selected" : ""}>Đã làm</option>
+              </select>
+              <i class="fas fa-caret-down tej-select-caret" aria-hidden="true"></i>
+            </div>
+
+            <button type="button" class="tej-sp-vocab-btn" data-sp-open-vocab="1">
+              <i class="fas fa-bookmark"></i>
+              <span>Kho từ vựng</span>
+              <span class="tej-sp-vocab-count">${vocabCount}</span>
+            </button>
+          </div>
         </div>
 
-        <section class="tej-section-block">
-          <div class="tej-section-head">
-            <div class="tej-section-head-main">
-              <div>
-                <h2 class="tej-section-heading">PART 1: EVERYDAY INTERVIEW TOPICS</h2>
-                <p class="tej-section-desc">Các chủ đề phỏng vấn quen thuộc kèm gợi ý dàn bài Band 5.0 / Band 6.5, câu trả lời mẫu phát âm chuẩn và kho từ vựng cá nhân.</p>
-              </div>
-              <span class="tej-section-count">${metaBits.join(" · ")}</span>
-            </div>
-          </div>
-
-          ${
-            visibleEntries.length === 0
-              ? `
-                <div class="tej-empty-state">
-                  Không có chủ đề Speaking nào khớp bộ lọc hiện tại. Hãy chọn <strong>Tất cả</strong> để xem toàn bộ ${totalAll} chủ đề.
-                </div>
-              `
-              : `
-                <div class="tej-cards-grid">
-                  ${visibleEntries
-                    .map(({ topic, prog }) => {
-                      let statusHtml = `<span class="tej-status-pill is-todo">Chưa làm</span>`;
-                      let ctaHtml = `<span>LÀM BÀI</span> <i class="fas fa-arrow-right"></i>`;
-
-                      if (prog.key === "done") {
-                        statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM</span>`;
-                        ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
-                      } else if (prog.key === "in_progress") {
-                        const suffix = prog.submittedCount > 0 ? ` (${prog.submittedCount}/${prog.total})` : "";
-                        statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ${suffix}</span>`;
-                        ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM TIẾP</span> <i class="fas fa-arrow-right"></i>`;
-                      }
-
-                      return `
-                        <article class="tej-lesson-card tej-sp-topic-card" data-sp-open-topic="${escapeHtml(topic.id)}" role="button" tabindex="0">
-                          <div class="tej-card-top">
-                            <span class="tej-card-icon-box tej-sp-num-box">${escapeHtml(topic.number)}</span>
-                            <div class="tej-card-badges">
-                              <span class="tej-card-type-pill">Part 1 · ${topic.questions.length} câu</span>
-                            </div>
-                          </div>
-
-                          <h3 class="tej-card-title">${escapeHtml(topic.title)}</h3>
-                          <p class="tej-card-desc">${escapeHtml(topic.titleVi)}</p>
-
-                          <ul class="tej-sp-q-preview">
-                            ${topic.questions
-                              .map((q, idx) => {
-                                const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
-                                const qDone = Boolean(qd && qd.submittedTakeId);
-                                return `
-                                  <li
-                                    class="tej-sp-q-row ${qDone ? "is-done" : ""}"
-                                    data-sp-open-topic="${escapeHtml(topic.id)}"
-                                    data-sp-open-qidx="${idx}"
-                                  >
-                                    <span class="tej-sp-q-idx">Q${idx + 1}</span>
-                                    <span class="tej-sp-q-text">${escapeHtml(q.prompt)}</span>
-                                    ${qDone ? `<span class="tej-sp-q-check">✓</span>` : ""}
-                                  </li>
-                                `;
-                              })
-                              .join("")}
-                          </ul>
-
-                          <div class="tej-card-footer">
-                            ${statusHtml}
-                            <span class="tej-card-cta">${ctaHtml}</span>
-                          </div>
-                        </article>
-                      `;
-                    })
-                    .join("")}
-                </div>
-              `
-          }
-        </section>
+        <div class="tej-catalog-sections">
+          ${sectionsHtml}
+        </div>
       </div>
     `;
 
-    mount.querySelectorAll("[data-sp-hub-filter]").forEach(btn => {
+    mount.querySelectorAll("[data-sp-hub-group]").forEach(btn => {
       btn.onclick = () => {
-        state.hubStatusFilter = btn.getAttribute("data-sp-hub-filter") || "all";
+        state.hubGroupFilter = btn.getAttribute("data-sp-hub-group") || "all";
         renderSpeakingHub();
       };
     });
+
+    const statusSelect = mount.querySelector("#sp-hub-status-select");
+    if (statusSelect) {
+      statusSelect.onchange = e => {
+        state.hubStatusFilter = e.target.value || "all";
+        renderSpeakingHub();
+      };
+    }
   }
 
   // ==========================================================================
@@ -1704,7 +1934,7 @@
     const listEl = document.getElementById("sb-list-speaking");
     if (!listEl) return;
 
-    listEl.innerHTML = `<div class="vs-sb-subdivider">PART 1 · 10 CHỦ ĐỀ PHỎNG VẤN</div>` + ALL_TOPICS.map(topic => {
+    const renderBtn = topic => {
       const doneInTopic = topic.questions.filter(q => {
         const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
         return qd && qd.submittedTakeId;
@@ -1723,7 +1953,22 @@
           <span class="vs-sb-mini-prog">${doneInTopic}/${topic.questions.length}${isDoneAll ? " ✓" : ""}</span>
         </button>
       `;
-    }).join("");
+    };
+
+    if (ALL_GROUPS.length > 0) {
+      listEl.innerHTML = ALL_GROUPS.map(g => {
+        const gTopics = ALL_TOPICS.filter(t => (t.groupId || ALL_GROUPS[0].id) === g.id);
+        if (gTopics.length === 0) return "";
+        const themeName = String(g.shortTitle || g.title || "")
+          .replace(/^Nhóm\s*\d+\s*[:·-]\s*/i, "")
+          .trim();
+        const gLabel = themeName ? `NHÓM ${g.number} · ${themeName}` : `NHÓM ${g.number}`;
+        return `<div class="vs-sb-subdivider" title="${escapeHtml(gLabel)}">${escapeHtml(gLabel)}</div>` + gTopics.map(renderBtn).join("");
+      }).join("");
+    } else {
+      listEl.innerHTML =
+        `<div class="vs-sb-subdivider">PART 1 · ${ALL_TOPICS.length} CHỦ ĐỀ</div>` + ALL_TOPICS.map(renderBtn).join("");
+    }
   }
 
   // ==========================================================================
@@ -1831,6 +2076,7 @@
     const maxRecLabel = formatDuration(MAX_REC_SEC);
     const lvl = state.selectedLevel;
     const levelData = question.levels[lvl] || question.levels.b1;
+    const activeGroup = getGroupForTopic(topic);
 
     const qData = getQuestionData(qId);
     const attempts = qData.attempts || [];
@@ -2081,13 +2327,29 @@
             <div class="right-pane-inner">
               <div class="guide-top-bar">
                 <div class="guide-title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                  <span>Gợi ý dàn bài</span>
+                  <span>Gợi ý trả lời</span>
                 </div>
 
-                <div class="level-switch-group" role="group" aria-label="Chọn mẫu Band 5.0 hoặc Band 6.5">
-                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Band 5.0</button>
-                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Band 6.5</button>
+                <div class="guide-top-actions">
+                  ${
+                    activeGroup
+                      ? `
+                        <button
+                          type="button"
+                          class="sp-studio-idea-btn"
+                          data-sp-open-ideabank-modal="${escapeHtml(activeGroup.id)}"
+                          title="Xem gợi ý chung của nhóm"
+                        >
+                          <i class="fas fa-list-ul"></i>
+                          <span>Gợi ý chung</span>
+                        </button>
+                      `
+                      : ""
+                  }
+                  <div class="level-switch-group" role="group" aria-label="Chọn mẫu Band 4.5 hoặc Band 6.5">
+                    <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Band 4.5</button>
+                    <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Band 6.5</button>
+                  </div>
                 </div>
               </div>
 
@@ -2106,9 +2368,18 @@
                 <div class="guide-section-header">
                   <h2 class="guide-section-title">II. Cách trả lời</h2>
                 </div>
-                <ol class="guide-numbered">
+                <ol class="guide-numbered sp-strategy-list">
                   ${levelData.strategy
-                    .map(item => `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</li>`)
+                    .map(item => `
+                      <li>
+                        <div class="sp-strategy-main"><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</div>
+                        ${
+                          item.phrases
+                            ? `<div class="sp-strategy-phrases"><span class="sp-strategy-cue-tag">Gợi ý</span> ${escapeHtml(item.phrases)}</div>`
+                            : ""
+                        }
+                      </li>
+                    `)
                     .join("")}
                 </ol>
               </section>
@@ -2360,6 +2631,65 @@
     bindModalEvents();
   }
 
+  function renderSpeakingIdeaBankModal() {
+    const root = document.getElementById("speaking-modal-root");
+    if (!root) return;
+    if (!state.ideaBankModalGroupId) {
+      if (!state.vocabModalOpen) root.innerHTML = "";
+      return;
+    }
+
+    const group = getGroupById(state.ideaBankModalGroupId) || ALL_GROUPS[0];
+    if (!group) {
+      root.innerHTML = "";
+      return;
+    }
+
+    root.innerHTML = `
+      <div class="modal-backdrop" id="sp-ideabank-modal-backdrop">
+        <div class="modal-panel sp-ideabank-modal-panel" id="sp-ideabank-modal-panel">
+          <div class="modal-header">
+            <div>
+              <h2 style="font-size:16px;font-weight:900;color:#18181B;">
+                Gợi ý chung — ${escapeHtml(group.title)}
+              </h2>
+              ${group.subtitle ? `<p style="font-size:12.5px;color:#52525B;margin-top:2px;">${escapeHtml(group.subtitle)}</p>` : ""}
+            </div>
+            <button type="button" class="close-modal-btn" id="sp-close-ideabank-modal">✕</button>
+          </div>
+
+          <div class="modal-body sp-ideabank-modal-body">
+            <section class="sp-modal-idea-section">
+              <h3 class="sp-modal-idea-h3">1. Ý chính dùng chung (${(group.pieces || []).length})</h3>
+              ${renderIdeaBankPiecesHtml(group)}
+            </section>
+
+            <section class="sp-modal-idea-section">
+              <h3 class="sp-modal-idea-h3">2. Từ vựng chung (${(group.backboneVocab || []).length}) <span class="sp-modal-idea-hint">· Bấm vào từ để nghe phát âm</span></h3>
+              ${renderIdeaBankVocabHtml(group)}
+            </section>
+
+            <section class="sp-modal-idea-section">
+              <h3 class="sp-modal-idea-h3">3. Mẫu câu hay dùng (${(group.grammarFrames || []).length})</h3>
+              ${renderIdeaBankGrammarHtml(group)}
+            </section>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const backdrop = document.getElementById("sp-ideabank-modal-backdrop");
+    const panel = document.getElementById("sp-ideabank-modal-panel");
+    const closeBtn = document.getElementById("sp-close-ideabank-modal");
+    const closeModal = () => {
+      state.ideaBankModalGroupId = null;
+      renderSpeakingIdeaBankModal();
+    };
+    if (backdrop) backdrop.onclick = closeModal;
+    if (panel) panel.onclick = e => e.stopPropagation();
+    if (closeBtn) closeBtn.onclick = closeModal;
+  }
+
   // ==========================================================================
   // NAVIGATION & EVENT BINDINGS
   // ==========================================================================
@@ -2368,11 +2698,13 @@
     renderSpeakingSidebarItems();
     if (state.isStudioActive) renderSpeakingStudio();
     if (state.vocabModalOpen) renderSpeakingVocabModal();
+    else if (state.ideaBankModalGroupId) renderSpeakingIdeaBankModal();
     if (hostCallbacks.onStateChanged) hostCallbacks.onStateChanged();
   }
 
   function openTopicAndQuestion(topicId, qIdx, scrollToSubmitted) {
     stopActiveRecordingIfAny();
+    stopSpeakingTts();
     const targetTopic = ALL_TOPICS.find(t => t.id === topicId) || ALL_TOPICS[0];
     if (!targetTopic) return;
 
@@ -2417,6 +2749,7 @@
     const topic = getCurrentTopic();
     if (!topic || newIndex < 0 || newIndex >= topic.questions.length) return;
     stopActiveRecordingIfAny();
+    stopSpeakingTts();
     state.currentQuestionIndex = newIndex;
     state.submitErrorMsg = "";
     const nextQ = getCurrentQuestion();
@@ -2556,33 +2889,13 @@
       };
     }
 
-    // Save / Remove Vocab from Table
-    mount.querySelectorAll("[data-toggle-save-vocab]").forEach(btn => {
-      btn.onclick = () => {
-        if (!accountRef) return;
-        const word = btn.getAttribute("data-toggle-save-vocab");
-        if (!accountRef.savedVocab) accountRef.savedVocab = [];
-        const existingIdx = accountRef.savedVocab.findIndex(v => v.word.toLowerCase() === word.toLowerCase());
-        if (existingIdx >= 0) {
-          accountRef.savedVocab.splice(existingIdx, 1);
-          cloudRemoveVocab(word);
-        } else {
-          const item = {
-            word,
-            ipa: btn.getAttribute("data-vocab-ipa") || "",
-            pos: btn.getAttribute("data-vocab-pos") || "",
-            meaning: btn.getAttribute("data-vocab-meaning") || "",
-            example: btn.getAttribute("data-vocab-example") || "",
-            topic: btn.getAttribute("data-vocab-topic") || topic.title
-          };
-          accountRef.savedVocab.unshift(item);
-          cloudAddVocab(item);
-        }
-        notifyHostAndRefreshViews();
-      };
-    });
-
     // Prev / Next question & bottom pills
+    const activePill = mount.querySelector(".q-pill-btn.active");
+    if (activePill && typeof activePill.scrollIntoView === "function") {
+      try {
+        activePill.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+      } catch (_e) {}
+    }
     const btnPrev = mount.querySelector("#btn-prev-q");
     if (btnPrev) {
       btnPrev.onclick = () => {
@@ -2688,20 +3001,76 @@
       return;
     }
 
-    const openVocabBtn = e.target.closest("[data-sp-open-vocab]");
-    if (openVocabBtn) {
+    const saveVocabBtn = e.target.closest("[data-toggle-save-vocab]");
+    if (saveVocabBtn) {
       e.stopPropagation();
-      state.vocabModalOpen = true;
-      renderSpeakingVocabModal();
+      if (!accountRef) return;
+      const word = saveVocabBtn.getAttribute("data-toggle-save-vocab");
+      if (!word) return;
+      if (!accountRef.savedVocab) accountRef.savedVocab = [];
+      const existingIdx = accountRef.savedVocab.findIndex(v => v.word.toLowerCase() === word.toLowerCase());
+      if (existingIdx >= 0) {
+        accountRef.savedVocab.splice(existingIdx, 1);
+        cloudRemoveVocab(word);
+      } else {
+        const curTopic = getCurrentTopic();
+        const item = {
+          word,
+          ipa: saveVocabBtn.getAttribute("data-vocab-ipa") || "",
+          pos: saveVocabBtn.getAttribute("data-vocab-pos") || "",
+          meaning: saveVocabBtn.getAttribute("data-vocab-meaning") || "",
+          example: saveVocabBtn.getAttribute("data-vocab-example") || "",
+          topic: saveVocabBtn.getAttribute("data-vocab-topic") || (curTopic ? curTopic.title : "Speaking Part 1")
+        };
+        accountRef.savedVocab.unshift(item);
+        cloudAddVocab(item);
+      }
+      notifyHostAndRefreshViews();
       return;
     }
 
-    const jumpQItem = e.target.closest("[data-sp-open-qidx]");
-    if (jumpQItem) {
+    const ideaTabBtn = e.target.closest("[data-sp-ideabank-tab]");
+    if (ideaTabBtn) {
       e.stopPropagation();
-      const tid = jumpQItem.getAttribute("data-sp-open-topic");
-      const qIdx = Number(jumpQItem.getAttribute("data-sp-open-qidx")) || 0;
-      openTopicAndQuestion(tid, qIdx, false);
+      const raw = ideaTabBtn.getAttribute("data-sp-ideabank-tab") || "";
+      const parts = raw.split(":");
+      if (parts.length === 2) {
+        state.ideaBankHubTab[parts[0]] = parts[1];
+        renderSpeakingHub();
+      }
+      return;
+    }
+
+    const piecesLangBtn = e.target.closest("[data-sp-pieces-lang]");
+    if (piecesLangBtn) {
+      e.stopPropagation();
+      const nextLang = piecesLangBtn.getAttribute("data-sp-pieces-lang");
+      if (nextLang === "vi" || nextLang === "en") {
+        state.ideaPiecesLang = nextLang;
+        renderSpeakingHub();
+        if (state.ideaBankModalGroupId) renderSpeakingIdeaBankModal();
+      }
+      return;
+    }
+
+    const openIdeaModalBtn = e.target.closest("[data-sp-open-ideabank-modal]");
+    if (openIdeaModalBtn) {
+      e.stopPropagation();
+      const gid = openIdeaModalBtn.getAttribute("data-sp-open-ideabank-modal");
+      if (gid) {
+        state.vocabModalOpen = false;
+        state.ideaBankModalGroupId = gid;
+        renderSpeakingIdeaBankModal();
+      }
+      return;
+    }
+
+    const openVocabBtn = e.target.closest("[data-sp-open-vocab]");
+    if (openVocabBtn) {
+      e.stopPropagation();
+      state.ideaBankModalGroupId = null;
+      state.vocabModalOpen = true;
+      renderSpeakingVocabModal();
       return;
     }
 
@@ -2716,6 +3085,17 @@
     if (histOpenBtn) {
       e.stopPropagation();
       openQuestionById(histOpenBtn.getAttribute("data-sp-history-open"), true);
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (state.vocabModalOpen) {
+      state.vocabModalOpen = false;
+      renderSpeakingVocabModal();
+    } else if (state.ideaBankModalGroupId) {
+      state.ideaBankModalGroupId = null;
+      renderSpeakingIdeaBankModal();
     }
   });
 
@@ -2819,7 +3199,7 @@
           tag: `SP ${t.number}`,
           title: `${t.title} — ${t.titleVi}`,
           sub: `Speaking Part 1 (${t.questions.length} câu hỏi)`,
-          searchHaystack: `${t.number} ${t.title} ${t.titleVi} ${t.description} speaking part 1`
+          searchHaystack: `${t.number} ${t.title} ${t.titleVi} ${t.description || ""} speaking part 1`
         });
         (t.questions || []).forEach((q, idx) => {
           results.push({
