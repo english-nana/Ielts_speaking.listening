@@ -496,11 +496,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (btn) {
                 btn.style.display = 'inline-flex';
-                btn.classList.toggle('is-on', teacherWatchEnabled);
-                btn.classList.toggle('is-streaming', teacherWatchEnabled && sameEx);
                 if (dot) {
-                    dot.classList.toggle('is-online', students.length > 0 && teacherWatchEnabled);
-                    dot.classList.toggle('is-connecting', students.length === 0 && connStatus === 'connecting');
+                    dot.classList.toggle('is-live-on', teacherWatchEnabled);
                 }
                 if (btnLabel) {
                     btnLabel.textContent = 'Live';

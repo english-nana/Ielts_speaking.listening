@@ -6805,25 +6805,17 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-weight: 800;
 }
 
-.teacher-live-btn.is-on {
-    background: #ECFDF5;
-    border-color: #16A34A;
-    color: #15803D;
-}
-
-.teacher-live-btn.is-streaming {
-    background: #DCFCE7;
-    border-color: #15803D;
-    color: #166534;
-    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
-}
-
 .teacher-live-dot {
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: #9CA3AF;
     flex-shrink: 0;
+}
+
+.teacher-live-dot.is-live-on {
+    background: #EF4444;
+    animation: teacherLiveRedPulse 1.5s infinite;
 }
 
 .teacher-live-dot.is-online {
@@ -6833,6 +6825,12 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .teacher-live-dot.is-connecting {
     background: #F59E0B;
+}
+
+@keyframes teacherLiveRedPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
 }
 
 @keyframes teacherLivePulse {
