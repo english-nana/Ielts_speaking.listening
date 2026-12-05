@@ -1973,6 +1973,9 @@
   // ==========================================================================
   // RENDERING: 50/50 SPLIT-SCREEN PRACTICE ROOM (VERBATIM PART 1)
   // ==========================================================================
+  let lastRenderedStudioQId = "";
+  let lastRenderedStudioLvl = "";
+
   function renderSpeakingStudio() {
     const mount = document.getElementById("speaking-studio-mount");
     if (!mount) return;
@@ -1993,6 +1996,11 @@
     const levelData = (question.levels && (question.levels[lvl] || question.levels.b1)) || null;
     const activeGroup = getGroupForTopic(topic);
 
+    const isQuestionSwap = Boolean(lastRenderedStudioQId && lastRenderedStudioQId !== qId);
+    const isLevelSwap = Boolean(!isQuestionSwap && lastRenderedStudioLvl && lastRenderedStudioLvl !== lvl);
+    lastRenderedStudioQId = qId;
+    lastRenderedStudioLvl = lvl;
+
     const qData = getQuestionData(qId);
     const attempts = qData.attempts || [];
     const selectedTakeId =
@@ -2011,7 +2019,7 @@
         <div class="practice-workspace">
           <!-- LEFT PANE: QUESTION + IDEA NOTES + MULTI-TAKE RECORDER & SUBMIT -->
           <section class="left-pane" aria-label="Câu hỏi và ghi âm">
-            <div class="left-pane-inner">
+            <div class="left-pane-inner${isQuestionSwap ? " sp-swap-in" : ""}">
               <div class="question-step-tag">
                 SPEAKING PART 1 · QUESTION ${qIdx + 1} OF ${totalQ}
               </div>
@@ -2218,7 +2226,7 @@
 
           <!-- RIGHT PANE: GỢI Ý DÀN BÀI (5 SECTIONS + CLICK-TO-HEAR VOCAB WITH IPA) -->
           <aside class="right-pane" aria-label="Gợi ý dàn bài">
-            <div class="right-pane-inner">
+            <div class="right-pane-inner${isQuestionSwap || isLevelSwap ? " sp-swap-in" : ""}">
               ${(() => {
                 const hasStrategy = Boolean(
                   levelData &&

@@ -1474,6 +1474,11 @@ document.addEventListener('DOMContentLoaded', () => {
         syncSidebarSkillAccordion(targetView);
         updateTopbarForView(targetView);
 
+        // Instant scroll reset before activating the new view so CSS fade-in never fights smooth-scroll
+        if (window.scrollY > 0) {
+            try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+        }
+
         tabContents.forEach(tc => tc.classList.remove('active'));
         const activeEl = document.getElementById(targetView);
         if (activeEl) activeEl.classList.add('active');
@@ -1481,17 +1486,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetView === 'speaking-hub' && SPEAKING) SPEAKING.renderSpeakingHub();
         if (targetView === 'my-submissions') renderMySubmissionsView();
         if (targetView === 'vocab-bank') renderVocabBankGrid();
+    }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function playSwapAnim(el) {
+        if (!el) return;
+        el.classList.remove('ui-swap-in');
+        void el.offsetWidth;
+        el.classList.add('ui-swap-in');
     }
 
     function openExercise(exId, opts = {}) {
         const ex = DATA.byId[exId];
         if (!ex) return;
+        const alreadyInStudio = document.getElementById('listening-studio')?.classList.contains('active');
+        const changedEx = currentExerciseId !== ex.id;
         currentExerciseId = ex.id;
         currentLeftTab = opts.leftTab || 'pre';
         renderExerciseStudio(ex);
         navigateToView('listening-studio');
+        if (alreadyInStudio && changedEx) {
+            playSwapAnim(document.querySelector('#listening-studio .tej-paper-card'));
+            playSwapAnim(document.getElementById('left-pane-pre'));
+            playSwapAnim(document.getElementById('left-pane-script'));
+        }
         liveSync.onOpenExercise();
         markFeedbackAsSeen(ex.id);
     }
@@ -1728,6 +1745,7 @@ document.addEventListener('DOMContentLoaded', () => {
             listeningPartFilter = btn.getAttribute('data-tej-part') || 'all';
             document.querySelectorAll('[data-tej-part]').forEach(b => b.classList.toggle('active', b === btn));
             renderHubCards();
+            playSwapAnim(document.getElementById('tej-listening-catalog'));
         });
     });
 
@@ -1736,6 +1754,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tejStatusFilterEl.addEventListener('change', () => {
             listeningStatusFilter = tejStatusFilterEl.value || 'all';
             renderHubCards();
+            playSwapAnim(document.getElementById('tej-listening-catalog'));
         });
     }
 
@@ -1826,10 +1845,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function setTranscriptOpen(open) {
         const isOpen = open !== false;
         const card = document.getElementById('tej-transcript-accordion');
-        const body = document.getElementById('tej-transcript-body');
         const trigger = document.getElementById('tej-transcript-trigger');
         if (card) card.classList.toggle('is-open', isOpen);
-        if (body) body.style.display = isOpen ? 'block' : 'none';
         if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
@@ -1845,12 +1862,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tipsTrigger) {
         tipsTrigger.addEventListener('click', () => {
             const wrap = document.getElementById('tej-tips-accordion');
-            const body = document.getElementById('left-pane-tips');
-            if (!wrap || !body) return;
+            if (!wrap) return;
             const willCollapse = !wrap.classList.contains('is-collapsed');
             wrap.classList.toggle('is-collapsed', willCollapse);
             tipsTrigger.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
-            body.style.display = willCollapse ? 'none' : 'block';
         });
     }
 
@@ -3135,6 +3150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             historyFilter = btn.getAttribute('data-history-filter') || 'all';
             document.querySelectorAll('[data-history-filter]').forEach(b => b.classList.toggle('active', b === btn));
             renderMySubmissionsView();
+            playSwapAnim(document.getElementById('my-submissions-list'));
         });
     });
 

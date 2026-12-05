@@ -350,8 +350,29 @@
   max-height: calc(100vh - 54px);
   width: 100%;
   overflow: hidden;
-  animation: none;
+  animation: spStudioFadeIn 0.19s cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--bg-workspace);
+}
+
+@keyframes spStudioFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spSwapIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sp-swap-in {
+  animation: spSwapIn 0.19s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #speaking-studio.tab-content.active,
+  .sp-swap-in {
+    animation: none !important;
+  }
 }
 
 #speaking-studio-mount {
