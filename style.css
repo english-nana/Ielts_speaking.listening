@@ -3992,6 +3992,13 @@ body.highlight-mode-active mark.custom-highlight:hover {
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
+.il-blank-input::placeholder,
+#listening-studio .il-blank-input::placeholder {
+    font-weight: 400;
+    color: #A1A1AA;
+    opacity: 0.8;
+}
+
 #listening-studio .il-blank-input:focus {
     border-color: #18181B;
     background: #FFFFFF;
