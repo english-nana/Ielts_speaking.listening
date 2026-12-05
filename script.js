@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const qid = inp.getAttribute('data-q-input');
                     const val = String(answers[qid] || '');
                     if (inp.value !== val) inp.value = val;
+                    autoSizeBlankInput(inp);
                     inp.classList.toggle('is-live-focused', activeQid === String(qid));
 
                     const q = (ex.questions || []).find(item => String(item.id) === String(qid));
@@ -1386,13 +1387,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Spacebar Play/Pause shortcut inside Listening Studio (when not typing)
+    // Keyboard Play/Pause shortcuts inside Listening Studio:
+    // - Enter / NumpadEnter: pause / resume audio (works even after clicking audio controls or inside worksheet inputs)
+    // - Space: pause / resume audio when not focused on an input/button
     document.addEventListener('keydown', (e) => {
         const studioTab = document.getElementById('listening-studio');
         if (!studioTab || !studioTab.classList.contains('active')) return;
-        const tag = (document.activeElement && document.activeElement.tagName) || '';
-        if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
+        if (e.isComposing || e.keyCode === 229 || e.repeat) return;
+        if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+
+        const authGate = document.getElementById('listening-auth-gate');
+        if (authGate && authGate.children.length > 0 && authGate.style.display !== 'none') return;
+
+        const activeEl = document.activeElement;
+        const tag = (activeEl && activeEl.tagName) || '';
+        const isBlockedTarget = Boolean(activeEl && (
+            tag === 'TEXTAREA' ||
+            tag === 'SELECT' ||
+            activeEl.isContentEditable ||
+            activeEl.closest('form') ||
+            activeEl.closest('#speaking-modal-root') ||
+            activeEl.closest('#listening-auth-gate')
+        ));
+
+        if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+            if (isBlockedTarget) return;
+            e.preventDefault();
+            if (playBtn) playBtn.click();
+            return;
+        }
+
         if (e.code === 'Space') {
+            if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag) || isBlockedTarget) return;
             e.preventDefault();
             if (playBtn) playBtn.click();
         }
@@ -1402,6 +1428,44 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. WORKSHEET CONTAINER & HIGHLIGHT PEN
     // ========================================================================
     const wsBodyEl = document.getElementById('ws-body-container');
+
+    const blankMeasureCanvas = document.createElement('canvas');
+    const blankMeasureCtx = blankMeasureCanvas.getContext ? blankMeasureCanvas.getContext('2d') : null;
+
+    function autoSizeBlankInput(inp) {
+        if (!inp || inp.classList.contains('il-map-letter-input')) return;
+        if (!inp.closest('.il-blank-wrap')) return;
+        const text = String(inp.value || inp.placeholder || '');
+        const minW = 148;
+        let maxW = 460;
+        const host = inp.closest('td, .il-cloze-para, .il-sentence-item, .il-news-item, #ws-body-container');
+        if (host && host.clientWidth > 120) {
+            maxW = Math.max(minW, Math.min(460, host.clientWidth - 48));
+        }
+        let textW = 0;
+        if (blankMeasureCtx && text) {
+            const cs = window.getComputedStyle(inp);
+            const fontWeight = cs.fontWeight || '400';
+            const fontSize = cs.fontSize || '14px';
+            const fontFamily = cs.fontFamily || "'Be Vietnam Pro', sans-serif";
+            blankMeasureCtx.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+            textW = blankMeasureCtx.measureText(text).width;
+        } else if (text) {
+            textW = text.length * 9;
+        }
+        const targetW = Math.ceil(Math.max(minW, Math.min(maxW, textW + 42)));
+        inp.style.width = `${targetW}px`;
+    }
+
+    function autoSizeAllBlankInputs() {
+        if (!wsBodyEl) return;
+        wsBodyEl.querySelectorAll('.il-blank-wrap .il-blank-input').forEach(autoSizeBlankInput);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => autoSizeAllBlankInputs()).catch(() => {});
+    }
+    window.addEventListener('resize', () => autoSizeAllBlankInputs());
 
     // Highlight Pen Tool (matches VSTEP Writing)
     const highlightBtn = document.getElementById('btn-highlight-toggle');
@@ -2494,9 +2558,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="font-weight:700;">${esc(ws.exampleRow.item)}</td>
+                                <td>${esc(ws.exampleRow.item)}</td>
                                 <td style="text-align:center;color:#A1A1AA;">—</td>
-                                <td style="color:#B45309;font-weight:700;font-style:italic;">${esc(ws.exampleRow.condition)} <span style="font-size:11px;color:#71717A;">(Ví dụ)</span></td>
+                                <td style="color:#B45309;font-style:italic;">${esc(ws.exampleRow.condition)} <span style="font-size:11px;color:#71717A;">(Ví dụ)</span></td>
                             </tr>
                             ${ws.rows.map(r => {
                                 const val = answersObj[r.id] || '';
@@ -2504,7 +2568,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const textVal = isDisallowed ? '' : val;
                                 return `
                                     <tr>
-                                        <td style="font-weight:700;">${esc(r.item)}</td>
+                                        <td>${esc(r.item)}</td>
                                         <td style="text-align:center;">
                                             <button type="button" class="il-cross-btn ${isDisallowed ? 'active' : ''}" data-ll-cross="${r.id}">
                                                 ${isDisallowed ? '✗ Not allowed' : 'Đánh dấu ✗'}
@@ -2805,12 +2869,14 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         wsBodyEl.querySelectorAll('[data-q-input]').forEach(inp => {
+            autoSizeBlankInput(inp);
             inp.addEventListener('input', () => {
                 inp.classList.remove('is-correct', 'is-wrong');
                 if (ex.worksheet.kind === 'campus-map') {
                     inp.value = inp.value.toUpperCase().replace(/[^A-K]/g, '').slice(0, 1);
                     refreshCampusMapVisual(ex);
                 }
+                autoSizeBlankInput(inp);
                 onAnyChange(inp.getAttribute('data-q-input'), false);
             });
             inp.addEventListener('focus', () => {

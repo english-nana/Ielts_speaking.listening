@@ -1379,7 +1379,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .il-wb-word {
-    font-weight: 800;
+    font-weight: 400;
     color: #18181B;
 }
 
@@ -1387,12 +1387,12 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11.5px;
     color: #4F46E5;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .il-wb-vi {
     color: #52525B;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .il-wb-speak {
@@ -1538,7 +1538,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #1D4ED8;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1;
 }
 
@@ -1554,7 +1554,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #18181B;
     font-family: inherit;
     font-size: 0.94em;
-    font-weight: 600;
+    font-weight: 400;
     outline: none;
     transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
@@ -1584,7 +1584,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 1px 7px;
     border-radius: 5px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.35;
 }
 
@@ -1618,7 +1618,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .il-sentence-num {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-weight: 800;
+    font-weight: 400;
     color: #1D4ED8;
     min-width: 24px;
 }
@@ -1641,8 +1641,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .il-form-item label {
-    font-size: 12.5px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 400;
     color: #3F3F46;
 }
 
@@ -1690,7 +1690,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .il-ws-table .il-cat-cell {
     background: #F4F1EA;
-    font-weight: 800;
+    font-weight: 400;
     color: #18181B;
     width: 130px;
 }
@@ -1708,7 +1708,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     background: #FFFFFF;
     color: #18181B;
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 400;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -1753,7 +1753,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #52525B;
     font-family: inherit;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 400;
     cursor: pointer;
 }
 
@@ -1890,7 +1890,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .il-pick-row.selected {
     background: #FEF9C3;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 .il-mcq-card {
@@ -1902,7 +1902,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .il-mcq-q {
-    font-weight: 800;
+    font-weight: 400;
     font-size: 0.95em;
     margin-bottom: 9px;
     color: #18181B;
@@ -1939,7 +1939,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-color: #18181B;
     background: #FFE55C;
     color: #18181B;
-    font-weight: 700;
+    font-weight: 400;
     box-shadow: 2px 2px 0px #18181B;
 }
 
@@ -1947,7 +1947,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-color: #16A34A;
     background: #DCFCE7;
     color: #166534;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 .il-mcq-opt.is-wrong {
@@ -1966,7 +1966,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     justify-content: center;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 400;
     flex-shrink: 0;
     background: #FFFFFF;
 }
@@ -1998,7 +1998,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #18181B;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 400;
     cursor: pointer;
 }
 
@@ -2074,12 +2074,12 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .il-ans-ok {
     color: #166534;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 .il-ans-bad {
     color: #B91C1C;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 .il-res-pill {
@@ -4005,6 +4005,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     gap: 5px;
     vertical-align: middle;
     margin: 2px 3px;
+    max-width: 100%;
 }
 
 #listening-studio .il-q-badge {
@@ -4016,13 +4017,16 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #52525B;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 400;
     box-shadow: none;
 }
 
 #listening-studio .il-blank-input {
     height: 34px;
-    min-width: 138px;
+    min-width: 148px;
+    width: 148px;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 0 11px;
     border: 1px solid #D4D4D8;
     border-radius: 6px;
@@ -4030,7 +4034,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #18181B;
     font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 400;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
@@ -4125,6 +4129,13 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 #listening-studio .il-ws-table td {
     border-bottom: 1px solid #F4F4F5;
+    font-weight: 400;
+}
+
+#listening-studio .tej-paper-body td strong,
+#listening-studio .tej-paper-body .il-pick-row strong,
+#listening-studio .tej-paper-body .il-tf-row strong {
+    font-weight: 400;
 }
 
 #listening-studio .il-mcq-card,
@@ -4281,7 +4292,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #52525B;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 400;
     cursor: pointer;
     transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
 }
@@ -4301,7 +4312,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-color: #18181B;
     box-shadow: 0 0 0 1.5px #18181B;
     color: #18181B;
-    font-weight: 800;
+    font-weight: 500;
 }
 
 .tej-bnav-pill.is-correct {
@@ -4319,7 +4330,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .tej-bnav-counter {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 400;
     color: #71717A;
     white-space: nowrap;
     margin-left: 4px;
@@ -4327,7 +4338,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-bnav-counter.ready {
     color: #18181B;
-    font-weight: 800;
+    font-weight: 500;
 }
 
 .tej-bnav-right {
@@ -4470,7 +4481,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-script-row.is-playing-row .tej-script-time-btn {
     color: #18181B;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .tej-play-tri {
@@ -4499,7 +4510,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-script-speaker {
-    font-weight: 800;
+    font-weight: 500;
     color: #18181B;
     margin-right: 4px;
 }
@@ -5200,7 +5211,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 3px 8px;
     border-radius: 999px;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 400;
     background: #FFFFFF;
     border: 1.5px solid #D4D4D8;
     color: #27272A;
@@ -5229,7 +5240,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     background: #FFFFFF;
     color: #18181B;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 500;
     cursor: pointer;
 }
 
