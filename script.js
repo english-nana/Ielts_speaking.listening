@@ -1445,7 +1445,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let textW = 0;
         if (blankMeasureCtx && text) {
             const cs = window.getComputedStyle(inp);
-            const fontWeight = cs.fontWeight || '400';
+            const fontWeight = cs.fontWeight || '600';
             const fontSize = cs.fontSize || '14px';
             const fontFamily = cs.fontFamily || "'Be Vietnam Pro', sans-serif";
             blankMeasureCtx.font = `${fontWeight} ${fontSize} ${fontFamily}`;
@@ -2558,9 +2558,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td>${esc(ws.exampleRow.item)}</td>
+                                <td style="font-weight:700;">${esc(ws.exampleRow.item)}</td>
                                 <td style="text-align:center;color:#A1A1AA;">—</td>
-                                <td style="color:#B45309;font-style:italic;">${esc(ws.exampleRow.condition)} <span style="font-size:11px;color:#71717A;">(Ví dụ)</span></td>
+                                <td style="color:#B45309;font-weight:700;font-style:italic;">${esc(ws.exampleRow.condition)} <span style="font-size:11px;color:#71717A;">(Ví dụ)</span></td>
                             </tr>
                             ${ws.rows.map(r => {
                                 const val = answersObj[r.id] || '';
@@ -2568,7 +2568,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const textVal = isDisallowed ? '' : val;
                                 return `
                                     <tr>
-                                        <td>${esc(r.item)}</td>
+                                        <td style="font-weight:700;">${esc(r.item)}</td>
                                         <td style="text-align:center;">
                                             <button type="button" class="il-cross-btn ${isDisallowed ? 'active' : ''}" data-ll-cross="${r.id}">
                                                 ${isDisallowed ? '✗ Not allowed' : 'Đánh dấu ✗'}
