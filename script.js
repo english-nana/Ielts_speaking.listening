@@ -88,7 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let connectedAsTeacher = false;
 
         // Teacher receiver state (runs inside index.html Listening Studio when authState.isTeacher === true)
-        let teacherWatchEnabled = true;
+        // Always OFF by default — only activates when teacher explicitly clicks the Live button.
+        let teacherWatchEnabled = false;
         let teacherAutoCheck = true;
         let studentSessionsByKey = {};
         let selectedStudentKey = '';
@@ -569,7 +570,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const btnSync = document.getElementById('btn-live-sync-now');
             if (btnSync) {
-                btnSync.onclick = () => requestSnapshot();
+                btnSync.onclick = () => {
+                    if (!channel || !subscribed) connect();
+                    else requestSnapshot();
+                };
             }
             const btnPause = document.getElementById('btn-live-pause-watch');
             if (btnPause) {
@@ -589,13 +593,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const prev = teacherWatchEnabled;
             teacherWatchEnabled = typeof nextVal === 'boolean' ? nextVal : !teacherWatchEnabled;
             if (prev && !teacherWatchEnabled) {
+                teardownChannel();
                 // Restore teacher's own worksheet state cleanly
                 const ex = DATA.byId[currentExerciseId];
                 if (ex && inListeningStudio) {
                     renderExerciseStudio(ex);
                 }
-            } else if (teacherWatchEnabled) {
-                requestSnapshot();
+            } else if (!prev && teacherWatchEnabled) {
+                connect();
             }
             updateTeacherLiveUI();
         }
@@ -629,10 +634,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function connect() {
-            if (!CLOUD || authState.localPreviewMode || !currentAccount || !currentAccount.id) return;
+            const asTeacher = isTeacherMode();
+            if (asTeacher && !teacherWatchEnabled) {
+                teardownChannel();
+                return;
+            }
+            if (!CLOUD || authState.localPreviewMode || !currentAccount || !currentAccount.id) {
+                if (asTeacher) updateTeacherLiveUI();
+                return;
+            }
             const client = CLOUD.getClient();
             if (!client || typeof client.channel !== 'function') return;
-            const asTeacher = isTeacherMode();
             if (channel && connectedUserId === currentAccount.id && connectedAsTeacher === asTeacher) {
                 updatePresence();
                 if (asTeacher) {
@@ -643,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 return;
             }
-            disconnect();
+            teardownChannel();
             connectedUserId = currentAccount.id;
             connectedAsTeacher = asTeacher;
             connStatus = 'connecting';
@@ -661,7 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (asTeacher) {
                     channel
                         .on('broadcast', { event: 'live_state' }, ({ payload }) => {
-                            if (!payload || payload.role === 'teacher') return;
+                            if (!teacherWatchEnabled || !payload || payload.role === 'teacher') return;
                             const key = payload.sessionKey || (payload.studentId ? `student:${payload.studentId}` : '');
                             if (!key) return;
                             const prev = studentSessionsByKey[key] || {};
@@ -674,19 +686,22 @@ document.addEventListener('DOMContentLoaded', () => {
                             updateTeacherLiveUI();
                         })
                         .on('broadcast', { event: 'live_leave' }, ({ payload }) => {
+                            if (!teacherWatchEnabled) return;
                             if (payload && payload.sessionKey) {
                                 delete studentSessionsByKey[payload.sessionKey];
                                 if (selectedStudentKey === payload.sessionKey) selectedStudentKey = '';
                                 updateTeacherLiveUI();
                             }
                         })
-                        .on('presence', { event: 'sync' }, () => syncTeacherFromPresence())
+                        .on('presence', { event: 'sync' }, () => { if (teacherWatchEnabled) syncTeacherFromPresence(); })
                         .on('presence', { event: 'join' }, () => {
+                            if (!teacherWatchEnabled) return;
                             syncTeacherFromPresence();
                             requestSnapshot();
                         })
-                        .on('presence', { event: 'leave' }, () => syncTeacherFromPresence())
+                        .on('presence', { event: 'leave' }, () => { if (teacherWatchEnabled) syncTeacherFromPresence(); })
                         .subscribe((status) => {
+                            if (!teacherWatchEnabled) return;
                             if (status === 'SUBSCRIBED') {
                                 subscribed = true;
                                 connStatus = 'connected';
@@ -723,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        function disconnect() {
+        function teardownChannel() {
             if (sendTimer) {
                 clearTimeout(sendTimer);
                 sendTimer = null;
@@ -753,7 +768,14 @@ document.addEventListener('DOMContentLoaded', () => {
             connectedUserId = '';
             studentSessionsByKey = {};
             selectedStudentKey = '';
+            lastAppliedWsSig = '';
+            lastBannerSig = '';
             updateTeacherLiveUI();
+        }
+
+        function disconnect() {
+            teacherWatchEnabled = false;
+            teardownChannel();
         }
 
         function setStudioActive(isActive) {
@@ -765,8 +787,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 lastChangedQuestionId = '';
             }
             if (isTeacherMode()) {
-                updateTeacherLiveUI();
-                if (next && teacherWatchEnabled) requestSnapshot();
+                if (!next && teacherWatchEnabled) {
+                    teacherWatchEnabled = false;
+                    teardownChannel();
+                } else {
+                    updateTeacherLiveUI();
+                    if (next && teacherWatchEnabled) requestSnapshot();
+                }
                 return;
             }
             updatePresence();
