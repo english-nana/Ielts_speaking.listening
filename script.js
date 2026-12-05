@@ -90,7 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Teacher receiver state (runs inside index.html Listening Studio when authState.isTeacher === true)
         // Always OFF by default — only activates when teacher explicitly clicks the Live button.
         let teacherWatchEnabled = false;
-        let teacherAutoCheck = true;
+        // Always OFF by default so answers/grading never leak while screen-sharing (e.g. Google Meet).
+        let teacherAutoCheck = false;
         let studentSessionsByKey = {};
         let selectedStudentKey = '';
         let isApplyingLiveToDom = false;
@@ -418,6 +419,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 }
 
+                const bnavEl = document.getElementById('tej-bnav-pills');
+                if (bnavEl && !showCheck) {
+                    bnavEl.querySelectorAll('[data-bnav-qid]').forEach(p => {
+                        p.classList.remove('is-correct', 'is-wrong');
+                    });
+                }
+
                 updateAnsweredStatus(ex);
                 if (activeQid) setActiveBottomNavPill(activeQid);
             } finally {
@@ -498,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="teacher-live-chip">${esc(audioStr)}</span>
                         </div>
                         <div class="teacher-live-right">
-                            <button type="button" class="teacher-live-action ${teacherAutoCheck ? 'active' : ''}" id="btn-live-toggle-check" title="Bật/tắt tự chấm đúng-sai ngay trên ô học viên gõ">
+                            <button type="button" class="teacher-live-action ${teacherAutoCheck ? 'active' : ''}" id="btn-live-toggle-check" title="${teacherAutoCheck ? 'Đang hiện chấm đúng-sai & đáp án — bấm để ẩn' : 'Đang ẩn chấm đúng-sai & đáp án (an toàn khi chia sẻ màn hình) — bấm để bật khi chữa bài'}">
                                 ${teacherAutoCheck ? '👁 Tự chấm: Bật' : '🙈 Tự chấm: Tắt'}
                             </button>
                             <button type="button" class="teacher-live-action" id="btn-live-sync-now" title="Đồng bộ lại ngay">↻</button>
@@ -593,6 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const prev = teacherWatchEnabled;
             teacherWatchEnabled = typeof nextVal === 'boolean' ? nextVal : !teacherWatchEnabled;
             if (prev && !teacherWatchEnabled) {
+                teacherAutoCheck = false;
                 teardownChannel();
                 // Restore teacher's own worksheet state cleanly
                 const ex = DATA.byId[currentExerciseId];
@@ -600,6 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderExerciseStudio(ex);
                 }
             } else if (!prev && teacherWatchEnabled) {
+                teacherAutoCheck = false;
                 connect();
             }
             updateTeacherLiveUI();
@@ -806,6 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lastChangedQuestionId = '';
             lastAppliedWsSig = '';
             lastBannerSig = '';
+            teacherAutoCheck = false;
             if (isTeacherMode()) {
                 updateTeacherLiveUI();
                 if (teacherWatchEnabled) requestSnapshot();
