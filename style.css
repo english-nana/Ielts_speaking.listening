@@ -3916,6 +3916,15 @@ body.highlight-mode-active mark.custom-highlight:hover {
     box-shadow: none;
 }
 
+#listening-studio .il-wb-chip.is-speaking {
+    background: #EFF6FF;
+    border-color: #2563EB;
+}
+
+#listening-studio .il-wb-chip.is-speaking .il-wb-speak {
+    color: #2563EB;
+}
+
 #listening-studio .il-script-guard {
     background: #FAFAFA;
     border: 1px dashed #D4D4D8;

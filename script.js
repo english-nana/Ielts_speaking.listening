@@ -878,17 +878,118 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================================================
     // 2. SPEECH SYNTHESIS (WORD PRONUNCIATION + MISSING TRACK 62 FALLBACK)
     // ========================================================================
-    function speakEnglish(text, rate = 0.95) {
-        if (!('speechSynthesis' in window) || !text) return;
+    let activeSpeechUtterance = null;
+    let activeSpeechTimer = null;
+    let activeSpeechEl = null;
+    let cachedEnglishVoice = null;
+
+    function resolveListeningEnglishVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        if (cachedEnglishVoice && voices.includes(cachedEnglishVoice)) return cachedEnglishVoice;
+
+        const noveltyRe = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Good News|Grandma|Grandpa|Jester|Organ|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
+        const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !noveltyRe.test(v.name));
+        const localEn = cleanEn.filter(v => v.localService);
+
+        cachedEnglishVoice =
+            localEn.find(v => /en[-_]GB/i.test(v.lang) && /Daniel|Serena|Kate|Martha|Arthur|Oliver|Sonia|Libby|Ryan|Hazel|George|Susan/i.test(v.name)) ||
+            localEn.find(v => /en[-_]GB/i.test(v.lang)) ||
+            localEn.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Ava|Allison|Nicky|Aaron|Aria|Jenny|Zira|David/i.test(v.name)) ||
+            localEn.find(v => /en[-_]US/i.test(v.lang)) ||
+            localEn[0] ||
+            cleanEn.find(v => /en[-_]GB/i.test(v.lang)) ||
+            cleanEn.find(v => /en[-_]US/i.test(v.lang)) ||
+            cleanEn[0] ||
+            voices.find(v => /^en/i.test(v.lang)) ||
+            null;
+        return cachedEnglishVoice;
+    }
+
+    if ('speechSynthesis' in window) {
         try {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'en-GB';
-            utter.rate = rate;
-            const voices = window.speechSynthesis.getVoices();
-            const preferred = voices.find(v => /en-GB|en_GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-            if (preferred) utter.voice = preferred;
-            window.speechSynthesis.speak(utter);
+            window.speechSynthesis.getVoices();
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', () => {
+                    cachedEnglishVoice = null;
+                    resolveListeningEnglishVoice();
+                });
+            }
+        } catch (e) {}
+    }
+
+    function speakEnglish(text, rate = 0.95, triggerEl = null) {
+        if (!('speechSynthesis' in window) || !text) return;
+        const clean = String(text)
+            .replace(/<[^>]*>?/gm, '')
+            .replace(/\.{2,}|…/g, ' ')
+            .replace(/\s*\/\s*/g, ', ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!clean) return;
+
+        try {
+            const synth = window.speechSynthesis;
+            if (activeSpeechTimer) {
+                clearTimeout(activeSpeechTimer);
+                activeSpeechTimer = null;
+            }
+            if (activeSpeechEl) {
+                activeSpeechEl.classList.remove('is-speaking');
+                activeSpeechEl = null;
+            }
+
+            const startSpeaking = (useVoice) => {
+                const utter = new SpeechSynthesisUtterance(clean);
+                utter.lang = 'en-GB';
+                utter.rate = rate;
+                utter.volume = 1;
+                if (useVoice) {
+                    const preferred = resolveListeningEnglishVoice();
+                    if (preferred) {
+                        utter.voice = preferred;
+                        utter.lang = preferred.lang || 'en-GB';
+                    }
+                }
+                let started = false;
+                let retried = false;
+                const clearVisual = () => {
+                    if (triggerEl) triggerEl.classList.remove('is-speaking');
+                    if (activeSpeechEl === triggerEl) activeSpeechEl = null;
+                    if (activeSpeechUtterance === utter) activeSpeechUtterance = null;
+                };
+                utter.onstart = () => { started = true; };
+                utter.onend = clearVisual;
+                utter.onerror = () => {
+                    if (useVoice && !started && !retried) {
+                        retried = true;
+                        startSpeaking(false);
+                        return;
+                    }
+                    clearVisual();
+                };
+
+                activeSpeechUtterance = utter;
+                if (triggerEl) {
+                    triggerEl.classList.add('is-speaking');
+                    activeSpeechEl = triggerEl;
+                }
+                if (synth.paused) {
+                    try { synth.resume(); } catch (e) {}
+                }
+                synth.speak(utter);
+            };
+
+            if (synth.speaking || synth.pending) {
+                synth.cancel();
+                activeSpeechTimer = setTimeout(() => {
+                    activeSpeechTimer = null;
+                    startSpeaking(true);
+                }, 60);
+            } else {
+                startSpeaking(true);
+            }
         } catch (e) {}
     }
 
@@ -1979,7 +2080,10 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             preEl.querySelectorAll('[data-speak-word]').forEach(btn => {
-                btn.onclick = () => speakEnglish(btn.getAttribute('data-speak-word'));
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    speakEnglish(btn.getAttribute('data-speak-word'), 0.95, btn);
+                };
             });
         }
 

@@ -225,42 +225,106 @@
   }
 
   let cachedEnVoice = null;
+  let activeSpeakingUtterance = null;
+  let activeSpeakingTimer = null;
+
   function resolveEnglishVoice() {
-    if (cachedEnVoice) return cachedEnVoice;
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices();
     if (!voices || !voices.length) return null;
+    if (cachedEnVoice && voices.includes(cachedEnVoice)) return cachedEnVoice;
+    const noveltyRe = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Good News|Grandma|Grandpa|Jester|Organ|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
+    const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !noveltyRe.test(v.name));
+    const localEn = cleanEn.filter(v => v.localService);
     cachedEnVoice =
-      voices.find(v => v.lang === "en-US" && /Google|Samantha|Alex|Natural/i.test(v.name)) ||
-      voices.find(v => v.lang.startsWith("en-US")) ||
-      voices.find(v => v.lang.startsWith("en")) ||
+      localEn.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Ava|Allison|Nicky|Aaron|Aria|Jenny|Zira|David/i.test(v.name)) ||
+      localEn.find(v => /en[-_]US/i.test(v.lang)) ||
+      localEn.find(v => /en[-_]GB/i.test(v.lang)) ||
+      localEn[0] ||
+      cleanEn.find(v => /en[-_]US/i.test(v.lang)) ||
+      cleanEn[0] ||
+      voices.find(v => /^en/i.test(v.lang)) ||
       null;
     return cachedEnVoice;
   }
-  if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
-    window.speechSynthesis.addEventListener("voiceschanged", () => {
-      cachedEnVoice = null;
-      resolveEnglishVoice();
-    });
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.getVoices();
+      if (typeof window.speechSynthesis.addEventListener === "function") {
+        window.speechSynthesis.addEventListener("voiceschanged", () => {
+          cachedEnVoice = null;
+          resolveEnglishVoice();
+        });
+      }
+    } catch (_e) {}
   }
 
   function stopSpeakingTts() {
+    if (activeSpeakingTimer) {
+      clearTimeout(activeSpeakingTimer);
+      activeSpeakingTimer = null;
+    }
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch (_e) {}
     }
+    activeSpeakingUtterance = null;
   }
 
   function speakEnglishText(rawText) {
     if (!("speechSynthesis" in window) || !rawText) return;
-    const clean = String(rawText).replace(/<[^>]*>?/gm, "").trim();
+    const clean = String(rawText)
+      .replace(/<[^>]*>?/gm, "")
+      .replace(/\.{2,}|…/g, " ")
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (!clean) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = "en-US";
-    utter.rate = 0.92;
-    const enVoice = resolveEnglishVoice();
-    if (enVoice) utter.voice = enVoice;
-    window.speechSynthesis.speak(utter);
+    try {
+      const synth = window.speechSynthesis;
+      if (activeSpeakingTimer) {
+        clearTimeout(activeSpeakingTimer);
+        activeSpeakingTimer = null;
+      }
+      const start = (useVoice) => {
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        utter.volume = 1;
+        if (useVoice) {
+          const enVoice = resolveEnglishVoice();
+          if (enVoice) {
+            utter.voice = enVoice;
+            utter.lang = enVoice.lang || "en-US";
+          }
+        }
+        let started = false;
+        let retried = false;
+        utter.onstart = () => { started = true; };
+        utter.onend = () => { if (activeSpeakingUtterance === utter) activeSpeakingUtterance = null; };
+        utter.onerror = () => {
+          if (useVoice && !started && !retried) {
+            retried = true;
+            start(false);
+            return;
+          }
+          if (activeSpeakingUtterance === utter) activeSpeakingUtterance = null;
+        };
+        activeSpeakingUtterance = utter;
+        if (synth.paused) {
+          try { synth.resume(); } catch (_e) {}
+        }
+        synth.speak(utter);
+      };
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+        activeSpeakingTimer = setTimeout(() => {
+          activeSpeakingTimer = null;
+          start(true);
+        }, 60);
+      } else {
+        start(true);
+      }
+    } catch (_e) {}
   }
 
   // ==========================================================================
@@ -2926,6 +2990,8 @@
   document.addEventListener("click", e => {
     const speakBtn = e.target.closest("[data-speak-word]");
     if (speakBtn) {
+      // Listening Studio handles its own word bank pronunciation clicks
+      if (speakBtn.closest("#listening-studio")) return;
       e.stopPropagation();
       speakEnglishText(speakBtn.getAttribute("data-speak-word"));
       return;
