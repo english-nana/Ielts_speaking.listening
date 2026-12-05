@@ -127,3 +127,3461 @@
     ]}
   ];
 })();
+
+// IELTS SPEAKING PART 1 — VIETNAMESE STORIES (II. GỢI Ý LẬP LUẬN)
+window.PART1_VIETNAMESE_STORIES = {
+  "home_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống trong một căn hộ cùng với gia đình."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Nó không lớn lắm, nhưng sạch sẽ và thoải mái."
+      },
+      {
+        "tag": "lý do · cảm xúc",
+        "text": "Tôi rất thích nhà của mình vì đây là một nơi dễ chịu để thư giãn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống trong một căn hộ hiện đại cùng gia đình."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Nó không quá rộng rãi, nhưng khá gọn gàng và thoải mái."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Một điều tôi rất thích ở đây là nhà có nhiều ánh sáng tự nhiên, khiến cả không gian trông sáng sủa và ấm cúng."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Nhìn chung, đây là một nơi tuyệt vời để gia đình tôi thư giãn và dành thời gian bên nhau."
+      }
+    ]
+  },
+  "home_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống cùng với bố mẹ và em gái."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Chúng tôi thường ăn tối cùng nhau vào buổi tối."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi rất thích sống cùng họ vì họ rất tốt bụng và luôn ủng hộ tôi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống cùng bố mẹ và em gái."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Cả nhà tôi đều khá bận rộn với công việc và học tập, nhưng chúng tôi vẫn cố gắng ăn tối cùng nhau mỗi buổi tối."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi thực sự thích sống với gia đình vì họ rất ủng hộ tôi và luôn khiến tôi cảm thấy được yêu thương, thoải mái khi ở nhà."
+      }
+    ]
+  },
+  "home_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Nhà tôi có năm phòng, bao gồm một phòng khách, một nhà bếp, hai phòng ngủ và một phòng tắm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Chúng tôi còn có một ban công nhỏ nơi bố tôi trồng cây."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Nhà không lớn lắm, nhưng tôi cảm thấy rất thoải mái khi sống ở đây."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tổng cộng có năm phòng: một phòng khách ấm cúng, một nhà bếp, hai phòng ngủ và một phòng tắm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Chúng tôi cũng có một ban công nhỏ nơi bố tôi trồng nhiều loại cây khác nhau."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù ngôi nhà không quá rộng rãi, nhưng nó rất thoải mái và có đầy đủ mọi thứ chúng tôi cần."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi luôn cảm thấy vui vẻ và thư giãn mỗi khi ở nhà."
+      }
+    ]
+  },
+  "home_q5": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi đã sống ở căn hộ hiện tại kể từ khi bắt đầu học đại học."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đó, tôi sống cùng bố mẹ gần 17 năm."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi rất thích chỗ ở mới của mình vì nó thoải mái và tiện lợi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi đã sống ở căn hộ hiện tại kể từ khi chuyển đến một thành phố khác để học đại học."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đó, tôi sống cùng bố mẹ trong ngôi nhà cũ gần 17 năm."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Bây giờ, tôi sống trong một căn hộ hiện đại ở trung tâm thành phố và dần quen với cuộc sống ở đây."
+      }
+    ]
+  },
+  "home_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Căn phòng yêu thích nhất của tôi là phòng ngủ."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đó là không gian riêng nơi tôi có thể thư giãn và làm những gì mình thích."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi thường nghe nhạc hoặc xem video ở đó sau một ngày dài."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều đó giúp tôi cảm thấy dễ chịu hơn và đỡ mệt mỏi hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Căn phòng yêu thích của tôi chắc chắn là phòng ngủ"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì đó là không gian riêng tư của riêng tôi, nơi tôi có thể cảm thấy hoàn toàn thư giãn và làm bất cứ điều gì mình muốn."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Sau một ngày dài, tôi thường dành thời gian ở đó để nghỉ ngơi, nghe nhạc hoặc xem video mà không bị ai làm phiền."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đó là một nơi hoàn hảo để tôi xả hơi và nạp lại năng lượng."
+      }
+    ]
+  },
+  "home_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Chúng tôi dành phần lớn thời gian ở phòng khách."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Sau bữa tối, cả nhà thường xem TV, ăn một ít trái cây và trò chuyện cùng nhau."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đây là một nơi dễ chịu để gia đình tôi thư giãn bên nhau."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Gia đình tôi dành phần lớn thời gian ở phòng khách"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì đó là không gian chính nơi mọi người quây quần bên nhau."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Sau bữa tối, chúng tôi thường xem TV, ăn chút trái cây và kể cho nhau nghe những chuyện xảy ra trong ngày."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ đó là một nơi hoàn hảo để cả nhà thư giãn và tận hưởng khoảng thời gian chất lượng cùng nhau."
+      }
+    ]
+  },
+  "home_q8": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chủ yếu ngủ và thư giãn ở nhà vì tôi khá bận rộn với việc học."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Ban ngày tôi thường đi học và chỉ về nhà vào buổi tối."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi hay xem video hoặc nghe nhạc để thư giãn sau một ngày dài."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chủ yếu dùng căn hộ của mình để ngủ và nghỉ ngơi vì lịch trình của tôi khá dày đặc."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi thường có tiết học vào buổi sáng cho đến khoảng 11 giờ trưa."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi về nhà vào khoảng trưa để ăn cơm và nghỉ ngắn một chút trước khi quay lại trường học suốt cả buổi chiều."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Tôi thường về đến nhà vào buổi tối nên không có nhiều thời gian rảnh."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Lúc đó tôi thường chỉ xả hơi, xem vài video rồi chuẩn bị cho ngày hôm sau."
+      }
+    ]
+  },
+  "home_q9": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tường nhà tôi được sơn màu hồng nhạt."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi không trang trí quá nhiều trên tường, chỉ treo vài bức tranh thôi."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi thích phong cách đơn giản này vì nó làm ngôi nhà trông sáng sủa và ấm cúng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mở đầu",
+        "text": "Tôi thích phong cách đơn giản nên không trang trí quá nhiều lên tường."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Tường được sơn màu hồng nhạt, giúp căn hộ trông sáng sủa và rộng rãi hơn."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng treo thêm vài bức tranh để không gian thêm phần thu hút."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ cách trang trí giản dị này mang lại cho ngôi nhà cảm giác ấm cúng và thư thái."
+      }
+    ]
+  },
+  "home_q12": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Khu phố của tôi khá an toàn và tiện lợi."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Hàng xóm thì thân thiện, lại có nhiều cửa hàng tiện lợi và nhà hàng gần đó."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đó là một nơi đáng sống và tôi cảm thấy rất thoải mái ở đây."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi cho rằng khu phố của mình khá an toàn và tiện lợi."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Hàng xóm rất thân thiện và hay giúp đỡ, điều đó khiến tôi cảm thấy thoải mái và yên tâm."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Một điểm nữa tôi thích là xung quanh có rất nhiều cửa hàng tiện lợi và nhà hàng, nên tôi có thể dễ dàng mua đồ tạp hóa hoặc mua gì đó ăn mà không cần đi xa."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi thấy đây là một nơi sống rất dễ chịu."
+      }
+    ]
+  },
+  "home_q13": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có khá nhiều tiện ích gần nhà tôi, chẳng hạn như cửa hàng tiện lợi, phòng tập gym và công viên."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Tôi có thể dễ dàng mua đồ ăn, tập thể dục hoặc đi dạo."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Điều đó rất tiện lợi cho tôi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Gần nhà tôi có rất nhiều tiện ích hữu dụng."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Chẳng hạn, chỉ cần đi bộ một đoạn là tới vài cửa hàng tiện lợi, một phòng gym và một công viên công cộng."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều này giúp cuộc sống hằng ngày của tôi dễ dàng hơn nhiều vì tôi có thể tiện đường mua đồ thiết yếu, tập luyện hoặc đi dạo trong công viên để thư giãn đầu óc."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Nhìn chung, tôi thấy vị trí này thực sự rất tiện lợi."
+      }
+    ]
+  },
+  "home_q14": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ, rất tốt là đằng khác."
+      },
+      {
+        "tag": "lý do",
+        "text": "Từ nhà tôi đi lại rất dễ dàng vì tôi có thể dễ dàng đặt xe."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Gần nhà cũng có một bến xe khách, nên tôi có thể về quê hoặc đi các thành phố khác khá thuận tiện."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi nghĩ vậy. Từ chỗ tôi ở đi lại khá dễ dàng."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi có thể đặt xe nhanh chóng qua các ứng dụng gọi xe, và cũng có một bến xe khách cách khu phố không quá xa."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều này giúp tôi rất thuận tiện mỗi khi về quê hoặc đi thăm các thành phố khác."
+      }
+    ]
+  },
+  "home_q15": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi thích sống trong một ngôi nhà riêng hơn vì nó mang lại cho tôi nhiều sự riêng tư và không gian hơn."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng có thể trang trí ngôi nhà theo cách mình thích."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi nghĩ việc có một ngôi nhà của riêng mình sẽ khiến tôi thực sự hạnh phúc."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi thích sống trong nhà riêng hơn vì nó sẽ mang lại cho tôi nhiều sự riêng tư và không gian cá nhân hơn."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng có thể tự do trang trí theo bất cứ cách nào mình muốn để phù hợp với gu thẩm mỹ riêng."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Bên cạnh đó, sở hữu một ngôi nhà của riêng mình sẽ cho tôi cảm giác hài lòng và thành tựu lớn lao, vì đó là thành quả từ những nỗ lực của bản thân."
+      }
+    ]
+  },
+  "home_q16": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi cảm thấy thoải mái ở nhà vì tôi có không gian riêng để thư giãn và làm bất cứ điều gì mình thích."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Nhà tôi cũng sạch sẽ và có đầy đủ mọi thứ tôi cần,"
+      },
+      {
+        "tag": "ví dụ",
+        "text": "chẳng hạn như máy lạnh, máy giặt và tủ lạnh."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi nghĩ việc có không gian cá nhân riêng là một trong những điều khiến tôi cảm thấy thoải mái khi ở nhà."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi có thể làm bất cứ điều gì mình muốn mà không bị ai làm phiền."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, nhà tôi khá gọn gàng và được trang bị đầy đủ các thiết bị thiết yếu như máy lạnh, máy giặt và tủ lạnh."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Những thứ này giúp sinh hoạt hằng ngày của tôi nhẹ nhàng hơn nhiều và đáp ứng hầu hết các nhu cầu cơ bản."
+      }
+    ]
+  },
+  "home_q17": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Vâng, tôi nghĩ vậy."
+      },
+      {
+        "tag": "lý do",
+        "text": "Nhiều gia đình Việt Nam thích sống trong nhà riêng hơn vì nó có nhiều không gian và sự riêng tư hơn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, ngày càng có nhiều người trẻ chọn sống ở chung cư vì nhà đất khá đắt đỏ, nhất là ở các thành phố lớn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Vâng, tôi cho là vậy."
+      },
+      {
+        "tag": "lý do",
+        "text": "Nhiều gia đình Việt Nam thích ở nhà riêng hơn vì nó mang lại nhiều sự riêng tư và không gian cá nhân."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, mọi người thường xem việc sở hữu một ngôi nhà là khoản đầu tư dài hạn có giá trị để sau này để lại cho con cái."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, ngày càng nhiều người trẻ chọn ở căn hộ chung cư, đặc biệt là tại các thành phố lớn, bởi giá đất và nhà riêng ngày càng trở nên đắt đỏ."
+      }
+    ]
+  },
+  "home_q18": {
+    "b1": [
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây, tôi sống ở một thị trấn yên tĩnh với nhiều cây xanh và không khí trong lành."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, ở đó không có nhiều địa điểm vui chơi giải trí."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Bây giờ, tôi sống ở một khu vực hiện đại hơn với nhiều cửa hàng và nhà hàng xung quanh."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Vấn đề duy nhất là giao thông đông đúc hơn nhiều."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mở đầu",
+        "text": "Có khá nhiều sự khác biệt đấy."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Tôi từng sống ở một thị trấn yên tĩnh có rất nhiều cây xanh bao quanh, nên không khí trong lành hơn và bầu không khí cũng thanh bình hơn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, ở đó không có nhiều tòa nhà hay lựa chọn giải trí."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Bây giờ, tôi sống ở một khu vực hiện đại và tiện nghi hơn với vô số tiện ích gần đó như nhà hàng và cửa hàng tiện lợi."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Điểm trừ duy nhất là tình trạng kẹt xe đã trở nên phổ biến hơn."
+      }
+    ]
+  },
+  "home_q19": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc là trong vài năm tới."
+      },
+      {
+        "tag": "lý do",
+        "text": "Thành phố này có nhiều cơ hội việc làm nên tôi có thể phát triển sự nghiệp ở đây."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Tuy nhiên, bố mẹ tôi đang lớn tuổi dần, nên tôi có thể sẽ chuyển về quê sống gần họ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, ít nhất là trong tương lai gần."
+      },
+      {
+        "tag": "lý do",
+        "text": "Nơi tôi đang sống là một thành phố hiện đại với rất nhiều cơ hội việc làm, nên tôi nghĩ đây là nơi tuyệt vời để phát triển sự nghiệp."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, bố mẹ tôi ngày càng lớn tuổi và lại không có ai ở gần để chăm nom."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Vì vậy, về lâu dài, tôi đang cân nhắc chuyển về quê để có thể sống gần và chăm sóc cho bố mẹ."
+      }
+    ]
+  },
+  "home_q20": {
+    "b1": [
+      {
+        "tag": "mong muốn",
+        "text": "Tôi muốn sống trong ngôi nhà của riêng mình ở một khu phố yên tĩnh và an toàn."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Nó không cần phải quá lớn, nhưng nên thoải mái và sáng sủa."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng rất thích có một khu vườn nhỏ để trồng hoa."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đó sẽ là một nơi thật dễ chịu để vợ chồng tôi thư giãn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mong muốn",
+        "text": "Tôi muốn sống trong ngôi nhà của riêng mình tại một khu dân cư yên tĩnh và an toàn."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Nhà không cần phải quá đồ sộ, miễn sao sáng sủa, thoáng đãng và thoải mái để ở."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng rất mong có một khu vườn nhỏ nơi tôi có thể trồng nhiều loại hoa khác nhau."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ đó sẽ là một nơi hoàn hảo để vợ chồng tôi thư giãn, nạp lại năng lượng và cảm thấy bình yên sau một ngày dài."
+      }
+    ]
+  },
+  "home_q21": {
+    "b1": [
+      {
+        "tag": "mong muốn",
+        "text": "Tôi muốn làm cho căn hộ của mình rộng hơn vì hiện tại nó khá nhỏ."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Không có đủ chỗ để đặt đồ nội thất của tôi."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng rất muốn có một ban công nhỏ để trồng vài chậu cây."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đó sẽ là một góc rất dễ chịu để thư giãn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mong muốn",
+        "text": "Nếu có thể thay đổi một điều, tôi chắc chắn sẽ làm căn hộ của mình rộng rãi hơn."
+      },
+      {
+        "tag": "lý do",
+        "text": "Hiện tại nó khá chật nên không đủ chỗ cho tất cả đồ nội thất mà tôi muốn sắm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng rất muốn có một ban công nhỏ để trồng thêm cây xanh và hoa."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Tôi nghĩ điều đó sẽ làm không gian sống trở nên dễ chịu hơn và cho tôi một góc tuyệt vời để thư giãn, xả hơi sau một ngày dài."
+      }
+    ]
+  },
+  "home_q22": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Tôi nghĩ một môi trường thoải mái giúp mọi người cảm thấy vui vẻ và thư giãn."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Nếu bạn sống cùng một gia đình biết ủng hộ, bạn sẽ cảm thấy an toàn và tích cực."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Ngược lại, nếu trong nhà thường xuyên có tranh cãi hoặc gặp khó khăn về tiền bạc, bạn có thể cảm thấy căng thẳng."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Vì vậy, tôi nghĩ điều đó rất quan trọng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Chắc chắn rồi. Tôi nghĩ một môi trường sống thoải mái đóng vai trò quan trọng trong việc định hình tư duy của một người."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Khi sống trong một môi trường tích cực và luôn được ủng hộ, bạn sẽ dễ cảm thấy an toàn, tự tin và có động lực hơn trong cuộc sống."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặt khác, sống trong một gia đình hay cãi vã hoặc chật vật về tài chính có thể gây ra nhiều căng thẳng và ảnh hưởng tiêu cực đến sức khỏe tinh thần."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Vì thế, tôi tin rằng có một môi trường sống yên bình và đầy sự sẻ chia là thực sự quan trọng."
+      }
+    ]
+  },
+  "area_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi thích lắm."
+      },
+      {
+        "tag": "lý do",
+        "text": "Khu phố của tôi yên bình và an toàn, nên tôi cảm thấy rất thoải mái khi sống ở đây."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Xung quanh cũng có nhiều cửa hàng tiện lợi, công viên và nhà hàng."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đây thực sự là một nơi sống rất tiện lợi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi khá hài lòng với khu phố của mình vì nó yên bình và an toàn, giúp tôi yên tâm tận hưởng cuộc sống hằng ngày."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Một điều nữa tôi thích là xung quanh có rất nhiều tiện ích hữu dụng như cửa hàng tiện lợi, công viên, bệnh viện và nhà hàng."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều này giúp sinh hoạt hằng ngày của tôi dễ dàng hơn nhiều và nâng cao chất lượng cuộc sống."
+      }
+    ]
+  },
+  "area_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống ở một khu vực yên tĩnh trong một con hẻm nhỏ."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Ở đây thường rất yên bình, nên tôi có thể thư giãn và tập trung vào công việc một cách dễ dàng."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Tôi đặc biệt thích buổi tối vì không gian tĩnh lặng và tôi có thể ngủ rất ngon."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống ở một khu vực khá yên tĩnh."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Nhà tôi nằm trong một con hẻm nhỏ nên thường rất thanh bình và êm ả."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều này giúp tôi cảm thấy thư thái và tập trung làm việc mà không bị tiếng ồn làm phân tâm."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Tôi đặc biệt thích bầu không khí vào ban đêm vì lúc đó còn yên tĩnh hơn nữa, giúp tôi có một giấc ngủ thật ngon."
+      }
+    ]
+  },
+  "area_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi thích đi đến một cửa hàng tiện lợi gần nhà."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi thường làm việc khuya, nên tôi hay ghé đó mua nước uống, đồ ăn vặt và một số đồ dùng thiết yếu hằng ngày."
+      },
+      {
+        "tag": "lý do",
+        "text": "Nó ở rất gần nhà tôi nên vô cùng tiện lợi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi rất thích ghé một cửa hàng tiện lợi gần nhà."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi thường làm việc muộn vào ban đêm, nên thỉnh thoảng lại tạt qua đó mua nước uống, đồ ăn nhẹ và các vật dụng thiết yếu hằng ngày."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Cửa hàng chỉ cách nhà tôi một quãng đi bộ ngắn, điều này cực kỳ tiện lợi, đặc biệt là những lúc tôi cần mua gấp thứ gì đó."
+      }
+    ]
+  },
+  "area_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, nhưng không nhiều lắm."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thường bận rộn với công việc và không dành nhiều thời gian ở nhà."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Khi về đến nhà, tôi chỉ muốn nghỉ ngơi nên không có nhiều cơ hội trò chuyện với hàng xóm."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi biết vài người nhưng không thân lắm."
+      },
+      {
+        "tag": "lý do",
+        "text": "Dù sống khá gần nhau, tôi thường bận rộn với công việc và dành phần lớn thời gian ở bên ngoài."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Khi về đến nhà, tôi hay thấy mệt và chỉ muốn đi ngủ ngay."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Vì vậy, tôi hiếm khi có dịp trò chuyện hay giao lưu với hàng xóm."
+      }
+    ]
+  },
+  "area_q5": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Hàng xóm của tôi rất thân thiện và hay giúp đỡ."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Có lần tôi quên cất quần áo trước khi trời mưa, may mà một người hàng xóm đã giúp tôi thu vào."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi thực sự rất cảm kích sự tốt bụng của họ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "May mắn là có. Hầu hết hàng xóm của tôi đều rất thân thiện và dễ gần, điều đó khiến tôi cảm thấy thoải mái khi sống ở đây."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Họ cũng rất nhiệt tình giúp đỡ nữa."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Chẳng hạn, có lần tôi đi vắng và quên cất đồ phơi trước khi trời đổ mưa, một người hàng xóm thấy vậy liền tốt bụng thu quần áo vào giúp tôi để không bị ướt."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi thực sự rất trân trọng hành động tử tế nhỏ bé đó."
+      }
+    ]
+  },
+  "area_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu. Không có người nổi tiếng nào sống ở khu phố của tôi cả."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Đây chỉ là một khu dân cư bình thường nơi có nhiều gia đình và sinh viên sinh sống."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Thật ra, người nổi tiếng duy nhất ở đây là một bà cụ bán cơm tấm cực kỳ ngon vào mỗi buổi sáng."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Hầu như ai cũng biết bà!"
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Theo tôi biết thì không có người nổi tiếng nào sống ở khu tôi cả."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Đây chỉ là một khu phố bình thường có nhiều hộ gia đình và sinh viên sinh sống."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Nhưng nói thật, người nổi tiếng nhất quanh đây có lẽ là một bà cụ bán cơm tấm rất ngon vào mỗi buổi sáng."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đồ ăn của bà ngon đến mức hầu như ai trong khu cũng biết đến!"
+      }
+    ]
+  },
+  "area_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Khu phố của tôi đã trở nên hiện đại hơn trong những năm gần đây."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Hiện nay có thêm nhiều cửa hàng, trung tâm thương mại, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Khu vực này trở nên nhộn nhịp và sôi động hơn trước nhiều."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, giao thông cũng đông đúc hơn, điều này đôi khi khá phiền phức."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mở đầu",
+        "text": "Khu phố của tôi đã trở nên hiện đại hơn nhiều trong vài năm qua."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây, nơi này có nhiều không gian xanh và ít nhà cao tầng hơn nên yên tĩnh hơn nhiều."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Tuy nhiên, mọi thứ đã thay đổi khá rõ rệt, nay có thêm nhiều cơ sở vật chất và tiện ích như cửa hàng tiện lợi, trung tâm thương mại, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Nhờ vậy, khu vực này trở nên sôi động và tiện nghi hơn."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Điểm trừ duy nhất là xe cộ đông đúc hơn hẳn, nhất là vào giờ cao điểm."
+      }
+    ]
+  },
+  "city_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sống ở Cần Thơ, một thành phố thuộc vùng Đồng bằng sông Cửu Long."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Nơi đây khá hiện đại và sôi động với nhiều cửa hàng, nhà hàng và trung tâm thương mại."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi thích sống ở đây vì nhịp sống không quá vội vã mà vẫn có nhiều cơ hội."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Hiện tại tôi đang sống ở Cần Thơ, một trong những thành phố lớn ở vùng Đồng bằng sông Cửu Long thuộc miền Nam Việt Nam."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Đây là một thành phố hiện đại và sôi động với rất nhiều tiện ích như cửa hàng tiện lợi, trung tâm thương mại, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi thực sự thích sống ở đây vì nhịp sống không quá tất bật, nhưng thành phố vẫn mang lại rất nhiều cơ hội cho công việc và học tập."
+      }
+    ]
+  },
+  "city_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi rất thích."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Cần Thơ là một thành phố hiện đại và sôi động với nhiều cửa hàng, nhà hàng và trung tâm thương mại."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích nơi này vì cuộc sống không quá xô bồ, lại có nhiều cơ hội để làm việc và học tập."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thực sự thích sống ở Cần Thơ vì đây là một thành phố hiện đại và sôi động với đủ loại tiện ích như trung tâm thương mại, cửa hàng tiện lợi, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Điều tôi thích nhất là nhịp sống ở đây không quá hối hả, nên tôi có thể tận hưởng lối sống thoải mái mà vẫn có nhiều cơ hội làm việc và học tập."
+      }
+    ]
+  },
+  "city_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Thời tiết ở đây thường nóng và ẩm quanh năm."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, trời có thể bất chợt đổ mưa ngay cả khi đang nắng."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Tôi không thích kiểu thời tiết này lắm vì khó đoán trước, và tôi thỉnh thoảng bị ốm khi thời tiết thay đổi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thời tiết ở đây khá thất thường. Nhìn chung, trời nóng và ẩm quanh năm."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Điều làm tôi khó chịu là trời có thể bất ngờ đổ mưa dù chỉ vài phút trước còn đang nắng."
+      },
+      {
+        "tag": "cảm xúc · lý do",
+        "text": "Thật lòng mà nói, tôi rất ghét kiểu thời tiết này vì sự thay đổi đột ngột thường khiến tôi trở tay không kịp và không có thời gian chuẩn bị."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Tôi cũng cảm thấy mình dễ bị bệnh hơn khi thời tiết đổi chiều đột ngột như vậy."
+      }
+    ]
+  },
+  "city_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi nghĩ vậy. Người dân ở đây nhìn chung rất thân thiện và hay giúp đỡ."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, nếu bạn quên gạt chân chống xe máy, chắc chắn sẽ có người nhắc bạn."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi thấy họ thật sự rất tốt bụng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Nhìn chung là có. Người dân ở đây khá thân thiện và hay giúp đỡ mọi người."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Chẳng hạn, khi bạn đang chạy xe máy mà quên gạt chân chống, chắc chắn sẽ có ai đó nhắc ngay."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ hành động nhỏ này cho thấy mọi người khá chu đáo và sẵn lòng giúp đỡ người khác, ngay cả khi họ là người xa lạ."
+      }
+    ]
+  },
+  "city_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Có rất nhiều bạn trẻ đến đây để học tập hoặc làm việc."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Cũng có nhiều người lớn tuổi đã sinh sống ở đây từ rất lâu."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Thành phố này có cư dân thuộc đủ mọi lứa tuổi."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Nhiều người trẻ chuyển đến đây vì có nhiều trường đại học và vô số cơ hội việc làm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Đồng thời, cũng có rất nhiều người lớn tuổi đã gắn bó với nơi này qua nhiều thế hệ."
+      }
+    ]
+  },
+  "city_q8": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi vẫn chưa chắc nữa."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Tôi rất thích sống ở đây vì đây là một thành phố hiện đại với nhiều cơ hội."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, nhà cửa khá đắt đỏ và bố mẹ tôi cũng đang lớn tuổi dần."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Tôi có thể sẽ chuyển về quê trong tương lai để sống gần bố mẹ hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật lòng mà nói, tôi không chắc lắm."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Hiện tại tôi đang sống ở đây và rất thích nơi này vì đây là một thành phố hiện đại, sôi động với nhiều cơ hội học tập và làm việc."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, giá bất động sản khá cao nên rất khó để tôi mua được căn nhà của riêng mình ở đây."
+      },
+      {
+        "tag": "lý do",
+        "text": "Quan trọng hơn là bố mẹ tôi ngày càng lớn tuổi, và tôi muốn sống gần để có thể chăm sóc cho họ."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Vì vậy, sau cùng có thể tôi sẽ chuyển về quê thay vì định cư lâu dài ở đây."
+      }
+    ]
+  },
+  "city_q9": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tất nhiên rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Cần Thơ là một thành phố hiện đại và sôi động với nhiều cơ hội làm việc và học tập."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Cuộc sống ở đây không quá hối hả, lại có rất nhiều cửa hàng và nhà hàng."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, nhà cửa ở đây khá đắt đỏ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Tôi rất muốn giới thiệu Cần Thơ với mọi người vì đây là một thành phố hiện đại, sôi động với nhiều cơ hội việc làm và học tập."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Điều tôi thích nhất ở thành phố này là nhịp sống không quá tất bật, nên mọi người có thể tận hưởng lối sống thoải mái và tiện nghi."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Điểm trừ duy nhất là giá nhà đất hơi cao, điều này có thể khiến người trẻ khó ổn định cuộc sống lâu dài."
+      }
+    ]
+  },
+  "city_q10": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ. Thành phố của tôi đã trở nên hiện đại hơn trong những năm gần đây."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Bây giờ có thêm nhiều cửa hàng, trung tâm thương mại, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Thành phố nhộn nhịp và sôi động hơn trước nhiều."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, xe cộ cũng đông đúc hơn, điều này đôi khi khá phiền phức."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Thành phố của tôi đã trở nên hiện đại hơn nhiều trong vài năm qua."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây, có nhiều mảng xanh và ít tòa nhà cao tầng hơn nên thành phố yên tĩnh hơn nhiều."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Tuy nhiên, mọi thứ đã thay đổi khá nhiều, nay có thêm nhiều cơ sở vật chất và tiện ích như cửa hàng tiện lợi, trung tâm thương mại, khách sạn và nhà hàng."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Kết quả là thành phố trở nên sôi động và tiện lợi hơn."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Điểm trừ duy nhất là giao thông ngày càng đông đúc hơn, đặc biệt vào giờ cao điểm."
+      }
+    ]
+  },
+  "city_q11": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi nghĩ vậy. Thành phố có nhiều trường học, công viên và bệnh viện."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Trẻ em có thể nhận được nền giáo dục tốt, còn người lớn tuổi có thể dễ dàng tiếp cận các dịch vụ chăm sóc sức khỏe."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, giao thông khá đông đúc nên việc đi bộ xung quanh có thể hơi khó khăn với họ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, ở một mức độ nào đó."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Có rất nhiều tiện ích hữu dụng như bệnh viện, công viên, trường học và thư viện, giúp cuộc sống thuận tiện hơn cho cả trẻ em lẫn người lớn tuổi."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Trẻ em có thể tiếp cận nền giáo dục chất lượng cao, trong khi người cao tuổi được hưởng các dịch vụ y tế tốt hơn."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy nhiên, giao thông ở đây khá phức tạp và đông đúc, nên trẻ em và người lớn tuổi có thể gặp khó khăn khi đi bộ an toàn."
+      }
+    ]
+  },
+  "hometown_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Quê hương tôi ở miền Nam Việt Nam."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Từ Thành phố Hồ Chí Minh đi xe buýt về đó mất khoảng hai tiếng."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Đó là một nơi yên bình với con người thân thiện và những món ăn địa phương ngon miệng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Quê hương tôi là một tỉnh rất dễ thương nằm ở miền Nam Việt Nam."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Nơi đó cách Thành phố Hồ Chí Minh khoảng hai tiếng,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "nên việc về thăm nhà rất tiện lợi."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Mọi người chủ yếu biết đến quê tôi nhờ người dân địa phương thân thiện và nhiều món ăn địa phương đa dạng."
+      }
+    ]
+  },
+  "hometown_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Đó là một thị trấn nhỏ, không phải thành phố lớn."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Ở đó không có quá nhiều tòa nhà cao tầng hay đường phố đông đúc."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Vì vậy, không khí rất trong lành và cuộc sống hằng ngày có cảm giác chậm rãi, yên bình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật ra đó là một thị trấn cỡ vừa"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên không quá đông đúc."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù nhỏ hơn Thành phố Hồ Chí Minh rất nhiều, nơi đây vẫn có những quán cà phê đẹp và các khu chợ địa phương."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đó là lý do cuộc sống hằng ngày ở đó đỡ áp lực hơn và thư thái hơn."
+      }
+    ]
+  },
+  "hometown_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi sinh ra ở đó và đã sống suốt mười tám năm."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Vài năm trước, tôi chuyển lên Thành phố Hồ Chí Minh để học tập và làm việc."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi vẫn về thăm gia đình gần như mỗi tháng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "quá khứ",
+        "text": "Tôi lớn lên ở đó và sống cùng gia đình gần mười tám năm."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Khi bắt đầu học đại học, tôi chuyển lên Thành phố Hồ Chí Minh và hiện tại tôi làm việc ở đây."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù bây giờ tôi sống xa quê,"
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "nơi đó vẫn luôn mang lại cho tôi cảm giác như ở nhà."
+      }
+    ]
+  },
+  "hometown_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ, tất nhiên rồi. Tôi rất yêu quê hương của mình."
+      },
+      {
+        "tag": "lý do",
+        "text": "Con người ở đó thân thiện, còn đồ ăn địa phương thì rẻ và ngon."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra, gia đình tôi sống ở đó"
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "nên mỗi lần về quê đều khiến tôi cảm thấy thư giãn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Tôi thật sự rất thích quê hương mình."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Mỗi lần về thăm, nơi đó giúp tôi tạm rời khỏi nhịp sống thường ngày và cảm thấy nhẹ nhõm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, tôi rất mê đồ ăn đường phố địa phương"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nó cực kỳ phải chăng và ngon miệng."
+      }
+    ]
+  },
+  "hometown_q5": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi thường về khoảng mỗi tháng một lần."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đi lại cũng dễ dàng vì quê tôi không quá xa Thành phố Hồ Chí Minh."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Mỗi khi về thăm, tôi thích ăn cơm nhà và gặp gỡ bạn bè cũ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, khá thường xuyên, tôi thường về nhà vào những dịp cuối tuần dài ngày và ngày lễ."
+      },
+      {
+        "tag": "lý do",
+        "text": "Vì không xa Thành phố Hồ Chí Minh nên tôi có thể dễ dàng bắt xe buýt về."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Đó là cơ hội tuyệt vời để tôi tạm nghỉ công việc và dành thời gian chất lượng bên gia đình."
+      }
+    ]
+  },
+  "hometown_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Quê hương tôi là một nơi yên bình và thân thiện."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Ở đó có nhiều cây xanh, những con đường yên tĩnh và các khu chợ địa phương nhộn nhịp."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Cuộc sống ở đó rất giản dị và đồ ăn địa phương thực sự rất ngon."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi thấy quê hương mình là sự kết hợp hài hòa giữa truyền thống và hiện đại."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, bạn có thể thấy những khu chợ truyền thống nằm ngay cạnh các quán cà phê mới."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, chi phí sinh hoạt khá phải chăng,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "nhờ vậy cuộc sống của người dân địa phương rất thoải mái."
+      }
+    ]
+  },
+  "hometown_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Điều tôi thích nhất ở quê hương mình là đồ ăn địa phương."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, bạn có thể tìm thấy những món bún mì ngon và đồ ăn vặt đường phố ở hầu như khắp nơi."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Mọi thứ cũng rất rẻ"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên tôi có thể thường xuyên đi ăn ngoài với bạn bè."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi có thể nói điều tôi yêu thích nhất chắc chắn là đồ ăn đường phố địa phương."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Có rất nhiều món ngon đa dạng, mà món nào cũng tươi và giá cả phải chăng."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra, tôi thực sự tận hưởng nhịp sống chậm rãi mỗi khi về thăm quê."
+      }
+    ]
+  },
+  "hometown_q8": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Quê hương tôi nổi tiếng với ẩm thực địa phương và những ngôi chùa cổ."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Nhiều du khách đến đây để thử các món ăn địa phương và tham quan chợ sáng."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Họ cũng thích chụp ảnh khung cảnh yên bình ở đây."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "À, quê tôi nổi tiếng với ẩm thực địa phương và trái cây nhiệt đới tươi ngon."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, du khách có thể ghé thăm các khu chợ địa phương và những ngôi chùa cổ để cảm nhận cuộc sống thường ngày chân thực."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, nhiều người thích đến đây"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì người dân địa phương thực sự rất ấm áp và hiếu khách."
+      }
+    ]
+  },
+  "hometown_q9": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi không thích tình trạng kẹt xe nặng vào giờ cao điểm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra, thời tiết trở nên rất nóng vào mùa khô."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Ra ngoài vào buổi trưa khiến tôi cảm thấy khá mệt mỏi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật lòng mà nói, nếu phải chọn một điều thì đó là tình trạng kẹt xe."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Khoảng 5 giờ chiều, các tuyến đường chính trở nên đông đúc và ồn ào, điều này khá bất tiện."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, mùa khô có thể rất nóng,"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên chạy xe ngoài đường vào buổi trưa khiến tôi cảm thấy mệt."
+      }
+    ]
+  },
+  "hometown_q10": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu. Hiện giờ ở quê tôi không có nhiều người trẻ."
+      },
+      {
+        "tag": "lý do",
+        "text": "Nhiều bạn chuyển lên các thành phố lớn như Thành phố Hồ Chí Minh để học tập hoặc tìm việc làm."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, mọi người đều trở về vào dịp Tết"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên quê tôi trở nên rất nhộn nhịp."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Nói thật thì số người trẻ ở quê tôi ít hơn trước đây."
+      },
+      {
+        "tag": "lý do",
+        "text": "Lý do chính là nhiều bạn chuyển lên Thành phố Hồ Chí Minh để học đại học và tìm kiếm cơ hội việc làm tốt hơn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, thị trấn lại trở nên vô cùng sôi động khi mọi người trở về đón Tết."
+      }
+    ]
+  },
+  "hometown_q11": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Cũng tạm ổn thôi chứ không thật sự tốt lắm."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Ở quê tôi có xe buýt công cộng và giá vé khá rẻ."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, hầu hết mọi người vẫn đi xe máy vì nhanh hơn và dễ dàng hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "À, hệ thống này đang dần cải thiện, mặc dù vẫn còn khá hạn chế."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tuy xe buýt công cộng có giá phải chăng nhưng không chạy thường xuyên và có thể khá chậm."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đó là lý do hầu hết người dân địa phương thích tự đi xe máy để tiết kiệm thời gian."
+      }
+    ]
+  },
+  "hometown_q12": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Nơi lâu đời nhất ở quê tôi là một ngôi chùa cổ nằm ở trung tâm."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Ngôi chùa đã có hàng trăm năm tuổi và trông rất yên bình."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Nhiều người dân địa phương cùng gia đình đến thăm chùa vào dịp Tết."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi nghĩ địa điểm lâu đời nhất là một ngôi chùa lịch sử nằm gần sông."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Chùa được xây dựng từ hàng trăm năm trước, nhưng đến nay vẫn được gìn giữ rất tốt."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Người dân địa phương thường đến đó cầu may mắn và bình an trong dịp Tết."
+      }
+    ]
+  },
+  "hometown_q13": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Du khách nước ngoài có thể thưởng thức các món ăn địa phương và trái cây tươi ở quê tôi."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Họ cũng có thể tham quan những ngôi chùa cổ và dạo quanh các khu chợ địa phương."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Đó là một cách tuyệt vời để quan sát đời sống hằng ngày và gặp gỡ những người dân thân thiện."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "À, du khách nước ngoài chắc chắn nên thử nhiều món đặc sản địa phương và cà phê đá Việt Nam."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Bên cạnh đó, họ có thể khám phá chợ sáng và những ngôi chùa cổ kính để tìm hiểu văn hóa địa phương."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Vì người dân địa phương rất thân thiện nên du khách luôn cảm thấy được chào đón."
+      }
+    ]
+  },
+  "hometown_q14": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ. Tôi đã học được rất nhiều từ ba mẹ và ông bà mình."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Họ kể cho tôi nghe về các lễ hội địa phương và những món ăn truyền thống."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Khi còn nhỏ, tôi thật sự rất thích đón Tết cùng gia đình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi, chủ yếu là qua gia đình và các hoạt động ở trường."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, khi tôi còn nhỏ, ông bà tôi thường chia sẻ những câu chuyện về truyền thống quê hương."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Hằng năm chúng tôi cũng cùng nhau đón Tết,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "điều đó giúp tôi thêm trân trọng văn hóa của mình."
+      }
+    ]
+  },
+  "hometown_q15": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi có học một chút về lịch sử quê hương trong giờ Lịch sử."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Giáo viên kể cho chúng tôi nghe về những công trình cổ và các anh hùng địa phương của tỉnh."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Thỉnh thoảng lớp tôi cũng cùng nhau đi tham quan bảo tàng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật ra là có. Hồi cấp hai, chúng tôi có vài tiết học về lịch sử địa phương."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Giáo viên giải thích cách thị trấn của chúng tôi phát triển và thay đổi qua nhiều năm."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Chúng tôi thậm chí còn có chuyến tham quan của trường tới một di tích lịch sử,"
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "nhờ vậy những bài học trở nên thú vị hơn rất nhiều."
+      }
+    ]
+  },
+  "hometown_q16": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, quê tôi đã thay đổi rất nhiều kể từ khi tôi còn nhỏ."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây, nơi này rất yên tĩnh với ít xe cộ và tòa nhà hơn."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Bây giờ có nhiều cửa hàng và quán cà phê mới nên cuộc sống tiện lợi hơn,"
+      },
+      {
+        "tag": "tương phản",
+        "text": "nhưng đường phố cũng đông đúc hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Quê tôi đã thay đổi rất nhiều qua nhiều năm."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Nơi đây từng rất yên tĩnh với nhiều cây xanh và những cánh đồng rộng mở."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Ngày nay, thị trấn hiện đại hơn nhiều với các trung tâm thương mại và quán cà phê mới,"
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "mặc dù giao thông đã trở nên đông đúc hơn."
+      }
+    ]
+  },
+  "hometown_q17": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi cũng chưa thật sự chắc chắn nữa."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Hiện tại, tôi muốn làm việc ở Sài Gòn để tích lũy thêm kinh nghiệm và có công việc tốt hơn."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Tuy nhiên, trong tương lai tôi có thể sẽ chuyển về quê để được gần gia đình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "À, điều đó còn tùy vào kế hoạch sự nghiệp của tôi."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Trong tương lai gần, tôi dự định ở lại Sài Gòn vì nơi đây có nhiều cơ hội việc làm tốt hơn."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Tuy nhiên, khi lớn tuổi hơn, tôi rất muốn trở về quê để tận hưởng một cuộc sống yên bình hơn."
+      }
+    ]
+  },
+  "hometown_q18": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi nghĩ vậy. Đó là một nơi tuyệt vời dành cho trẻ em."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Khu vực này yên tĩnh, an toàn và hàng xóm láng giềng đều biết rõ nhau."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ở đó cũng có trường học tốt và công viên để trẻ con vui chơi ngoài trời."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi, vì quê tôi mang lại một môi trường an toàn cho trẻ nhỏ."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Không khí trong lành hơn và có nhiều không gian xanh để trẻ em tham gia các hoạt động ngoài trời."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, chi phí sinh hoạt khá phải chăng"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên việc nuôi dạy gia đình cũng đỡ áp lực hơn."
+      }
+    ]
+  },
+  "hometown_q19": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu. Ở quê tôi không có nhiều công ty lớn."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Vì vậy, người trẻ hơi khó để phát triển nhanh ở đó."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Hầu hết họ đều chuyển đến các thành phố lớn để tìm công việc tốt hơn và mức lương cao hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật lòng mà nói, cơ hội việc làm ở quê tôi vẫn còn khá hạn chế."
+      },
+      {
+        "tag": "lý do",
+        "text": "Hầu hết các công ty lớn đều tập trung ở Thành phố Hồ Chí Minh, nơi mang lại tốc độ phát triển sự nghiệp nhanh hơn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tình hình đang dần cải thiện vì ngày càng có nhiều người trẻ có thể làm việc từ xa."
+      }
+    ]
+  },
+  "hometown_q20": {
+    "b1": [
+      {
+        "tag": "mở đầu",
+        "text": "Trước hết, tôi nghĩ quê hương tôi nên có hệ thống xe buýt công cộng tốt hơn."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều đó sẽ giúp giảm tình trạng kẹt xe nặng và giúp mọi người đi lại dễ dàng hơn."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra, chúng tôi cũng nên xây thêm công viên và trồng nhiều cây xanh hơn để mọi người tận hưởng không khí trong lành."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mở đầu",
+        "text": "À, tôi nghĩ chỉ cần hai thay đổi đơn giản là đã tạo ra khác biệt lớn."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Thứ nhất, cải thiện giao thông công cộng sẽ giúp giảm tình trạng kẹt xe vào giờ cao điểm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, tạo thêm nhiều không gian xanh sẽ giúp đường phố mát mẻ hơn và mang lại cho mọi người những nơi dễ chịu để thư giãn."
+      }
+    ]
+  },
+  "parks_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Khi còn nhỏ, tôi thường ra công viên chơi đá bóng với bạn bè."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Nhưng bây giờ tôi khá bận rộn với công việc và việc học"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên tôi không có nhiều thời gian đi công viên nữa."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Hồi còn nhỏ, tôi từng hay ra công viên cùng bạn bè để đá bóng và tham gia một vài hoạt động ngoài trời."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Nhưng bây giờ tôi quá bận rộn với công việc và việc học,"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên tôi dành phần lớn thời gian ở nhà, ở trường hoặc ở chỗ làm."
+      }
+    ]
+  },
+  "parks_q2": {
+    "b1": [
+      {
+        "tag": "mở đầu",
+        "text": "Tôi không đi công viên thường xuyên lắm."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Mỗi khi ghé công viên, tôi thường đi dạo, tập thể dục một chút hoặc ngắm cảnh."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Điều đó giúp tôi thư giãn sau giờ làm việc."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mở đầu",
+        "text": "Tôi không hay đi công viên lắm,"
+      },
+      {
+        "tag": "lý do",
+        "text": "nhưng mỗi khi đi, tôi chủ yếu đến đó để tạm rời khỏi nhịp sống thường ngày."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, thỉnh thoảng tôi ghé công viên sau giờ làm để tập thể dục, đi dạo hoặc đơn giản là ngắm cảnh thành phố."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Những hoạt động này giúp tôi thư giãn đầu óc sau một ngày bận rộn."
+      }
+    ]
+  },
+  "parks_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi thường ra công viên cùng bạn bè để chơi trò chơi và tận hưởng không khí trong lành."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đó là một cách rất vui để tận hưởng thời gian rảnh khi tôi còn nhỏ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi! Hồi nhỏ tôi từng rất thích đi công viên"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nơi đó cho tôi cơ hội tham gia các hoạt động ngoài trời và dành thời gian bên bạn bè."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Chúng tôi thường chơi nhiều trò chơi khác nhau, chạy nhảy khắp nơi và tận hưởng không khí trong lành."
+      }
+    ]
+  },
+  "parks_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu. Tôi không hứng thú với công viên lắm."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi rất muốn một ngày nào đó đến thăm sở thú ở Thành phố Hồ Chí Minh"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì ở đó có nhiều loài động vật thú vị."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi thật sự muốn nhìn thấy chúng ngoài đời thực."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu. Tôi không thật sự hứng thú với việc đi những công viên bình thường."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi rất muốn đến thăm sở thú và vườn bách thảo ở Thành phố Hồ Chí Minh trong tương lai gần."
+      },
+      {
+        "tag": "lý do",
+        "text": "Ở đó có rất nhiều loài động vật khác nhau mà tôi hiếm khi được thấy ngoài đời thực,"
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "và tôi thực sự tò mò muốn ngắm nhìn chúng ở khoảng cách gần."
+      }
+    ]
+  },
+  "parks_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Công viên ngày nay hiện đại hơn nhiều so với trước đây."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Khi tôi còn nhỏ, ở đó chỉ có vài hàng cây và những chiếc ghế cũ."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Nhưng bây giờ, công viên có nhiều không gian hơn và có cả máy tập thể dục miễn phí,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "nhờ vậy mọi người có thể tham gia nhiều hoạt động ngoài trời hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây, công viên từng khá đơn sơ với chỉ vài cái cây và những chiếc ghế cũ."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Nhưng ngày nay, chúng đã trở nên hiện đại hơn nhiều và được trang bị tốt hơn."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Công viên có nhiều không gian mở hơn để mọi người tham gia nhiều hoạt động ngoài trời."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra còn có các máy tập thể dục miễn phí nên rất nhiều người, đặc biệt là người lớn tuổi, đến đó tập thể dục mỗi sáng."
+      }
+    ]
+  },
+  "parks_q8": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đường phố thường xuyên đông đúc và ồn ào nên tôi nghĩ thành phố cần thêm nhiều công viên hơn."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Chúng sẽ mang lại cho mọi người thêm nhiều nơi để thư giãn, tập thể dục và tận hưởng không khí trong lành."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, chắc chắn rồi. Tôi rất muốn thấy thêm nhiều công viên ở thành phố mình"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì đường phố thường đông đúc và ồn ào."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Có thêm công viên sẽ mang lại nhiều không gian xanh hơn để mọi người thư giãn và tạm rời khỏi nhịp sống thường ngày."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ điều này sẽ làm cho thành phố trở thành một nơi đáng sống và dễ chịu hơn."
+      }
+    ]
+  },
+  "teach_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, giáo viên yêu thích của tôi là cô giáo dạy tiếng Anh hồi cấp hai."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Cô rất kiên nhẫn và tốt bụng với tất cả mọi người."
+      },
+      {
+        "tag": "lý do",
+        "text": "Cô luôn giảng bài rất rõ ràng nên tôi rất thích giờ học của cô."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, đến giờ tôi vẫn rất quý cô giáo dạy tiếng Anh hồi cấp hai của mình."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Cô vừa kiên nhẫn, tốt bụng lại vừa có thể giảng giải mọi thứ rất rõ ràng."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Mỗi khi chúng tôi mắc lỗi, cô luôn động viên thay vì nổi giận."
+      }
+    ]
+  },
+  "teach_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi vẫn nhớ cô giáo chủ nhiệm năm lớp tám của mình."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Cô thật sự quan tâm đến tất cả chúng tôi và hay kể những câu chuyện hài hước."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Nhờ có cô, lớp tôi cảm thấy gắn bó như một gia đình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi vẫn nhớ rất rõ cô giáo chủ nhiệm năm lớp tám của mình."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Cô nghiêm khắc nhưng công bằng và luôn thực sự lắng nghe mỗi khi học sinh gặp vấn đề."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Đến giờ tôi vẫn rất biết ơn cô"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì cô đã dạy tôi biết tin vào bản thân mình."
+      }
+    ]
+  },
+  "teach_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu, vì cũng đã nhiều năm trôi qua rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi đã làm mất hầu hết số điện thoại của thầy cô sau khi chuyển đi nơi khác."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi vẫn nhắn tin cho một cô giáo trên Facebook vào dịp Tết."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tiếc là không, vì tôi đã học xong tiểu học từ rất lâu rồi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Hầu hết các thầy cô hồi đó đều đã nghỉ hưu, còn tôi thì bận rộn với công việc."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Dù vậy, tôi vẫn giữ liên lạc với một cô giáo và nhắn tin cho cô vào ngày Nhà giáo."
+      }
+    ]
+  },
+  "teach_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Thật ra tôi thích các thầy cô cấp ba hơn một chút."
+      },
+      {
+        "tag": "lý do",
+        "text": "Lúc đó tôi đã lớn hơn nên chúng tôi có thể trò chuyện như những người bạn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Các thầy cô tiểu học cũng rất dịu dàng, nhưng tôi nhớ ít hơn về họ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Nói thật thì tôi thích các thầy cô cấp ba hơn vì tôi nhớ về họ rõ hơn nhiều."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Thầy cô không chỉ giảng bài mà còn cho những lời khuyên nghề nghiệp rất hữu ích."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù thầy cô tiểu học rất nhẹ nhàng,"
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "tôi vẫn cảm thấy gần gũi với thầy cô cấp ba hơn."
+      }
+    ]
+  },
+  "teach_q5": {
+    "b1": [
+      {
+        "tag": "chi tiết",
+        "text": "Cô giảng ngữ pháp rất rõ ràng nên tôi không còn cảm thấy sợ tiếng Anh nữa."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Mỗi khi tôi mắc lỗi, cô luôn mỉm cười và động viên tôi."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Nhờ có cô, tôi đã trở nên tự tin hơn trong lớp."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "quá khứ",
+        "text": "Trước đây tôi rất ngại nói vì sợ mắc lỗi."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Cô đã chỉ cho tôi cách dùng những câu ngắn gọn, đơn giản và khen ngợi từng tiến bộ nhỏ của tôi."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Nhờ có cô, tôi đã xây dựng được thói quen tự học mà đến tận hôm nay vẫn giúp ích cho tôi."
+      }
+    ]
+  },
+  "teach_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không hẳn đâu, mặc dù tôi rất tôn trọng các thầy cô giáo."
+      },
+      {
+        "tag": "lý do",
+        "text": "Việc giảng dạy đòi hỏi rất nhiều sự kiên nhẫn và công sức mỗi ngày."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Tôi nghĩ công việc văn phòng phù hợp với tính cách của tôi hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thật lòng thì không, mặc dù tôi vô cùng ngưỡng mộ các thầy cô giáo."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đứng lớp cả ngày đòi hỏi sự kiên nhẫn rất lớn và nguồn năng lượng dồi dào."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Vì tôi hay lo lắng khi nói trước đám đông,"
+      },
+      {
+        "tag": "kết luận",
+        "text": "nên tôi cảm thấy hài lòng hơn nhiều khi tiếp tục sự nghiệp kinh doanh của mình."
+      }
+    ]
+  },
+  "work_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Hiện tại tôi đang đi làm."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi là nhân viên văn phòng tại một công ty ở Thành phố Hồ Chí Minh."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Vào buổi tối, tôi còn học thêm tiếng Anh để phục vụ cho công việc."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thực ra hiện tại tôi đang làm nhân viên văn phòng ở Thành phố Hồ Chí Minh."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi đã làm việc tại công ty này được hơn hai năm rồi."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Buổi tối tôi cũng đi học thêm các lớp tiếng Anh"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì tôi muốn phát triển sự nghiệp tốt hơn."
+      }
+    ]
+  },
+  "work_q2": {
+    "b1": [
+      {
+        "tag": "hiện tại",
+        "text": "Hiện tại, tôi đang học tiếng Anh vào buổi tối."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi tập trung vào hai kỹ năng nghe và nói."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Trước đó, tôi học chuyên ngành kinh doanh ở trường đại học."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "hiện tại",
+        "text": "Mặc dù đã tốt nghiệp rồi, tôi vẫn đang theo học một khóa tiếng Anh vào buổi tối."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi tập trung vào kỹ năng nói"
+      },
+      {
+        "tag": "mục tiêu",
+        "text": "để có thể giao tiếp tự tin với khách hàng nước ngoài."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Hồi còn học đại học, chuyên ngành của tôi là kinh doanh."
+      }
+    ]
+  },
+  "work_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi rất thích học tiếng Anh."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Đôi khi nó hơi khó, nhưng lại rất hữu ích cho công việc của tôi."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Nó cũng giúp tôi xem phim và đi du lịch dễ dàng hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi rất thích môn này,"
+      },
+      {
+        "tag": "tương phản",
+        "text": "mặc dù nó có thể khá thử thách."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích học tiếng Anh vì nó cực kỳ thiết thực cho công việc văn phòng hằng ngày của tôi."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Mỗi khi nói trôi chảy, tôi cảm thấy tự tin hơn rất nhiều."
+      }
+    ]
+  },
+  "work_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi làm nhân viên văn phòng tại một công ty tư nhân."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Hằng ngày, tôi trả lời email, viết báo cáo và trao đổi với khách hàng."
+      },
+      {
+        "tag": "thời gian",
+        "text": "Tôi thường làm việc từ thứ Hai đến thứ Sáu."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi làm nhân viên văn phòng cho một công ty trong nước ở Thành phố Hồ Chí Minh."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Nhiệm vụ chính của tôi là chuẩn bị báo cáo và hỗ trợ khách hàng, nên lúc nào tôi cũng khá bận rộn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù công việc đôi khi rất tất bật,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "nhưng tôi lại học được nhiều kỹ năng giao tiếp hữu ích."
+      }
+    ]
+  },
+  "work_q5": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi khá thích công việc của mình."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Đồng nghiệp của tôi rất thân thiện và luôn giúp đỡ tôi."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Đôi khi công việc khá bận, nhưng tôi vẫn học thêm được nhiều kỹ năng mới mỗi tháng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi khá yêu thích công việc của mình."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù đôi lúc khá áp lực với những hạn chót gấp gáp, tôi chưa bao giờ thấy nhàm chán."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Hơn hết, tôi thích công việc này"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì tôi có những người đồng nghiệp luôn sẵn sàng hỗ trợ, khiến mỗi ngày đi làm đều rất vui."
+      }
+    ]
+  },
+  "work_q6": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, khá nhiều đấy."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi làm việc tám tiếng mỗi ngày ở văn phòng và học tiếng Anh vào buổi tối."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi luôn cố gắng nghỉ ngơi vào Chủ nhật."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, các ngày trong tuần của tôi kín lịch luôn."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Ban ngày tôi làm việc toàn thời gian, còn sau giờ làm thì tôi đi học tiếng Anh."
+      },
+      {
+        "tag": "lý do",
+        "text": "Vì lịch trình như vậy khá mệt,"
+      },
+      {
+        "tag": "thói quen",
+        "text": "nên tôi luôn dành trọn ngày Chủ nhật rảnh rỗi để nạp lại năng lượng."
+      }
+    ]
+  },
+  "work_q7": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi dành khoảng sáu tiếng mỗi tuần để học tiếng Anh."
+      },
+      {
+        "tag": "thói quen",
+        "text": "Vào các ngày trong tuần, tôi thường học một tiếng sau giờ làm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng luyện tập thêm vào các buổi sáng thứ Bảy."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi dành khoảng bảy đến tám tiếng mỗi tuần cho việc học tiếng Anh."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù công việc khá bận rộn, tôi vẫn cố gắng ôn nhanh từ vựng vào mỗi tối."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Còn vào cuối tuần, khi có nhiều năng lượng hơn,"
+      },
+      {
+        "tag": "hoạt động",
+        "text": "tôi sẽ tập trung vào việc luyện nói."
+      }
+    ]
+  },
+  "work_q8": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi thích học vào buổi sáng hơn."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đầu óc tôi lúc đó tỉnh táo nên dễ tập trung hơn."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Còn buổi chiều thì trời nóng và tôi thường hay buồn ngủ."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chắc chắn thích học vào buổi sáng hơn"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì lúc đó đầu óc tôi minh mẫn và tỉnh táo."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Sáng sớm ở đây cũng mát mẻ và yên tĩnh hơn nhiều."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Trong khi đó, vào buổi chiều, tôi thường thấy uể oải sau bữa trưa."
+      }
+    ]
+  },
+  "work_q9": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chọn ngành kinh doanh vì nó rất thực tế."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Nó giúp tôi tìm được một công việc văn phòng tốt ở thành phố."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bố mẹ tôi cũng nghĩ ngành này tốt cho tương lai của tôi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chọn học kinh doanh"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nó mở ra rất nhiều lựa chọn nghề nghiệp."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng luôn tò mò về cách các công ty vận hành trong thực tế."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Nhìn lại, tôi thấy vui vì mình đã chọn ngành này vì nó giúp ích rất nhiều cho công việc hằng ngày của tôi."
+      }
+    ]
+  },
+  "work_q10": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chọn công việc này vì nó khá ổn định."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Văn phòng gần nhà tôi và có giờ giấc làm việc cố định."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng học hỏi được rất nhiều từ những người đồng nghiệp tốt bụng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chọn vị trí này"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nó đúng với chuyên ngành của tôi và mang lại thu nhập ổn định."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Hơn nữa, văn phòng chỉ cách nhà một đoạn ngắn nên tôi đỡ tốn sức đi lại."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Đội ngũ thân thiện cũng giúp tôi phát triển rất nhanh."
+      }
+    ]
+  },
+  "work_q11": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Trưởng nhóm ở chỗ làm là người giúp đỡ tôi nhiều nhất."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Chị ấy hướng dẫn tôi từng bước cách xử lý các đầu việc khó."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Chị rất kiên nhẫn và luôn giúp tôi sửa những lỗi sai."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Chắc chắn là một chị đồng nghiệp lâu năm trong phòng ban của tôi."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Mỗi khi tôi bí ở một bản báo cáo khó, chị ấy đều giải thích rất rõ ràng mà không hề khó chịu."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Những lời khuyên bình tĩnh của chị giúp tôi tự tin hơn"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "và tránh được hàng giờ căng thẳng."
+      }
+    ]
+  },
+  "work_q12": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi chủ yếu dùng máy tính xách tay và điện thoại thông minh khi học."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Tôi dùng ứng dụng từ điển để tra từ mới và cách phát âm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng xem video trên YouTube để luyện nghe."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi phụ thuộc khá nhiều vào máy tính xách tay và các công cụ trực tuyến để học tập."
+      },
+      {
+        "tag": "hoạt động",
+        "text": "Trên điện thoại, tôi dùng các ứng dụng thẻ ghi nhớ để ôn từ vựng bất cứ khi nào rảnh."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng ghi âm giọng nói của mình"
+      },
+      {
+        "tag": "mục tiêu",
+        "text": "để có thể phát hiện ra các lỗi phát âm."
+      }
+    ]
+  },
+  "work_q13": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Ở chỗ làm, tôi dùng máy tính cả ngày."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi chủ yếu dùng email và Excel để làm báo cáo hằng ngày."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Nhóm tôi cũng dùng các ứng dụng nhắn tin để trao đổi nhanh với nhau."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi dùng máy tính xách tay và các phần mềm văn phòng như Excel suốt cả ngày."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Nhóm tôi cũng sử dụng các công cụ trực tuyến và gọi video, giúp việc phối hợp nhóm trôi chảy hơn."
+      },
+      {
+        "tag": "lý do",
+        "text": "Vì tài liệu của chúng tôi đều được lưu trên mạng,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "nên tôi có thể tìm thông tin chỉ trong vài giây."
+      }
+    ]
+  },
+  "work_q14": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, ngành này rất phổ biến ở Việt Nam."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Ngày nay có rất nhiều bạn trẻ chọn học kinh doanh và tiếng Anh."
+      },
+      {
+        "tag": "lý do",
+        "text": "Đó là vì ở đây có nhiều công ty nước ngoài và nhiều việc làm tốt."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, hiện tại ngành này cực kỳ phổ biến ở Việt Nam."
+      },
+      {
+        "tag": "lý do",
+        "text": "Vì nền kinh tế nước ta đang phát triển nhanh, nên nhu cầu tuyển dụng nhân sự ngành kinh doanh rất cao."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Hơn nữa, nhiều phụ huynh cũng khuyến khích con cái theo học ngành này"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "bởi vì nó dễ mang lại công việc ổn định."
+      }
+    ]
+  },
+  "work_q15": {
+    "b1": [
+      {
+        "tag": "điều kiện",
+        "text": "Đầu tiên, tôi cần có bằng đại học chuyên ngành kinh doanh."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng cần kỹ năng tin học tốt và tiếng Anh cơ bản."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Cuối cùng, tôi phải vượt qua buổi phỏng vấn với quản lý."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "điều kiện",
+        "text": "Tôi cần có bằng cấp liên quan và kỹ năng máy tính vững vàng, đặc biệt là Excel."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù họ không yêu cầu nhiều kinh nghiệm, nhưng kỹ năng làm việc nhóm tốt là điều bắt buộc."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi cũng phải vượt qua hai vòng phỏng vấn,"
+      },
+      {
+        "tag": "mô tả",
+        "text": "nơi họ kiểm tra khả năng giao tiếp của tôi."
+      }
+    ]
+  },
+  "work_q16": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, đôi lúc tôi thật sự nhớ thời còn là sinh viên."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Hồi đó, tôi có nhiều thời gian rảnh hơn và ít áp lực hơn."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi nhớ cảm giác ngày nào cũng được gặp bạn bè ở trường."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Thành thật mà nói là có, đặc biệt là vào những tuần làm việc mệt mỏi."
+      },
+      {
+        "tag": "quá khứ",
+        "text": "Hồi còn đi học, tôi chẳng phải lo trả hóa đơn hay những hạn chót gấp gáp."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, hiện tại tôi vẫn thích đi làm"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nó mang lại cho tôi sự độc lập về tài chính."
+      }
+    ]
+  },
+  "work_q17": {
+    "b1": [
+      {
+        "tag": "hiện tại",
+        "text": "Thực ra hiện tại tôi đã đi làm rồi."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Dù vậy, tôi vẫn mong chờ được tham gia những dự án lớn hơn trong năm nay."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi muốn học hỏi thêm và kiếm được thu nhập tốt hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "hiện tại",
+        "text": "Thực ra tôi đã đi làm được hơn hai năm rồi."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, tôi rất mong chờ những thử thách mới một khi tiếng Anh của tôi khá hơn."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi rất muốn gia nhập một công ty quốc tế,"
+      },
+      {
+        "tag": "lý do",
+        "text": "nơi tôi có thể phát triển nhanh hơn."
+      }
+    ]
+  },
+  "work_q18": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Không, tôi hài lòng với chuyên ngành của mình."
+      },
+      {
+        "tag": "lý do",
+        "text": "Việc học kinh doanh vẫn giúp ích cho tôi rất nhiều trong công việc hiện tại."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi chỉ muốn cải thiện tiếng Anh để làm tốt hơn nữa thôi."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Không, tôi hoàn toàn không hối hận về chuyên ngành kinh doanh của mình."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Nó đã cho tôi một nền tảng hữu ích"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì ngày nào tôi cũng áp dụng những kiến thức đó vào công việc."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Thay vì đổi ngành, tôi chỉ muốn trau dồi thêm kỹ năng số và tiếng Anh."
+      }
+    ]
+  },
+  "work_q19": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Hiện tại thì chưa."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi vẫn thích các đồng đội của mình và học được nhiều điều ở công ty."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Tuy nhiên, trong vài năm tới, có thể tôi sẽ tìm một vị trí có mức lương cao hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Trong tương lai gần thì chưa,"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì tôi vẫn đang tích lũy được nhiều kinh nghiệm quý giá ở đây."
+      },
+      {
+        "tag": "điểm thích",
+        "text": "Đồng nghiệp của tôi rất hay giúp đỡ, điều này khiến công việc hằng ngày trở nên thoải mái."
+      },
+      {
+        "tag": "tương lai",
+        "text": "Dù vậy, một khi tiếng Anh vững hơn, tôi cũng muốn thử sức ở một công ty đa quốc gia."
+      }
+    ]
+  },
+  "work_q20": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Hiện tại, điều quan trọng nhất là giữ gìn sức khỏe."
+      },
+      {
+        "tag": "lý do",
+        "text": "Có sức khỏe tốt thì tôi mới làm việc và học tập tốt mỗi ngày được."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Bên cạnh đó, tôi muốn cải thiện tiếng Anh để có những công việc tốt hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Vào lúc này, giữ cân bằng tốt giữa công việc và cuộc sống là ưu tiên hàng đầu của tôi."
+      },
+      {
+        "tag": "lý do",
+        "text": "Giữ gìn sức khỏe là quan trọng nhất vì nó giúp tôi duy trì năng suất mỗi ngày."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng đang tập trung vào tiếng Anh,"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "điều sẽ thúc đẩy sự phát triển sự nghiệp của tôi."
+      }
+    ]
+  },
+  "work_q21": {
+    "b1": [
+      {
+        "tag": "lợi ích",
+        "text": "Ở độ tuổi của tôi, tôi có rất nhiều năng lượng và sức khỏe tốt."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng có thể tự kiếm tiền và sống độc lập."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đây là khoảng thời gian tuyệt vời để thử những điều mới và đi du lịch."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "lợi ích",
+        "text": "Điểm cộng lớn nhất là tôi có cả năng lượng lẫn sự tự do tài chính."
+      },
+      {
+        "tag": "lý do",
+        "text": "Vì tôi chưa phải gánh nặng trách nhiệm gia đình,"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên tôi có thể thoải mái học hỏi và chấp nhận rủi ro."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đây là giai đoạn tốt nhất để xây dựng nền tảng vững chắc cho tương lai của tôi."
+      }
+    ]
+  },
+  "work_q22": {
+    "b1": [
+      {
+        "tag": "kế hoạch",
+        "text": "Có, tôi dự định sẽ thi IELTS và đạt điểm số thật tốt."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng muốn tham gia một số khóa học ngắn hạn về kỹ năng kinh doanh."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Chúng sẽ giúp tôi làm công việc của mình tốt hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mục tiêu",
+        "text": "Có, mục tiêu đầu tiên của tôi là nói tiếng Anh trôi chảy và đạt được điểm IELTS như kỳ vọng."
+      },
+      {
+        "tag": "kế hoạch",
+        "text": "Sau đó, tôi dự định học thêm các khóa ngắn hạn về quản lý hoặc kỹ năng dữ liệu."
+      },
+      {
+        "tag": "quan điểm",
+        "text": "Tôi tin rằng mình cần phải học hỏi không ngừng"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì công việc ngày nay thay đổi rất nhanh."
+      }
+    ]
+  },
+  "work_q23": {
+    "b1": [
+      {
+        "tag": "tương lai",
+        "text": "Trong năm năm tới, tôi hy vọng mình sẽ được thăng chức."
+      },
+      {
+        "tag": "mục tiêu",
+        "text": "Tôi muốn trở thành trưởng nhóm và hướng dẫn các nhân viên mới."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi cũng hy vọng kiếm được thu nhập tốt để phụ giúp gia đình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "kế hoạch",
+        "text": "Trong năm năm tới, tôi dự định từng bước phát triển lên vị trí quản lý."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Một khi tiếng Anh khá hơn, tôi rất muốn phụ trách các dự án quốc tế."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Nhìn chung, tôi muốn có một công việc ổn định,"
+      },
+      {
+        "tag": "chi tiết",
+        "text": "vừa trả lương tốt vừa mang lại nhiều ý nghĩa."
+      }
+    ]
+  },
+  "work_q24": {
+    "b1": [
+      {
+        "tag": "mong muốn",
+        "text": "Tôi muốn thấy nhiều tiết học thực hành hơn ở trường."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Hiện nay, học sinh thường phải học quá nhiều lý thuyết."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Tôi cũng muốn các phòng học sạch sẽ, mát mẻ hơn và có một thư viện rộng hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "mong muốn",
+        "text": "Tôi rất muốn các trường học chú trọng hơn vào kỹ năng mềm như làm việc nhóm và thuyết trình."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Học sinh thường dành quá nhiều thời gian để học thuộc lòng cho các kỳ thi, điều đó rất áp lực."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Hơn nữa, việc có thêm nhiều câu lạc bộ ngoại khóa"
+      },
+      {
+        "tag": "lợi ích",
+        "text": "sẽ giúp các em trưởng thành và tự tin hơn."
+      }
+    ]
+  },
+  "work_q25": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Nhiều người phải đối mặt với những hạn chót gấp gáp và khối lượng công việc nặng nề ở chỗ làm."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Họ còn phải đạt các chỉ tiêu hằng tháng mà quản lý giao."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Vì vậy, rất nhiều người đi làm cảm thấy căng thẳng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Áp lực lớn nhất thường là hạn chót gấp gáp và chỉ tiêu doanh số cao."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Khi công việc chất đống, nhiều người phải tăng ca nên chẳng còn mấy thời gian nghỉ ngơi."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Thêm vào đó, chi phí sinh hoạt ngày càng tăng ở các thành phố lớn"
+      },
+      {
+        "tag": "kết luận",
+        "text": "càng tạo thêm nhiều căng thẳng hơn nữa."
+      }
+    ]
+  },
+  "work_q26": {
+    "b1": [
+      {
+        "tag": "quan điểm",
+        "text": "Tôi nghĩ AI sẽ thay thế những công việc đơn giản lặp đi lặp lại hằng ngày."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, nó không thể thay thế cảm xúc và sự sáng tạo của con người."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Đối với hầu hết người lao động, AI chỉ là một công cụ giúp làm việc nhanh hơn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "quan điểm",
+        "text": "Tôi nghĩ AI sẽ đảm nhận nhiều công việc lặp đi lặp lại như nhập liệu cơ bản."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Tuy nhiên, những công việc đòi hỏi sự sáng tạo và yếu tố con người vẫn sẽ an toàn."
+      },
+      {
+        "tag": "giả định",
+        "text": "Nếu chúng ta sử dụng AI như một trợ lý thông minh,"
+      },
+      {
+        "tag": "kết luận",
+        "text": "nó thực sự sẽ giúp chúng ta làm việc hiệu quả hơn."
+      }
+    ]
+  },
+  "sec_q1": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Môn học yêu thích nhất của tôi hồi cấp hai là tiếng Anh."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích môn này vì chúng tôi được học từ mới qua những trò chơi vui nhộn."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Ngoài ra, giáo viên tiếng Anh của tôi cũng rất tốt bụng."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Môn học yêu thích của tôi chắc chắn là tiếng Anh"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì nó có vẻ thực tế hơn các môn khác."
+      },
+      {
+        "tag": "mô tả",
+        "text": "Các tiết học lúc nào cũng sôi nổi với những trò chơi nhóm và bài hát."
+      },
+      {
+        "tag": "thêm ý",
+        "text": "Hơn nữa, tôi có một cô giáo rất kiên nhẫn, người khiến mỗi giờ học đều trở nên thú vị."
+      }
+    ]
+  },
+  "sec_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi thực sự rất kém môn Toán."
+      },
+      {
+        "tag": "lý do",
+        "text": "Có quá nhiều công thức khó phải ghi nhớ."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi lúc nào cũng thấy lo lắng trước mỗi bài kiểm tra Toán."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, Vật lý chắc chắn là môn khó nhất đối với tôi."
+      },
+      {
+        "tag": "điểm trừ",
+        "text": "Tôi rất chật vật"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì có quá nhiều công thức và những bài tập hóc búa phải giải."
+      },
+      {
+        "tag": "hệ quả",
+        "text": "Vì thế, tôi thường phải nhờ bạn cùng bàn chỉ bài cho mình trước mỗi kỳ thi."
+      }
+    ]
+  },
+  "sec_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi vẫn nhớ ngày đầu tiên của mình."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Tôi cảm thấy hồi hộp nhưng cũng háo hức vì ngôi trường lớn hơn nhiều."
+      },
+      {
+        "tag": "kết luận",
+        "text": "May mắn là tôi đã nhanh chóng kết bạn mới trong lớp."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi nhớ khá rõ, mặc dù chuyện đó đã xảy ra nhiều năm rồi."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Khoác lên mình bộ đồng phục mới, tôi vừa hồi hộp vừa háo hức"
+      },
+      {
+        "tag": "lý do",
+        "text": "vì trông ai cũng thật xa lạ."
+      },
+      {
+        "tag": "kết luận",
+        "text": "May mắn thay, bạn cùng bàn của tôi cực kỳ thân thiện nên tôi nhanh chóng thấy thoải mái."
+      }
+    ]
+  },
+  "sec_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi thật sự nhớ những người bạn thân hồi đó."
+      },
+      {
+        "tag": "kỷ niệm",
+        "text": "Chúng tôi thường mua đồ ăn vặt và trò chuyện cùng nhau vào giờ ra chơi."
+      },
+      {
+        "tag": "cảm xúc",
+        "text": "Cuộc sống những ngày ấy thật đơn giản và vui vẻ biết bao."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Chắc chắn là bạn bè và những giờ ra chơi vô lo vô nghĩ của chúng tôi."
+      },
+      {
+        "tag": "kỷ niệm",
+        "text": "Chúng tôi từng tụ tập ở căng-tin trường để chia nhau đồ ăn vặt và cười đùa không ngớt."
+      },
+      {
+        "tag": "hiện tại",
+        "text": "Bây giờ ai cũng bận rộn với công việc,"
+      },
+      {
+        "tag": "hệ quả",
+        "text": "nên rất khó để gặp nhau thường xuyên."
+      }
+    ]
+  },
+  "dream_q1": {
+    "b1": [
+      {
+        "tag": "quá khứ",
+        "text": "Hồi còn nhỏ, tôi mơ ước trở thành hướng dẫn viên du lịch."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích ý nghĩ được đi thăm nhiều vùng đất mới miễn phí."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Khi lớn lên, tôi đã đổi ý và chọn ngành kinh doanh."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "quá khứ",
+        "text": "Hồi còn bé, tôi mơ ước được làm hướng dẫn viên du lịch."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích nghề đó vì cứ nghĩ hướng dẫn viên được đi du lịch khắp thế giới mỗi tuần."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Khi lớn hơn, tôi trở nên thực tế hơn"
+      },
+      {
+        "tag": "kết luận",
+        "text": "và chọn một công việc văn phòng ổn định."
+      }
+    ]
+  },
+  "dream_q2": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Công việc mơ ước của tôi là làm quản lý tại một công ty quốc tế."
+      },
+      {
+        "tag": "lợi ích",
+        "text": "Nó mang lại thu nhập tốt và cơ hội gặp gỡ nhiều người mới."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Tôi cũng muốn giờ giấc linh hoạt để có thể dành thời gian cho gia đình."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Công việc mơ ước của tôi là làm quản lý dự án tại một công ty đa quốc gia."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi thích vị trí đó vì lương cao và cho phép tôi dùng tiếng Anh hằng ngày."
+      },
+      {
+        "tag": "mong muốn",
+        "text": "Quan trọng nhất là tôi muốn một vị trí"
+      },
+      {
+        "tag": "chi tiết",
+        "text": "giúp tôi giữ được sự cân bằng lành mạnh giữa công việc và cuộc sống."
+      }
+    ]
+  },
+  "dream_q3": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi nghĩ mình không phải là người quá tham vọng."
+      },
+      {
+        "tag": "chi tiết",
+        "text": "Tôi thích đặt ra những mục tiêu nhỏ và tiến bộ từng bước một hơn."
+      },
+      {
+        "tag": "quan điểm",
+        "text": "Đối với tôi, một cuộc sống hạnh phúc và ổn định quan trọng hơn là danh tiếng lớn."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Tôi cho rằng mình có tham vọng ở mức vừa phải, không quá cực đoan."
+      },
+      {
+        "tag": "lý do",
+        "text": "Tôi luôn muốn phát triển từng bước vì việc học hỏi khiến cuộc sống trở nên ý nghĩa."
+      },
+      {
+        "tag": "tương phản",
+        "text": "Mặc dù tôi hướng tới một sự nghiệp tốt,"
+      },
+      {
+        "tag": "kết luận",
+        "text": "nhưng tôi vẫn luôn đặt sức khỏe và gia đình lên hàng đầu."
+      }
+    ]
+  },
+  "dream_q4": {
+    "b1": [
+      {
+        "tag": "trả lời",
+        "text": "Có, tôi thường cố gắng không bỏ cuộc trước các mục tiêu của mình."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Ví dụ, tôi vẫn học tiếng Anh vào buổi tối ngay cả khi công việc rất mệt."
+      },
+      {
+        "tag": "kết luận",
+        "text": "Nếu một mục tiêu mang tính thực tế, tôi luôn kiên trì theo đuổi nó."
+      }
+    ],
+    "b2": [
+      {
+        "tag": "trả lời",
+        "text": "Có chứ, đặc biệt là khi ước mơ đó thực sự quan trọng với tương lai của tôi."
+      },
+      {
+        "tag": "ví dụ",
+        "text": "Mặc dù công việc văn phòng rút cạn năng lượng của tôi, tôi vẫn kiên trì theo học các lớp tiếng Anh."
+      },
+      {
+        "tag": "quan điểm",
+        "text": "Tôi tin chắc rằng"
+      },
+      {
+        "tag": "kết luận",
+        "text": "những nỗ lực mỗi ngày rồi sẽ luôn được đền đáp xứng đáng."
+      }
+    ]
+  }
+};
+
+(function attachPart1VietnameseStories() {
+  const map = window.PART1_VIETNAMESE_STORIES || {};
+  (window.SPEAKING_TOPICS || []).forEach(t => {
+    (t.questions || []).forEach(q => {
+      const entry = map[q.id];
+      if (!entry || !q.levels) return;
+      if (q.levels.b1 && Array.isArray(entry.b1)) q.levels.b1.vietnameseStory = entry.b1;
+      if (q.levels.b2 && Array.isArray(entry.b2)) q.levels.b2.vietnameseStory = entry.b2;
+    });
+  });
+})();
