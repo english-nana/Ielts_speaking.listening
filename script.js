@@ -93,6 +93,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let studentSessionsByKey = {};
         let selectedStudentKey = '';
         let isApplyingLiveToDom = false;
+        let lastAppliedWsSig = '';
+        let lastBannerSig = '';
 
         function isTeacherMode() {
             return Boolean(authState && authState.isTeacher);
@@ -227,6 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const answers = session.answers || {};
             const activeQid = String(session.activeQuestionId || '');
             const showCheck = teacherAutoCheck;
+            const wsSig = `${ex.id}|${activeQid}|${showCheck ? 1 : 0}|${JSON.stringify(answers)}`;
+            if (wsSig === lastAppliedWsSig) return;
+            lastAppliedWsSig = wsSig;
 
             isApplyingLiveToDom = true;
             try {
@@ -457,12 +462,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!teacherWatchEnabled) {
+                lastBannerSig = '';
+                lastAppliedWsSig = '';
                 banner.style.display = 'none';
                 banner.innerHTML = '';
                 return;
             }
 
             banner.style.display = 'flex';
+            let nextBannerClass = '';
+            let nextBannerHtml = '';
+            let nextBannerSig = '';
+
             if (sameEx) {
                 const ex = DATA.byId[currentExerciseId];
                 const ansCount = ex ? countAnswered(ex, activeStu.answers || {}) : (activeStu.answeredCount || 0);
@@ -472,65 +483,81 @@ document.addEventListener('DOMContentLoaded', () => {
                 const audioStr = audio.playing
                     ? `▶ ${formatClock(audio.currentTime || 0)}`
                     : `⏸ ${formatClock(audio.currentTime || 0)}`;
-
-                banner.className = 'teacher-live-banner';
-                banner.innerHTML = `
-                    <div class="teacher-live-left">
-                        <span class="teacher-live-dot is-online"></span>
-                        <strong>Đang xem Live: ${esc(activeStu.studentName || activeStu.studentEmail || 'Học viên')}</strong>
-                        <span class="teacher-live-chip green">Đã điền ${ansCount}/${totalQ}</span>
-                        ${activeStu.reason === 'submit'
-                            ? `<span class="teacher-live-chip green">✓ Vừa nộp bài</span>`
-                            : (activeQObj ? `<span class="teacher-live-chip typing">⚡ Đang gõ ${esc(activeQObj.label)}</span>` : '')}
-                        <span class="teacher-live-chip">${esc(audioStr)}</span>
-                    </div>
-                    <div class="teacher-live-right">
-                        <button type="button" class="teacher-live-action ${teacherAutoCheck ? 'active' : ''}" id="btn-live-toggle-check" title="Bật/tắt tự chấm đúng-sai ngay trên ô học viên gõ">
-                            ${teacherAutoCheck ? '👁 Tự chấm: Bật' : '🙈 Tự chấm: Tắt'}
-                        </button>
-                        <button type="button" class="teacher-live-action" id="btn-live-sync-now" title="Đồng bộ lại ngay">↻</button>
-                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch" title="Tắt xem Live để tự gõ">Tắt Live</button>
-                    </div>
-                `;
+                nextBannerSig = `same|${activeStu.studentName}|${ansCount}/${totalQ}|${activeStu.reason}|${activeQObj ? activeQObj.label : ''}|${audioStr}|${teacherAutoCheck ? 1 : 0}`;
+                if (nextBannerSig !== lastBannerSig) {
+                    nextBannerClass = 'teacher-live-banner';
+                    nextBannerHtml = `
+                        <div class="teacher-live-left">
+                            <span class="teacher-live-dot is-online"></span>
+                            <strong>Đang xem Live: ${esc(activeStu.studentName || activeStu.studentEmail || 'Học viên')}</strong>
+                            <span class="teacher-live-chip green">Đã điền ${ansCount}/${totalQ}</span>
+                            ${activeStu.reason === 'submit'
+                                ? `<span class="teacher-live-chip green">✓ Vừa nộp bài</span>`
+                                : (activeQObj ? `<span class="teacher-live-chip typing">⚡ Đang gõ ${esc(activeQObj.label)}</span>` : '')}
+                            <span class="teacher-live-chip">${esc(audioStr)}</span>
+                        </div>
+                        <div class="teacher-live-right">
+                            <button type="button" class="teacher-live-action ${teacherAutoCheck ? 'active' : ''}" id="btn-live-toggle-check" title="Bật/tắt tự chấm đúng-sai ngay trên ô học viên gõ">
+                                ${teacherAutoCheck ? '👁 Tự chấm: Bật' : '🙈 Tự chấm: Tắt'}
+                            </button>
+                            <button type="button" class="teacher-live-action" id="btn-live-sync-now" title="Đồng bộ lại ngay">↻</button>
+                            <button type="button" class="teacher-live-action" id="btn-live-pause-watch" title="Tắt xem Live để tự gõ">Tắt Live</button>
+                        </div>
+                    `;
+                }
                 if (ex) applyLiveAnswersToWorksheet(ex, activeStu);
             } else if (otherEx) {
                 const targetEx = DATA.byId[activeStu.exerciseId];
-                banner.className = 'teacher-live-banner is-other-ex';
-                banner.innerHTML = `
-                    <div class="teacher-live-left">
-                        <span class="teacher-live-dot is-online"></span>
-                        <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang mở bài <strong>${targetEx ? `Ex ${esc(targetEx.num)} — ${esc(targetEx.title)}` : esc(activeStu.exerciseId)}</strong></span>
-                    </div>
-                    <div class="teacher-live-right">
-                        <button type="button" class="teacher-live-action primary" id="btn-live-follow-ex" data-follow-ex="${esc(activeStu.exerciseId)}">Mở theo học viên →</button>
-                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Ẩn</button>
-                    </div>
-                `;
+                nextBannerSig = `other|${activeStu.studentName}|${activeStu.exerciseId}`;
+                if (nextBannerSig !== lastBannerSig) {
+                    nextBannerClass = 'teacher-live-banner is-other-ex';
+                    nextBannerHtml = `
+                        <div class="teacher-live-left">
+                            <span class="teacher-live-dot is-online"></span>
+                            <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang mở bài <strong>${targetEx ? `Ex ${esc(targetEx.num)} — ${esc(targetEx.title)}` : esc(activeStu.exerciseId)}</strong></span>
+                        </div>
+                        <div class="teacher-live-right">
+                            <button type="button" class="teacher-live-action primary" id="btn-live-follow-ex" data-follow-ex="${esc(activeStu.exerciseId)}">Mở theo học viên →</button>
+                            <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Ẩn</button>
+                        </div>
+                    `;
+                }
             } else if (activeStu) {
-                banner.className = 'teacher-live-banner is-waiting';
-                banner.innerHTML = `
-                    <div class="teacher-live-left">
-                        <span class="teacher-live-dot is-online"></span>
-                        <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang trực tuyến (chưa mở bài Listening nào). Khi học viên mở cùng bài này, chữ sẽ tự hiện trực tiếp vào các ô bên dưới.</span>
-                    </div>
-                    <div class="teacher-live-right">
-                        <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Đồng bộ</button>
-                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
-                    </div>
-                `;
+                nextBannerSig = `online|${activeStu.studentName}`;
+                if (nextBannerSig !== lastBannerSig) {
+                    nextBannerClass = 'teacher-live-banner is-waiting';
+                    nextBannerHtml = `
+                        <div class="teacher-live-left">
+                            <span class="teacher-live-dot is-online"></span>
+                            <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang trực tuyến (chưa mở bài Listening nào). Khi học viên mở cùng bài này, chữ sẽ tự hiện trực tiếp vào các ô bên dưới.</span>
+                        </div>
+                        <div class="teacher-live-right">
+                            <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Đồng bộ</button>
+                            <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
+                        </div>
+                    `;
+                }
             } else {
-                banner.className = 'teacher-live-banner is-waiting';
-                banner.innerHTML = `
-                    <div class="teacher-live-left">
-                        <span class="teacher-live-dot ${connStatus === 'connecting' ? 'is-connecting' : ''}"></span>
-                        <span><strong>Chế độ Live HV đang bật</strong> — đang chờ học viên mở bài Listening này trên máy của họ.</span>
-                    </div>
-                    <div class="teacher-live-right">
-                        <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Kiểm tra</button>
-                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
-                    </div>
-                `;
+                nextBannerSig = `wait|${connStatus}`;
+                if (nextBannerSig !== lastBannerSig) {
+                    nextBannerClass = 'teacher-live-banner is-waiting';
+                    nextBannerHtml = `
+                        <div class="teacher-live-left">
+                            <span class="teacher-live-dot ${connStatus === 'connecting' ? 'is-connecting' : ''}"></span>
+                            <span><strong>Chế độ Live đang bật</strong> — đang chờ học viên mở bài Listening này trên máy của họ.</span>
+                        </div>
+                        <div class="teacher-live-right">
+                            <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Kiểm tra</button>
+                            <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
+                        </div>
+                    `;
+                }
             }
+
+            if (nextBannerSig === lastBannerSig) return;
+            lastBannerSig = nextBannerSig;
+            banner.className = nextBannerClass;
+            banner.innerHTML = nextBannerHtml;
 
             // Bind banner actions
             const btnCheck = document.getElementById('btn-live-toggle-check');
@@ -750,6 +777,8 @@ document.addEventListener('DOMContentLoaded', () => {
             inListeningStudio = true;
             activeQuestionId = '';
             lastChangedQuestionId = '';
+            lastAppliedWsSig = '';
+            lastBannerSig = '';
             if (isTeacherMode()) {
                 updateTeacherLiveUI();
                 if (teacherWatchEnabled) requestSnapshot();
@@ -779,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function notifyAudio(immediate) {
             if (isTeacherMode() || !inListeningStudio) return;
             const now = Date.now();
-            if (!immediate && now - lastAudioBroadcastAt < 2500) return;
+            if (!immediate && now - lastAudioBroadcastAt < 4000) return;
             lastAudioBroadcastAt = now;
             scheduleSend('audio', Boolean(immediate));
         }
@@ -837,21 +866,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 3. STUDIO AUDIO PLAYER + A-B LOOP + TTS DIALOGUE FALLBACK (EX 10)
+    // 3. STUDIO AUDIO PLAYER + TTS DIALOGUE FALLBACK (EX 10)
     // ========================================================================
     const audioEl = document.getElementById('studio-audio-el');
     const playBtn = document.getElementById('audio-play-btn');
     const playIcon = document.getElementById('audio-play-icon');
-    const backBtn = document.getElementById('audio-back-btn');
-    const fwdBtn = document.getElementById('audio-fwd-btn');
-    const trackNameEl = document.getElementById('audio-track-name');
     const seekGroupEl = document.getElementById('audio-seek-group');
     const seekSlider = document.getElementById('audio-seek-slider');
     const curTimeEl = document.getElementById('audio-cur-time');
     const durTimeEl = document.getElementById('audio-dur-time');
-    const abMarkersEl = document.getElementById('audio-ab-markers');
-    const abBtn = document.getElementById('audio-ab-btn');
-    const abLabelEl = document.getElementById('audio-ab-label');
     const muteBtn = document.getElementById('audio-mute-btn');
     const muteIcon = document.getElementById('audio-mute-icon');
     const ttsStatusEl = document.getElementById('audio-tts-status');
@@ -859,12 +882,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const audioState = {
         rate: 1,
-        pointA: null,
-        pointB: null,
         useTtsFallback: false,
         ttsPlaying: false,
         ttsIndex: 0
     };
+    let lastHighlightedScriptIdx = null;
+    let lastDisplayedAudioSec = -1;
 
     function formatClock(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
@@ -881,10 +904,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function highlightActiveScriptRow(activeIdx) {
-        document.querySelectorAll('[data-script-row-idx]').forEach(row => {
-            const rIdx = parseInt(row.getAttribute('data-script-row-idx'), 10);
-            row.classList.toggle('is-playing-row', activeIdx !== null && rIdx === activeIdx);
-        });
+        if (activeIdx === lastHighlightedScriptIdx) return;
+        const container = document.getElementById('left-pane-script');
+        if (container) {
+            if (lastHighlightedScriptIdx !== null) {
+                const prevRow = container.querySelector(`[data-script-row-idx="${lastHighlightedScriptIdx}"]`);
+                if (prevRow) prevRow.classList.remove('is-playing-row');
+            }
+            if (activeIdx !== null) {
+                const nextRow = container.querySelector(`[data-script-row-idx="${activeIdx}"]`);
+                if (nextRow) nextRow.classList.add('is-playing-row');
+            }
+        }
+        lastHighlightedScriptIdx = activeIdx;
     }
 
     function syncActiveScriptRowFromTime(currentSec) {
@@ -956,36 +988,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function resetAbLoop() {
-        audioState.pointA = null;
-        audioState.pointB = null;
-        if (abBtn) abBtn.classList.remove('active');
-        if (abLabelEl) abLabelEl.textContent = 'A-B';
-        if (abMarkersEl) abMarkersEl.innerHTML = '';
-    }
-
-    function renderAbOverlay() {
-        if (!abMarkersEl || !audioEl || !audioEl.duration) return;
-        const dur = audioEl.duration;
-        if (audioState.pointA !== null && audioState.pointB !== null) {
-            const leftPct = (audioState.pointA / dur) * 100;
-            const widthPct = Math.max(1, ((audioState.pointB - audioState.pointA) / dur) * 100);
-            abMarkersEl.innerHTML = `<div class="il-ab-highlight" style="left:${leftPct}%;width:${widthPct}%;"></div>`;
-        } else if (audioState.pointA !== null) {
-            const leftPct = (audioState.pointA / dur) * 100;
-            abMarkersEl.innerHTML = `<div class="il-ab-highlight" style="left:${leftPct}%;width:2px;"></div>`;
-        } else {
-            abMarkersEl.innerHTML = '';
-        }
-    }
-
     function activateTtsFallbackForExercise(ex) {
         audioState.useTtsFallback = true;
         audioState.ttsIndex = 0;
         audioState.ttsPlaying = false;
         if (seekGroupEl) seekGroupEl.style.display = 'none';
         if (ttsStatusEl) ttsStatusEl.style.display = 'flex';
-        if (abBtn) abBtn.style.display = 'none';
         if (ttsProgressEl) {
             ttsProgressEl.textContent = `Sẵn sàng đọc ${ex.tapescript.length} lượt thoại (bấm Play ▶)`;
         }
@@ -1041,14 +1049,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function loadAudioForExercise(ex) {
         stopAllAudio();
-        resetAbLoop();
         audioState.useTtsFallback = false;
         audioState.ttsIndex = 0;
+        lastHighlightedScriptIdx = null;
+        lastDisplayedAudioSec = -1;
 
-        if (trackNameEl) trackNameEl.textContent = ex.trackLabel;
         if (seekGroupEl) seekGroupEl.style.display = 'flex';
         if (ttsStatusEl) ttsStatusEl.style.display = 'none';
-        if (abBtn) abBtn.style.display = 'inline-flex';
         if (curTimeEl) curTimeEl.textContent = '00:00';
         if (durTimeEl) durTimeEl.textContent = ex.duration.includes(':') ? ex.duration : '00:00';
         if (seekSlider) seekSlider.value = 0;
@@ -1073,26 +1080,29 @@ document.addEventListener('DOMContentLoaded', () => {
         audioEl.addEventListener('timeupdate', () => {
             if (audioState.useTtsFallback) return;
             const t = audioEl.currentTime || 0;
-            if (curTimeEl) curTimeEl.textContent = formatClock(t);
-            if (seekSlider) seekSlider.value = t;
-            syncActiveScriptRowFromTime(t);
-            if (audioState.pointA !== null && audioState.pointB !== null && t >= audioState.pointB) {
-                audioEl.currentTime = audioState.pointA;
+            const wholeSec = Math.floor(t);
+            if (wholeSec !== lastDisplayedAudioSec) {
+                lastDisplayedAudioSec = wholeSec;
+                if (curTimeEl) curTimeEl.textContent = formatClock(t);
+                if (seekSlider) seekSlider.value = t;
             }
+            syncActiveScriptRowFromTime(t);
             liveSync.notifyAudio(false);
         });
 
         audioEl.addEventListener('play', () => { updatePlayIcon(true); liveSync.notifyAudio(true); });
         audioEl.addEventListener('pause', () => { updatePlayIcon(false); liveSync.notifyAudio(true); });
-        audioEl.addEventListener('seeked', () => { liveSync.notifyAudio(true); });
+        audioEl.addEventListener('seeked', () => {
+            lastDisplayedAudioSec = -1;
+            const t = audioEl.currentTime || 0;
+            if (curTimeEl) curTimeEl.textContent = formatClock(t);
+            if (seekSlider) seekSlider.value = t;
+            syncActiveScriptRowFromTime(t);
+            liveSync.notifyAudio(true);
+        });
         audioEl.addEventListener('ended', () => {
-            if (audioState.pointA !== null && audioState.pointB !== null) {
-                audioEl.currentTime = audioState.pointA;
-                audioEl.play().catch(() => {});
-            } else {
-                updatePlayIcon(false);
-                liveSync.notifyAudio(true);
-            }
+            updatePlayIcon(false);
+            liveSync.notifyAudio(true);
         });
 
         audioEl.addEventListener('error', () => {
@@ -1125,75 +1135,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (backBtn) {
-        backBtn.addEventListener('click', () => {
-            const ex = DATA.byId[currentExerciseId];
-            if (audioState.useTtsFallback) {
-                const nextIdx = Math.max(0, audioState.ttsIndex - 1);
-                if (ex) playTtsFromIndex(ex, nextIdx);
-                return;
-            }
-            if (audioEl) audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 5);
-        });
-    }
-
-    if (fwdBtn) {
-        fwdBtn.addEventListener('click', () => {
-            const ex = DATA.byId[currentExerciseId];
-            if (audioState.useTtsFallback) {
-                const nextIdx = Math.min((ex ? ex.tapescript.length - 1 : 0), audioState.ttsIndex + 1);
-                if (ex) playTtsFromIndex(ex, nextIdx);
-                return;
-            }
-            if (audioEl && audioEl.duration) {
-                audioEl.currentTime = Math.min(audioEl.duration, (audioEl.currentTime || 0) + 5);
-            }
-        });
-    }
-
     if (seekSlider) {
         seekSlider.addEventListener('input', () => {
             if (!audioState.useTtsFallback && audioEl) {
                 audioEl.currentTime = parseFloat(seekSlider.value) || 0;
             }
-        });
-    }
-
-    if (abBtn) {
-        abBtn.addEventListener('click', () => {
-            if (audioState.useTtsFallback || !audioEl || !audioEl.duration) return;
-            if (audioState.pointA === null) {
-                audioState.pointA = audioEl.currentTime || 0;
-                abBtn.classList.add('active');
-                if (abLabelEl) abLabelEl.textContent = `A: ${formatClock(audioState.pointA)}`;
-                renderAbOverlay();
-            } else if (audioState.pointB === null) {
-                const b = audioEl.currentTime || 0;
-                if (b <= audioState.pointA + 0.5) {
-                    resetAbLoop();
-                    return;
-                }
-                audioState.pointB = b;
-                if (abLabelEl) abLabelEl.textContent = `${formatClock(audioState.pointA)}–${formatClock(audioState.pointB)}`;
-                renderAbOverlay();
-                audioEl.currentTime = audioState.pointA;
-            } else {
-                resetAbLoop();
-            }
-        });
-    }
-
-    const SPEED_STEPS = [0.75, 0.9, 1, 1.15, 1.25];
-    const audioSpeedBtn = document.getElementById('audio-speed-btn');
-    const audioSpeedLabel = document.getElementById('audio-speed-label');
-    if (audioSpeedBtn) {
-        audioSpeedBtn.addEventListener('click', () => {
-            const curIdx = SPEED_STEPS.indexOf(audioState.rate);
-            const nextRate = SPEED_STEPS[(curIdx + 1) % SPEED_STEPS.length];
-            audioState.rate = nextRate;
-            if (audioEl) audioEl.playbackRate = nextRate;
-            if (audioSpeedLabel) audioSpeedLabel.textContent = `${nextRate.toFixed(nextRate % 1 === 0 ? 1 : 2).replace(/0$/, '')}x`;
-            audioSpeedBtn.classList.toggle('active', nextRate !== 1);
         });
     }
 
@@ -1217,111 +1163,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ========================================================================
-    // 4. SPLIT RESIZER, COUNTDOWN TIMER, FONT SIZE & HIGHLIGHT PEN
+    // 4. WORKSHEET CONTAINER & HIGHLIGHT PEN
     // ========================================================================
-    function attachSplitResizer(resizerEl, workspaceEl, minPct, maxPct) {
-        if (!resizerEl || !workspaceEl) return;
-        let rafId = null;
-        let latestX = 0;
-
-        const applyWidth = () => {
-            rafId = null;
-            const rect = workspaceEl.getBoundingClientRect();
-            if (rect.width <= 0) return;
-            let pct = ((latestX - rect.left) / rect.width) * 100;
-            pct = Math.max(minPct, Math.min(maxPct, pct));
-            workspaceEl.style.setProperty('--left-pane-width', `${pct.toFixed(1)}%`);
-        };
-
-        const onMouseMove = (e) => {
-            latestX = e.clientX;
-            if (!rafId) rafId = requestAnimationFrame(applyWidth);
-        };
-
-        const onMouseUp = () => {
-            window.removeEventListener('mousemove', onMouseMove);
-            window.removeEventListener('mouseup', onMouseUp);
-            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-            resizerEl.classList.remove('dragging');
-            document.body.style.cursor = '';
-            document.body.style.userSelect = '';
-        };
-
-        resizerEl.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            resizerEl.classList.add('dragging');
-            document.body.style.cursor = 'col-resize';
-            document.body.style.userSelect = 'none';
-            window.addEventListener('mousemove', onMouseMove);
-            window.addEventListener('mouseup', onMouseUp);
-        });
-    }
-
-    attachSplitResizer(
-        document.getElementById('listening-split-resizer'),
-        document.getElementById('listening-split-workspace'),
-        28,
-        70
-    );
-
-    // Countdown Timer
-    const timerBtn = document.getElementById('studio-timer-btn');
-    const timerDisplay = document.getElementById('studio-timer-display');
-    let timerSeconds = 300;
-    let timerDefaultSeconds = 300;
-    let timerInterval = null;
-
-    function renderTimerDisplay() {
-        if (!timerDisplay) return;
-        const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-        const s = (timerSeconds % 60).toString().padStart(2, '0');
-        timerDisplay.textContent = `${m}:${s}`;
-    }
-
-    function resetStudioTimer(defaultSec) {
-        if (timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-        }
-        timerDefaultSeconds = defaultSec || 300;
-        timerSeconds = timerDefaultSeconds;
-        if (timerBtn) timerBtn.classList.remove('running', 'warning');
-        renderTimerDisplay();
-    }
-
-    if (timerBtn) {
-        timerBtn.addEventListener('click', () => {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                timerBtn.classList.remove('running');
-                return;
-            }
-            if (timerSeconds <= 0) {
-                timerSeconds = timerDefaultSeconds;
-                timerBtn.classList.remove('warning');
-            }
-            timerBtn.classList.add('running');
-            timerInterval = setInterval(() => {
-                if (timerSeconds > 0) {
-                    timerSeconds--;
-                    renderTimerDisplay();
-                    if (timerSeconds <= 60) {
-                        timerBtn.classList.remove('running');
-                        timerBtn.classList.add('warning');
-                    }
-                } else {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    if (timerDisplay) timerDisplay.textContent = 'Hết giờ!';
-                }
-            }, 1000);
-        });
-    }
-
-    // Worksheet Body Container
     const wsBodyEl = document.getElementById('ws-body-container');
-    function applyWsFontSize() {}
 
     // Highlight Pen Tool (matches VSTEP Writing)
     const highlightBtn = document.getElementById('btn-highlight-toggle');
@@ -1877,38 +1721,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
         }
-
-        if (sec1Grid) {
-            const theoryCard = `
-                <button type="button" class="tej-lesson-card" data-open-view="ly-thuyet">
-                    <div class="tej-card-top">
-                        <span class="tej-card-icon-box is-yellow"><i class="fas fa-compass"></i></span>
-                        <div class="tej-card-badges">
-                            <span class="tej-card-type-pill is-accent">Nền tảng</span>
-                        </div>
-                    </div>
-                    <h3 class="tej-card-title">Listening Strategy &amp; Overview</h3>
-                    <p class="tej-card-desc">Chiến thuật nghe 3 bước Pre–While–Post, 7 dạng câu hỏi trọng tâm và quy tắc tránh bẫy đổi ý.</p>
-                    <div class="tej-card-meta-row">
-                        <span class="tej-card-meta-left">3 bước chuẩn · 7 dạng bài</span>
-                        <span class="tej-card-part-tag">GUIDE</span>
-                    </div>
-                    <div class="tej-card-footer">
-                        <span class="tej-status-pill is-todo">Lý thuyết</span>
-                        <span class="tej-card-cta"><span>XEM NGAY</span> <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </button>
-            `;
-            sec1Grid.innerHTML = theoryCard + sec1All.map(renderExerciseCardHtml).join('');
-            const sec1HubCount = document.getElementById('sec1-hub-count');
-            if (sec1HubCount) sec1HubCount.textContent = `${sec1All.length} bài nghe`;
-        }
-
-        if (sec2Grid) {
-            sec2Grid.innerHTML = sec2All.map(renderExerciseCardHtml).join('');
-            const sec2HubCount = document.getElementById('sec2-hub-count');
-            if (sec2HubCount) sec2HubCount.textContent = `${sec2All.length} bài nghe`;
-        }
     }
 
     document.querySelectorAll('[data-tej-part]').forEach(btn => {
@@ -2011,17 +1823,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================================================
     // 7. STUDIO ACCORDIONS (WORD BANK, TAPESCRIPT, ANSWER KEY & TIPS)
     // ========================================================================
-    function setWordbankOpen(open) {
-        const card = document.getElementById('tej-wordbank-accordion');
-        const trigger = document.getElementById('tej-wordbank-trigger');
-        const body = document.getElementById('tej-wordbank-body');
-        const topBtn = document.getElementById('btn-toggle-wordbank');
-        if (card) card.classList.toggle('is-open', open);
-        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (body) body.style.display = open ? 'block' : 'none';
-        if (topBtn) topBtn.classList.toggle('active', open);
-    }
-
     function setTranscriptOpen(open) {
         const isOpen = open !== false;
         const card = document.getElementById('tej-transcript-accordion');
@@ -2032,25 +1833,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    const wbTrigger = document.getElementById('tej-wordbank-trigger');
-    const wbTopBtn = document.getElementById('btn-toggle-wordbank');
     const trTrigger = document.getElementById('tej-transcript-trigger');
     const tipsTrigger = document.getElementById('tej-tips-trigger');
 
-    if (wbTrigger) {
-        wbTrigger.addEventListener('click', () => {
-            const card = document.getElementById('tej-wordbank-accordion');
-            setWordbankOpen(!(card && card.classList.contains('is-open')));
-        });
-    }
-    if (wbTopBtn) {
-        wbTopBtn.addEventListener('click', () => {
-            const card = document.getElementById('tej-wordbank-accordion');
-            const nextOpen = !(card && card.classList.contains('is-open'));
-            setWordbankOpen(nextOpen);
-            if (nextOpen && card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-    }
     if (trTrigger) {
         trTrigger.addEventListener('click', () => {
             const card = document.getElementById('tej-transcript-accordion');
@@ -2069,21 +1854,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function switchLeftTab(tabKey) {
-        const normalized = tabKey === 'key' ? 'key' : 'script';
-        currentLeftTab = normalized;
-        document.querySelectorAll('[data-left-tab]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-left-tab') === normalized);
-        });
+    function switchLeftTab() {
         const scriptEl = document.getElementById('left-pane-script');
-        const keyEl = document.getElementById('left-pane-key');
-        if (scriptEl) scriptEl.style.display = normalized === 'script' ? 'block' : 'none';
-        if (keyEl) keyEl.style.display = normalized === 'key' ? 'block' : 'none';
+        if (scriptEl) scriptEl.style.display = 'block';
     }
-
-    document.querySelectorAll('[data-left-tab]').forEach(btn => {
-        btn.addEventListener('click', () => switchLeftTab(btn.getAttribute('data-left-tab')));
-    });
 
     function decorateScriptText(enText, scriptVocab, evidenceList) {
         let html = esc(enText);
@@ -2272,68 +2046,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         sent.classList.toggle('is-translated');
                     };
                 });
-            }
-        }
-
-        // --- TAB 3: ANSWER KEY & EXPLANATIONS ---
-        const keyEl = document.getElementById('left-pane-key');
-        if (keyEl) {
-            const unlocked = canViewSolutions && (isSubmitted || unlockedKeySet.has(ex.id));
-            if (!canViewSolutions) {
-                keyEl.innerHTML = `
-                    <div class="il-script-guard">
-                        <div style="font-size:28px;margin-bottom:8px;">🔒</div>
-                        <h3>Đáp án đối chiếu (Answer Key) đang bị khóa</h3>
-                        <p>Bạn cần hoàn thành phiếu bài tập ở khung bên phải và bấm <strong>Kiểm tra &amp; Nộp bài</strong> thì hệ thống mới mở khóa đáp án chuẩn và lời giải chi tiết từng câu.</p>
-                        <button type="button" class="nb-back-btn" id="btn-back-to-pre-from-key">
-                            <i class="fas fa-arrow-left"></i> Quay lại Từ vựng &amp; Mẹo
-                        </button>
-                    </div>
-                `;
-                const btnBack = document.getElementById('btn-back-to-pre-from-key');
-                if (btnBack) btnBack.onclick = () => { setTranscriptOpen(false); setWordbankOpen(true); };
-            } else if (!unlocked) {
-                keyEl.innerHTML = `
-                    <div class="il-script-guard">
-                        <div style="font-size:28px;margin-bottom:8px;">👨‍🏫</div>
-                        <h3>Chế độ Giáo viên - Mở xem Đáp án</h3>
-                        <p>Học viên chỉ xem được đáp án sau khi nộp bài. Tài khoản Giáo viên có thể mở xem trước bất cứ lúc nào.</p>
-                        <button type="button" class="nb-back-btn" id="btn-unlock-key">
-                            <i class="fas fa-key"></i> Mở xem Đáp án ngay
-                        </button>
-                    </div>
-                `;
-                const btn = document.getElementById('btn-unlock-key');
-                if (btn) btn.onclick = () => { unlockedKeySet.add(ex.id); renderLeftPanes(ex); };
-            } else {
-                keyEl.innerHTML = `
-                    <div class="il-card-box">
-                        <div class="il-card-box-head">
-                            <span class="il-card-box-title"><i class="fas fa-check-double" style="color:#2563EB;"></i> Answer Key &amp; Giải thích</span>
-                            <span class="il-card-box-sub">${ex.questions.length} mục chấm điểm</span>
-                        </div>
-                        <div class="ej-table-wrap">
-                            <table class="ej-vocab-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width:96px;">Câu</th>
-                                        <th style="width:165px;">Đáp án chuẩn</th>
-                                        <th>Giải thích / Dẫn chứng</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${ex.questions.map(q => `
-                                        <tr>
-                                            <td style="font-family:'JetBrains Mono',monospace;font-weight:800;">${esc(q.label)}</td>
-                                            <td style="font-weight:800;color:#1D4ED8;">${esc(q.answerDisplay)}</td>
-                                            <td style="font-size:13px;color:#3F3F46;">${esc(q.explanation || '')}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `;
             }
         }
     }
@@ -3310,9 +3022,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.toggle('is-current', btn.getAttribute('data-sb-lesson-id') === ex.id);
         });
 
-        // Load audio & timer
+        // Load audio
         loadAudioForExercise(ex);
-        resetStudioTimer(ex.sectionGroup === 'section2' ? 480 : 300);
 
         // Load saved answers only from official submitted attempt (no local auto-draft)
         const cloudSub = getCloudSub(ex.id);
@@ -3321,7 +3032,6 @@ document.addEventListener('DOMContentLoaded', () => {
         activeMapTargetId = '1';
         if (wsBodyEl) {
             wsBodyEl.innerHTML = renderWorksheetBody(ex, draftAns);
-            applyWsFontSize();
             bindWorksheetInteractions(ex);
         }
 
@@ -3369,9 +3079,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rightScroll) rightScroll.scrollTop = 0;
     }
 
-    // Submit & Reset Worksheet Buttons
+    // Submit Worksheet Button
     const wsSubmitBtn = document.getElementById('ws-submit-btn');
-    const wsResetBtn = document.getElementById('ws-reset-btn');
 
     if (wsSubmitBtn) {
         wsSubmitBtn.addEventListener('click', async () => {
@@ -3415,23 +3124,6 @@ document.addEventListener('DOMContentLoaded', () => {
             authState.isSubmitting = false;
             wsSubmitBtn.disabled = false;
             wsSubmitBtn.innerHTML = `<span>Nộp lại</span><i class="fas fa-arrow-right"></i>`;
-        });
-    }
-
-    if (wsResetBtn) {
-        wsResetBtn.addEventListener('click', () => {
-            const ex = DATA.byId[currentExerciseId];
-            if (!ex) return;
-            if (!confirm(`Xóa toàn bộ câu trả lời hiện tại của bài "${ex.title}" để nghe làm lại từ đầu?`)) return;
-            if (wsBodyEl) {
-                wsBodyEl.innerHTML = renderWorksheetBody(ex, {});
-                bindWorksheetInteractions(ex);
-            }
-            renderBottomQuestionNav(ex);
-            updateAnsweredStatus(ex);
-            const scoreBox = document.getElementById('ws-result-summary-box');
-            if (scoreBox) { scoreBox.style.display = 'none'; scoreBox.innerHTML = ''; }
-            liveSync.notifyChange('', true);
         });
     }
 

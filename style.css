@@ -447,11 +447,6 @@ h1, h2, h3, h4 {
     color: #18181B;
 }
 
-.vs-sb-task-pill.t2 {
-    background: #DDD6FE;
-    color: #3730A3;
-}
-
 .vs-sb-acc-toggle {
     width: 28px;
     height: 28px;
@@ -651,139 +646,6 @@ h1, h2, h3, h4 {
 }
 
 /* Topbar Dashboard Left: Section Crumb + Studio Search Pill */
-.vs-dashboard-topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.vs-section-crumb {
-    display: inline-flex;
-    align-items: center;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 2px solid #18181B;
-    background: #FFE55C;
-    color: #18181B;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    box-shadow: 2px 2px 0px #18181B;
-}
-
-.ej-topbar-search-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 300px;
-    max-width: 100%;
-    height: 36px;
-    padding: 0 14px;
-    background: #F4F1EA;
-    border: 2px solid #18181B;
-    border-radius: 999px;
-    transition: background-color 0.12s ease, box-shadow 0.12s ease;
-}
-
-.ej-topbar-search-wrap:focus-within {
-    background: #FFFFFF;
-    box-shadow: 2px 2px 0px #18181B;
-}
-
-.ej-search-ico {
-    font-size: 12.5px;
-    color: #52525B;
-    flex-shrink: 0;
-}
-
-.ej-quick-search-input {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: #18181B;
-}
-
-.ej-quick-search-input::placeholder {
-    color: #71717A;
-}
-
-.ej-search-dropdown {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    width: 390px;
-    max-width: calc(100vw - 32px);
-    background: #FFFFFF;
-    border: 2px solid #18181B;
-    border-radius: 12px;
-    box-shadow: 4px 4px 0px #18181B;
-    z-index: 500;
-    max-height: 380px;
-    overflow-y: auto;
-}
-
-.ej-search-result-btn {
-    width: 100%;
-    text-align: left;
-    border: none;
-    border-bottom: 1px solid #F4F4F5;
-    background: #FFFFFF;
-    padding: 10px 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-family: inherit;
-}
-
-.ej-search-result-btn:last-child {
-    border-bottom: none;
-}
-
-.ej-search-result-btn:hover {
-    background: #F4F1EA;
-}
-
-.ej-search-res-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #18181B;
-}
-
-.ej-search-res-sub {
-    font-size: 11.5px;
-    color: #71717A;
-    margin-top: 2px;
-}
-
-.ej-search-res-tag {
-    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1.5px solid #18181B;
-    background: #FFE55C;
-    color: #18181B;
-    white-space: nowrap;
-}
-
-.ej-search-empty {
-    padding: 14px 12px;
-    font-size: 12.8px;
-    color: #71717A;
-    text-align: center;
-}
 
 .ej-focus-nav-group {
     display: flex;
@@ -900,13 +762,6 @@ h1, h2, h3, h4 {
     line-height: 1.6;
 }
 
-.il-home-stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
 .nb-section-bar {
     display: flex;
     align-items: center;
@@ -931,152 +786,6 @@ h1, h2, h3, h4 {
 }
 
 /* 2-Column Neo-Brutalist Unit Card Grid */
-.nb-units-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.nb-unit-card {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    font-family: inherit;
-    background: #FFFFFF;
-    border: 2.5px solid #18181B;
-    border-radius: 0;
-    box-shadow: 4px 4px 0px #18181B;
-    padding: 20px 22px;
-    cursor: pointer;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
-    min-height: 224px;
-}
-
-.nb-unit-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #18181B;
-}
-
-.nb-unit-card:active {
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px #18181B;
-}
-
-.nb-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-
-.nb-unit-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    background: #FFE55C;
-    border: 2px solid #18181B;
-    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    font-size: 17px;
-    font-weight: 800;
-    color: #18181B;
-    flex-shrink: 0;
-}
-
-.nb-unit-num.num-muted {
-    background: #F4F4F5;
-    color: #52525B;
-}
-
-.nb-status-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border: 1.5px solid #D4D4D8;
-    background: #FFFFFF;
-    color: #71717A;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.25;
-}
-
-.nb-status-badge.status-ready {
-    border: 2px solid #18181B;
-    color: #18181B;
-    font-weight: 700;
-}
-
-.nb-status-badge.status-done {
-    border: 2px solid #166534;
-    background: #DCFCE7;
-    color: #166534;
-    font-weight: 800;
-}
-
-.nb-card-title {
-    margin: 0 0 8px;
-    font-size: 18px;
-    font-weight: 900;
-    color: #18181B;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-}
-
-.nb-card-vi {
-    border-left: 4px solid #E5484D;
-    padding-left: 9px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #3F3F46;
-    line-height: 1.4;
-}
-
-.nb-card-desc {
-    margin: 0 0 16px;
-    font-size: 13.5px;
-    font-weight: 400;
-    color: #52525B;
-    line-height: 1.58;
-    flex: 1;
-}
-
-.nb-card-footer {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1.5px dashed #D4D4D8;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.nb-card-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    font-weight: 700;
-    color: #3F3F46;
-}
-
-.nb-card-meta i {
-    color: #52525B;
-    margin-right: 3px;
-}
-
-.nb-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 800;
-    color: #18181B;
-    white-space: nowrap;
-}
 
 /* ============================================================================
    OVERVIEW THEORY VIEW (#ly-thuyet) — NEO-BRUTALIST DASHBOARD STYLE
@@ -1394,16 +1103,6 @@ h1, h2, h3, h4 {
     animation: none;
 }
 
-.draft-lesson-view {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-    background: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    color: #18181B;
-}
-
 /* Pinned Neo-Brutalist Studio Audio Bar */
 .il-audio-bar {
     min-height: 54px;
@@ -1452,42 +1151,6 @@ h1, h2, h3, h4 {
     box-shadow: 2px 2px 0px #18181B;
 }
 
-.il-audio-skip-btn {
-    height: 34px;
-    padding: 0 9px;
-    border: 1.5px solid #18181B;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #18181B;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    transition: background-color 0.12s ease;
-}
-
-.il-audio-skip-btn:hover {
-    background: #FFE55C;
-}
-
-.il-track-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 10px;
-    border-radius: 8px;
-    border: 1.5px solid #18181B;
-    background: #FFFFFF;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #18181B;
-}
-
 .il-audio-center {
     flex: 1;
     min-width: 180px;
@@ -1518,12 +1181,6 @@ h1, h2, h3, h4 {
     height: 8px;
     accent-color: #18181B;
     cursor: pointer;
-}
-
-.il-ab-markers {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
 }
 
 .il-ab-highlight {
@@ -1600,223 +1257,7 @@ h1, h2, h3, h4 {
     box-shadow: 2px 2px 0px #18181B;
 }
 
-.il-speed-group {
-    display: inline-flex;
-    align-items: center;
-    background: #FFFFFF;
-    border: 1.5px solid #18181B;
-    border-radius: 8px;
-    padding: 2px;
-    gap: 2px;
-}
-
-.il-speed-btn {
-    padding: 3px 7px;
-    border: none;
-    border-radius: 5px;
-    background: transparent;
-    color: #52525B;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.il-speed-btn:hover {
-    color: #18181B;
-    background: #F4F4F5;
-}
-
-.il-speed-btn.active {
-    background: #18181B;
-    color: #FFE55C;
-}
-
 /* Split Workspace */
-.draft-split-workspace {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: var(--left-pane-width, 46%) 8px 1fr;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    position: relative;
-}
-
-.draft-split-resizer {
-    width: 8px;
-    background: #FAFAFA;
-    border-left: 1px solid #E4E4E7;
-    border-right: 1px solid #E4E4E7;
-    cursor: col-resize;
-    position: relative;
-    z-index: 20;
-    transition: background-color 0.15s ease;
-}
-
-.draft-split-resizer::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 2px;
-    height: 36px;
-    border-radius: 999px;
-    background: #D4D4D8;
-}
-
-.draft-split-resizer:hover,
-.draft-split-resizer.dragging {
-    background: #FFE55C;
-}
-
-.draft-split-pane {
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.ej-pane-left {
-    background: #FFFFFF;
-}
-
-.ej-pane-right {
-    background: #FAFAFA;
-}
-
-.draft-pane-sticky-header {
-    min-height: 46px;
-    padding: 7px 16px;
-    border-bottom: 1px solid #E4E4E7;
-    background: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-}
-
-.draft-pane-header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.draft-prompt-select {
-    height: 32px;
-    max-width: 245px;
-    padding: 0 26px 0 10px;
-    border-radius: 7px;
-    border: 1.5px solid #18181B;
-    background-color: #FFFFFF;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2318181B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
-    background-size: 13px;
-    appearance: none;
-    color: #18181B;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    outline: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.draft-level-pills-group {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    background: #F4F4F5;
-    padding: 3px;
-    border-radius: 8px;
-    flex-shrink: 0;
-}
-
-.draft-level-btn {
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: none;
-    background: transparent;
-    color: #52525B;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.14s ease;
-    white-space: nowrap;
-}
-
-.draft-level-btn:hover {
-    color: #18181B;
-}
-
-.draft-level-btn.active {
-    background: #18181B;
-    color: #FFFFFF;
-}
-
-.ej-header-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    border: 1.5px solid #18181B;
-    background: #FFE55C;
-    color: #18181B;
-    white-space: nowrap;
-}
-
-.ej-pane-heading {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #18181B;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.draft-pane-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.il-worksheet-tools {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.font-btn {
-    background: #F4F4F5;
-    border: 1px solid #D4D4D8;
-    padding: 4px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    color: #3F3F46;
-    transition: all 0.14s ease;
-}
-
-.font-btn:hover {
-    background: #E4E4E7;
-    color: #18181B;
-}
 
 .highlight-toggle-btn {
     background: #FEF08A !important;
@@ -1847,109 +1288,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
     text-decoration: line-through;
 }
 
-.draft-timer-pill {
-    height: 30px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid #D4D4D8;
-    background: #F4F4F5;
-    color: #27272A;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-}
-
-.draft-timer-pill.running {
-    background: #DCFCE7;
-    border-color: #16A34A;
-    color: #166534;
-}
-
-.draft-timer-pill.warning {
-    background: #FEF3C7;
-    border-color: #D97706;
-    color: #92400E;
-}
-
-.draft-pane-scroll-body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 18px 20px 44px;
-}
-
-.draft-pane-scroll-body::-webkit-scrollbar {
-    width: 6px;
-}
-
-.draft-pane-scroll-body::-webkit-scrollbar-thumb {
-    background: #D4D4D8;
-    border-radius: 999px;
-}
-
-.draft-pane-inner-container {
-    max-width: 820px;
-    margin: 0 auto;
-}
-
 /* ============================================================================
    LEFT PANE: PRE-LISTENING WORD BANK, TAPESCRIPT & ANSWER KEY
    ============================================================================ */
-
-.il-theme-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border: 2px solid #18181B;
-    box-shadow: 3px 3px 0px #18181B;
-    margin-bottom: 16px;
-}
-
-.il-theme-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.il-theme-ico {
-    width: 44px;
-    height: 44px;
-    background: #FFFFFF;
-    border: 2px solid #18181B;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    color: #18181B;
-    flex-shrink: 0;
-}
-
-.il-theme-kicker {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #3F3F46;
-}
-
-.il-theme-title {
-    font-size: 16.5px;
-    font-weight: 900;
-    color: #18181B;
-}
-
-.il-theme-vi {
-    font-size: 13px;
-    color: #3F3F46;
-    font-weight: 500;
-}
 
 .il-card-box {
     background: #FFFFFF;
@@ -2042,30 +1383,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     opacity: 0.7;
 }
 
-.il-tips-list {
-    margin: 0;
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 13.8px;
-    line-height: 1.6;
-    color: #27272A;
-}
-
 /* Tapescript Panel */
-.il-script-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-    padding: 10px 14px;
-    background: #F4F1EA;
-    border: 1.5px solid #18181B;
-    border-radius: 10px;
-}
 
 .il-script-guard {
     text-align: center;
@@ -2085,114 +1403,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-size: 13.5px;
     color: #52525B;
     margin-bottom: 16px;
-}
-
-.il-script-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.il-script-turn {
-    padding: 11px 14px;
-    background: #FAFAFA;
-    border: 1px solid #E4E4E7;
-    border-radius: 8px;
-    font-size: 14.5px;
-    line-height: 1.72;
-    color: #18181B;
-    transition: border-color 0.14s ease, background-color 0.14s ease;
-}
-
-.il-script-turn:hover {
-    border-color: #A1A1AA;
-}
-
-.il-script-turn-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-}
-
-.il-speaker-tag {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #0F766E;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.il-turn-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.il-turn-mini-btn {
-    padding: 2px 7px;
-    border-radius: 5px;
-    border: 1px solid #D4D4D8;
-    background: #FFFFFF;
-    color: #52525B;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.il-turn-mini-btn:hover {
-    border-color: #18181B;
-    color: #18181B;
-    background: #FFE55C;
-}
-
-.il-script-vi {
-    display: none;
-    margin-top: 8px;
-    padding-top: 7px;
-    border-top: 1px dashed #E4E4E7;
-    font-size: 13.2px;
-    color: #B91C1C;
-    line-height: 1.55;
-}
-
-.il-script-turn.show-vi .il-script-vi {
-    display: block;
-}
-
-.il-vocab-underline {
-    position: relative;
-    border-bottom: 2.5px solid #D97706;
-    background: #FEF3C7;
-    padding: 0 3px;
-    border-radius: 3px;
-    font-weight: 700;
-    color: #92400E;
-    cursor: pointer;
-}
-
-.il-vocab-underline:hover {
-    background: #FFE55C;
-    color: #18181B;
-}
-
-.il-vocab-pop {
-    display: none;
-    font-size: 12px;
-    font-weight: 600;
-    background: #18181B;
-    color: #FFE55C;
-    padding: 2px 7px;
-    border-radius: 4px;
-    margin-left: 4px;
-}
-
-.il-vocab-underline.open .il-vocab-pop {
-    display: inline;
 }
 
 .il-evidence-mark {
@@ -2247,59 +1457,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
    RIGHT PANE: INTERACTIVE WORKSHEET ENGINE (ALL 15 EXERCISES)
    ============================================================================ */
 
-.draft-exercise-card {
-    border: 2px solid #18181B;
-    border-radius: 12px;
-    background: #FFFFFF;
-    overflow: hidden;
-    box-shadow: 4px 4px 0px #18181B;
-}
-
-.draft-exercise-card-header {
-    padding: 15px 18px;
-    border-bottom: 1.5px solid #E4E4E7;
-    background: #FAFAFA;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.draft-exercise-head-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    flex: 1;
-    min-width: 220px;
-}
-
-.draft-exercise-num-pill {
-    padding: 4px 9px;
-    border-radius: 7px;
-    background: #18181B;
-    color: #FFE55C;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 800;
-    flex-shrink: 0;
-    margin-top: 2px;
-}
-
-.draft-exercise-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: #18181B;
-    margin: 0;
-}
-
-.draft-exercise-instruction {
-    font-size: 13px;
-    color: #52525B;
-    margin-top: 3px;
-    font-style: italic;
-}
-
 .il-word-limit-badge {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
@@ -2310,13 +1467,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border: 1.5px solid #DC2626;
     border-radius: 6px;
     white-space: nowrap;
-}
-
-.draft-exercise-card-body {
-    padding: 20px 22px;
-    font-size: var(--ws-font-size, 15px);
-    line-height: 1.95;
-    color: #18181B;
 }
 
 .il-ws-subhead {
@@ -2545,7 +1695,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .il-tick-btn:hover {
@@ -2725,7 +1875,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #27272A;
     text-align: left;
     cursor: pointer;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .il-mcq-opt:hover {
@@ -2818,45 +1968,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Worksheet Footer & Buttons */
-.draft-exercise-card-footer {
-    padding: 12px 18px;
-    background: #F4F1EA;
-    border-top: 2px solid #18181B;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.il-footer-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.draft-writing-status-text {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #B45309;
-}
-
-.draft-writing-status-text.ready {
-    color: #15803D;
-}
-
-.il-autosave-hint {
-    font-size: 11.5px;
-    color: #71717A;
-}
-
-.il-footer-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-}
 
 .draft-mini-btn {
     padding: 6px 11px;
@@ -2883,60 +1994,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     cursor: not-allowed;
 }
 
-.draft-submit-btn {
-    padding: 7px 16px;
-    border-radius: 8px;
-    border: 2px solid #18181B;
-    background: #18181B;
-    color: #FFE55C;
-    font-family: inherit;
-    font-size: 12.8px;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 2px 2px 0px #FFE55C;
-    transition: transform 0.1s ease, background-color 0.12s ease;
-}
-
-.draft-submit-btn:hover:not(:disabled) {
-    background: #27272A;
-    transform: translate(-1px, -1px);
-}
-
-.draft-submit-btn:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
 /* Instant Score Result Card */
-.il-score-card {
-    margin-top: 16px;
-    border: 2px solid #18181B;
-    border-radius: 12px;
-    background: #FFFFFF;
-    box-shadow: 4px 4px 0px #18181B;
-    padding: 16px 18px;
-}
-
-.il-score-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-bottom: 12px;
-    border-bottom: 1.5px dashed #E4E4E7;
-    margin-bottom: 12px;
-}
-
-.il-score-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
 
 .il-band-pill {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -3308,7 +2366,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     text-decoration: none;
     white-space: nowrap;
     box-shadow: 2px 2px 0px #18181B;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .top-pill-btn:hover {
@@ -3359,11 +2417,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-}
-
-.topbar-logout-hint {
-    color: #71717A;
-    font-weight: 500;
 }
 
 /* Notification Bell */
@@ -3561,48 +2614,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Teacher Feedback Box */
-.writing-teacher-feedback-box {
-    margin-top: 14px;
-    border: 2px solid #16A34A;
-    border-radius: 10px;
-    background: #F0FDF4;
-    padding: 13px 16px;
-    font-size: 13.8px;
-    line-height: 1.6;
-    color: #14532D;
-}
-
-.writing-tf-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-
-.writing-tf-title {
-    font-weight: 800;
-    color: #166534;
-    font-size: 13px;
-}
-
-.writing-tf-score {
-    display: inline-block;
-    padding: 2px 9px;
-    border-radius: 4px;
-    border: 1.5px solid #166534;
-    background: #DCFCE7;
-    color: #166534;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.writing-tf-comment {
-    margin: 0;
-    white-space: pre-wrap;
-}
 
 /* Breakdown Table (Student + Teacher) */
 .ai-corr-table-wrap {
@@ -3645,11 +2656,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
    TEACHER PORTAL (teacher.html)
    ============================================================================ */
 
-.teacher-page-shell {
-    min-height: 100vh;
-    background: #FAFAFA;
-}
-
 .teacher-topbar {
     min-height: 60px;
     padding: 10px 28px;
@@ -3660,38 +2666,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-}
-
-.teacher-brand-title {
-    font-size: 15.5px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: #18181B;
-}
-
-.teacher-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.cloud-mode-pill {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border: 1.5px solid #18181B;
-    background: #DCFCE7;
-    color: #166534;
-}
-
-.teacher-container {
-    max-width: 1120px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 28px 24px 64px;
 }
 
 .teacher-stats-grid {
@@ -3721,29 +2695,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #18181B;
     margin-top: 4px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-}
-
-.teacher-tabs-bar {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-}
-
-.teacher-tab-btn {
-    padding: 9px 16px;
-    border: 2px solid #18181B;
-    background: #FFFFFF;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 13.5px;
-    cursor: pointer;
-    color: #18181B;
-}
-
-.teacher-tab-btn.active {
-    background: #FFE55C;
-    box-shadow: 3px 3px 0px #18181B;
 }
 
 .teacher-filter-bar {
@@ -3781,23 +2732,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 12px 14px;
     border-bottom: 1px solid #E4E4E7;
     vertical-align: middle;
-}
-
-.provider-pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 4px;
-    border: 1px solid #D4D4D8;
-    background: #FAFAFA;
-    color: #3F3F46;
-}
-
-.provider-pill.google {
-    background: #EFF6FF;
-    border-color: #BFDBFE;
-    color: #1D4ED8;
 }
 
 .submission-review-card {
@@ -3870,13 +2804,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     background: #27272A;
 }
 
-.teacher-row-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
 .btn-danger-outline {
     height: 34px;
     padding: 0 11px;
@@ -3900,34 +2827,24 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 @media (max-width: 1024px) {
     .app-layout.split-tab-active .ej-main-shell,
+
     .app-layout.split-tab-active .content-area,
+
     .content-area:has(#listening-studio.active),
-    #listening-studio.active,
-    .draft-lesson-view {
+
+    #listening-studio.active {
         height: auto;
         max-height: none;
         overflow: visible;
     }
 
-    .draft-split-workspace {
-        grid-template-columns: 1fr;
-        height: auto;
-        overflow: visible;
-    }
+    
 
-    .draft-split-resizer {
-        display: none;
-    }
+    
 
-    .draft-split-pane {
-        height: auto;
-        overflow: visible;
-    }
+    
 
-    .draft-pane-scroll-body {
-        overflow: visible;
-        padding: 16px 14px 28px;
-    }
+    
 
     .il-map-layout {
         grid-template-columns: 1fr;
@@ -3977,28 +2894,25 @@ body.highlight-mode-active mark.custom-highlight:hover {
         z-index: 400;
     }
 
-    .vs-section-crumb {
-        display: none;
-    }
+    
 
-    .ej-topbar-search-wrap {
-        width: 200px;
-    }
+    
 
-    .nb-units-grid,
+    
     .dt-stats-grid,
-    .il-home-stats-row,
+
     .il-form-grid,
-    .il-mcq-opts {
+
+    .il-mcq-opts  {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 640px) {
-    .ej-topbar-search-wrap,
-    .topbar-logout-hint,
+    
     .dt-topbar-context,
-    .dt-topbar-divider {
+
+    .dt-topbar-divider  {
         display: none;
     }
 
@@ -4017,11 +2931,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
         gap: 8px;
     }
 
-    .il-speed-group {
-        display: none;
-    }
+    
 }
-
 
 /* ============================================================================
    COMPACT & CLEAN STUDIO REFINEMENT (v1.3)
@@ -4104,17 +3015,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Sleeker Topbar Pills */
-.vs-section-crumb {
-    height: 30px;
-    padding: 0 11px;
-    font-size: 11.5px;
-}
-
-.ej-topbar-search-wrap {
-    width: 268px;
-    height: 32px;
-    padding: 0 12px;
-}
 
 .notif-bell-btn,
 .user-account-pill,
@@ -4159,42 +3059,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Compact Horizontal Stat Strip on Home */
-.il-home-stats-row {
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.il-stat-pill-card {
-    background: #FFFFFF;
-    border: 2px solid #18181B;
-    box-shadow: 3px 3px 0px #18181B;
-    padding: 11px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.il-stat-pill-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.il-stat-pill-label {
-    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #71717A;
-    text-transform: uppercase;
-}
-
-.il-stat-pill-val {
-    font-size: 16px;
-    font-weight: 900;
-    color: #18181B;
-    line-height: 1.25;
-}
 
 .nb-section-bar {
     margin-bottom: 12px;
@@ -4205,58 +3069,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Cleaner, Tighter Unit Cards */
-.nb-units-grid {
-    gap: 14px;
-}
-
-.nb-unit-card {
-    border-width: 2px;
-    box-shadow: 3px 3px 0px #18181B;
-    padding: 16px 18px;
-    min-height: 168px;
-}
-
-.nb-unit-card:hover {
-    transform: translate(-1.5px, -1.5px);
-    box-shadow: 4.5px 4.5px 0px #18181B;
-}
-
-.nb-card-top {
-    margin-bottom: 10px;
-}
-
-.nb-unit-num {
-    width: 38px;
-    height: 38px;
-    font-size: 15px;
-}
-
-.nb-status-badge {
-    padding: 3px 8px;
-    font-size: 11.5px;
-}
-
-.nb-card-title {
-    font-size: 16.5px;
-    margin-bottom: 6px;
-}
-
-.nb-card-vi {
-    border-left-width: 3px;
-    padding-left: 8px;
-    margin-bottom: 7px;
-    font-size: 13.2px;
-}
-
-.nb-card-desc {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 12px;
-}
-
-.nb-card-footer {
-    padding-top: 10px;
-}
 
 /* Sleek Single-Line Audio Bar in Listening Studio */
 .app-layout.split-tab-active .content-area,
@@ -4281,9 +3093,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     font-size: 12px;
 }
 
-.il-audio-skip-btn,
-.il-audio-tool-btn,
-.il-track-pill {
+.il-audio-tool-btn {
     height: 29px;
     padding: 0 8px;
     border-radius: 6px;
@@ -4296,87 +3106,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Calm Minimalist Zinc Focus Studio Panes (Matching VSTEP Essay View) */
-.draft-split-workspace {
-    grid-template-columns: var(--left-pane-width, 44%) 7px 1fr;
-}
-
-.draft-pane-sticky-header {
-    min-height: 42px;
-    padding: 5px 14px;
-    gap: 8px;
-}
-
-.draft-prompt-select {
-    height: 29px;
-    max-width: 255px;
-    padding: 0 30px 0 10px;
-    font-size: 12px;
-    border: 1px solid #D4D4D8;
-}
-
-.draft-prompt-select:hover,
-.draft-prompt-select:focus {
-    border-color: #18181B;
-}
-
-.draft-level-btn {
-    padding: 3px 9px;
-    font-size: 11.5px;
-}
-
-.ej-header-pill {
-    padding: 3px 8px;
-    font-size: 11.5px;
-    border-width: 1px;
-}
-
-.ej-pane-heading {
-    font-size: 13.5px;
-}
-
-.draft-timer-pill {
-    height: 28px;
-    padding: 0 9px;
-    font-size: 11.5px;
-}
-
-.font-btn {
-    padding: 3px 7px;
-    font-size: 11.5px;
-}
-
-.draft-pane-scroll-body {
-    padding: 14px 16px 32px;
-}
 
 /* Cleaner Left Pane Cards (No visual clutter) */
-.il-theme-banner {
-    padding: 10px 13px;
-    border-width: 1.5px;
-    box-shadow: 2px 2px 0px #18181B;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-
-.il-theme-ico {
-    width: 36px;
-    height: 36px;
-    font-size: 15px;
-    border-radius: 6px;
-    border-width: 1.5px;
-}
-
-.il-theme-kicker {
-    font-size: 10px;
-}
-
-.il-theme-title {
-    font-size: 14.5px;
-}
-
-.il-theme-vi {
-    font-size: 12.2px;
-}
 
 .il-card-box {
     border: 1px solid #E4E4E7;
@@ -4419,50 +3150,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     transform: none;
 }
 
-.il-tips-list {
-    font-size: 13px;
-    line-height: 1.55;
-    gap: 6px;
-}
-
-.il-script-controls {
-    padding: 8px 11px;
-    margin-bottom: 10px;
-    border: 1px solid #D4D4D8;
-    border-radius: 8px;
-}
-
-.il-script-turn {
-    padding: 9px 12px;
-    font-size: 13.8px;
-    line-height: 1.65;
-}
-
 /* Cleaner Right Pane Worksheet Card */
-.draft-exercise-card {
-    border: 1.5px solid #D4D4D8;
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.draft-exercise-card-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid #E4E4E7;
-}
-
-.draft-exercise-title {
-    font-size: 15px;
-}
-
-.draft-exercise-instruction {
-    font-size: 12.5px;
-}
-
-.draft-exercise-card-body {
-    padding: 16px 18px;
-    font-size: var(--ws-font-size, 14.5px);
-    line-height: 1.85;
-}
 
 .il-cloze-para {
     padding: 12px 14px;
@@ -4479,16 +3167,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-radius: 5px;
 }
 
-.draft-exercise-card-footer {
-    padding: 10px 16px;
-    background: #FAFAFA;
-    border-top: 1px solid #E4E4E7;
-}
-
-.il-icon-only-btn {
-    padding: 6px 9px;
-}
-
 .draft-mini-btn {
     padding: 5px 10px;
     font-size: 12px;
@@ -4499,17 +3177,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .draft-mini-btn:hover:not(:disabled) {
     border-color: #18181B;
     background: #F4F1EA;
-}
-
-.draft-submit-btn {
-    padding: 6px 14px;
-    font-size: 12.5px;
-    border-radius: 7px;
-    box-shadow: none;
-}
-
-.draft-submit-btn:hover:not(:disabled) {
-    box-shadow: 2px 2px 0px #FFE55C;
 }
 
 /* Compact Vocab Bank, History & Theory */
@@ -4569,39 +3236,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 13px 15px;
 }
 
-.il-score-card {
-    margin-top: 12px;
-    border-width: 1.5px;
-    box-shadow: 3px 3px 0px #18181B;
-    padding: 13px 15px;
-}
-
 /* Minimalist Icon-Only Skip Buttons & Compact Time Pill (v1.5) */
-.il-audio-icon-btn {
-    width: 30px;
-    padding: 0;
-    justify-content: center;
-    font-size: 12px;
-}
-
-.il-audio-time-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 29px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid #D4D4D8;
-    background: #FFFFFF;
-}
-
-.il-audio-time-sep {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11px;
-    color: #A1A1AA;
-    font-weight: 700;
-}
-
 
 /* ============================================================================
    THE ENGLISH JOURNEY INSPIRED LISTENING REDESIGN (v2.7)
@@ -4694,109 +3329,8 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Skill & Resource Switcher Tabs */
-.tej-skill-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.tej-skill-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border: 2px solid var(--tej-ink);
-    border-radius: 0;
-    background: #FFFFFF;
-    color: var(--tej-ink);
-    font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-}
-
-.tej-skill-tab:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--tej-ink);
-}
-
-.tej-skill-tab.active {
-    background: var(--tej-info);
-    color: var(--tej-ink);
-    box-shadow: 3px 3px 0 var(--tej-ink);
-}
 
 /* Sky-Blue Neo-Brutalist Stats Summary Banner */
-.tej-stats-banner {
-    position: relative;
-    overflow: hidden;
-    background: var(--tej-info);
-    border: 3px solid var(--tej-ink);
-    border-radius: 0;
-    box-shadow: 4px 4px 0 var(--tej-ink);
-    padding: 20px 22px 22px;
-    margin-bottom: 24px;
-}
-
-.tej-stats-watermark {
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 132px;
-    color: var(--tej-ink);
-    opacity: 0.08;
-    pointer-events: none;
-}
-
-.tej-stats-meta {
-    position: relative;
-    z-index: 1;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--tej-ink);
-    margin-bottom: 14px;
-}
-
-.tej-stats-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.tej-stat-box {
-    background: rgba(255, 255, 255, 0.78);
-    border: 2px solid var(--tej-ink);
-    border-radius: 0;
-    padding: 11px 14px;
-}
-
-.tej-stat-label {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #3F3F46;
-    margin-bottom: 4px;
-}
-
-.tej-stat-value {
-    font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1.15;
-    color: var(--tej-ink);
-    font-variant-numeric: tabular-nums;
-}
 
 /* Part Filter Pills & Status Dropdown Row */
 .tej-filter-row {
@@ -5148,65 +3682,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Top Utility Bar */
-.tej-studio-topbar {
-    height: 54px;
-    min-height: 54px;
-    flex-shrink: 0;
-    background: #FFFFFF;
-    border-bottom: 1px solid #E4E4E7;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.tej-studio-topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.tej-studio-ex-select {
-    max-width: 310px;
-    height: 36px;
-    padding: 0 30px 0 12px;
-    border: 1px solid #D4D4D8;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #18181B;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    outline: none;
-    transition: border-color 0.14s ease;
-}
-
-.tej-studio-ex-select:hover,
-.tej-studio-ex-select:focus {
-    border-color: #18181B;
-}
-
-.tej-studio-code-pill {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #52525B;
-    background: #F4F4F5;
-    border: 1px solid #E4E4E7;
-    border-radius: 6px;
-    padding: 4px 9px;
-    white-space: nowrap;
-}
-
-.tej-studio-topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
 
 .tej-tool-btn {
     height: 36px;
@@ -5230,34 +3705,10 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-color: #D4D4D8;
 }
 
-.tej-timer-btn {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-.tej-timer-btn.running {
-    background: #FEF3C7;
-    border-color: #FCD34D;
-    color: #92400E;
-}
-
-.tej-vocab-toggle-btn.active {
-    background: #EFF6FF;
-    border-color: #93C5FD;
-    color: #1D4ED8;
-}
-
 #listening-studio .highlight-toggle-btn.active {
     background: #FEF08A;
     border-color: #EAB308;
     color: #713F12;
-}
-
-.tej-icon-btn {
-    width: 36px;
-    padding: 0;
-    justify-content: center;
 }
 
 .tej-submit-cta {
@@ -5287,46 +3738,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Sub-header Strip */
-.tej-studio-subbar {
-    height: 44px;
-    min-height: 44px;
-    flex-shrink: 0;
-    background: #FFFFFF;
-    border-bottom: 1px solid #E4E4E7;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.tej-subbar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    color: #18181B;
-    min-width: 0;
-}
-
-.tej-subbar-sep {
-    color: #D4D4D8;
-}
-
-.tej-subbar-type {
-    color: #71717A;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.tej-subbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
 
 #listening-studio .il-word-limit-badge {
     border: 1px solid #FDE68A;
@@ -5339,58 +3750,9 @@ body.highlight-mode-active mark.custom-highlight:hover {
     box-shadow: none;
 }
 
-#listening-studio .il-autosave-hint {
-    font-size: 12px;
-    color: #71717A;
-    font-weight: 500;
-}
-
 /* Scrollable Centered Exam Workspace */
-.tej-studio-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 20px 44px;
-    background: #FAFAFA;
-}
-
-.tej-exam-column {
-    max-width: 880px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
 
 /* 1. Clean White Rounded Audio Player Bar (overrides neo-brutalist strip inside studio) */
-#listening-studio .il-audio-bar.tej-audio-card {
-    background: #FFFFFF;
-    border: 1px solid #E4E4E7;
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    padding: 10px 16px;
-    height: auto;
-    min-height: 54px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.tej-audio-part-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #27272A;
-    padding-right: 10px;
-    border-right: 1px solid #E4E4E7;
-    margin-right: 4px;
-    white-space: nowrap;
-}
-
-.tej-audio-part-tag i {
-    color: #52525B;
-}
 
 #listening-studio .il-audio-play-btn {
     width: 34px;
@@ -5406,22 +3768,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 #listening-studio .il-audio-play-btn:hover {
     background: #27272A;
     transform: none;
-}
-
-#listening-studio .il-audio-skip-btn.il-audio-icon-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    border: 1px solid #E4E4E7;
-    background: #FAFAFA;
-    color: #3F3F46;
-    box-shadow: none;
-    font-size: 11.5px;
-}
-
-#listening-studio .il-audio-skip-btn.il-audio-icon-btn:hover {
-    background: #F4F4F5;
-    border-color: #D4D4D8;
 }
 
 #listening-studio .il-audio-time {
@@ -5464,25 +3810,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     overflow: hidden;
 }
 
-.tej-accordion-trigger {
-    width: 100%;
-    background: #FFFFFF;
-    border: none;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    text-align: left;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    transition: background 0.14s ease;
-}
-
-.tej-accordion-trigger:hover {
-    background: #FAFAFA;
-}
-
 .tej-acc-left {
     display: flex;
     align-items: center;
@@ -5508,49 +3835,10 @@ body.highlight-mode-active mark.custom-highlight:hover {
     color: #71717A;
 }
 
-.tej-acc-chevron {
-    color: #71717A;
-    font-size: 12px;
-    flex-shrink: 0;
-    transition: transform 0.18s ease;
-}
-
-.tej-accordion-card.is-open .tej-acc-chevron {
-    transform: rotate(180deg);
-}
-
 .tej-accordion-body {
     border-top: 1px solid #F4F4F5;
     padding: 16px 18px;
     background: #FFFFFF;
-}
-
-.tej-acc-subtabs {
-    display: inline-flex;
-    gap: 6px;
-    padding: 4px;
-    background: #F4F4F5;
-    border-radius: 8px;
-    margin-bottom: 14px;
-}
-
-.tej-acc-subtab {
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: #52525B;
-    padding: 6px 12px;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.14s ease, color 0.14s ease;
-}
-
-.tej-acc-subtab.active {
-    background: #FFFFFF;
-    color: #18181B;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 /* Word Bank Chips inside clean Studio Accordion */
@@ -5583,22 +3871,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     padding: 20px;
     box-shadow: none;
     text-align: center;
-}
-
-#listening-studio .il-script-controls {
-    background: #FAFAFA;
-    border: 1px solid #E4E4E7;
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-    box-shadow: none;
-}
-
-#listening-studio .il-script-turn {
-    background: #FAFAFA;
-    border: 1px solid #E4E4E7;
-    border-radius: 8px;
-    box-shadow: none;
 }
 
 /* 4. Clean IELTS Exam Question Paper Card */
@@ -5803,13 +4075,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     border-radius: 6px;
     border: 1px solid #D4D4D8;
     box-shadow: none;
-}
-
-#listening-studio .il-score-card {
-    background: #FFFFFF;
-    border: 1px solid #E4E4E7;
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 /* 6. Warm Amber Strategy & Tips Card (matches step_25_shot_1.png) */
@@ -6032,24 +4297,18 @@ body.highlight-mode-active mark.custom-highlight:hover {
     .tej-page-title {
         font-size: 26px;
     }
-    .tej-stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .tej-studio-topbar {
-        padding: 0 12px;
-    }
-    .tej-studio-ex-select {
-        max-width: 170px;
-    }
-    .tej-studio-code-pill,
-    .tej-tool-hide-sm {
+    
+    
+    
+    
+    .tej-tool-hide-sm  {
         display: none;
     }
     .tej-paper-card {
         padding: 18px 16px 22px;
     }
-    .tej-studio-subbar,
-    .tej-studio-bottombar {
+    
+    .tej-studio-bottombar  {
         padding: 0 14px;
     }
 }
@@ -6058,25 +4317,13 @@ body.highlight-mode-active mark.custom-highlight:hover {
     .tej-cards-grid {
         grid-template-columns: 1fr;
     }
-    .tej-audio-part-tag {
-        display: none;
-    }
+    
 }
 
 /* ---------------------------------------------------------------------------
    v2.8 REFINEMENTS: Static Studio Title, Unified Click-to-Translate Tapescript
    & Compact Result Card (no breakdown table)
    --------------------------------------------------------------------------- */
-
-.tej-studio-ex-title {
-    font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    color: #18181B;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
 
 /* Unified Single-Passage Tapescript (Timestamp Seek + Left-Aligned Grid + Active Row Highlight) */
 .tej-script-passage {
@@ -6141,13 +4388,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
     line-height: 1;
 }
 
-.tej-script-speaker-cell {
-    font-weight: 800;
-    color: #18181B;
-    text-align: left;
-    white-space: nowrap;
-}
-
 .tej-script-text-cell {
     text-align: left;
     min-width: 0;
@@ -6166,14 +4406,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-script-subhead:first-child {
     margin-top: 0;
-}
-
-.tej-script-para {
-    margin: 0 0 10px;
-}
-
-.tej-script-para:last-child {
-    margin-bottom: 0;
 }
 
 .tej-script-speaker {
@@ -6209,15 +4441,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 /* Compact Score Summary Bar (no breakdown table below) */
-#listening-studio .tej-score-compact {
-    padding: 16px 20px;
-}
-
-#listening-studio .tej-score-compact .il-score-top {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
 
 /* ---------------------------------------------------------------------------
    v3.0 REFINEMENTS: Always-Visible Pre-Listening Header & Redesigned
@@ -6498,13 +4721,6 @@ body.highlight-mode-active mark.custom-highlight:hover {
    Right Half (50%): Tapescript (always visible alongside worksheet)
    --------------------------------------------------------------------------- */
 
-.tej-audio-bar-wrap {
-    flex-shrink: 0;
-    background: #FAFAFA;
-    border-bottom: 1px solid #E4E4E7;
-    padding: 10px 20px;
-}
-
 .tej-split-workspace {
     flex: 1;
     min-height: 0;
@@ -6518,6 +4734,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     height: 100%;
     min-height: 0;
     overflow-y: auto;
+    contain: layout style;
     padding: 18px 20px 40px;
 }
 
@@ -6597,9 +4814,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
         border-right: none;
         border-bottom: 1px solid #E4E4E7;
     }
-    .tej-audio-bar-wrap {
-        padding: 8px 12px;
-    }
+    
 }
 
 /* ---------------------------------------------------------------------------
@@ -6627,16 +4842,13 @@ body.highlight-mode-active mark.custom-highlight:hover {
     height: 32px;
 }
 
-#listening-studio .tej-unified-bar .il-audio-skip-btn.il-audio-icon-btn,
 #listening-studio .tej-unified-bar .il-audio-tool-btn,
+
 #listening-studio .tej-unified-bar .tej-tool-btn,
-#listening-studio .tej-unified-bar .tej-submit-cta {
+
+#listening-studio .tej-unified-bar .tej-submit-cta  {
     height: 32px;
     font-size: 12.5px;
-}
-
-#listening-studio .tej-unified-bar .tej-icon-btn {
-    width: 32px;
 }
 
 .tej-unified-actions {
@@ -6815,28 +5027,14 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .teacher-live-dot.is-live-on {
     background: #EF4444;
-    animation: teacherLiveRedPulse 1.5s infinite;
 }
 
 .teacher-live-dot.is-online {
     background: #22C55E;
-    animation: teacherLivePulse 1.5s infinite;
 }
 
 .teacher-live-dot.is-connecting {
     background: #F59E0B;
-}
-
-@keyframes teacherLiveRedPulse {
-    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
-    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-}
-
-@keyframes teacherLivePulse {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
-    70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
 .teacher-live-banner {

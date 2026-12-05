@@ -387,6 +387,7 @@
   height: 100%;
   min-height: 0;
   overflow-y: auto;
+  contain: layout style;
   padding: 26px 34px 56px;
 }
 
@@ -524,12 +525,12 @@
 
 .record-btn.recording {
   background: #DC2626;
-  animation: spPulseRec 1.5s infinite;
+  animation: spPulseRec 1.8s ease-in-out infinite;
 }
 
 @keyframes spPulseRec {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
 }
 
 .rec-timer-badge {
@@ -738,13 +739,6 @@
   cursor: wait;
 }
 
-.stepper-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .btn-prev-q {
   height: 38px;
   padding: 0 14px;
@@ -794,6 +788,7 @@
   height: 100%;
   min-height: 0;
   overflow-y: auto;
+  contain: layout style;
   background: #FFFDF9;
   border-left: 2px solid var(--accent-amber);
   padding: 24px 32px 64px;
@@ -840,7 +835,7 @@
   font-weight: 600;
   color: #52525B;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .level-switch-btn:hover {
@@ -874,17 +869,6 @@
   color: #18181B;
 }
 
-.guide-bullets {
-  list-style: disc;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #27272A;
-}
-
 .guide-numbered {
   list-style: decimal;
   padding-left: 20px;
@@ -909,7 +893,7 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .listen-sample-btn:hover {
@@ -1508,7 +1492,7 @@
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .ai-listen-inline-btn:hover {
@@ -1843,7 +1827,7 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .student-info-icon-btn:hover {
@@ -1950,7 +1934,7 @@
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
 }
 
 .drilldown-skill-pill:hover {
@@ -2737,7 +2721,6 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
-
 
 /* Strategy fallback list styling */
 .sp-strategy-list li {

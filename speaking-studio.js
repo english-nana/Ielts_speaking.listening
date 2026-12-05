@@ -1990,7 +1990,7 @@
     const totalQ = topic.questions.length;
     const maxRecLabel = formatDuration(MAX_REC_SEC);
     const lvl = state.selectedLevel;
-    const levelData = question.levels[lvl] || question.levels.b1;
+    const levelData = (question.levels && (question.levels[lvl] || question.levels.b1)) || null;
     const activeGroup = getGroupForTopic(topic);
 
     const qData = getQuestionData(qId);
@@ -2220,10 +2220,6 @@
           <aside class="right-pane" aria-label="Gợi ý dàn bài">
             <div class="right-pane-inner">
               ${(() => {
-                const hasAnalysis = Boolean(
-                  question.analysis &&
-                    (question.analysis.questionType || question.analysis.tense || question.analysis.length)
-                );
                 const hasStrategy = Boolean(
                   levelData &&
                     ((Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0) ||
@@ -2810,7 +2806,7 @@
     const btnListenSample = mount.querySelector("#btn-listen-sample");
     if (btnListenSample) {
       btnListenSample.onclick = () => {
-        const ld = question.levels[state.selectedLevel] || question.levels.b1;
+        const ld = (question.levels && (question.levels[state.selectedLevel] || question.levels.b1)) || null;
         if (ld && ld.modelAnswer) speakEnglishText(ld.modelAnswer);
       };
     }
