@@ -876,12 +876,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 2. SPEECH SYNTHESIS (WORD PRONUNCIATION + MISSING TRACK 62 FALLBACK)
+    // 2. SPEECH / PRONUNCIATION ENGINE (HTML5 MP3 AUDIO + WEB SPEECH FALLBACK)
     // ========================================================================
     let activeSpeechUtterance = null;
     let activeSpeechTimer = null;
     let activeSpeechEl = null;
     let cachedEnglishVoice = null;
+    let speechSeq = 0;
+    const wordTtsAudio = new Audio();
+    wordTtsAudio.preload = 'auto';
 
     function resolveListeningEnglishVoice() {
         if (!('speechSynthesis' in window)) return null;
@@ -919,8 +922,103 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {}
     }
 
+    function splitSpeechChunks(text, maxLen = 170) {
+        if (text.length <= maxLen) return [text];
+        const parts = text.match(/[^.!?;]+[.!?;]*/g) || [text];
+        const chunks = [];
+        let buf = '';
+        for (const p of parts) {
+            const s = p.trim();
+            if (!s) continue;
+            if ((buf + ' ' + s).trim().length <= maxLen) {
+                buf = (buf + ' ' + s).trim();
+            } else {
+                if (buf) chunks.push(buf);
+                if (s.length <= maxLen) {
+                    buf = s;
+                } else {
+                    const words = s.split(/\s+/);
+                    let wBuf = '';
+                    for (const w of words) {
+                        if ((wBuf + ' ' + w).trim().length <= maxLen) wBuf = (wBuf + ' ' + w).trim();
+                        else { if (wBuf) chunks.push(wBuf); wBuf = w; }
+                    }
+                    buf = wBuf;
+                }
+            }
+        }
+        if (buf) chunks.push(buf);
+        return chunks.length ? chunks : [text.slice(0, maxLen)];
+    }
+
+    function stopWordPronunciation() {
+        speechSeq++;
+        if (activeSpeechTimer) {
+            clearTimeout(activeSpeechTimer);
+            activeSpeechTimer = null;
+        }
+        try {
+            wordTtsAudio.onended = null;
+            wordTtsAudio.onerror = null;
+            wordTtsAudio.pause();
+            wordTtsAudio.currentTime = 0;
+        } catch (e) {}
+        if ('speechSynthesis' in window) {
+            try {
+                if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {}
+        }
+        activeSpeechUtterance = null;
+        if (activeSpeechEl) {
+            activeSpeechEl.classList.remove('is-speaking');
+            activeSpeechEl = null;
+        }
+    }
+
+    function speakViaWebSpeechFallback(clean, rate, mySeq, clearVisual) {
+        if (mySeq !== speechSeq) return;
+        if (!('speechSynthesis' in window)) {
+            clearVisual();
+            return;
+        }
+        try {
+            const synth = window.speechSynthesis;
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = 'en-GB';
+            utter.rate = rate;
+            utter.volume = 1;
+            const preferred = resolveListeningEnglishVoice();
+            if (preferred) {
+                utter.voice = preferred;
+                utter.lang = preferred.lang || 'en-GB';
+            }
+            let started = false;
+            const guardTimer = setTimeout(() => {
+                if (mySeq === speechSeq && !started) clearVisual();
+            }, 1800);
+            utter.onstart = () => { started = true; };
+            utter.onend = () => {
+                clearTimeout(guardTimer);
+                clearVisual();
+            };
+            utter.onerror = () => {
+                clearTimeout(guardTimer);
+                clearVisual();
+            };
+            activeSpeechUtterance = utter;
+            if (synth.paused) {
+                try { synth.resume(); } catch (e) {}
+            }
+            synth.speak(utter);
+        } catch (e) {
+            clearVisual();
+        }
+    }
+
     function speakEnglish(text, rate = 0.95, triggerEl = null) {
-        if (!('speechSynthesis' in window) || !text) return;
+        if (!text) return;
         const clean = String(text)
             .replace(/<[^>]*>?/gm, '')
             .replace(/\.{2,}|…/g, ' ')
@@ -929,68 +1027,66 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
         if (!clean) return;
 
-        try {
-            const synth = window.speechSynthesis;
-            if (activeSpeechTimer) {
-                clearTimeout(activeSpeechTimer);
-                activeSpeechTimer = null;
-            }
-            if (activeSpeechEl) {
-                activeSpeechEl.classList.remove('is-speaking');
-                activeSpeechEl = null;
-            }
+        stopWordPronunciation();
+        const mySeq = speechSeq;
 
-            const startSpeaking = (useVoice) => {
-                const utter = new SpeechSynthesisUtterance(clean);
-                utter.lang = 'en-GB';
-                utter.rate = rate;
-                utter.volume = 1;
-                if (useVoice) {
-                    const preferred = resolveListeningEnglishVoice();
-                    if (preferred) {
-                        utter.voice = preferred;
-                        utter.lang = preferred.lang || 'en-GB';
-                    }
-                }
-                let started = false;
-                let retried = false;
-                const clearVisual = () => {
-                    if (triggerEl) triggerEl.classList.remove('is-speaking');
-                    if (activeSpeechEl === triggerEl) activeSpeechEl = null;
-                    if (activeSpeechUtterance === utter) activeSpeechUtterance = null;
-                };
-                utter.onstart = () => { started = true; };
-                utter.onend = clearVisual;
-                utter.onerror = () => {
-                    if (useVoice && !started && !retried) {
-                        retried = true;
-                        startSpeaking(false);
-                        return;
-                    }
-                    clearVisual();
-                };
+        const clearVisual = () => {
+            if (mySeq !== speechSeq) return;
+            if (triggerEl) triggerEl.classList.remove('is-speaking');
+            if (activeSpeechEl === triggerEl) activeSpeechEl = null;
+            activeSpeechUtterance = null;
+        };
 
-                activeSpeechUtterance = utter;
-                if (triggerEl) {
-                    triggerEl.classList.add('is-speaking');
-                    activeSpeechEl = triggerEl;
+        if (triggerEl) {
+            triggerEl.classList.add('is-speaking');
+            activeSpeechEl = triggerEl;
+        }
+
+        const chunks = splitSpeechChunks(clean, 170);
+        let chunkIdx = 0;
+
+        const playChunk = (providerStep) => {
+            if (mySeq !== speechSeq) return;
+            if (chunkIdx >= chunks.length) {
+                clearVisual();
+                return;
+            }
+            const chunk = chunks[chunkIdx];
+            const url = providerStep === 0
+                ? `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en-GB&q=${encodeURIComponent(chunk)}`
+                : `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunk)}&type=1`;
+
+            const handleFail = () => {
+                if (mySeq !== speechSeq) return;
+                if (providerStep === 0) {
+                    playChunk(1);
+                } else {
+                    speakViaWebSpeechFallback(chunks.slice(chunkIdx).join(' '), rate, mySeq, clearVisual);
                 }
-                if (synth.paused) {
-                    try { synth.resume(); } catch (e) {}
-                }
-                synth.speak(utter);
             };
 
-            if (synth.speaking || synth.pending) {
-                synth.cancel();
-                activeSpeechTimer = setTimeout(() => {
-                    activeSpeechTimer = null;
-                    startSpeaking(true);
-                }, 60);
-            } else {
-                startSpeaking(true);
+            wordTtsAudio.onended = () => {
+                if (mySeq !== speechSeq) return;
+                chunkIdx++;
+                if (chunkIdx < chunks.length) playChunk(0);
+                else clearVisual();
+            };
+            wordTtsAudio.onerror = handleFail;
+
+            try {
+                wordTtsAudio.src = url;
+                wordTtsAudio.playbackRate = Math.min(1.5, Math.max(0.7, rate || 0.95));
+                wordTtsAudio.volume = 1;
+                const playPromise = wordTtsAudio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(handleFail);
+                }
+            } catch (e) {
+                handleFail();
             }
-        } catch (e) {}
+        };
+
+        playChunk(0);
     }
 
     // ========================================================================
@@ -1101,6 +1197,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function stopAllAudio() {
         stopTtsPlayback();
+        stopWordPronunciation();
         if (audioEl) {
             try { audioEl.pause(); } catch (e) {}
         }

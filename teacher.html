@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>IELTS Basic - Quản lý Học viên</title>
   <link rel="icon" href="data:," />
@@ -109,15 +110,51 @@
         return email ? email.split("@")[0] : "admin";
       }
 
+      const teacherTtsAudio = new Audio();
+      teacherTtsAudio.preload = "auto";
+      let teacherTtsSeq = 0;
+
       function speakEnglishText(rawText) {
-        if (!("speechSynthesis" in window) || !rawText) return;
-        const clean = String(rawText).replace(/<[^>]*>?/gm, "").trim();
+        if (!rawText) return;
+        const clean = String(rawText)
+          .replace(/<[^>]*>?/gm, "")
+          .replace(/\.{2,}|…/g, " ")
+          .replace(/\s*\/\s*/g, ", ")
+          .replace(/\s+/g, " ")
+          .trim();
         if (!clean) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(clean);
-        utter.lang = "en-US";
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
+        const mySeq = ++teacherTtsSeq;
+        try { teacherTtsAudio.pause(); teacherTtsAudio.currentTime = 0; } catch (_e) {}
+
+        const playProvider = (step) => {
+          if (mySeq !== teacherTtsSeq) return;
+          const url = step === 0
+            ? `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en-US&q=${encodeURIComponent(clean.slice(0, 170))}`
+            : `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean.slice(0, 170))}&type=2`;
+          const onFail = () => {
+            if (mySeq !== teacherTtsSeq) return;
+            if (step === 0) playProvider(1);
+            else if ("speechSynthesis" in window) {
+              try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(clean);
+                utter.lang = "en-US";
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+              } catch (_e) {}
+            }
+          };
+          teacherTtsAudio.onerror = onFail;
+          try {
+            teacherTtsAudio.src = url;
+            teacherTtsAudio.volume = 1;
+            const p = teacherTtsAudio.play();
+            if (p && typeof p.catch === "function") p.catch(onFail);
+          } catch (_e) {
+            onFail();
+          }
+        };
+        playProvider(0);
       }
 
       document.addEventListener("click", e => {
