@@ -72,12 +72,6 @@
     submitErrorMsg: "",
     vocabModalOpen: false,
     vocabSearchQuery: "",
-    ideaBankModalGroupId: null,
-    ideaBankHubTab: ALL_GROUPS.reduce((acc, g) => {
-      acc[g.id] = "pieces";
-      return acc;
-    }, {}),
-    ideaPiecesLang: "vi", // "vi" | "en"
     hubStatusFilter: "all",
     part1CollapsedGroups: {},
     sbPart1OpenGroupId: ALL_GROUPS[0] ? ALL_GROUPS[0].id : null,
@@ -1575,174 +1569,16 @@
   // ==========================================================================
   function getTopicProgressState(topic) {
     let submittedCount = 0;
-    let hasDraft = false;
     topic.questions.forEach(q => {
       const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
-      if (!qd) return;
-      if (qd.submittedTakeId) {
+      if (qd && qd.submittedTakeId) {
         submittedCount++;
-      } else if ((qd.attempts && qd.attempts.length > 0) || (qd.ideaNote && qd.ideaNote.trim())) {
-        hasDraft = true;
       }
     });
     const total = topic.questions.length;
     if (submittedCount >= total && total > 0) return { key: "done", submittedCount, total };
-    if (submittedCount > 0 || hasDraft) return { key: "in_progress", submittedCount, total };
+    if (submittedCount > 0) return { key: "in_progress", submittedCount, total };
     return { key: "todo", submittedCount: 0, total };
-  }
-
-  function renderIdeaBankPiecesHtml(group) {
-    const pieces = group.pieces || [];
-    const lang = state.ideaPiecesLang === "en" ? "en" : "vi";
-    const hasEn = pieces.some(p => Boolean(p.en));
-
-    return `
-      ${
-        hasEn
-          ? `
-            <div class="sp-pieces-lang-bar">
-              <div class="sp-pieces-lang-switch" role="group" aria-label="Chuyển ngôn ngữ gợi ý ý chính">
-                <button type="button" class="sp-pieces-lang-btn ${lang === "vi" ? "active" : ""}" data-sp-pieces-lang="vi">Tiếng Việt</button>
-                <button type="button" class="sp-pieces-lang-btn ${lang === "en" ? "active" : ""}" data-sp-pieces-lang="en">Tiếng Anh</button>
-              </div>
-              <span class="sp-pieces-lang-hint">${
-                lang === "en"
-                  ? "Cách diễn đạt tiếng Anh dùng từ vựng & mẫu câu chung của nhóm."
-                  : "Bấm Tiếng Anh để xem cách diễn đạt dùng từ vựng & mẫu câu chung của nhóm."
-              }</span>
-            </div>
-          `
-          : ""
-      }
-      <div class="sp-idea-pieces-grid" data-count="${pieces.length}">
-        ${pieces
-          .map(p => {
-            const hasBullets =
-              lang === "en"
-                ? Array.isArray(p.bulletsEn) && p.bulletsEn.length > 0
-                : Array.isArray(p.bulletsVi) && p.bulletsVi.length > 0;
-            const bodyHtml = hasBullets
-              ? `<ul class="sp-piece-bullets ${lang === "en" ? "is-en" : ""}">${(lang === "en" ? p.bulletsEn : p.bulletsVi)
-                  .map(item => `<li>${item}</li>`)
-                  .join("")}</ul>`
-              : `<p class="sp-idea-piece-vi ${lang === "en" ? "is-en" : ""}">${
-                  lang === "en" && p.en ? p.en : escapeHtml(p.vi)
-                }</p>`;
-            return `
-              <div class="sp-idea-piece-card">
-                <div class="sp-idea-piece-top">
-                  <span class="sp-idea-piece-badge">${escapeHtml(p.badge)}</span>
-                </div>
-                <div class="sp-idea-piece-title">${escapeHtml(p.title)}</div>
-                ${bodyHtml}
-                <div class="sp-idea-piece-use">${escapeHtml(p.useFor)}</div>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-    `;
-  }
-
-  function renderIdeaBankVocabHtml(group) {
-    return `
-      <div class="sp-idea-vocab-grid">
-        ${(group.backboneVocab || [])
-          .map(
-            row => `
-              <div class="sp-idea-vocab-item">
-                <div class="sp-idea-vocab-head">
-                  <button
-                    type="button"
-                    class="vocab-word-click-btn"
-                    data-speak-word="${escapeHtml(row.word)}"
-                    title="Bấm để nghe phát âm: ${escapeHtml(row.word)}"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    <span>${escapeHtml(row.word)}</span>
-                  </button>
-                  <span class="sp-idea-vocab-pos">${escapeHtml(row.pos)}</span>
-                </div>
-                <div class="sp-idea-vocab-ipa" data-speak-word="${escapeHtml(row.word)}">${escapeHtml(row.ipa)}</div>
-                <div class="sp-idea-vocab-meaning">${escapeHtml(row.meaning)}</div>
-                <div class="sp-idea-vocab-ex">${row.example}</div>
-              </div>
-            `
-          )
-          .join("")}
-      </div>
-    `;
-  }
-
-  function renderIdeaBankGrammarHtml(group) {
-    return `
-      <div class="sp-idea-grammar-grid">
-        ${(group.grammarFrames || [])
-          .map(
-            f => `
-            <div class="sp-idea-grammar-card">
-              <div class="sp-idea-grammar-label">${escapeHtml(f.label)}</div>
-              <div class="sp-idea-grammar-pattern">
-                <span>“${escapeHtml(f.pattern)}”</span>
-                <button
-                  type="button"
-                  class="sp-idea-listen-mini"
-                  data-speak-word="${escapeHtml(f.pattern)}"
-                  title="Nghe câu mẫu"
-                >
-                  <i class="fas fa-volume-up"></i> Nghe
-                </button>
-              </div>
-              <div class="sp-idea-grammar-note">${escapeHtml(f.note)}</div>
-            </div>
-          `
-          )
-          .join("")}
-      </div>
-    `;
-  }
-
-  function renderGroupIdeaBankHubCard(group) {
-    if (!group) return "";
-    const activeTab = state.ideaBankHubTab[group.id] || "pieces";
-    const piecesCount = (group.pieces || []).length;
-    const vocabCount = (group.backboneVocab || []).length;
-    const grammarCount = (group.grammarFrames || []).length;
-
-    return `
-      <div class="sp-idea-bank-card">
-        <div class="sp-idea-bank-header">
-          <div class="sp-idea-bank-title-wrap">
-            <h3 class="sp-idea-bank-heading">Gợi ý chung cho cả nhóm</h3>
-            <span class="sp-idea-bank-meta">${piecesCount} ý chính · ${vocabCount} từ vựng chung · ${grammarCount} mẫu câu</span>
-          </div>
-          <div class="sp-idea-bank-tabs" role="tablist">
-            <button type="button" class="tej-filter-pill ${activeTab === "pieces" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:pieces">
-              <span>Ý chính</span>
-              <span class="tej-pill-count">${piecesCount}</span>
-            </button>
-            <button type="button" class="tej-filter-pill ${activeTab === "vocab" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:vocab">
-              <span>Từ vựng chung</span>
-              <span class="tej-pill-count">${vocabCount}</span>
-            </button>
-            <button type="button" class="tej-filter-pill ${activeTab === "grammar" ? "active" : ""}" data-sp-ideabank-tab="${escapeHtml(group.id)}:grammar">
-              <span>Mẫu câu</span>
-              <span class="tej-pill-count">${grammarCount}</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="sp-idea-bank-body">
-          ${
-            activeTab === "vocab"
-              ? renderIdeaBankVocabHtml(group)
-              : activeTab === "grammar"
-              ? renderIdeaBankGrammarHtml(group)
-              : renderIdeaBankPiecesHtml(group)
-          }
-        </div>
-      </div>
-    `;
   }
 
   function renderSpeakingTopicCardHtml({ topic, prog }) {
@@ -1957,10 +1793,7 @@
                             ${
                               isCollapsed
                                 ? ""
-                                : `
-                                  ${renderGroupIdeaBankHubCard(group)}
-                                  <div class="tej-cards-grid p1-theme-grid">${entries.map(renderSpeakingTopicCardHtml).join("")}</div>
-                                `
+                                : `<div class="tej-cards-grid p1-theme-grid">${entries.map(renderSpeakingTopicCardHtml).join("")}</div>`
                             }
                           </div>
                         `;
@@ -2436,26 +2269,9 @@
                   <span>Gợi ý dàn bài</span>
                 </div>
 
-                <div class="guide-top-actions">
-                  ${
-                    activeGroup
-                      ? `
-                        <button
-                          type="button"
-                          class="sp-studio-idea-btn"
-                          data-sp-open-ideabank-modal="${escapeHtml(activeGroup.id)}"
-                          title="Xem gợi ý chung của nhóm"
-                        >
-                          <i class="fas fa-list-ul"></i>
-                          <span>Gợi ý chung</span>
-                        </button>
-                      `
-                      : ""
-                  }
-                  <div class="level-switch-group" role="group" aria-label="Chọn mẫu Band 4.5 hoặc Band 6.5">
-                    <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Band 4.5</button>
-                    <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Band 6.5</button>
-                  </div>
+                <div class="level-switch-group" role="group" aria-label="Chọn mẫu Band 4.5 hoặc Band 6.5">
+                  <button type="button" class="level-switch-btn ${lvl === "b1" ? "active" : ""}" data-sp-level="b1">Band 4.5</button>
+                  <button type="button" class="level-switch-btn ${lvl === "b2" ? "active" : ""}" data-sp-level="b2">Band 6.5</button>
                 </div>
               </div>
 
@@ -2789,65 +2605,6 @@
     bindModalEvents();
   }
 
-  function renderSpeakingIdeaBankModal() {
-    const root = document.getElementById("speaking-modal-root");
-    if (!root) return;
-    if (!state.ideaBankModalGroupId) {
-      if (!state.vocabModalOpen) root.innerHTML = "";
-      return;
-    }
-
-    const group = getGroupById(state.ideaBankModalGroupId) || ALL_GROUPS[0];
-    if (!group) {
-      root.innerHTML = "";
-      return;
-    }
-
-    root.innerHTML = `
-      <div class="modal-backdrop" id="sp-ideabank-modal-backdrop">
-        <div class="modal-panel sp-ideabank-modal-panel" id="sp-ideabank-modal-panel">
-          <div class="modal-header">
-            <div>
-              <h2 style="font-size:16px;font-weight:900;color:#18181B;">
-                Gợi ý chung — ${escapeHtml(group.title)}
-              </h2>
-              ${group.subtitle ? `<p style="font-size:12.5px;color:#52525B;margin-top:2px;">${escapeHtml(group.subtitle)}</p>` : ""}
-            </div>
-            <button type="button" class="close-modal-btn" id="sp-close-ideabank-modal">✕</button>
-          </div>
-
-          <div class="modal-body sp-ideabank-modal-body">
-            <section class="sp-modal-idea-section">
-              <h3 class="sp-modal-idea-h3">1. Ý chính dùng chung (${(group.pieces || []).length})</h3>
-              ${renderIdeaBankPiecesHtml(group)}
-            </section>
-
-            <section class="sp-modal-idea-section">
-              <h3 class="sp-modal-idea-h3">2. Từ vựng chung (${(group.backboneVocab || []).length}) <span class="sp-modal-idea-hint">· Bấm vào từ để nghe phát âm</span></h3>
-              ${renderIdeaBankVocabHtml(group)}
-            </section>
-
-            <section class="sp-modal-idea-section">
-              <h3 class="sp-modal-idea-h3">3. Mẫu câu hay dùng (${(group.grammarFrames || []).length})</h3>
-              ${renderIdeaBankGrammarHtml(group)}
-            </section>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const backdrop = document.getElementById("sp-ideabank-modal-backdrop");
-    const panel = document.getElementById("sp-ideabank-modal-panel");
-    const closeBtn = document.getElementById("sp-close-ideabank-modal");
-    const closeModal = () => {
-      state.ideaBankModalGroupId = null;
-      renderSpeakingIdeaBankModal();
-    };
-    if (backdrop) backdrop.onclick = closeModal;
-    if (panel) panel.onclick = e => e.stopPropagation();
-    if (closeBtn) closeBtn.onclick = closeModal;
-  }
-
   // ==========================================================================
   // NAVIGATION & EVENT BINDINGS
   // ==========================================================================
@@ -2856,7 +2613,6 @@
     renderSpeakingSidebarItems();
     if (state.isStudioActive) renderSpeakingStudio();
     if (state.vocabModalOpen) renderSpeakingVocabModal();
-    else if (state.ideaBankModalGroupId) renderSpeakingIdeaBankModal();
     if (hostCallbacks.onStateChanged) hostCallbacks.onStateChanged();
   }
 
@@ -3231,46 +2987,9 @@
       return;
     }
 
-    const ideaTabBtn = e.target.closest("[data-sp-ideabank-tab]");
-    if (ideaTabBtn) {
-      e.stopPropagation();
-      const raw = ideaTabBtn.getAttribute("data-sp-ideabank-tab") || "";
-      const parts = raw.split(":");
-      if (parts.length === 2) {
-        state.ideaBankHubTab[parts[0]] = parts[1];
-        renderSpeakingHub();
-      }
-      return;
-    }
-
-    const piecesLangBtn = e.target.closest("[data-sp-pieces-lang]");
-    if (piecesLangBtn) {
-      e.stopPropagation();
-      const nextLang = piecesLangBtn.getAttribute("data-sp-pieces-lang");
-      if (nextLang === "vi" || nextLang === "en") {
-        state.ideaPiecesLang = nextLang;
-        renderSpeakingHub();
-        if (state.ideaBankModalGroupId) renderSpeakingIdeaBankModal();
-      }
-      return;
-    }
-
-    const openIdeaModalBtn = e.target.closest("[data-sp-open-ideabank-modal]");
-    if (openIdeaModalBtn) {
-      e.stopPropagation();
-      const gid = openIdeaModalBtn.getAttribute("data-sp-open-ideabank-modal");
-      if (gid) {
-        state.vocabModalOpen = false;
-        state.ideaBankModalGroupId = gid;
-        renderSpeakingIdeaBankModal();
-      }
-      return;
-    }
-
     const openVocabBtn = e.target.closest("[data-sp-open-vocab]");
     if (openVocabBtn) {
       e.stopPropagation();
-      state.ideaBankModalGroupId = null;
       state.vocabModalOpen = true;
       renderSpeakingVocabModal();
       return;
@@ -3319,9 +3038,6 @@
     if (state.vocabModalOpen) {
       state.vocabModalOpen = false;
       renderSpeakingVocabModal();
-    } else if (state.ideaBankModalGroupId) {
-      state.ideaBankModalGroupId = null;
-      renderSpeakingIdeaBankModal();
     }
   });
 
