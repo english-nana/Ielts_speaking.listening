@@ -6775,3 +6775,143 @@ body.highlight-mode-active mark.custom-highlight:hover {
     background: #E4E4E7;
     margin: 5px 4px;
 }
+
+/* ========================================================================
+   TEACHER LIVE LISTENING MIRROR (INLINE INSIDE LISTENING STUDIO)
+   ======================================================================== */
+.teacher-live-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+}
+
+.teacher-live-btn.is-on {
+    background: #ECFDF5;
+    border-color: #16A34A;
+    color: #15803D;
+}
+
+.teacher-live-btn.is-streaming {
+    background: #DCFCE7;
+    border-color: #15803D;
+    color: #166534;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+}
+
+.teacher-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #9CA3AF;
+    flex-shrink: 0;
+}
+
+.teacher-live-dot.is-online {
+    background: #22C55E;
+    animation: teacherLivePulse 1.5s infinite;
+}
+
+.teacher-live-dot.is-connecting {
+    background: #F59E0B;
+}
+
+@keyframes teacherLivePulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+    70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.teacher-live-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border: 2px solid #18181B;
+    border-radius: 10px;
+    background: #F0FDF4;
+    box-shadow: 2px 2px 0 #18181B;
+    font-size: 12.5px;
+    color: #18181B;
+}
+
+.teacher-live-banner.is-other-ex {
+    background: #FFFBEB;
+    border-color: #D97706;
+    box-shadow: 2px 2px 0 #D97706;
+}
+
+.teacher-live-banner.is-waiting {
+    background: #FAFAFA;
+    border-color: #A1A1AA;
+    box-shadow: none;
+    color: #52525B;
+}
+
+.teacher-live-left,
+.teacher-live-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.teacher-live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #FFFFFF;
+    border: 1.5px solid #D4D4D8;
+    color: #27272A;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.teacher-live-chip.typing {
+    background: #EFF6FF;
+    border-color: #2563EB;
+    color: #1D4ED8;
+}
+
+.teacher-live-chip.green {
+    background: #DCFCE7;
+    border-color: #16A34A;
+    color: #166534;
+}
+
+.teacher-live-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1.5px solid #18181B;
+    background: #FFFFFF;
+    color: #18181B;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.teacher-live-action.primary {
+    background: #18181B;
+    color: #FFE55C;
+}
+
+.teacher-live-action.active {
+    background: #18181B;
+    color: #FFFFFF;
+}
+
+.il-blank-input.is-live-focused,
+[data-ll-text].is-live-focused {
+    border-color: #2563EB !important;
+    background: #EFF6FF !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28) !important;
+}

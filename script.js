@@ -129,25 +129,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 2B. LIVE LISTENING REALTIME BROADCASTER (FOR 1-ON-1 GOOGLE MEET TEACHING)
+    // 2B. LIVE LISTENING REALTIME SYNC (STUDENT BROADCASTER + TEACHER LIVE MIRROR)
     // ========================================================================
     const liveSync = (() => {
         const tabId = Math.random().toString(36).slice(2, 8);
         let channel = null;
         let subscribed = false;
+        let connStatus = 'idle'; // 'idle' | 'connecting' | 'connected' | 'error'
         let inListeningStudio = false;
         let activeQuestionId = '';
         let lastChangedQuestionId = '';
         let sendTimer = null;
         let lastAudioBroadcastAt = 0;
         let connectedUserId = '';
+        let connectedAsTeacher = false;
+
+        // Teacher receiver state (runs inside index.html Listening Studio when authState.isTeacher === true)
+        let teacherWatchEnabled = true;
+        let teacherAutoCheck = true;
+        let studentSessionsByKey = {};
+        let selectedStudentKey = '';
+        let isApplyingLiveToDom = false;
+
+        function isTeacherMode() {
+            return Boolean(authState && authState.isTeacher);
+        }
 
         function getSessionKey() {
             const uid = currentAccount && currentAccount.id ? currentAccount.id : 'anon';
-            return `student:${uid}:${tabId}`;
+            return `${isTeacherMode() ? 'teacher' : 'student'}:${uid}:${tabId}`;
         }
 
         function getPresencePayload() {
+            if (isTeacherMode()) {
+                return {
+                    role: 'teacher',
+                    sessionKey: getSessionKey(),
+                    teacherId: currentAccount ? currentAccount.id : '',
+                    updatedAt: Date.now()
+                };
+            }
             const ex = inListeningStudio && currentExerciseId ? DATA.byId[currentExerciseId] : null;
             return {
                 role: 'student',
@@ -156,14 +177,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 studentName: currentAccount ? (currentAccount.name || currentAccount.email || 'Học viên') : '',
                 studentEmail: currentAccount ? (currentAccount.email || '') : '',
                 studentClass: currentAccount ? (currentAccount.className || '') : '',
-                isTeacherPreview: Boolean(authState.isTeacher),
                 inListeningStudio: Boolean(inListeningStudio && ex),
                 exerciseId: ex ? ex.id : '',
                 updatedAt: Date.now()
             };
         }
 
-        function buildPayload(reason) {
+        function buildStudentPayload(reason) {
             const ex = inListeningStudio && currentExerciseId ? DATA.byId[currentExerciseId] : null;
             const answers = ex ? collectAnswersFromDom(ex) : {};
             const answeredCount = ex ? countAnswered(ex, answers) : 0;
@@ -195,12 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearTimeout(sendTimer);
                 sendTimer = null;
             }
+            if (isTeacherMode() || isApplyingLiveToDom) return;
             if (!channel || !subscribed || !currentAccount || authState.localPreviewMode) return;
             try {
                 channel.send({
                     type: 'broadcast',
                     event: 'live_state',
-                    payload: buildPayload(reason)
+                    payload: buildStudentPayload(reason)
                 });
             } catch (e) {}
         }
@@ -213,6 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function scheduleSend(reason, immediate) {
+            if (isTeacherMode() || isApplyingLiveToDom) return;
             if (!channel || !subscribed || !currentAccount || authState.localPreviewMode) return;
             if (immediate) {
                 sendNow(reason);
@@ -225,17 +247,440 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 120);
         }
 
+        function requestSnapshot() {
+            if (!isTeacherMode() || !channel || !subscribed) return;
+            try {
+                channel.send({
+                    type: 'broadcast',
+                    event: 'request_snapshot',
+                    payload: { requestedAt: Date.now() }
+                });
+            } catch (e) {}
+        }
+
+        function getOrderedStudents() {
+            const list = Object.values(studentSessionsByKey).filter(s => s && s.sessionKey && s.role !== 'teacher');
+            list.sort((a, b) => {
+                const aSame = a.inListeningStudio && a.exerciseId === currentExerciseId ? 2 : (a.inListeningStudio && a.exerciseId ? 1 : 0);
+                const bSame = b.inListeningStudio && b.exerciseId === currentExerciseId ? 2 : (b.inListeningStudio && b.exerciseId ? 1 : 0);
+                if (aSame !== bSame) return bSame - aSame;
+                return (b.updatedAt || 0) - (a.updatedAt || 0);
+            });
+            return list;
+        }
+
+        function getActiveStudent() {
+            const list = getOrderedStudents();
+            if (!list.length) return null;
+            if (selectedStudentKey && studentSessionsByKey[selectedStudentKey]) {
+                return studentSessionsByKey[selectedStudentKey];
+            }
+            selectedStudentKey = list[0].sessionKey;
+            return list[0];
+        }
+
+        function applyLiveAnswersToWorksheet(ex, session) {
+            if (!wsBodyEl || !ex || !session) return;
+            const answers = session.answers || {};
+            const activeQid = String(session.activeQuestionId || '');
+            const showCheck = teacherAutoCheck;
+
+            isApplyingLiveToDom = true;
+            try {
+                // 1. Standard text inputs (cloze, sentences, form-grid, campus-map, news, mcq-cloze, notes-table, tv-radio, sports)
+                wsBodyEl.querySelectorAll('[data-q-input]').forEach(inp => {
+                    const qid = inp.getAttribute('data-q-input');
+                    const val = String(answers[qid] || '');
+                    if (inp.value !== val) inp.value = val;
+                    inp.classList.toggle('is-live-focused', activeQid === String(qid));
+
+                    const q = (ex.questions || []).find(item => String(item.id) === String(qid));
+                    const corrEl = wsBodyEl.querySelector(`[data-q-corr="${qid}"]`);
+                    const trimmed = val.trim();
+                    if (showCheck && q && trimmed) {
+                        const ok = checkSingleAnswer(q, trimmed);
+                        inp.classList.toggle('is-correct', ok);
+                        inp.classList.toggle('is-wrong', !ok);
+                        if (corrEl) {
+                            if (ok) {
+                                corrEl.style.display = 'none';
+                                corrEl.textContent = '';
+                            } else {
+                                corrEl.style.display = 'inline-flex';
+                                corrEl.textContent = `→ ${q.answerDisplay}`;
+                            }
+                        }
+                    } else {
+                        inp.classList.remove('is-correct', 'is-wrong');
+                        if (corrEl) {
+                            corrEl.style.display = 'none';
+                            corrEl.textContent = '';
+                        }
+                    }
+                });
+
+                // 2. Ex 3 Menu Matrix
+                if (ex.worksheet.kind === 'menu-matrix') {
+                    const ticks = answers.ticks || {};
+                    const expectedSet = new Set((ex.questions || []).map(q => q.id));
+                    wsBodyEl.querySelectorAll('[data-menu-tick]').forEach(btn => {
+                        const key = btn.getAttribute('data-menu-tick');
+                        const checked = Boolean(ticks[key]);
+                        btn.classList.remove('res-correct', 'res-wrong', 'res-missed');
+                        btn.classList.toggle('checked', checked);
+                        btn.textContent = checked ? '✓' : '';
+                        if (showCheck && checked) {
+                            if (expectedSet.has(key)) btn.classList.add('res-correct');
+                            else { btn.classList.add('res-wrong'); btn.textContent = '✗'; }
+                        }
+                    });
+                }
+
+                // 3. Ex 8 Campus Map SVG & active target row
+                if (ex.worksheet.kind === 'campus-map') {
+                    const wrap = document.getElementById('campus-map-svg-wrap');
+                    if (wrap) {
+                        wrap.innerHTML = renderCampusMapSvg(answers);
+                    }
+                    wsBodyEl.querySelectorAll('[data-map-row]').forEach(r => {
+                        r.classList.toggle('active-target', r.getAttribute('data-map-row') === activeQid);
+                    });
+                }
+
+                // 4. Ex 10 Landlady Table
+                if (ex.worksheet.kind === 'landlady-table') {
+                    (ex.worksheet.rows || []).forEach(r => {
+                        const val = String(answers[r.id] || '');
+                        const isDisallowed = val === 'not_allowed';
+                        const crossBtn = wsBodyEl.querySelector(`[data-ll-cross="${r.id}"]`);
+                        const txt = wsBodyEl.querySelector(`[data-ll-text="${r.id}"]`);
+                        const corrEl = wsBodyEl.querySelector(`[data-q-corr="${r.id}"]`);
+                        const q = (ex.questions || []).find(item => String(item.id) === String(r.id));
+
+                        if (crossBtn) {
+                            crossBtn.classList.toggle('active', isDisallowed);
+                            crossBtn.textContent = isDisallowed ? '✗ Not allowed' : 'Đánh dấu ✗';
+                        }
+                        if (txt) {
+                            txt.disabled = isDisallowed;
+                            const nextText = isDisallowed ? '' : val;
+                            if (txt.value !== nextText) txt.value = nextText;
+                            txt.placeholder = isDisallowed ? 'Đã chọn: Không cho phép (✗)' : 'Nhập điều kiện nếu được phép...';
+                            txt.classList.toggle('is-live-focused', activeQid === String(r.id) && !isDisallowed);
+                            txt.classList.remove('is-correct', 'is-wrong');
+                            if (showCheck && q && val.trim()) {
+                                const ok = q.kind === 'landlady-disallow' ? isDisallowed : checkSingleAnswer(q, val.trim());
+                                if (!isDisallowed) {
+                                    txt.classList.toggle('is-correct', ok);
+                                    txt.classList.toggle('is-wrong', !ok);
+                                }
+                                if (corrEl) {
+                                    if (ok) { corrEl.style.display = 'none'; corrEl.textContent = ''; }
+                                    else { corrEl.style.display = 'inline-flex'; corrEl.textContent = `→ ${q.answerDisplay}`; }
+                                }
+                            } else if (corrEl) {
+                                corrEl.style.display = 'none';
+                                corrEl.textContent = '';
+                            }
+                        }
+                    });
+                }
+
+                // 5. Ex 11 Pick 3 Headlines
+                if (ex.worksheet.kind === 'news-mixed') {
+                    const picked = Array.isArray(answers.headlines) ? answers.headlines : [];
+                    wsBodyEl.querySelectorAll('[data-headline-key]').forEach(row => {
+                        const k = row.getAttribute('data-headline-key');
+                        const sel = picked.includes(k);
+                        row.classList.toggle('selected', sel);
+                        const box = row.querySelector('.il-tick-btn');
+                        if (box) {
+                            box.classList.toggle('checked', sel);
+                            box.textContent = sel ? '✓' : '';
+                        }
+                    });
+                    const q1 = (ex.questions || []).find(item => String(item.id) === '1');
+                    const corr1 = wsBodyEl.querySelector('[data-q-corr="1"]');
+                    if (corr1 && q1) {
+                        if (showCheck && picked.length > 0) {
+                            const expected = [...(q1.expectedSet || [])].sort();
+                            const cur = [...picked].sort();
+                            const ok = cur.length === expected.length && cur.every((v, i) => v === expected[i]);
+                            corr1.style.display = ok ? 'none' : 'inline-flex';
+                            corr1.textContent = ok ? '' : `→ ${q1.answerDisplay}`;
+                        } else {
+                            corr1.style.display = 'none';
+                            corr1.textContent = '';
+                        }
+                    }
+                }
+
+                // 6. Ex 12 MCQ
+                if (ex.worksheet.kind === 'mcq-cloze') {
+                    (ex.worksheet.mcqs || []).forEach(m => {
+                        const cur = String(answers[m.id] || '').toUpperCase();
+                        const q = (ex.questions || []).find(item => String(item.id) === String(m.id));
+                        const ok = q && cur ? checkSingleAnswer(q, cur) : false;
+                        wsBodyEl.querySelectorAll(`[data-mcq-pick="${m.id}"]`).forEach(btn => {
+                            const isSel = btn.getAttribute('data-mcq-val') === cur;
+                            btn.classList.toggle('selected', isSel);
+                            btn.classList.remove('is-correct', 'is-wrong');
+                            if (showCheck && isSel && q) {
+                                btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+                            }
+                        });
+                        const corrEl = wsBodyEl.querySelector(`[data-q-corr="${m.id}"]`);
+                        if (corrEl && q) {
+                            if (showCheck && cur && !ok) {
+                                corrEl.style.display = 'inline-flex';
+                                corrEl.textContent = `→ ${q.answerDisplay}`;
+                            } else {
+                                corrEl.style.display = 'none';
+                                corrEl.textContent = '';
+                            }
+                        }
+                    });
+                }
+
+                // 7. Ex 15 True/False
+                if (ex.worksheet.kind === 'sports-mixed') {
+                    (ex.worksheet.statements || []).forEach(st => {
+                        const cur = String(answers[st.id] || '').toUpperCase();
+                        const q = (ex.questions || []).find(item => String(item.id) === String(st.id));
+                        const ok = q && cur ? checkSingleAnswer(q, cur) : false;
+                        wsBodyEl.querySelectorAll(`[data-tf-pick="${st.id}"]`).forEach(btn => {
+                            const isSel = btn.getAttribute('data-tf-val') === cur;
+                            btn.classList.toggle('selected', isSel);
+                            btn.classList.remove('is-correct', 'is-wrong');
+                            if (showCheck && isSel && q) {
+                                btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+                            }
+                        });
+                        const corrEl = wsBodyEl.querySelector(`[data-q-corr="${st.id}"]`);
+                        if (corrEl && q) {
+                            if (showCheck && cur && !ok) {
+                                corrEl.style.display = 'inline-flex';
+                                corrEl.textContent = `→ ${q.answerDisplay}`;
+                            } else {
+                                corrEl.style.display = 'none';
+                                corrEl.textContent = '';
+                            }
+                        }
+                    });
+                }
+
+                updateAnsweredStatus(ex);
+                if (activeQid) setActiveBottomNavPill(activeQid);
+            } finally {
+                isApplyingLiveToDom = false;
+            }
+        }
+
+        function updateTeacherLiveUI() {
+            const btn = document.getElementById('btn-teacher-live-watch');
+            const dot = document.getElementById('teacher-live-dot');
+            const btnLabel = document.getElementById('teacher-live-btn-label');
+            const banner = document.getElementById('teacher-live-banner');
+            const isT = isTeacherMode();
+
+            if (!isT) {
+                if (btn) btn.style.display = 'none';
+                if (banner) { banner.style.display = 'none'; banner.innerHTML = ''; }
+                return;
+            }
+
+            const students = getOrderedStudents();
+            const activeStu = getActiveStudent();
+            const sameEx = Boolean(activeStu && activeStu.inListeningStudio && activeStu.exerciseId && activeStu.exerciseId === currentExerciseId);
+            const otherEx = Boolean(activeStu && activeStu.inListeningStudio && activeStu.exerciseId && activeStu.exerciseId !== currentExerciseId);
+
+            if (btn) {
+                btn.style.display = 'inline-flex';
+                btn.classList.toggle('is-on', teacherWatchEnabled);
+                btn.classList.toggle('is-streaming', teacherWatchEnabled && sameEx);
+                if (dot) {
+                    dot.classList.toggle('is-online', students.length > 0 && teacherWatchEnabled);
+                    dot.classList.toggle('is-connecting', students.length === 0 && connStatus === 'connecting');
+                }
+                if (btnLabel) {
+                    if (!teacherWatchEnabled) btnLabel.textContent = 'Live HV: Tắt';
+                    else if (sameEx) btnLabel.textContent = `Live: ${(activeStu.studentName || 'HV').split(' ').slice(-1)[0]}`;
+                    else if (students.length > 0) btnLabel.textContent = `Live (${students.length} online)`;
+                    else btnLabel.textContent = 'Live HV';
+                }
+            }
+
+            if (!banner || !inListeningStudio) {
+                if (banner && !inListeningStudio) banner.style.display = 'none';
+                return;
+            }
+
+            if (!teacherWatchEnabled) {
+                banner.style.display = 'none';
+                banner.innerHTML = '';
+                return;
+            }
+
+            banner.style.display = 'flex';
+            if (sameEx) {
+                const ex = DATA.byId[currentExerciseId];
+                const ansCount = ex ? countAnswered(ex, activeStu.answers || {}) : (activeStu.answeredCount || 0);
+                const totalQ = ex ? ex.questions.length : (activeStu.totalQuestions || 0);
+                const activeQObj = ex ? (ex.questions || []).find(q => String(q.id) === String(activeStu.activeQuestionId || '')) : null;
+                const audio = activeStu.audio || {};
+                const audioStr = audio.playing
+                    ? `▶ ${formatClock(audio.currentTime || 0)}`
+                    : `⏸ ${formatClock(audio.currentTime || 0)}`;
+
+                banner.className = 'teacher-live-banner';
+                banner.innerHTML = `
+                    <div class="teacher-live-left">
+                        <span class="teacher-live-dot is-online"></span>
+                        <strong>Đang xem Live: ${esc(activeStu.studentName || activeStu.studentEmail || 'Học viên')}</strong>
+                        <span class="teacher-live-chip green">Đã điền ${ansCount}/${totalQ}</span>
+                        ${activeStu.reason === 'submit'
+                            ? `<span class="teacher-live-chip green">✓ Vừa nộp bài</span>`
+                            : (activeQObj ? `<span class="teacher-live-chip typing">⚡ Đang gõ ${esc(activeQObj.label)}</span>` : '')}
+                        <span class="teacher-live-chip">${esc(audioStr)}</span>
+                    </div>
+                    <div class="teacher-live-right">
+                        <button type="button" class="teacher-live-action ${teacherAutoCheck ? 'active' : ''}" id="btn-live-toggle-check" title="Bật/tắt tự chấm đúng-sai ngay trên ô học viên gõ">
+                            ${teacherAutoCheck ? '👁 Tự chấm: Bật' : '🙈 Tự chấm: Tắt'}
+                        </button>
+                        <button type="button" class="teacher-live-action" id="btn-live-sync-now" title="Đồng bộ lại ngay">↻</button>
+                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch" title="Tắt xem Live để tự gõ">Tắt Live</button>
+                    </div>
+                `;
+                if (ex) applyLiveAnswersToWorksheet(ex, activeStu);
+            } else if (otherEx) {
+                const targetEx = DATA.byId[activeStu.exerciseId];
+                banner.className = 'teacher-live-banner is-other-ex';
+                banner.innerHTML = `
+                    <div class="teacher-live-left">
+                        <span class="teacher-live-dot is-online"></span>
+                        <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang mở bài <strong>${targetEx ? `Ex ${esc(targetEx.num)} — ${esc(targetEx.title)}` : esc(activeStu.exerciseId)}</strong></span>
+                    </div>
+                    <div class="teacher-live-right">
+                        <button type="button" class="teacher-live-action primary" id="btn-live-follow-ex" data-follow-ex="${esc(activeStu.exerciseId)}">Mở theo học viên →</button>
+                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Ẩn</button>
+                    </div>
+                `;
+            } else if (activeStu) {
+                banner.className = 'teacher-live-banner is-waiting';
+                banner.innerHTML = `
+                    <div class="teacher-live-left">
+                        <span class="teacher-live-dot is-online"></span>
+                        <span><strong>${esc(activeStu.studentName || 'Học viên')}</strong> đang trực tuyến (chưa mở bài Listening nào). Khi học viên mở cùng bài này, chữ sẽ tự hiện trực tiếp vào các ô bên dưới.</span>
+                    </div>
+                    <div class="teacher-live-right">
+                        <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Đồng bộ</button>
+                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
+                    </div>
+                `;
+            } else {
+                banner.className = 'teacher-live-banner is-waiting';
+                banner.innerHTML = `
+                    <div class="teacher-live-left">
+                        <span class="teacher-live-dot ${connStatus === 'connecting' ? 'is-connecting' : ''}"></span>
+                        <span><strong>Chế độ Live HV đang bật</strong> — đang chờ học viên mở bài Listening này trên máy của họ.</span>
+                    </div>
+                    <div class="teacher-live-right">
+                        <button type="button" class="teacher-live-action" id="btn-live-sync-now">↻ Kiểm tra</button>
+                        <button type="button" class="teacher-live-action" id="btn-live-pause-watch">Tắt Live</button>
+                    </div>
+                `;
+            }
+
+            // Bind banner actions
+            const btnCheck = document.getElementById('btn-live-toggle-check');
+            if (btnCheck) {
+                btnCheck.onclick = () => {
+                    teacherAutoCheck = !teacherAutoCheck;
+                    updateTeacherLiveUI();
+                };
+            }
+            const btnSync = document.getElementById('btn-live-sync-now');
+            if (btnSync) {
+                btnSync.onclick = () => requestSnapshot();
+            }
+            const btnPause = document.getElementById('btn-live-pause-watch');
+            if (btnPause) {
+                btnPause.onclick = () => toggleTeacherWatch(false);
+            }
+            const btnFollow = document.getElementById('btn-live-follow-ex');
+            if (btnFollow) {
+                btnFollow.onclick = () => {
+                    const exId = btnFollow.getAttribute('data-follow-ex');
+                    if (exId && DATA.byId[exId]) openExercise(exId);
+                };
+            }
+        }
+
+        function toggleTeacherWatch(nextVal) {
+            if (!isTeacherMode()) return;
+            const prev = teacherWatchEnabled;
+            teacherWatchEnabled = typeof nextVal === 'boolean' ? nextVal : !teacherWatchEnabled;
+            if (prev && !teacherWatchEnabled) {
+                // Restore teacher's own worksheet state cleanly
+                const ex = DATA.byId[currentExerciseId];
+                if (ex && inListeningStudio) {
+                    renderExerciseStudio(ex);
+                }
+            } else if (teacherWatchEnabled) {
+                requestSnapshot();
+            }
+            updateTeacherLiveUI();
+        }
+
+        function syncTeacherFromPresence() {
+            if (!channel || !isTeacherMode()) return;
+            const pState = channel.presenceState() || {};
+            const presentKeys = new Set();
+            Object.values(pState).forEach(metas => {
+                (metas || []).forEach(m => {
+                    if (!m || m.role === 'teacher') return;
+                    const key = m.sessionKey || (m.studentId ? `student:${m.studentId}` : '');
+                    if (!key) return;
+                    presentKeys.add(key);
+                    const existing = studentSessionsByKey[key] || {};
+                    studentSessionsByKey[key] = {
+                        ...existing,
+                        ...m,
+                        sessionKey: key,
+                        answers: existing.exerciseId === m.exerciseId ? (existing.answers || {}) : {}
+                    };
+                });
+            });
+            Object.keys(studentSessionsByKey).forEach(k => {
+                if (!presentKeys.has(k)) {
+                    delete studentSessionsByKey[k];
+                    if (selectedStudentKey === k) selectedStudentKey = '';
+                }
+            });
+            updateTeacherLiveUI();
+        }
+
         function connect() {
             if (!CLOUD || authState.localPreviewMode || !currentAccount || !currentAccount.id) return;
             const client = CLOUD.getClient();
             if (!client || typeof client.channel !== 'function') return;
-            if (channel && connectedUserId === currentAccount.id) {
+            const asTeacher = isTeacherMode();
+            if (channel && connectedUserId === currentAccount.id && connectedAsTeacher === asTeacher) {
                 updatePresence();
-                sendNow('refresh');
+                if (asTeacher) {
+                    requestSnapshot();
+                    updateTeacherLiveUI();
+                } else {
+                    sendNow('refresh');
+                }
                 return;
             }
             disconnect();
             connectedUserId = currentAccount.id;
+            connectedAsTeacher = asTeacher;
+            connStatus = 'connecting';
+            if (asTeacher) updateTeacherLiveUI();
+
             const channelName = CLOUD.LIVE_LISTENING_CHANNEL || 'ielts-listening-live-v1';
             try {
                 channel = client.channel(channelName, {
@@ -244,22 +689,69 @@ document.addEventListener('DOMContentLoaded', () => {
                         presence: { key: getSessionKey() }
                     }
                 });
-                channel
-                    .on('broadcast', { event: 'request_snapshot' }, () => {
-                        sendNow('snapshot');
-                    })
-                    .subscribe((status) => {
-                        if (status === 'SUBSCRIBED') {
-                            subscribed = true;
-                            updatePresence();
-                            sendNow('join');
-                        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                            subscribed = false;
-                        }
-                    });
+
+                if (asTeacher) {
+                    channel
+                        .on('broadcast', { event: 'live_state' }, ({ payload }) => {
+                            if (!payload || payload.role === 'teacher') return;
+                            const key = payload.sessionKey || (payload.studentId ? `student:${payload.studentId}` : '');
+                            if (!key) return;
+                            const prev = studentSessionsByKey[key] || {};
+                            studentSessionsByKey[key] = {
+                                ...prev,
+                                ...payload,
+                                sessionKey: key,
+                                updatedAt: payload.updatedAt || Date.now()
+                            };
+                            updateTeacherLiveUI();
+                        })
+                        .on('broadcast', { event: 'live_leave' }, ({ payload }) => {
+                            if (payload && payload.sessionKey) {
+                                delete studentSessionsByKey[payload.sessionKey];
+                                if (selectedStudentKey === payload.sessionKey) selectedStudentKey = '';
+                                updateTeacherLiveUI();
+                            }
+                        })
+                        .on('presence', { event: 'sync' }, () => syncTeacherFromPresence())
+                        .on('presence', { event: 'join' }, () => {
+                            syncTeacherFromPresence();
+                            requestSnapshot();
+                        })
+                        .on('presence', { event: 'leave' }, () => syncTeacherFromPresence())
+                        .subscribe((status) => {
+                            if (status === 'SUBSCRIBED') {
+                                subscribed = true;
+                                connStatus = 'connected';
+                                updatePresence();
+                                requestSnapshot();
+                            } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                                subscribed = false;
+                                connStatus = status === 'CLOSED' ? 'idle' : 'error';
+                            }
+                            updateTeacherLiveUI();
+                        });
+                } else {
+                    channel
+                        .on('broadcast', { event: 'request_snapshot' }, () => {
+                            sendNow('snapshot');
+                        })
+                        .subscribe((status) => {
+                            if (status === 'SUBSCRIBED') {
+                                subscribed = true;
+                                connStatus = 'connected';
+                                updatePresence();
+                                sendNow('join');
+                            } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                                subscribed = false;
+                                connStatus = status === 'CLOSED' ? 'idle' : 'error';
+                            }
+                        });
+                }
             } catch (e) {
                 channel = null;
                 subscribed = false;
+                connStatus = 'error';
+                if (asTeacher) updateTeacherLiveUI();
             }
         }
 
@@ -270,7 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (channel) {
                 const ch = channel;
-                if (subscribed) {
+                if (subscribed && !connectedAsTeacher) {
                     try {
                         ch.send({
                             type: 'broadcast',
@@ -278,6 +770,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             payload: { sessionKey: getSessionKey(), studentId: currentAccount ? currentAccount.id : '' }
                         });
                     } catch (e) {}
+                }
+                if (subscribed) {
                     try { ch.untrack(); } catch (e) {}
                 }
                 const client = CLOUD ? CLOUD.getClient() : null;
@@ -287,7 +781,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             channel = null;
             subscribed = false;
+            connStatus = 'idle';
             connectedUserId = '';
+            studentSessionsByKey = {};
+            selectedStudentKey = '';
+            updateTeacherLiveUI();
         }
 
         function setStudioActive(isActive) {
@@ -298,6 +796,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 activeQuestionId = '';
                 lastChangedQuestionId = '';
             }
+            if (isTeacherMode()) {
+                updateTeacherLiveUI();
+                if (next && teacherWatchEnabled) requestSnapshot();
+                return;
+            }
             updatePresence();
             sendNow(next ? 'enter_studio' : 'leave_studio');
         }
@@ -306,11 +809,17 @@ document.addEventListener('DOMContentLoaded', () => {
             inListeningStudio = true;
             activeQuestionId = '';
             lastChangedQuestionId = '';
+            if (isTeacherMode()) {
+                updateTeacherLiveUI();
+                if (teacherWatchEnabled) requestSnapshot();
+                return;
+            }
             updatePresence();
             sendNow('open_exercise');
         }
 
         function notifyChange(qid, immediate) {
+            if (isTeacherMode() || isApplyingLiveToDom) return;
             if (qid !== undefined && qid !== null) {
                 lastChangedQuestionId = String(qid);
                 if (qid) activeQuestionId = String(qid);
@@ -319,6 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function notifyFocus(qid) {
+            if (isTeacherMode() || isApplyingLiveToDom) return;
             const nextQid = String(qid || '');
             if (activeQuestionId === nextQid) return;
             activeQuestionId = nextQid;
@@ -326,11 +836,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function notifyAudio(immediate) {
-            if (!inListeningStudio) return;
+            if (isTeacherMode() || !inListeningStudio) return;
             const now = Date.now();
             if (!immediate && now - lastAudioBroadcastAt < 2500) return;
             lastAudioBroadcastAt = now;
             scheduleSend('audio', Boolean(immediate));
+        }
+
+        function isMirroringActive() {
+            if (!isTeacherMode() || !teacherWatchEnabled || !inListeningStudio) return false;
+            const activeStu = getActiveStudent();
+            return Boolean(activeStu && activeStu.inListeningStudio && activeStu.exerciseId === currentExerciseId);
+        }
+
+        const watchBtn = document.getElementById('btn-teacher-live-watch');
+        if (watchBtn) {
+            watchBtn.addEventListener('click', () => {
+                toggleTeacherWatch();
+            });
         }
 
         window.addEventListener('beforeunload', () => {
@@ -345,7 +868,9 @@ document.addEventListener('DOMContentLoaded', () => {
             notifyChange,
             notifyFocus,
             notifyAudio,
-            sendNow
+            sendNow,
+            updateTeacherLiveUI,
+            isMirroringActive
         };
     })();
 
@@ -2370,6 +2895,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!wsBodyEl) return;
 
         const onAnyChange = (changedQid, immediate = false) => {
+            if (liveSync.isMirroringActive()) return;
             const ans = collectAnswersFromDom(ex);
             saveDraftAnswers(ex.id, ans);
             updateAnsweredStatus(ex);
