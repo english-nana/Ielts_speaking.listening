@@ -791,7 +791,7 @@ window.IELTS_LISTENING_DATA = (function () {
       shortType: "Table Completion",
       trackFile: "62.mp3",
       trackLabel: "62.MP3",
-      duration: "TTS / 62.MP3",
+      duration: "62.MP3",
       icon: "fa-house-user",
       themeBadge: "HOUSE RULES (LODGER)",
       themeColor: "#FEE2E2",
@@ -809,7 +809,7 @@ window.IELTS_LISTENING_DATA = (function () {
       tips: [
         "Lắng nghe các cách diễn đạt từ chối hoặc cấm đoán tuyệt đối (ví dụ: don't allow, under no circumstances, no... at all) → bấm đánh dấu (✗) ở cột 'Not allowed'.",
         "Lắng nghe các cụm từ chỉ sự cho phép kèm điều kiện giới hạn (ví dụ: yes, but..., on condition that..., except...) → ghi ngắn gọn điều kiện về thời gian hoặc số lượng vào cột bên phải.",
-        "Lưu ý: Nếu file 62.mp3 chưa có trong thư mục, thanh nghe sẽ tự động kích hoạt chế độ Đọc Hội Thoại bằng giọng tiếng Anh (AI Voice TTS) để bạn vẫn luyện nghe trọn vẹn!"
+        "Lưu ý: Nếu file 62.mp3 chưa có trong thư mục, thanh nghe sẽ tự động kích hoạt chế độ Đọc Hội Thoại bằng giọng tiếng Anh để bạn vẫn luyện nghe trọn vẹn!"
       ],
       worksheet: {
         kind: "landlady-table",

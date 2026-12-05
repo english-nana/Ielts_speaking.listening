@@ -46,7 +46,7 @@
   box-shadow: 4px 4px 0px #18181B;
   padding: 22px 24px 20px;
   cursor: pointer;
-  font-family: 'Lexend', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
 
@@ -148,6 +148,7 @@
 }
 
 .skill-card-sub {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   font-weight: 400;
   color: #52525B;
@@ -2981,6 +2982,7 @@
 
 .p1-theme-desc {
   margin: 4px 0 0;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 400;
   color: #52525B;

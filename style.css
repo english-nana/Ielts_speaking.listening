@@ -3324,7 +3324,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     max-width: 1120px;
     margin: 0 auto;
     padding: 28px 32px 72px;
-    font-family: 'Lexend', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .tej-hero-header {
@@ -3373,6 +3373,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-page-subtitle {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.6;
@@ -3504,6 +3505,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .tej-section-desc {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px;
     font-weight: 400;
     line-height: 1.55;
@@ -3539,7 +3541,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
     box-shadow: 4px 4px 0 var(--tej-ink);
     padding: 18px;
     cursor: pointer;
-    font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -3619,6 +3621,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .tej-card-desc {
     margin-top: 6px;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px;
     font-weight: 400;
     line-height: 1.52;
@@ -4562,7 +4565,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 .ej-sidebar.is-listening-sidebar {
     background: #FFFFFF;
     border-right: 2px solid #18181B;
-    font-family: 'Lexend', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .ej-sidebar.is-listening-sidebar .ej-sidebar-header {

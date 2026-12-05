@@ -1002,7 +1002,7 @@
           <div class="ai-block-title">1. Lời nói nhận diện từ bản ghi âm &amp; đánh dấu chỗ cần chỉnh</div>
           ${
             transcriptSource === "browser_fallback"
-              ? `<div style="font-size:12px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 10px;margin-bottom:8px;line-height:1.45;">⚠️ ${escapeHtml(audioFallbackReason || "Không đọc được file âm thanh gốc nên AI chấm tạm theo transcript trình duyệt.")}</div>`
+              ? `<div style="font-size:12px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 10px;margin-bottom:8px;line-height:1.45;">⚠️ ${escapeHtml(String(audioFallbackReason || "Không đọc được file âm thanh gốc nên tạm chấm theo transcript trình duyệt.").replace(/\bAI\s+chấm\b/gi, "tạm chấm").replace(/\bAI\b/g, "hệ thống"))}</div>`
               : ""
           }
           <div class="ai-inline-essay">${buildInlineHighlightedTranscript(spokenText, corrections)}</div>

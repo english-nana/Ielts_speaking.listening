@@ -1014,7 +1014,7 @@ async function gradeSingleAttempt(
     return {
       ok: false,
       status: 429,
-      error: `Bạn đã dùng hết ${MAX_STUDENT_GRADES_PER_QUESTION} lượt chấm AI cho câu hỏi này.`
+      error: `Bạn đã dùng hết ${MAX_STUDENT_GRADES_PER_QUESTION} lượt chấm bài cho câu hỏi này.`
     };
   }
 
@@ -1184,13 +1184,13 @@ async function gradeSingleAttempt(
     let audioFallbackReason = "";
     if (!usedAudio) {
       if (audioTooLarge) {
-        audioFallbackReason = "File ghi âm quá lớn (> 14 MB) nên AI chấm tạm theo transcript trình duyệt.";
+        audioFallbackReason = "File ghi âm quá lớn (> 14 MB) nên tạm chấm theo transcript trình duyệt.";
       } else if (att.audio_path) {
         audioFallbackReason = audioDownloadErrorMsg
-          ? `Không tải được file ghi âm (${audioDownloadErrorMsg.slice(0, 80)}) nên AI chấm tạm theo transcript trình duyệt.`
-          : "File ghi âm rỗng hoặc không đọc được nên AI chấm tạm theo transcript trình duyệt.";
+          ? `Không tải được file ghi âm (${audioDownloadErrorMsg.slice(0, 80)}) nên tạm chấm theo transcript trình duyệt.`
+          : "File ghi âm rỗng hoặc không đọc được nên tạm chấm theo transcript trình duyệt.";
       } else {
-        audioFallbackReason = "Bài nộp không có tệp ghi âm nên AI chấm theo transcript trình duyệt.";
+        audioFallbackReason = "Bài nộp không có tệp ghi âm nên tạm chấm theo transcript trình duyệt.";
       }
     }
 

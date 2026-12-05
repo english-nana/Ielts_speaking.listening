@@ -1833,7 +1833,7 @@
           <div class="tej-eyebrow">LUYỆN THEO KỸ NĂNG · IELTS SPEAKING PART 1</div>
           <h1 class="tej-page-title">IELTS SPEAKING PART 1</h1>
           <p class="tej-page-subtitle">
-            Phần thi IELTS Speaking Part 1 kéo dài khoảng 4–5 phút với các câu hỏi quen thuộc về bản thân, sở thích và đời sống hằng ngày. Bạn chỉ cần trả lời thẳng vào câu hỏi trong 2–4 câu rõ ý, tự nhiên kèm ghi âm nộp bài chấm AI.
+            Phần thi IELTS Speaking Part 1 kéo dài khoảng 4–5 phút với các câu hỏi quen thuộc về bản thân, sở thích và đời sống hằng ngày. Bạn chỉ cần trả lời thẳng vào câu hỏi trong 2–4 câu rõ ý, tự nhiên kèm ghi âm nộp bài để được sửa chi tiết.
           </p>
         </header>
 

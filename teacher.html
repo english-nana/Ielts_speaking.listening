@@ -14,14 +14,14 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=5.6" />
-  <link rel="stylesheet" href="./speaking.css?v=8.3" />
+  <link rel="stylesheet" href="./style.css?v=6.1" />
+  <link rel="stylesheet" href="./speaking.css?v=8.5" />
 </head>
 <body class="teacher-clean-page">
   <div id="teacher-app"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js?v=4.5"></script>
-  <script src="./supabase-client.js?v=4.7"></script>
+  <script src="./supabase-client.js?v=4.8"></script>
   <script src="./speaking-part1-data.js?v=8.4"></script>
   <script>
     (function () {
@@ -598,7 +598,7 @@
         });
         tState.gradingAttemptId = "";
         if (!res || !res.ok) {
-          alert("Chưa thể tạo bài sửa AI: " + ((res && res.error) || "Lỗi kết nối"));
+          alert("Chưa thể tạo bài sửa: " + ((res && res.error) || "Lỗi kết nối"));
           renderTeacherApp();
           return;
         }
@@ -702,7 +702,7 @@
         const res = await CLOUD.invokeProcessSpeakingQueue(10);
         tState.flushingQueue = false;
         if (!res || !res.ok) {
-          alert("Chưa chạy được hàng đợi chấm AI: " + ((res && res.error) || "Lỗi kết nối"));
+          alert("Chưa chạy được hàng đợi chấm bài: " + ((res && res.error) || "Lỗi kết nối"));
           renderTeacherApp();
           return;
         }
@@ -711,9 +711,9 @@
         const failed = Number(res.failed) || 0;
         await refreshCloudDashboardData();
         if (processed === 0) {
-          alert("Hàng đợi chấm AI hiện không có bài nào đang chờ.");
+          alert("Hàng đợi chấm bài hiện không có bài nào đang chờ.");
         } else {
-          alert(`Đã chạy hàng đợi chấm AI: thành công ${okCount}/${processed} bài${failed > 0 ? ` (${failed} bài đang chờ thử lại)` : ""}.`);
+          alert(`Đã chạy hàng đợi chấm bài: thành công ${okCount}/${processed} bài${failed > 0 ? ` (${failed} bài đang chờ thử lại)` : ""}.`);
         }
       }
 
@@ -1192,7 +1192,7 @@
         } else if (isOverdueUngraded) {
           statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#B91C1C;">⚠️ Đã quá hạn ${RELEASE_HOURS} tiếng — bấm “Tạo bài sửa” để chấm ngay.</span>`;
         } else if (sub.aiStatus === "pending" || sub.aiStatus === "pending_retry" || sub.aiStatus === "grading") {
-          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#92400E;">⏳ Đang trong hàng đợi chấm tự động (trả sau ${RELEASE_HOURS} tiếng).</span>`;
+          statusHtml = `<span style="font-size:12.5px;font-weight:700;color:#92400E;">⏳ Đang trong hàng đợi chấm bài (trả sau ${RELEASE_HOURS} tiếng).</span>`;
         }
 
         return `
@@ -1252,14 +1252,14 @@
                       hasReadyReview && sub.transcriptSource === "browser_fallback"
                         ? `⚠️ Transcript trình duyệt (Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
                         : hasReadyReview
-                          ? `Transcript từ file ghi âm (AI nghe trực tiếp, Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
+                          ? `Transcript từ file ghi âm (nghe trực tiếp từ audio, Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
                           : `Transcript sơ bộ từ trình duyệt (Bản #${sub.takeNum}, ${formatDuration(sub.durationSec)})`
                     }
                   </span>
                 </div>
                 ${
                   hasReadyReview && sub.transcriptSource === "browser_fallback" && sub.audioFallbackReason
-                    ? `<div style="font-size:12px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 10px;margin-bottom:8px;">⚠️ ${escapeHtml(sub.audioFallbackReason)}</div>`
+                    ? `<div style="font-size:12px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:6px 10px;margin-bottom:8px;">⚠️ ${escapeHtml(String(sub.audioFallbackReason).replace(/\bAI\s+chấm\b/gi, "tạm chấm").replace(/\bAI\b/g, "hệ thống"))}</div>`
                     : ""
                 }
                 <p class="transcript-text-content">${sub.transcript ? `“${escapeHtml(sub.transcript)}”` : "<em>(Chưa có transcript)</em>"}</p>
