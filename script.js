@@ -46,44 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
         localPreviewMode: false
     };
 
-    // Debounced Draft Saver (matches VSTEP Writing)
-    const draftSaver = (() => {
-        const pending = new Map();
-        let timerId = null;
-
-        const flush = () => {
-            if (timerId) {
-                clearTimeout(timerId);
-                timerId = null;
-            }
-            if (pending.size === 0) return;
-            pending.forEach((val, key) => {
-                try { localStorage.setItem(key, val); } catch (e) {}
-            });
-            pending.clear();
-        };
-
-        const schedule = (key, value) => {
-            pending.set(key, value);
-            if (!timerId) {
-                timerId = setTimeout(flush, 250);
-            }
-        };
-
-        window.addEventListener('pagehide', flush);
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') flush();
-        });
-
-        return { schedule, flush };
-    })();
-
     function getUserScopedKey(baseKey) {
         return currentAccount && currentAccount.id ? `${baseKey}__${currentAccount.id}` : baseKey;
-    }
-
-    function getDraftKey(exId) {
-        return getUserScopedKey(`ielts_listen_draft_${exId}`);
     }
 
     function getLocalSubStoreKey() {
@@ -105,27 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
             map[exId] = row;
             localStorage.setItem(getLocalSubStoreKey(), JSON.stringify(map));
         } catch (e) {}
-    }
-
-    function loadDraftAnswers(exId) {
-        try {
-            const raw = localStorage.getItem(getDraftKey(exId));
-            return raw ? JSON.parse(raw) : {};
-        } catch (e) {
-            return {};
-        }
-    }
-
-    function saveDraftAnswers(exId, answersObj) {
-        draftSaver.schedule(getDraftKey(exId), JSON.stringify(answersObj || {}));
-        const hintEl = document.getElementById('ws-autosave-hint');
-        if (hintEl) {
-            hintEl.textContent = 'Đã lưu nháp ✓';
-            clearTimeout(hintEl._t);
-            hintEl._t = setTimeout(() => {
-                hintEl.textContent = 'Tự động lưu nháp';
-            }, 1400);
-        }
     }
 
     // ========================================================================
@@ -1827,8 +1770,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function getExerciseProgressState(ex) {
         const sub = getCloudSub(ex.id);
         if (sub && sub.is_submitted) return 'done';
-        const draft = loadDraftAnswers(ex.id);
-        if (draft && countAnswered(ex, draft) > 0) return 'in_progress';
         return 'todo';
     }
 
@@ -1843,9 +1784,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state === 'done' && sub) {
             statusHtml = `<span class="tej-status-pill is-done">✓ ĐÃ LÀM</span>`;
             ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM LẠI</span> <i class="fas fa-arrow-right"></i>`;
-        } else if (state === 'in_progress') {
-            statusHtml = `<span class="tej-status-pill is-draft">ĐANG LÀM DỞ</span>`;
-            ctaHtml = `<i class="fas fa-redo-alt" style="font-size:11px;"></i> <span>LÀM TIẾP</span> <i class="fas fa-arrow-right"></i>`;
         }
 
         return `
@@ -1912,10 +1850,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 .filter(sec => sec.items.length > 0)
                 .map(sec => {
                     const doneCnt = sec.allItems.filter(e => getExerciseProgressState(e) === 'done').length;
-                    const draftCnt = sec.allItems.filter(e => getExerciseProgressState(e) === 'in_progress').length;
                     const metaBits = [`${sec.items.length} bài`];
                     if (doneCnt > 0) metaBits.push(`đã làm ${doneCnt}`);
-                    if (draftCnt > 0) metaBits.push(`đang làm ${draftCnt}`);
 
                     return `
                         <section class="tej-section-block">
@@ -2896,8 +2832,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const onAnyChange = (changedQid, immediate = false) => {
             if (liveSync.isMirroringActive()) return;
-            const ans = collectAnswersFromDom(ex);
-            saveDraftAnswers(ex.id, ans);
             updateAnsweredStatus(ex);
             liveSync.notifyChange(changedQid, immediate);
         };
@@ -3040,7 +2974,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const answers = collectAnswersFromDom(ex);
         wrap.innerHTML = renderCampusMapSvg(answers);
         bindCampusMapClicks(ex, (changedQid, immediate) => {
-            saveDraftAnswers(ex.id, collectAnswersFromDom(ex));
             updateAnsweredStatus(ex);
             liveSync.notifyChange(changedQid, immediate);
         });
@@ -3381,12 +3314,9 @@ document.addEventListener('DOMContentLoaded', () => {
         loadAudioForExercise(ex);
         resetStudioTimer(ex.sectionGroup === 'section2' ? 480 : 300);
 
-        // Load saved answers (prefer cloud/local submission if no newer draft)
+        // Load saved answers only from official submitted attempt (no local auto-draft)
         const cloudSub = getCloudSub(ex.id);
-        let draftAns = loadDraftAnswers(ex.id);
-        if (Object.keys(draftAns).length === 0 && cloudSub && cloudSub.answers_json) {
-            draftAns = cloudSub.answers_json;
-        }
+        const draftAns = (cloudSub && cloudSub.is_submitted && cloudSub.answers_json) ? cloudSub.answers_json : {};
 
         activeMapTargetId = '1';
         if (wsBodyEl) {
@@ -3467,9 +3397,6 @@ document.addEventListener('DOMContentLoaded', () => {
             wsSubmitBtn.disabled = true;
             wsSubmitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Đang chấm &amp; lưu...`;
 
-            saveDraftAnswers(ex.id, answers);
-            draftSaver.flush();
-
             const gradeRes = gradeExercise(ex, answers);
             applyInlineGradingMarks(ex, gradeRes, answers);
 
@@ -3496,7 +3423,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const ex = DATA.byId[currentExerciseId];
             if (!ex) return;
             if (!confirm(`Xóa toàn bộ câu trả lời hiện tại của bài "${ex.title}" để nghe làm lại từ đầu?`)) return;
-            try { localStorage.removeItem(getDraftKey(ex.id)); } catch (e) {}
             if (wsBodyEl) {
                 wsBodyEl.innerHTML = renderWorksheetBody(ex, {});
                 bindWorksheetInteractions(ex);
@@ -3877,7 +3803,6 @@ document.addEventListener('DOMContentLoaded', () => {
         stopAllAudio();
         liveSync.disconnect();
         if (SPEAKING) SPEAKING.resetForSignOut();
-        draftSaver.flush();
         const client = CLOUD ? CLOUD.getClient() : null;
         if (client && !authState.localPreviewMode) {
             try { await client.auth.signOut(); } catch (e) {}
