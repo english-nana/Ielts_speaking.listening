@@ -11,6 +11,7 @@
   };
   const AUDIO_BUCKET = "speaking-recordings";
   const RELEASE_DELAY_HOURS = 6;
+  const LIVE_LISTENING_CHANNEL = "ielts-listening-live-v1";
 
   const EXERCISES_CATALOG = [
     { id: "ex-01", num: "01", sectionGroup: "section1", track: "53.MP3", ieltsPart: "IELTS Part 1", questionType: "Note Completion", title: "Ex 01 - Health problems (53.MP3)", shortTitle: "Health problems" },
@@ -1136,6 +1137,7 @@
     CLASS_LIST,
     AUDIO_BUCKET,
     RELEASE_DELAY_HOURS,
+    LIVE_LISTENING_CHANNEL,
     EXERCISES_CATALOG,
     getClient,
     getRedirectUrl,

@@ -15,12 +15,399 @@
   />
   <link rel="stylesheet" href="./style.css?v=5.1" />
   <link rel="stylesheet" href="./speaking.css?v=8.1" />
+  <style>
+    /* Live Listening (1-on-1 Google Meet Realtime Monitor) */
+    .live-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+    .live-pill-btn.has-online {
+      background: #ECFDF5 !important;
+      border-color: #16A34A !important;
+      color: #15803D !important;
+    }
+    .live-pill-btn.is-active {
+      background: #18181B !important;
+      border-color: #18181B !important;
+      color: #FFFFFF !important;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #9CA3AF;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .live-dot.is-online {
+      background: #22C55E;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: livePulse 1.6s infinite;
+    }
+    .live-dot.is-connecting {
+      background: #F59E0B;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .live-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .live-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #18181B;
+    }
+    .live-toolbar-left, .live-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid #D4D4D8;
+      background: #FAFAFA;
+      color: #3F3F46;
+    }
+    .live-status-chip.online {
+      border-color: #16A34A;
+      background: #F0FDF4;
+      color: #15803D;
+    }
+    .live-status-chip.typing {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .live-status-chip.submitted {
+      border-color: #15803D;
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .live-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #18181B;
+      background: #FFFFFF;
+      color: #18181B;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .live-toggle-btn.active {
+      background: #18181B;
+      color: #FFFFFF;
+    }
+    .live-student-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #FFFBEB;
+      border: 2px solid #18181B;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #18181B;
+    }
+    .live-student-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #18181B;
+      color: #FDE047;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .live-metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-metric-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #18181B;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #18181B;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .live-metric-pill.green {
+      background: #DCFCE7;
+      border-color: #15803D;
+      color: #166534;
+    }
+    .live-metric-pill.blue {
+      background: #DBEAFE;
+      border-color: #1D4ED8;
+      color: #1E40AF;
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .live-grid.with-drawer {
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+    }
+    @media (max-width: 1024px) {
+      .live-grid.with-drawer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .live-card {
+      background: #FFFFFF;
+      border: 2px solid #18181B;
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 #18181B;
+      padding: 18px 20px;
+    }
+    .live-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #E4E4E7;
+    }
+    .live-blank-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      vertical-align: middle;
+      margin: 2px 3px;
+      flex-wrap: wrap;
+    }
+    .live-blank-box {
+      display: inline-flex;
+      align-items: center;
+      min-width: 96px;
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 2px solid #A1A1AA;
+      background: #FAFAFA;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #18181B;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .live-blank-box.is-empty {
+      color: #A1A1AA;
+      font-weight: 500;
+      font-style: italic;
+    }
+    .live-blank-box.is-filled {
+      border-color: #18181B;
+      background: #FFFFFF;
+    }
+    .live-blank-box.is-correct {
+      border-color: #16A34A;
+      background: #F0FDF4;
+      color: #166534;
+    }
+    .live-blank-box.is-wrong {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+    .live-blank-box.is-focused {
+      border-color: #2563EB !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+      background: #EFF6FF;
+    }
+    .live-caret {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: #2563EB;
+      margin-left: 3px;
+      animation: liveCaretBlink 0.9s steps(1) infinite;
+    }
+    @keyframes liveCaretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .live-key-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .live-key-hint.ok {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .live-key-hint.diff {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    .live-key-hint.idle {
+      background: #F4F4F5;
+      color: #52525B;
+    }
+    .live-waiting-box {
+      text-align: center;
+      padding: 42px 24px;
+      background: #FFFFFF;
+      border: 2px dashed #A1A1AA;
+      border-radius: 12px;
+    }
+    .live-drawer-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .live-drawer-scroll {
+      max-height: 68vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .live-script-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #E4E4E7;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .live-script-row.is-active-audio {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+    .live-script-ev {
+      background: #FEF08A;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .live-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .live-summary-table th, .live-summary-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #E4E4E7;
+      text-align: left;
+      vertical-align: top;
+    }
+    .live-summary-table th {
+      background: #F4F4F5;
+      font-weight: 800;
+      font-size: 12px;
+      color: #27272A;
+    }
+    .live-summary-table tr.is-row-focused {
+      background: #EFF6FF;
+    }
+    .live-ro-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 2px solid #D4D4D8;
+      background: #FAFAFA;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .live-ro-tick.checked {
+      border-color: #18181B;
+      background: #18181B;
+      color: #FFFFFF;
+    }
+    .live-ro-tick.res-correct {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .live-ro-tick.res-wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    .live-ro-tick.res-missed {
+      border-color: #D97706;
+      border-style: dashed;
+      background: #FFFBEB;
+      color: #B45309;
+    }
+    .live-sessions-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .live-session-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #18181B;
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .live-session-tab.active {
+      background: #18181B;
+      color: #FDE047;
+    }
+  </style>
 </head>
 <body class="teacher-clean-page">
   <div id="teacher-app"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js?v=4.5"></script>
-  <script src="./supabase-client.js?v=4.6"></script>
+  <script src="./supabase-client.js?v=4.7"></script>
+  <script src="./listening-data.js?v=4.6"></script>
   <script src="./speaking-part1-data.js?v=8.3"></script>
   <script>
     (function () {
@@ -88,8 +475,21 @@
         gradingAttemptId: "",
         releasingAttemptId: "",
         flushingQueue: false,
-        deletingAttemptId: ""
+        deletingAttemptId: "",
+
+        // Live Listening Realtime Monitor (1-on-1 Google Meet)
+        liveListeningOpen: false,
+        liveShowKey: true,
+        liveShowDrawer: false,
+        liveDrawerTab: "key", // "key" | "script"
+        liveConnStatus: "idle", // "idle" | "connecting" | "connected" | "error"
+        liveSessionsByKey: {},
+        liveSelectedKey: "",
+        liveRenderedSessionKey: "",
+        liveRenderedExerciseId: ""
       };
+
+      const LISTENING_FULL_DATA = window.IELTS_LISTENING_DATA || { EXERCISES: [], byId: {} };
 
       function isHiddenAdminAccount(email, rawName) {
         const lowerEmail = String(email || "").trim().toLowerCase();
@@ -157,8 +557,1148 @@
         tState.authenticated = true;
         tState.teacherEmail = user.email || "";
         tState.teacherUserId = user.id || "";
+        liveMonitor.start();
         await refreshCloudDashboardData();
       }
+
+      // ======================================================================
+      // LIVE LISTENING REALTIME MONITOR (SUPABASE BROADCAST + PRESENCE)
+      // ======================================================================
+      function normalizeLiveAnswer(str) {
+        return String(str || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[–—]/g, "-")
+          .replace(/\s+/g, " ")
+          .replace(/[.!?]+$/g, "");
+      }
+
+      function checkLiveSingleAnswer(q, rawValue) {
+        const raw = String(rawValue || "").trim();
+        if (!raw) return false;
+        const norm = normalizeLiveAnswer(raw);
+        if (q.matcher === "regex" && q.pattern) {
+          try {
+            if (new RegExp(q.pattern, "i").test(norm)) return true;
+          } catch (e) {}
+        }
+        const accepted = Array.isArray(q.accepted) ? q.accepted : [];
+        return accepted.some(a => normalizeLiveAnswer(a) === norm);
+      }
+
+      function evaluateLiveQuestion(ex, q, answers) {
+        const ans = answers || {};
+        if (ex.worksheet.kind === "menu-matrix") {
+          const ticked = Boolean(ans.ticks && ans.ticks[q.id]);
+          return {
+            filled: ticked,
+            display: ticked ? `✓ ${q.answerDisplay}` : "",
+            isCorrect: ticked
+          };
+        }
+        if (q.kind === "multi-pick") {
+          const picked = Array.isArray(ans.headlines) ? [...ans.headlines].sort() : [];
+          const expected = [...(q.expectedSet || [])].sort();
+          const ok = picked.length === expected.length && picked.every((v, i) => v === expected[i]);
+          return {
+            filled: picked.length > 0,
+            display: picked.join(", "),
+            isCorrect: ok
+          };
+        }
+        if (q.kind === "landlady-disallow") {
+          const rawVal = String(ans[q.id] || "").trim();
+          const ok = rawVal === "not_allowed";
+          return {
+            filled: rawVal !== "",
+            display: rawVal === "not_allowed" ? "Not allowed (✗)" : rawVal,
+            isCorrect: ok
+          };
+        }
+        const rawVal = String(ans[q.id] || "");
+        const trimmed = rawVal.trim();
+        return {
+          filled: trimmed !== "",
+          display: trimmed === "not_allowed" ? "Not allowed (✗)" : rawVal,
+          isCorrect: trimmed ? checkLiveSingleAnswer(q, trimmed) : false
+        };
+      }
+
+      function computeLiveStats(ex, answers) {
+        if (!ex) return { answered: 0, correct: 0, total: 0 };
+        const ans = answers || {};
+        if (ex.worksheet.kind === "menu-matrix") {
+          const ticks = ans.ticks || {};
+          const expectedSet = new Set(ex.questions.map(q => q.id));
+          let matched = 0;
+          let extra = 0;
+          Object.keys(ticks).forEach(k => {
+            if (!ticks[k]) return;
+            if (expectedSet.has(k)) matched++;
+            else extra++;
+          });
+          return {
+            answered: Object.keys(ticks).filter(k => ticks[k]).length,
+            correct: Math.max(0, matched - extra),
+            total: ex.questions.length
+          };
+        }
+        let answered = 0;
+        let correct = 0;
+        ex.questions.forEach(q => {
+          const ev = evaluateLiveQuestion(ex, q, ans);
+          if (ev.filled) answered++;
+          if (ev.isCorrect) correct++;
+        });
+        return { answered, correct, total: ex.questions.length };
+      }
+
+      function formatClockShort(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function getOrderedLiveSessions() {
+        const list = Object.values(tState.liveSessionsByKey || {}).filter(s => s && s.sessionKey);
+        list.sort((a, b) => {
+          const aIn = a.inListeningStudio && a.exerciseId ? 1 : 0;
+          const bIn = b.inListeningStudio && b.exerciseId ? 1 : 0;
+          if (aIn !== bIn) return bIn - aIn;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+        return list;
+      }
+
+      function getActiveLiveSession() {
+        const list = getOrderedLiveSessions();
+        if (!list.length) return null;
+        if (tState.liveSelectedKey && tState.liveSessionsByKey[tState.liveSelectedKey]) {
+          return tState.liveSessionsByKey[tState.liveSelectedKey];
+        }
+        tState.liveSelectedKey = list[0].sessionKey;
+        return list[0];
+      }
+
+      function updateTopbarLivePillDom() {
+        const btn = document.getElementById("btn-toggle-live-listening");
+        if (!btn) return;
+        const sessions = getOrderedLiveSessions();
+        const inStudioCount = sessions.filter(s => s.inListeningStudio && s.exerciseId).length;
+        const onlineCount = sessions.length;
+        btn.classList.toggle("has-online", onlineCount > 0 && !tState.liveListeningOpen);
+        btn.classList.toggle("is-active", tState.liveListeningOpen);
+        const dot = btn.querySelector(".live-dot");
+        if (dot) {
+          dot.classList.toggle("is-online", onlineCount > 0);
+          dot.classList.toggle("is-connecting", onlineCount === 0 && tState.liveConnStatus === "connecting");
+        }
+        const label = btn.querySelector(".live-pill-label");
+        if (label) {
+          if (inStudioCount > 0) label.textContent = `Live Listening (${inStudioCount})`;
+          else if (onlineCount > 0) label.textContent = `Live (${onlineCount} online)`;
+          else label.textContent = "Live Listening";
+        }
+      }
+
+      function renderLiveCampusMapSvg(answersObj) {
+        const pickedLetters = new Set(Object.values(answersObj || {}).map(v => String(v || "").trim().toUpperCase()).filter(Boolean));
+        const slot = (letter, x, y, w, h, lx, ly) => {
+          const isPicked = pickedLetters.has(letter);
+          return `
+            <g class="il-map-slot ${isPicked ? "picked" : ""}">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${isPicked ? "#DBEAFE" : "#FFFFFF"}" stroke="${isPicked ? "#1D4ED8" : "#18181B"}" stroke-width="${isPicked ? "2.4" : "1.8"}" rx="3"/>
+              <text x="${lx}" y="${ly}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#1D4ED8">${letter}</text>
+            </g>
+          `;
+        };
+        return `
+          <svg class="il-map-svg" viewBox="0 0 430 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="University Campus Map">
+            <rect x="6" y="6" width="418" height="328" fill="#FAFAFA" stroke="#18181B" stroke-width="2" rx="4"/>
+            ${slot("I", 20, 18, 66, 30, 53, 38)}
+            <rect x="108" y="18" width="102" height="30" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
+            <text x="159" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#18181B">Library</text>
+            ${slot("J", 230, 18, 66, 30, 263, 38)}
+            <rect x="20" y="62" width="66" height="144" fill="#F4F4F5" stroke="#18181B" stroke-width="1.8" rx="4"/>
+            ${slot("D", 33, 72, 40, 26, 53, 90)}
+            ${slot("E", 33, 104, 40, 26, 53, 122)}
+            ${slot("F", 33, 136, 40, 26, 53, 154)}
+            <text x="53" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Recreation</text>
+            <text x="53" y="194" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Centre</text>
+            ${slot("A", 20, 226, 46, 86, 43, 274)}
+            <rect x="108" y="62" width="166" height="140" fill="#F4F4F5" stroke="#18181B" stroke-width="1.8" rx="4"/>
+            ${slot("G", 118, 70, 44, 34, 140, 92)}
+            <ellipse cx="144" cy="144" rx="28" ry="24" fill="#DBEAFE" stroke="#18181B" stroke-width="1.6"/>
+            <text x="144" y="141" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Swimming</text>
+            <text x="144" y="153" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Pool</text>
+            <ellipse cx="228" cy="92" rx="32" ry="22" fill="#DCFCE7" stroke="#18181B" stroke-width="1.6"/>
+            <text x="228" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" font-weight="700" fill="#166534">Playground</text>
+            ${slot("H", 206, 124, 42, 62, 227, 160)}
+            <text x="148" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Sports Centre</text>
+            <rect x="294" y="62" width="114" height="58" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
+            <text x="351" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#18181B">Science Block</text>
+            ${slot("K", 294, 134, 54, 44, 321, 161)}
+            <rect x="358" y="134" width="50" height="44" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
+            <text x="383" y="160" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" fill="#18181B">Arts</text>
+            ${slot("C", 360, 192, 32, 50, 376, 222)}
+            <rect x="116" y="232" width="110" height="40" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
+            <text x="171" y="256" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#18181B">Students Union</text>
+            ${slot("B", 248, 232, 82, 40, 289, 256)}
+            <rect x="142" y="294" width="84" height="28" fill="#18181B" rx="4"/>
+            <text x="184" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#FDE047">ENTRANCE</text>
+          </svg>
+        `;
+      }
+
+      function buildLiveBlankHtml(ex, qId, session) {
+        const q = (ex.questions || []).find(item => String(item.id) === String(qId));
+        const ans = (session && session.answers) || {};
+        const rawVal = String(ans[qId] || "");
+        const trimmed = rawVal.trim();
+        const isFocused = String((session && session.activeQuestionId) || "") === String(qId);
+        const showKey = tState.liveShowKey;
+        const isCorrect = q && trimmed ? checkLiveSingleAnswer(q, trimmed) : false;
+
+        let cls = "live-blank-box";
+        if (!trimmed) cls += " is-empty";
+        else if (showKey && q) cls += isCorrect ? " is-correct" : " is-wrong";
+        else cls += " is-filled";
+        if (isFocused) cls += " is-focused";
+
+        const badgeText = String(qId).replace(/[ab]$/, "");
+        let keyHintHtml = "";
+        if (showKey && q) {
+          if (trimmed && isCorrect) {
+            keyHintHtml = `<span class="live-key-hint ok" data-live-hint="${escapeHtml(qId)}">✓</span>`;
+          } else if (trimmed && !isCorrect) {
+            keyHintHtml = `<span class="live-key-hint diff" data-live-hint="${escapeHtml(qId)}">✗ → ${escapeHtml(q.answerDisplay)}</span>`;
+          } else {
+            keyHintHtml = `<span class="live-key-hint idle" data-live-hint="${escapeHtml(qId)}">${escapeHtml(q.answerDisplay)}</span>`;
+          }
+        } else {
+          keyHintHtml = `<span class="live-key-hint" data-live-hint="${escapeHtml(qId)}" style="display:none;"></span>`;
+        }
+
+        return `<span class="live-blank-wrap" data-live-wrap="${escapeHtml(qId)}"><span class="il-q-badge">${escapeHtml(badgeText)}</span><span class="${cls}" data-live-qid="${escapeHtml(qId)}">${trimmed ? escapeHtml(rawVal) : (isFocused ? "Đang nhập" : "...")}${isFocused ? '<span class="live-caret"></span>' : ""}</span>${keyHintHtml}</span>`;
+      }
+
+      function expandLiveBlanks(templateHtml, ex, session) {
+        return String(templateHtml || "").replace(/\{\{([a-zA-Z0-9_-]+)\}\}/g, (_, qId) => buildLiveBlankHtml(ex, qId, session));
+      }
+
+      function renderLiveWorksheetMirrorHtml(ex, session) {
+        const ws = ex.worksheet;
+        const answersObj = (session && session.answers) || {};
+        const showKey = tState.liveShowKey;
+        const activeQid = String((session && session.activeQuestionId) || "");
+
+        if (ws.kind === "cloze") {
+          return (ws.blocks || []).map(b => `<p class="il-cloze-para">${expandLiveBlanks(b.html, ex, session)}</p>`).join("");
+        }
+
+        if (ws.kind === "sentences") {
+          return `
+            <div class="il-sentences-list">
+              ${(ws.items || []).map(it => `
+                <div class="il-sentence-row">
+                  <span class="il-sentence-num">${it.num}.</span>
+                  <div>${expandLiveBlanks(it.html, ex, session)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        if (ws.kind === "form-grid") {
+          return `
+            <div class="il-form-grid">
+              ${(ws.fields || []).map(f => `
+                <div class="il-form-item">
+                  <label>${escapeHtml(f.label)}:</label>
+                  <div>${buildLiveBlankHtml(ex, f.id, session)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        if (ws.kind === "menu-matrix") {
+          const ticks = answersObj.ticks || {};
+          const expectedSet = new Set((ex.questions || []).map(q => q.id));
+          const tickCell = key => {
+            const checked = Boolean(ticks[key]);
+            let cls = "live-ro-tick";
+            let txt = checked ? "✓" : "";
+            if (showKey) {
+              if (checked && expectedSet.has(key)) cls += " res-correct";
+              else if (checked && !expectedSet.has(key)) { cls += " res-wrong"; txt = "✗"; }
+              else if (!checked && expectedSet.has(key)) { cls += " res-missed"; txt = "•"; }
+            } else if (checked) {
+              cls += " checked";
+            }
+            return `<span class="${cls}" data-live-menu="${escapeHtml(key)}">${txt}</span>`;
+          };
+          return `
+            <div class="il-ws-table-wrap">
+              <table class="il-ws-table">
+                <thead>
+                  <tr>
+                    <th colspan="2">Dinner Menu</th>
+                    <th style="text-align:center;">Wife</th>
+                    <th style="text-align:center;">Husband</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ws.categories.map(cat => cat.items.map((item, idx) => `
+                    <tr>
+                      ${idx === 0 ? `<td class="il-cat-cell" rowspan="${cat.items.length}">${escapeHtml(cat.name)}</td>` : ""}
+                      <td>${escapeHtml(item)}</td>
+                      <td class="il-check-cell">${tickCell(`wife-${item}`)}</td>
+                      <td class="il-check-cell">${tickCell(`husband-${item}`)}</td>
+                    </tr>
+                  `).join("")).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        if (ws.kind === "campus-map") {
+          return `
+            <div class="il-map-layout">
+              <div class="il-map-box">
+                <div id="live-campus-map-svg">${renderLiveCampusMapSvg(answersObj)}</div>
+              </div>
+              <div class="il-map-answers">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;color:#18181B;letter-spacing:0.06em;">LIVE MAP ANSWERS (A–K)</div>
+                ${ws.places.map(p => `
+                  <div class="il-map-ans-row ${activeQid === String(p.id) ? "active-target" : ""}" data-live-map-row="${escapeHtml(p.id)}">
+                    <span style="font-weight:700;font-size:14px;">${p.num}. ${escapeHtml(p.name)}</span>
+                    <div>${buildLiveBlankHtml(ex, p.id, session)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        if (ws.kind === "landlady-table") {
+          return `
+            <div class="il-ws-table-wrap">
+              <table class="il-ws-table">
+                <thead>
+                  <tr>
+                    <th style="width:26%;">Items</th>
+                    <th style="width:22%;text-align:center;">Not allowed</th>
+                    <th>Allowed under certain conditions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:700;">${escapeHtml(ws.exampleRow.item)}</td>
+                    <td style="text-align:center;color:#A1A1AA;">—</td>
+                    <td style="color:#B45309;font-weight:700;font-style:italic;">${escapeHtml(ws.exampleRow.condition)} (Ví dụ)</td>
+                  </tr>
+                  ${ws.rows.map(r => {
+                    const q = (ex.questions || []).find(item => String(item.id) === String(r.id));
+                    const val = String(answersObj[r.id] || "");
+                    const isDisallowed = val === "not_allowed";
+                    const isFocused = activeQid === String(r.id);
+                    const ev = q ? evaluateLiveQuestion(ex, q, answersObj) : { filled: false, isCorrect: false };
+                    return `
+                      <tr data-live-ll-row="${escapeHtml(r.id)}">
+                        <td style="font-weight:700;">${escapeHtml(r.item)}</td>
+                        <td style="text-align:center;">
+                          <span class="il-cross-btn ${isDisallowed ? "active" : ""}" data-live-ll-cross="${escapeHtml(r.id)}" style="cursor:default;display:inline-block;">
+                            ${isDisallowed ? "✗ Not allowed" : "—"}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="live-blank-box ${!isDisallowed && val.trim() ? (showKey ? (ev.isCorrect ? "is-correct" : "is-wrong") : "is-filled") : "is-empty"} ${isFocused ? "is-focused" : ""}" data-live-ll-text="${escapeHtml(r.id)}" style="min-width:180px;">
+                            ${isDisallowed ? "(Đã đánh dấu ✗)" : (val.trim() ? escapeHtml(val) : (isFocused ? "Đang nhập" : "..."))}
+                            ${isFocused && !isDisallowed ? '<span class="live-caret"></span>' : ""}
+                          </span>
+                          ${showKey && q ? `<span class="live-key-hint ${ev.filled ? (ev.isCorrect ? "ok" : "diff") : "idle"}" data-live-ll-hint="${escapeHtml(r.id)}" style="margin-left:6px;">${ev.filled && ev.isCorrect ? "✓" : `→ ${escapeHtml(q.answerDisplay)}`}</span>` : `<span class="live-key-hint" data-live-ll-hint="${escapeHtml(r.id)}" style="display:none;"></span>`}
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        if (ws.kind === "news-mixed") {
+          const picked = Array.isArray(answersObj.headlines) ? answersObj.headlines : [];
+          const q1 = (ex.questions || []).find(item => String(item.id) === "1");
+          const ev1 = q1 ? evaluateLiveQuestion(ex, q1, answersObj) : { filled: false, isCorrect: false };
+          return `
+            <div class="il-ws-subhead">Question 1 ${showKey && q1 ? `<span class="live-key-hint ${ev1.filled ? (ev1.isCorrect ? "ok" : "diff") : "idle"}" data-live-headline-hint style="margin-left:8px;">Đáp án: ${escapeHtml(q1.answerDisplay)}</span>` : `<span class="live-key-hint" data-live-headline-hint style="display:none;"></span>`}</div>
+            <p style="font-size:13px;color:#52525B;margin-bottom:8px;">${escapeHtml(ws.headlinesTitle)}</p>
+            <div class="il-ws-table-wrap" style="margin-bottom:14px;">
+              ${ws.headlines.map(h => {
+                const sel = picked.includes(h.key);
+                return `
+                  <div class="il-pick-row ${sel ? "selected" : ""}" data-live-headline="${escapeHtml(h.key)}" style="cursor:default;">
+                    <span><strong>${h.key}.</strong> ${escapeHtml(h.text)}</span>
+                    <span class="live-ro-tick ${sel ? "checked" : ""}" data-live-headline-tick="${escapeHtml(h.key)}">${sel ? "✓" : ""}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="il-ws-subhead">Questions 2–14</div>
+            ${ws.blocks.map(b => `<p class="il-cloze-para">${expandLiveBlanks(b.html, ex, session)}</p>`).join("")}
+          `;
+        }
+
+        if (ws.kind === "mcq-cloze") {
+          return `
+            <div class="il-ws-subhead">Questions 1–3</div>
+            ${ws.mcqs.map(m => {
+              const q = (ex.questions || []).find(item => String(item.id) === String(m.id));
+              const cur = String(answersObj[m.id] || "").toUpperCase();
+              const ok = q && cur ? checkLiveSingleAnswer(q, cur) : false;
+              return `
+                <div class="il-mcq-card" data-live-mcq-card="${escapeHtml(m.id)}">
+                  <div class="il-mcq-q">
+                    ${m.num}. ${escapeHtml(m.question)}
+                    ${showKey && q ? `<span class="live-key-hint ${cur ? (ok ? "ok" : "diff") : "idle"}" data-live-mcq-hint="${escapeHtml(m.id)}" style="margin-left:6px;">${cur && ok ? "✓" : `Đáp án: ${escapeHtml(q.answerDisplay)}`}</span>` : `<span class="live-key-hint" data-live-mcq-hint="${escapeHtml(m.id)}" style="display:none;"></span>`}
+                  </div>
+                  <div class="il-mcq-opts">
+                    ${m.options.map(opt => {
+                      const isSel = cur === opt.key;
+                      return `
+                        <div class="il-mcq-opt ${isSel ? "selected" : ""}" data-live-mcq-opt="${escapeHtml(m.id)}:${escapeHtml(opt.key)}" style="cursor:default;">
+                          <span class="il-mcq-key">${escapeHtml(opt.key)}</span>
+                          <span>${escapeHtml(opt.text)}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+            <div class="il-ws-subhead">Questions 4–12</div>
+            ${ws.blocks.map(b => `<p class="il-cloze-para">${expandLiveBlanks(b.html, ex, session)}</p>`).join("")}
+          `;
+        }
+
+        if (ws.kind === "notes-and-table") {
+          return `
+            ${ws.notesBlocks.map(b => `<p class="il-cloze-para">${expandLiveBlanks(b.html, ex, session)}</p>`).join("")}
+            <div class="il-ws-subhead">${escapeHtml(ws.tableTitle)}</div>
+            <div class="il-ws-table-wrap">
+              <table class="il-ws-table">
+                <thead><tr>${ws.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+                <tbody>${ws.rows.map(row => `<tr>${row.map(cell => `<td>${expandLiveBlanks(cell, ex, session)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        if (ws.kind === "tv-radio-mixed") {
+          return `
+            <div class="il-cloze-para">${ws.introBlocks.map(b => `<div style="margin-bottom:6px;">${expandLiveBlanks(b.html, ex, session)}</div>`).join("")}</div>
+            <div class="il-ws-table-wrap" style="margin:14px 0;">
+              <table class="il-ws-table">
+                <thead><tr>${ws.tableHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+                <tbody>${ws.tableRows.map(row => `<tr>${row.map(cell => `<td>${expandLiveBlanks(cell, ex, session)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+            <div class="il-sentences-list">
+              ${ws.sentences.map(s => `<div class="il-sentence-row"><span class="il-sentence-num">${s.num}.</span><div>${expandLiveBlanks(s.html, ex, session)}</div></div>`).join("")}
+            </div>
+          `;
+        }
+
+        if (ws.kind === "sports-mixed") {
+          return `
+            <div class="il-ws-subhead">Questions 1–10</div>
+            <div class="il-ws-table-wrap" style="margin-bottom:16px;">
+              <table class="il-ws-table">
+                <thead><tr>${ws.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+                <tbody>${ws.rows.map(row => `<tr>${row.map(cell => `<td>${expandLiveBlanks(cell, ex, session)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+            <div class="il-ws-subhead">Questions 11–16 (True / False)</div>
+            ${ws.statements.map(st => {
+              const q = (ex.questions || []).find(item => String(item.id) === String(st.id));
+              const cur = String(answersObj[st.id] || "").toUpperCase();
+              const ok = q && cur ? checkLiveSingleAnswer(q, cur) : false;
+              return `
+                <div class="il-tf-row" data-live-tf-row="${escapeHtml(st.id)}">
+                  <span>
+                    <strong>${st.num}.</strong> ${escapeHtml(st.text)}
+                    ${showKey && q ? `<span class="live-key-hint ${cur ? (ok ? "ok" : "diff") : "idle"}" data-live-tf-hint="${escapeHtml(st.id)}" style="margin-left:6px;">${cur && ok ? "✓" : `→ ${escapeHtml(q.answerDisplay)}`}</span>` : `<span class="live-key-hint" data-live-tf-hint="${escapeHtml(st.id)}" style="display:none;"></span>`}
+                  </span>
+                  <div class="il-tf-btns">
+                    <span class="il-tf-btn ${cur === "T" ? "selected" : ""}" data-live-tf-opt="${escapeHtml(st.id)}:T" style="cursor:default;">T</span>
+                    <span class="il-tf-btn ${cur === "F" ? "selected" : ""}" data-live-tf-opt="${escapeHtml(st.id)}:F" style="cursor:default;">F</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          `;
+        }
+
+        return "";
+      }
+
+      function renderLiveDrawerHtml(ex, session) {
+        const answersObj = (session && session.answers) || {};
+        const activeQid = String((session && session.activeQuestionId) || "");
+        const audioSec = (session && session.audio && session.audio.currentTime) || 0;
+        const scriptRows = Array.isArray(ex.tapescript) ? ex.tapescript : [];
+
+        return `
+          <div class="live-card">
+            <div class="live-drawer-tabs">
+              <button type="button" class="live-toggle-btn ${tState.liveDrawerTab === "key" ? "active" : ""}" data-live-drawer-tab="key">🔑 Bảng đối chiếu &amp; Đáp án</button>
+              <button type="button" class="live-toggle-btn ${tState.liveDrawerTab === "script" ? "active" : ""}" data-live-drawer-tab="script">📜 Audio Script (${scriptRows.length})</button>
+            </div>
+            <div class="live-drawer-scroll" id="live-drawer-scroll">
+              ${
+                tState.liveDrawerTab === "script"
+                  ? scriptRows.map((row, idx) => {
+                      const nextRow = scriptRows[idx + 1];
+                      const isCurrentAudio = session && session.audio && session.audio.playing && audioSec >= (row.time || 0) && (!nextRow || audioSec < (nextRow.time || 99999));
+                      let enHtml = escapeHtml(row.en || "");
+                      if (Array.isArray(row.evidence)) {
+                        row.evidence.forEach(evStr => {
+                          if (!evStr) return;
+                          const safeEv = escapeHtml(evStr).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                          enHtml = enHtml.replace(new RegExp(`(${safeEv})`, "gi"), '<span class="live-script-ev">$1</span>');
+                        });
+                      }
+                      return `
+                        <div class="live-script-row ${isCurrentAudio ? "is-active-audio" : ""}" data-live-script-time="${row.time || 0}">
+                          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;">
+                            <strong style="color:#1D4ED8;font-size:12px;">${escapeHtml(row.speaker || "Speaker")}</strong>
+                            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717A;">${formatClockShort(row.time || 0)}</span>
+                          </div>
+                          <div>${enHtml}</div>
+                          ${row.vi ? `<div style="font-size:12px;color:#71717A;margin-top:3px;">${escapeHtml(row.vi)}</div>` : ""}
+                        </div>
+                      `;
+                    }).join("") || `<p style="color:#71717A;font-size:13px;">Chưa có script cho bài này.</p>`
+                  : `
+                    <table class="live-summary-table">
+                      <thead>
+                        <tr>
+                          <th style="width:68px;">Câu</th>
+                          <th>Học viên gõ</th>
+                          <th>Đáp án &amp; Giải thích</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${(ex.questions || []).map(q => {
+                          const ev = evaluateLiveQuestion(ex, q, answersObj);
+                          const isFocused = activeQid === String(q.id);
+                          return `
+                            <tr class="${isFocused ? "is-row-focused" : ""}" data-live-sum-row="${escapeHtml(q.id)}">
+                              <td style="font-family:'JetBrains Mono',monospace;font-weight:800;">${escapeHtml(q.label)}</td>
+                              <td data-live-sum-ans="${escapeHtml(q.id)}" style="font-weight:700;color:${ev.filled ? (tState.liveShowKey ? (ev.isCorrect ? "#166534" : "#991B1B") : "#18181B") : "#A1A1AA"};">
+                                ${ev.filled ? escapeHtml(ev.display) : "—"}
+                              </td>
+                              <td>
+                                <div style="font-weight:800;color:#1D4ED8;font-family:'JetBrains Mono',monospace;font-size:12px;">${escapeHtml(q.answerDisplay)}</div>
+                                ${q.explanation ? `<div style="font-size:11.5px;color:#52525B;margin-top:2px;">${escapeHtml(q.explanation)}</div>` : ""}
+                              </td>
+                            </tr>
+                          `;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  `
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLiveListeningInnerHtml() {
+        const sessions = getOrderedLiveSessions();
+        const activeSession = getActiveLiveSession();
+        const ex = activeSession && activeSession.inListeningStudio && activeSession.exerciseId
+          ? LISTENING_FULL_DATA.byId[activeSession.exerciseId]
+          : null;
+
+        tState.liveRenderedSessionKey = activeSession ? activeSession.sessionKey : "";
+        tState.liveRenderedExerciseId = ex ? ex.id : "";
+
+        const connText =
+          tState.liveConnStatus === "connected"
+            ? "Realtime đã kết nối"
+            : tState.liveConnStatus === "connecting"
+              ? "Đang kết nối Realtime..."
+              : tState.localPreviewMode
+                ? "Chế độ Xem thử cục bộ"
+                : "Chưa kết nối Realtime";
+
+        let bodyHtml = "";
+        if (!activeSession) {
+          bodyHtml = `
+            <div class="live-waiting-box">
+              <div style="font-size:34px;margin-bottom:8px;">📡</div>
+              <h2 style="font-size:18px;font-weight:900;color:#18181B;margin-bottom:6px;">Đang chờ học viên trực tuyến...</h2>
+              <p style="font-size:13.5px;color:#52525B;max-width:520px;margin:0 auto 14px;line-height:1.6;">
+                Khi học viên đăng nhập và mở bất kỳ bài <strong>Listening</strong> nào trong buổi học Google Meet, màn hình này sẽ tự động mở đúng bài đó và hiển thị từng chữ học viên gõ theo thời gian thực.
+              </p>
+              <div style="display:inline-block;padding:8px 14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:8px;font-size:12.5px;color:#92400E;">
+                💡 Mẹo kiểm tra nhanh: Mở <a href="./index.html?mode=practice" target="_blank" rel="noopener" style="font-weight:800;color:#B45309;">Trang học (?mode=practice)</a> ở một tab khác rồi mở 1 bài Listening và gõ thử.
+              </div>
+            </div>
+          `;
+        } else if (!ex) {
+          bodyHtml = `
+            <div class="live-waiting-box" style="border-color:#16A34A;background:#F0FDF4;">
+              <div style="font-size:32px;margin-bottom:8px;">🟢</div>
+              <h2 style="font-size:18px;font-weight:900;color:#166534;margin-bottom:6px;">
+                ${escapeHtml(activeSession.studentName || activeSession.studentEmail)} đang trực tuyến
+              </h2>
+              <p style="font-size:13.5px;color:#15803D;max-width:520px;margin:0 auto;line-height:1.6;">
+                Học viên hiện đang ở ngoài phòng làm bài Listening (Trang chủ / Danh sách bài / Speaking). Ngay khi học viên bấm vào một bài Listening, phiếu làm bài trực tiếp sẽ tự động hiện lên tại đây.
+              </p>
+            </div>
+          `;
+        } else {
+          const stats = computeLiveStats(ex, activeSession.answers);
+          const audio = activeSession.audio || {};
+          const audioLabel = audio.playing
+            ? `▶ Đang nghe ${formatClockShort(audio.currentTime)}${audio.duration ? ` / ${formatClockShort(audio.duration)}` : ""}`
+            : `⏸ Audio ${formatClockShort(audio.currentTime)}${audio.duration ? ` / ${formatClockShort(audio.duration)}` : ""}`;
+          const activeQObj = (ex.questions || []).find(q => String(q.id) === String(activeSession.activeQuestionId || ""));
+          const activityText =
+            activeSession.reason === "submit"
+              ? "✅ Học viên vừa bấm Nộp bài"
+              : activeQObj
+                ? `⚡ Đang ở ${activeQObj.label}`
+                : "🟢 Đang mở bài Listening";
+
+          bodyHtml = `
+            <div class="live-student-banner">
+              <div class="live-student-meta">
+                <span class="live-student-avatar">${escapeHtml(CLOUD.getInitials(activeSession.studentName || "HV"))}</span>
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:15px;color:#18181B;">${escapeHtml(activeSession.studentName || "Học viên")}</strong>
+                    ${activeSession.isTeacherPreview ? `<span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">Chế độ học thử</span>` : ""}
+                    <span class="live-status-chip ${activeSession.reason === "submit" ? "submitted" : (activeQObj ? "typing" : "online")}" id="live-activity-chip">${escapeHtml(activityText)}</span>
+                  </div>
+                  <div style="font-size:12.5px;color:#52525B;margin-top:2px;">
+                    <strong>Ex ${escapeHtml(ex.num)} — ${escapeHtml(ex.title)}</strong> (${escapeHtml(ex.trackLabel || ex.trackFile || "")})
+                    ${ex.wordLimit ? ` · <span style="color:#B45309;font-weight:700;">${escapeHtml(ex.wordLimit)}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="live-metrics-row">
+                <span class="live-metric-pill" id="live-answered-pill">Đã điền: ${stats.answered}/${stats.total}</span>
+                ${tState.liveShowKey ? `<span class="live-metric-pill green" id="live-correct-pill">Khớp đáp án: ${stats.correct}/${stats.total}</span>` : `<span class="live-metric-pill green" id="live-correct-pill" style="display:none;"></span>`}
+                <span class="live-metric-pill blue" id="live-audio-pill">${escapeHtml(audioLabel)}</span>
+              </div>
+            </div>
+
+            <div class="live-grid ${tState.liveShowDrawer ? "with-drawer" : ""}">
+              <div class="live-card">
+                <div class="live-card-head">
+                  <div>
+                    <div style="font-size:12px;font-weight:800;color:#71717A;text-transform:uppercase;letter-spacing:0.05em;">
+                      ${escapeHtml(ex.ieltsPart || "IELTS Listening")} · ${escapeHtml(ex.questionType || "")}
+                    </div>
+                    <div style="font-size:15px;font-weight:900;color:#18181B;margin-top:2px;">
+                      Phiếu làm bài trực tiếp của học viên
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:#71717A;font-family:'JetBrains Mono',monospace;" id="live-updated-label">
+                    Cập nhật lúc ${new Date(activeSession.updatedAt || Date.now()).toLocaleTimeString("vi-VN")}
+                  </div>
+                </div>
+                ${ex.instruction ? `<div style="font-size:13px;color:#3F3F46;background:#F4F4F5;padding:9px 12px;border-radius:8px;margin-bottom:14px;border-left:3px solid #18181B;">${escapeHtml(ex.instruction)}</div>` : ""}
+                <div id="live-worksheet-body">
+                  ${renderLiveWorksheetMirrorHtml(ex, activeSession)}
+                </div>
+              </div>
+              ${tState.liveShowDrawer ? renderLiveDrawerHtml(ex, activeSession) : ""}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="live-shell">
+            <div class="live-toolbar">
+              <div class="live-toolbar-left">
+                <button type="button" class="live-toggle-btn" id="btn-live-back-dashboard">← Quản lý bài nộp</button>
+                <span class="live-status-chip ${tState.liveConnStatus === "connected" ? "online" : ""}">
+                  <span class="live-dot ${tState.liveConnStatus === "connected" ? "is-online" : (tState.liveConnStatus === "connecting" ? "is-connecting" : "")}"></span>
+                  <span>${escapeHtml(connText)}</span>
+                </span>
+                ${
+                  sessions.length > 1
+                    ? `<div class="live-sessions-tabs">
+                        ${sessions.map(s => `
+                          <button type="button" class="live-session-tab ${activeSession && activeSession.sessionKey === s.sessionKey ? "active" : ""}" data-select-live-session="${escapeHtml(s.sessionKey)}">
+                            <span class="live-dot is-online"></span>
+                            <span>${escapeHtml(s.studentName || s.studentEmail)}${s.exerciseId ? ` (${escapeHtml(s.exerciseId.toUpperCase())})` : ""}</span>
+                          </button>
+                        `).join("")}
+                      </div>`
+                    : ""
+                }
+              </div>
+              <div class="live-toolbar-right">
+                <button type="button" class="live-toggle-btn ${tState.liveShowKey ? "active" : ""}" id="btn-live-toggle-key">
+                  ${tState.liveShowKey ? "👁 Đang hiện đáp án" : "🙈 Đang ẩn đáp án"}
+                </button>
+                <button type="button" class="live-toggle-btn ${tState.liveShowDrawer ? "active" : ""}" id="btn-live-toggle-drawer">
+                  📑 ${tState.liveShowDrawer ? "Ẩn Bảng & Script" : "Hiện Bảng & Script"}
+                </button>
+                <button type="button" class="live-toggle-btn" id="btn-live-resync" title="Yêu cầu đồng bộ lại bài làm hiện tại của học viên">
+                  ↻ Đồng bộ ngay
+                </button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }
+
+      function bindLiveListeningEvents() {
+        const btnBack = document.getElementById("btn-live-back-dashboard");
+        if (btnBack) {
+          btnBack.onclick = () => {
+            tState.liveListeningOpen = false;
+            renderTeacherApp();
+          };
+        }
+        const btnKey = document.getElementById("btn-live-toggle-key");
+        if (btnKey) {
+          btnKey.onclick = () => {
+            tState.liveShowKey = !tState.liveShowKey;
+            rerenderLiveMountOnly();
+          };
+        }
+        const btnDrawer = document.getElementById("btn-live-toggle-drawer");
+        if (btnDrawer) {
+          btnDrawer.onclick = () => {
+            tState.liveShowDrawer = !tState.liveShowDrawer;
+            rerenderLiveMountOnly();
+          };
+        }
+        const btnResync = document.getElementById("btn-live-resync");
+        if (btnResync) {
+          btnResync.onclick = () => {
+            liveMonitor.requestSnapshot();
+          };
+        }
+        document.querySelectorAll("[data-select-live-session]").forEach(btn => {
+          btn.onclick = () => {
+            tState.liveSelectedKey = btn.getAttribute("data-select-live-session") || "";
+            rerenderLiveMountOnly();
+          };
+        });
+        document.querySelectorAll("[data-live-drawer-tab]").forEach(btn => {
+          btn.onclick = () => {
+            tState.liveDrawerTab = btn.getAttribute("data-live-drawer-tab") || "key";
+            rerenderLiveMountOnly();
+          };
+        });
+      }
+
+      function rerenderLiveMountOnly() {
+        const mount = document.getElementById("live-listening-mount");
+        if (!mount) return;
+        mount.innerHTML = renderLiveListeningInnerHtml();
+        bindLiveListeningEvents();
+        updateTopbarLivePillDom();
+      }
+
+      function patchLiveListeningDom(session) {
+        const mount = document.getElementById("live-listening-mount");
+        if (!mount) return;
+        const activeSession = getActiveLiveSession();
+        const nextSessionKey = activeSession ? activeSession.sessionKey : "";
+        const nextExId = activeSession && activeSession.inListeningStudio && activeSession.exerciseId ? activeSession.exerciseId : "";
+
+        // Re-render mount only when switching student or switching exercise
+        if (nextSessionKey !== tState.liveRenderedSessionKey || nextExId !== tState.liveRenderedExerciseId) {
+          rerenderLiveMountOnly();
+          return;
+        }
+        if (!activeSession || !nextExId) return;
+        const ex = LISTENING_FULL_DATA.byId[nextExId];
+        if (!ex) return;
+
+        const answers = activeSession.answers || {};
+        const showKey = tState.liveShowKey;
+        const activeQid = String(activeSession.activeQuestionId || "");
+        const stats = computeLiveStats(ex, answers);
+
+        // Update metrics & header pills
+        const ansPill = document.getElementById("live-answered-pill");
+        if (ansPill) ansPill.textContent = `Đã điền: ${stats.answered}/${stats.total}`;
+        const corPill = document.getElementById("live-correct-pill");
+        if (corPill) {
+          corPill.style.display = showKey ? "" : "none";
+          corPill.textContent = `Khớp đáp án: ${stats.correct}/${stats.total}`;
+        }
+        const audio = activeSession.audio || {};
+        const audioPill = document.getElementById("live-audio-pill");
+        if (audioPill) {
+          audioPill.textContent = audio.playing
+            ? `▶ Đang nghe ${formatClockShort(audio.currentTime)}${audio.duration ? ` / ${formatClockShort(audio.duration)}` : ""}`
+            : `⏸ Audio ${formatClockShort(audio.currentTime)}${audio.duration ? ` / ${formatClockShort(audio.duration)}` : ""}`;
+        }
+        const actChip = document.getElementById("live-activity-chip");
+        if (actChip) {
+          const activeQObj = (ex.questions || []).find(q => String(q.id) === activeQid);
+          actChip.className = "live-status-chip " + (activeSession.reason === "submit" ? "submitted" : (activeQObj ? "typing" : "online"));
+          actChip.textContent = activeSession.reason === "submit"
+            ? "✅ Học viên vừa bấm Nộp bài"
+            : activeQObj
+              ? `⚡ Đang ở ${activeQObj.label}`
+              : "🟢 Đang mở bài Listening";
+        }
+        const updLabel = document.getElementById("live-updated-label");
+        if (updLabel) {
+          updLabel.textContent = `Cập nhật lúc ${new Date(activeSession.updatedAt || Date.now()).toLocaleTimeString("vi-VN")}`;
+        }
+
+        // Patch inline blank boxes
+        mount.querySelectorAll("[data-live-qid]").forEach(el => {
+          const qId = el.getAttribute("data-live-qid");
+          const q = (ex.questions || []).find(item => String(item.id) === String(qId));
+          const rawVal = String(answers[qId] || "");
+          const trimmed = rawVal.trim();
+          const isFocused = activeQid === String(qId);
+          const isCorrect = q && trimmed ? checkLiveSingleAnswer(q, trimmed) : false;
+
+          let cls = "live-blank-box";
+          if (!trimmed) cls += " is-empty";
+          else if (showKey && q) cls += isCorrect ? " is-correct" : " is-wrong";
+          else cls += " is-filled";
+          if (isFocused) cls += " is-focused";
+          el.className = cls;
+          el.innerHTML = `${trimmed ? escapeHtml(rawVal) : (isFocused ? "Đang nhập" : "...")}${isFocused ? '<span class="live-caret"></span>' : ""}`;
+
+          const hintEl = mount.querySelector(`[data-live-hint="${qId}"]`);
+          if (hintEl && q) {
+            if (!showKey) {
+              hintEl.style.display = "none";
+            } else {
+              hintEl.style.display = "";
+              if (trimmed && isCorrect) {
+                hintEl.className = "live-key-hint ok";
+                hintEl.textContent = "✓";
+              } else if (trimmed && !isCorrect) {
+                hintEl.className = "live-key-hint diff";
+                hintEl.textContent = `✗ → ${q.answerDisplay}`;
+              } else {
+                hintEl.className = "live-key-hint idle";
+                hintEl.textContent = q.answerDisplay;
+              }
+            }
+          }
+        });
+
+        // Patch Menu Matrix
+        if (ex.worksheet.kind === "menu-matrix") {
+          const ticks = answers.ticks || {};
+          const expectedSet = new Set((ex.questions || []).map(q => q.id));
+          mount.querySelectorAll("[data-live-menu]").forEach(el => {
+            const key = el.getAttribute("data-live-menu");
+            const checked = Boolean(ticks[key]);
+            let cls = "live-ro-tick";
+            let txt = checked ? "✓" : "";
+            if (showKey) {
+              if (checked && expectedSet.has(key)) cls += " res-correct";
+              else if (checked && !expectedSet.has(key)) { cls += " res-wrong"; txt = "✗"; }
+              else if (!checked && expectedSet.has(key)) { cls += " res-missed"; txt = "•"; }
+            } else if (checked) {
+              cls += " checked";
+            }
+            el.className = cls;
+            el.textContent = txt;
+          });
+        }
+
+        // Patch Campus Map SVG & active row
+        if (ex.worksheet.kind === "campus-map") {
+          const svgBox = document.getElementById("live-campus-map-svg");
+          if (svgBox) svgBox.innerHTML = renderLiveCampusMapSvg(answers);
+          mount.querySelectorAll("[data-live-map-row]").forEach(r => {
+            r.classList.toggle("active-target", r.getAttribute("data-live-map-row") === activeQid);
+          });
+        }
+
+        // Patch Landlady Table
+        if (ex.worksheet.kind === "landlady-table") {
+          (ex.worksheet.rows || []).forEach(r => {
+            const q = (ex.questions || []).find(item => String(item.id) === String(r.id));
+            const val = String(answers[r.id] || "");
+            const isDisallowed = val === "not_allowed";
+            const isFocused = activeQid === String(r.id);
+            const ev = q ? evaluateLiveQuestion(ex, q, answers) : { filled: false, isCorrect: false };
+            const crossEl = mount.querySelector(`[data-live-ll-cross="${r.id}"]`);
+            if (crossEl) {
+              crossEl.classList.toggle("active", isDisallowed);
+              crossEl.textContent = isDisallowed ? "✗ Not allowed" : "—";
+            }
+            const txtEl = mount.querySelector(`[data-live-ll-text="${r.id}"]`);
+            if (txtEl) {
+              let cls = "live-blank-box";
+              if (!isDisallowed && val.trim()) cls += showKey ? (ev.isCorrect ? " is-correct" : " is-wrong") : " is-filled";
+              else cls += " is-empty";
+              if (isFocused) cls += " is-focused";
+              txtEl.className = cls;
+              txtEl.innerHTML = `${isDisallowed ? "(Đã đánh dấu ✗)" : (val.trim() ? escapeHtml(val) : (isFocused ? "Đang nhập" : "..."))}${isFocused && !isDisallowed ? '<span class="live-caret"></span>' : ""}`;
+            }
+            const hintEl = mount.querySelector(`[data-live-ll-hint="${r.id}"]`);
+            if (hintEl && q) {
+              hintEl.style.display = showKey ? "" : "none";
+              if (showKey) {
+                hintEl.className = `live-key-hint ${ev.filled ? (ev.isCorrect ? "ok" : "diff") : "idle"}`;
+                hintEl.textContent = ev.filled && ev.isCorrect ? "✓" : `→ ${q.answerDisplay}`;
+              }
+            }
+          });
+        }
+
+        // Patch News Headlines
+        if (ex.worksheet.kind === "news-mixed") {
+          const picked = Array.isArray(answers.headlines) ? answers.headlines : [];
+          mount.querySelectorAll("[data-live-headline]").forEach(row => {
+            const k = row.getAttribute("data-live-headline");
+            const sel = picked.includes(k);
+            row.classList.toggle("selected", sel);
+            const tick = row.querySelector(`[data-live-headline-tick="${k}"]`);
+            if (tick) {
+              tick.classList.toggle("checked", sel);
+              tick.textContent = sel ? "✓" : "";
+            }
+          });
+          const q1 = (ex.questions || []).find(item => String(item.id) === "1");
+          const hHint = mount.querySelector("[data-live-headline-hint]");
+          if (hHint && q1) {
+            const ev1 = evaluateLiveQuestion(ex, q1, answers);
+            hHint.style.display = showKey ? "" : "none";
+            if (showKey) {
+              hHint.className = `live-key-hint ${ev1.filled ? (ev1.isCorrect ? "ok" : "diff") : "idle"}`;
+              hHint.textContent = `Đáp án: ${q1.answerDisplay}`;
+            }
+          }
+        }
+
+        // Patch MCQ
+        if (ex.worksheet.kind === "mcq-cloze") {
+          (ex.worksheet.mcqs || []).forEach(m => {
+            const q = (ex.questions || []).find(item => String(item.id) === String(m.id));
+            const cur = String(answers[m.id] || "").toUpperCase();
+            const ok = q && cur ? checkLiveSingleAnswer(q, cur) : false;
+            m.options.forEach(opt => {
+              const optEl = mount.querySelector(`[data-live-mcq-opt="${m.id}:${opt.key}"]`);
+              if (optEl) optEl.classList.toggle("selected", cur === opt.key);
+            });
+            const hintEl = mount.querySelector(`[data-live-mcq-hint="${m.id}"]`);
+            if (hintEl && q) {
+              hintEl.style.display = showKey ? "" : "none";
+              if (showKey) {
+                hintEl.className = `live-key-hint ${cur ? (ok ? "ok" : "diff") : "idle"}`;
+                hintEl.textContent = cur && ok ? "✓" : `Đáp án: ${q.answerDisplay}`;
+              }
+            }
+          });
+        }
+
+        // Patch True/False
+        if (ex.worksheet.kind === "sports-mixed") {
+          (ex.worksheet.statements || []).forEach(st => {
+            const q = (ex.questions || []).find(item => String(item.id) === String(st.id));
+            const cur = String(answers[st.id] || "").toUpperCase();
+            const ok = q && cur ? checkLiveSingleAnswer(q, cur) : false;
+            ["T", "F"].forEach(val => {
+              const btnEl = mount.querySelector(`[data-live-tf-opt="${st.id}:${val}"]`);
+              if (btnEl) btnEl.classList.toggle("selected", cur === val);
+            });
+            const hintEl = mount.querySelector(`[data-live-tf-hint="${st.id}"]`);
+            if (hintEl && q) {
+              hintEl.style.display = showKey ? "" : "none";
+              if (showKey) {
+                hintEl.className = `live-key-hint ${cur ? (ok ? "ok" : "diff") : "idle"}`;
+                hintEl.textContent = cur && ok ? "✓" : `→ ${q.answerDisplay}`;
+              }
+            }
+          });
+        }
+
+        // Patch summary drawer table if open
+        if (tState.liveShowDrawer && tState.liveDrawerTab === "key") {
+          (ex.questions || []).forEach(q => {
+            const ev = evaluateLiveQuestion(ex, q, answers);
+            const row = mount.querySelector(`[data-live-sum-row="${q.id}"]`);
+            if (row) row.classList.toggle("is-row-focused", activeQid === String(q.id));
+            const cell = mount.querySelector(`[data-live-sum-ans="${q.id}"]`);
+            if (cell) {
+              cell.textContent = ev.filled ? ev.display : "—";
+              cell.style.color = ev.filled ? (showKey ? (ev.isCorrect ? "#166534" : "#991B1B") : "#18181B") : "#A1A1AA";
+            }
+          });
+        }
+      }
+
+      const liveMonitor = (() => {
+        let channel = null;
+        let subscribed = false;
+
+        function handleIncomingState(payload) {
+          if (!payload || payload.role === "teacher") return;
+          const key = payload.sessionKey || (payload.studentId ? `student:${payload.studentId}` : "");
+          if (!key) return;
+          const prev = tState.liveSessionsByKey[key] || {};
+          tState.liveSessionsByKey[key] = {
+            ...prev,
+            ...payload,
+            sessionKey: key,
+            updatedAt: payload.updatedAt || Date.now()
+          };
+          updateTopbarLivePillDom();
+          if (tState.liveListeningOpen) {
+            patchLiveListeningDom(tState.liveSessionsByKey[key]);
+          }
+        }
+
+        function syncFromPresence() {
+          if (!channel) return;
+          const pState = channel.presenceState() || {};
+          const presentKeys = new Set();
+          Object.values(pState).forEach(metas => {
+            (metas || []).forEach(m => {
+              if (!m || m.role === "teacher") return;
+              const key = m.sessionKey || (m.studentId ? `student:${m.studentId}` : "");
+              if (!key) return;
+              presentKeys.add(key);
+              const existing = tState.liveSessionsByKey[key] || {};
+              tState.liveSessionsByKey[key] = {
+                ...existing,
+                ...m,
+                sessionKey: key,
+                answers: existing.exerciseId === m.exerciseId ? (existing.answers || {}) : {}
+              };
+            });
+          });
+          // Remove sessions no longer present
+          Object.keys(tState.liveSessionsByKey).forEach(k => {
+            if (!presentKeys.has(k)) {
+              delete tState.liveSessionsByKey[k];
+              if (tState.liveSelectedKey === k) tState.liveSelectedKey = "";
+            }
+          });
+          updateTopbarLivePillDom();
+          if (tState.liveListeningOpen) {
+            patchLiveListeningDom(getActiveLiveSession());
+          }
+        }
+
+        function requestSnapshot() {
+          if (!channel || !subscribed) return;
+          try {
+            channel.send({
+              type: "broadcast",
+              event: "request_snapshot",
+              payload: { requestedAt: Date.now() }
+            });
+          } catch (e) {}
+        }
+
+        function start() {
+          if (tState.localPreviewMode) return;
+          const client = CLOUD ? CLOUD.getClient() : null;
+          if (!client || typeof client.channel !== "function") return;
+          if (channel) {
+            requestSnapshot();
+            return;
+          }
+          tState.liveConnStatus = "connecting";
+          updateTopbarLivePillDom();
+          const channelName = CLOUD.LIVE_LISTENING_CHANNEL || "ielts-listening-live-v1";
+          const teacherKey = `teacher:${tState.teacherUserId || "admin"}:${Math.random().toString(36).slice(2, 6)}`;
+          try {
+            channel = client.channel(channelName, {
+              config: {
+                broadcast: { self: false, ack: false },
+                presence: { key: teacherKey }
+              }
+            });
+            channel
+              .on("broadcast", { event: "live_state" }, ({ payload }) => {
+                handleIncomingState(payload);
+              })
+              .on("broadcast", { event: "live_leave" }, ({ payload }) => {
+                if (payload && payload.sessionKey) {
+                  delete tState.liveSessionsByKey[payload.sessionKey];
+                  if (tState.liveSelectedKey === payload.sessionKey) tState.liveSelectedKey = "";
+                  updateTopbarLivePillDom();
+                  if (tState.liveListeningOpen) rerenderLiveMountOnly();
+                }
+              })
+              .on("presence", { event: "sync" }, () => {
+                syncFromPresence();
+              })
+              .on("presence", { event: "join" }, () => {
+                syncFromPresence();
+                requestSnapshot();
+              })
+              .on("presence", { event: "leave" }, () => {
+                syncFromPresence();
+              })
+              .subscribe(status => {
+                if (status === "SUBSCRIBED") {
+                  subscribed = true;
+                  tState.liveConnStatus = "connected";
+                  try {
+                    channel.track({
+                      role: "teacher",
+                      teacherId: tState.teacherUserId || "admin",
+                      updatedAt: Date.now()
+                    });
+                  } catch (e) {}
+                  requestSnapshot();
+                } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                  subscribed = false;
+                  tState.liveConnStatus = "error";
+                } else if (status === "CLOSED") {
+                  subscribed = false;
+                  tState.liveConnStatus = "idle";
+                }
+                updateTopbarLivePillDom();
+                if (tState.liveListeningOpen) rerenderLiveMountOnly();
+              });
+          } catch (e) {
+            tState.liveConnStatus = "error";
+            channel = null;
+          }
+        }
+
+        function stop() {
+          if (channel) {
+            const ch = channel;
+            try { ch.untrack(); } catch (e) {}
+            const client = CLOUD ? CLOUD.getClient() : null;
+            if (client && typeof client.removeChannel === "function") {
+              try { client.removeChannel(ch); } catch (e) {}
+            }
+          }
+          channel = null;
+          subscribed = false;
+          tState.liveConnStatus = "idle";
+          tState.liveSessionsByKey = {};
+          tState.liveSelectedKey = "";
+        }
+
+        window.addEventListener("beforeunload", () => stop());
+        return { start, stop, requestSnapshot };
+      })();
 
       function rebuildSubmissionsByStudentId() {
         const lsMap = {};
@@ -1482,6 +3022,19 @@
                 </div>
 
                 <div class="dt-topbar-right-group teacher-topbar-right">
+                  ${(() => {
+                    const liveSessions = getOrderedLiveSessions();
+                    const inStudioCount = liveSessions.filter(s => s.inListeningStudio && s.exerciseId).length;
+                    const onlineCount = liveSessions.length;
+                    const liveLabel = inStudioCount > 0 ? `Live Listening (${inStudioCount})` : (onlineCount > 0 ? `Live (${onlineCount} online)` : "Live Listening");
+                    return `
+                      <button type="button" class="top-pill-btn live-pill-btn ${tState.liveListeningOpen ? "is-active" : (onlineCount > 0 ? "has-online" : "")}" id="btn-toggle-live-listening" title="Theo dõi trực tiếp bài Listening học viên đang làm (Realtime)">
+                        <span class="live-dot ${onlineCount > 0 ? "is-online" : (tState.liveConnStatus === "connecting" ? "is-connecting" : "")}"></span>
+                        <span class="live-pill-label">${escapeHtml(liveLabel)}</span>
+                      </button>
+                    `;
+                  })()}
+
                   <a href="./index.html?mode=practice" class="top-pill-btn" style="text-decoration:none;" title="Xem giao diện luyện tập của học viên">
                     <span>← <span class="topbar-vocab-label-full">Trang học</span></span>
                   </a>
@@ -1511,26 +3064,32 @@
               ${tState.dbError ? `<div style="padding:12px 16px;border:2px solid #DC2626;background:#FEF2F2;color:#B91C1C;font-size:13.5px;font-weight:700;margin-bottom:16px;border-radius:8px;">⚠️ ${escapeHtml(tState.dbError)}</div>` : ""}
               ${tState.speakingNotice ? `<div style="padding:12px 16px;border:2px solid #D97706;background:#FFFBEB;color:#92400E;font-size:13px;font-weight:600;margin-bottom:16px;border-radius:8px;">💡 ${escapeHtml(tState.speakingNotice)}</div>` : ""}
 
-              <div class="teacher-stats-grid teacher-stats-3col">
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Tổng số học viên</div>
-                  <div class="teacher-stat-value">${tState.students.length}</div>
-                </div>
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Bài đã nộp chính thức</div>
-                  <div class="teacher-stat-value" style="color:#15803D;">${totalSubmitted}</div>
-                  <div class="teacher-stat-sub">Listening ${totalLs} | Speaking ${totalSp}</div>
-                </div>
-                <div class="teacher-stat-card">
-                  <div class="teacher-stat-label">Bài chờ chấm / nhận xét</div>
-                  <div class="teacher-stat-value" style="color:#B45309;">${totalUngraded}</div>
-                </div>
-              </div>
-
               ${
-                selectedStudentObj
-                  ? renderStudentSubmissionsSection(selectedStudentObj)
-                  : renderStudentsTableSection()
+                tState.liveListeningOpen
+                  ? `<div id="live-listening-mount">${renderLiveListeningInnerHtml()}</div>`
+                  : `
+                    <div class="teacher-stats-grid teacher-stats-3col">
+                      <div class="teacher-stat-card">
+                        <div class="teacher-stat-label">Tổng số học viên</div>
+                        <div class="teacher-stat-value">${tState.students.length}</div>
+                      </div>
+                      <div class="teacher-stat-card">
+                        <div class="teacher-stat-label">Bài đã nộp chính thức</div>
+                        <div class="teacher-stat-value" style="color:#15803D;">${totalSubmitted}</div>
+                        <div class="teacher-stat-sub">Listening ${totalLs} | Speaking ${totalSp}</div>
+                      </div>
+                      <div class="teacher-stat-card">
+                        <div class="teacher-stat-label">Bài chờ chấm / nhận xét</div>
+                        <div class="teacher-stat-value" style="color:#B45309;">${totalUngraded}</div>
+                      </div>
+                    </div>
+
+                    ${
+                      selectedStudentObj
+                        ? renderStudentSubmissionsSection(selectedStudentObj)
+                        : renderStudentsTableSection()
+                    }
+                  `
               }
             </main>
           </div>
@@ -1649,9 +3208,11 @@
         const btnLogout = document.getElementById("btn-teacher-logout");
         if (btnLogout) {
           btnLogout.onclick = async () => {
+            liveMonitor.stop();
             const client = CLOUD.getClient();
             if (client && !tState.localPreviewMode) { try { await client.auth.signOut(); } catch (e) {} }
             tState.authenticated = false;
+            tState.liveListeningOpen = false;
             tState.unauthorizedEmail = "";
             tState.teacherEmail = "";
             tState.teacherUserId = "";
@@ -1663,10 +3224,26 @@
         const btnBrandReset = document.getElementById("btn-brand-reset-view");
         if (btnBrandReset) {
           btnBrandReset.onclick = () => {
+            tState.liveListeningOpen = false;
             tState.selectedStudentId = "";
             tState.filterStatus = "all";
             renderTeacherApp();
           };
+        }
+
+        const btnLiveListening = document.getElementById("btn-toggle-live-listening");
+        if (btnLiveListening) {
+          btnLiveListening.onclick = () => {
+            tState.liveListeningOpen = !tState.liveListeningOpen;
+            renderTeacherApp();
+            if (tState.liveListeningOpen) {
+              liveMonitor.requestSnapshot();
+            }
+          };
+        }
+
+        if (tState.liveListeningOpen) {
+          bindLiveListeningEvents();
         }
 
         const btnBackStudents = document.getElementById("btn-back-to-students");
@@ -2212,6 +3789,21 @@
             }
           ];
           tState.vocabCacheByStudentId["stu-1"] = [{ word: "enjoyable", meaning: "thú vị, vui vẻ" }];
+          tState.liveConnStatus = "connected";
+          tState.liveSessionsByKey["student:stu-1:demo"] = {
+            sessionKey: "student:stu-1:demo",
+            role: "student",
+            studentId: "stu-1",
+            studentName: "Thắm Lê",
+            studentEmail: "thamle@gmail.com",
+            inListeningStudio: true,
+            exerciseId: "ex-01",
+            answers: { "1": "terrible cold", "2": "stuffed up", "3": "sore throt" },
+            activeQuestionId: "3",
+            audio: { playing: true, currentTime: 24, duration: 112, rate: 1 },
+            reason: "answer_change",
+            updatedAt: Date.now()
+          };
           rebuildSubmissionsByStudentId();
           renderTeacherApp();
           return;
@@ -2237,7 +3829,9 @@
           if ((event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") && session && session.user) {
             setTimeout(() => handleTeacherSessionUser(session.user), 0);
           } else if (event === "SIGNED_OUT") {
+            liveMonitor.stop();
             tState.authenticated = false;
+            tState.liveListeningOpen = false;
             tState.unauthorizedEmail = "";
             tState.teacherEmail = "";
             tState.teacherUserId = "";

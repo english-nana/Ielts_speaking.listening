@@ -128,6 +128,227 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // ========================================================================
+    // 2B. LIVE LISTENING REALTIME BROADCASTER (FOR 1-ON-1 GOOGLE MEET TEACHING)
+    // ========================================================================
+    const liveSync = (() => {
+        const tabId = Math.random().toString(36).slice(2, 8);
+        let channel = null;
+        let subscribed = false;
+        let inListeningStudio = false;
+        let activeQuestionId = '';
+        let lastChangedQuestionId = '';
+        let sendTimer = null;
+        let lastAudioBroadcastAt = 0;
+        let connectedUserId = '';
+
+        function getSessionKey() {
+            const uid = currentAccount && currentAccount.id ? currentAccount.id : 'anon';
+            return `student:${uid}:${tabId}`;
+        }
+
+        function getPresencePayload() {
+            const ex = inListeningStudio && currentExerciseId ? DATA.byId[currentExerciseId] : null;
+            return {
+                role: 'student',
+                sessionKey: getSessionKey(),
+                studentId: currentAccount ? currentAccount.id : '',
+                studentName: currentAccount ? (currentAccount.name || currentAccount.email || 'Học viên') : '',
+                studentEmail: currentAccount ? (currentAccount.email || '') : '',
+                studentClass: currentAccount ? (currentAccount.className || '') : '',
+                isTeacherPreview: Boolean(authState.isTeacher),
+                inListeningStudio: Boolean(inListeningStudio && ex),
+                exerciseId: ex ? ex.id : '',
+                updatedAt: Date.now()
+            };
+        }
+
+        function buildPayload(reason) {
+            const ex = inListeningStudio && currentExerciseId ? DATA.byId[currentExerciseId] : null;
+            const answers = ex ? collectAnswersFromDom(ex) : {};
+            const answeredCount = ex ? countAnswered(ex, answers) : 0;
+            const totalQuestions = ex ? (ex.questions || []).length : 0;
+            const audioPlaying = Boolean(audioEl && !audioEl.paused && !audioEl.ended) || Boolean(audioState && audioState.ttsPlaying);
+            const curSec = audioEl && Number.isFinite(audioEl.currentTime) ? Math.floor(audioEl.currentTime) : 0;
+            const durSec = audioEl && Number.isFinite(audioEl.duration) ? Math.floor(audioEl.duration) : 0;
+
+            return {
+                ...getPresencePayload(),
+                answers,
+                answeredCount,
+                totalQuestions,
+                activeQuestionId: inListeningStudio ? (activeQuestionId || '') : '',
+                lastChangedQuestionId: inListeningStudio ? (lastChangedQuestionId || '') : '',
+                audio: {
+                    playing: audioPlaying,
+                    currentTime: curSec,
+                    duration: durSec,
+                    rate: audioEl ? (audioEl.playbackRate || 1) : 1
+                },
+                reason: reason || 'update',
+                updatedAt: Date.now()
+            };
+        }
+
+        function sendNow(reason) {
+            if (sendTimer) {
+                clearTimeout(sendTimer);
+                sendTimer = null;
+            }
+            if (!channel || !subscribed || !currentAccount || authState.localPreviewMode) return;
+            try {
+                channel.send({
+                    type: 'broadcast',
+                    event: 'live_state',
+                    payload: buildPayload(reason)
+                });
+            } catch (e) {}
+        }
+
+        function updatePresence() {
+            if (!channel || !subscribed || !currentAccount || authState.localPreviewMode) return;
+            try {
+                channel.track(getPresencePayload());
+            } catch (e) {}
+        }
+
+        function scheduleSend(reason, immediate) {
+            if (!channel || !subscribed || !currentAccount || authState.localPreviewMode) return;
+            if (immediate) {
+                sendNow(reason);
+                return;
+            }
+            if (sendTimer) clearTimeout(sendTimer);
+            sendTimer = setTimeout(() => {
+                sendTimer = null;
+                sendNow(reason);
+            }, 120);
+        }
+
+        function connect() {
+            if (!CLOUD || authState.localPreviewMode || !currentAccount || !currentAccount.id) return;
+            const client = CLOUD.getClient();
+            if (!client || typeof client.channel !== 'function') return;
+            if (channel && connectedUserId === currentAccount.id) {
+                updatePresence();
+                sendNow('refresh');
+                return;
+            }
+            disconnect();
+            connectedUserId = currentAccount.id;
+            const channelName = CLOUD.LIVE_LISTENING_CHANNEL || 'ielts-listening-live-v1';
+            try {
+                channel = client.channel(channelName, {
+                    config: {
+                        broadcast: { self: false, ack: false },
+                        presence: { key: getSessionKey() }
+                    }
+                });
+                channel
+                    .on('broadcast', { event: 'request_snapshot' }, () => {
+                        sendNow('snapshot');
+                    })
+                    .subscribe((status) => {
+                        if (status === 'SUBSCRIBED') {
+                            subscribed = true;
+                            updatePresence();
+                            sendNow('join');
+                        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                            subscribed = false;
+                        }
+                    });
+            } catch (e) {
+                channel = null;
+                subscribed = false;
+            }
+        }
+
+        function disconnect() {
+            if (sendTimer) {
+                clearTimeout(sendTimer);
+                sendTimer = null;
+            }
+            if (channel) {
+                const ch = channel;
+                if (subscribed) {
+                    try {
+                        ch.send({
+                            type: 'broadcast',
+                            event: 'live_leave',
+                            payload: { sessionKey: getSessionKey(), studentId: currentAccount ? currentAccount.id : '' }
+                        });
+                    } catch (e) {}
+                    try { ch.untrack(); } catch (e) {}
+                }
+                const client = CLOUD ? CLOUD.getClient() : null;
+                if (client && typeof client.removeChannel === 'function') {
+                    try { client.removeChannel(ch); } catch (e) {}
+                }
+            }
+            channel = null;
+            subscribed = false;
+            connectedUserId = '';
+        }
+
+        function setStudioActive(isActive) {
+            const next = Boolean(isActive);
+            if (inListeningStudio === next) return;
+            inListeningStudio = next;
+            if (!next) {
+                activeQuestionId = '';
+                lastChangedQuestionId = '';
+            }
+            updatePresence();
+            sendNow(next ? 'enter_studio' : 'leave_studio');
+        }
+
+        function onOpenExercise() {
+            inListeningStudio = true;
+            activeQuestionId = '';
+            lastChangedQuestionId = '';
+            updatePresence();
+            sendNow('open_exercise');
+        }
+
+        function notifyChange(qid, immediate) {
+            if (qid !== undefined && qid !== null) {
+                lastChangedQuestionId = String(qid);
+                if (qid) activeQuestionId = String(qid);
+            }
+            scheduleSend('answer_change', Boolean(immediate));
+        }
+
+        function notifyFocus(qid) {
+            const nextQid = String(qid || '');
+            if (activeQuestionId === nextQid) return;
+            activeQuestionId = nextQid;
+            scheduleSend('focus', true);
+        }
+
+        function notifyAudio(immediate) {
+            if (!inListeningStudio) return;
+            const now = Date.now();
+            if (!immediate && now - lastAudioBroadcastAt < 2500) return;
+            lastAudioBroadcastAt = now;
+            scheduleSend('audio', Boolean(immediate));
+        }
+
+        window.addEventListener('beforeunload', () => {
+            disconnect();
+        });
+
+        return {
+            connect,
+            disconnect,
+            setStudioActive,
+            onOpenExercise,
+            notifyChange,
+            notifyFocus,
+            notifyAudio,
+            sendNow
+        };
+    })();
+
     function getCloudSub(exId) {
         return (authState.submissionsByExId && authState.submissionsByExId[exId]) || null;
     }
@@ -392,16 +613,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (audioState.pointA !== null && audioState.pointB !== null && t >= audioState.pointB) {
                 audioEl.currentTime = audioState.pointA;
             }
+            liveSync.notifyAudio(false);
         });
 
-        audioEl.addEventListener('play', () => updatePlayIcon(true));
-        audioEl.addEventListener('pause', () => updatePlayIcon(false));
+        audioEl.addEventListener('play', () => { updatePlayIcon(true); liveSync.notifyAudio(true); });
+        audioEl.addEventListener('pause', () => { updatePlayIcon(false); liveSync.notifyAudio(true); });
+        audioEl.addEventListener('seeked', () => { liveSync.notifyAudio(true); });
         audioEl.addEventListener('ended', () => {
             if (audioState.pointA !== null && audioState.pointB !== null) {
                 audioEl.currentTime = audioState.pointA;
                 audioEl.play().catch(() => {});
             } else {
                 updatePlayIcon(false);
+                liveSync.notifyAudio(true);
             }
         });
 
@@ -920,6 +1144,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (targetView !== 'listening-studio') {
             stopAllAudio();
+            liveSync.setStudioActive(false);
+        } else {
+            liveSync.setStudioActive(true);
         }
         if (targetView !== 'speaking-studio' && SPEAKING) {
             SPEAKING.setStudioActive(false);
@@ -955,6 +1182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentLeftTab = opts.leftTab || 'pre';
         renderExerciseStudio(ex);
         navigateToView('listening-studio');
+        liveSync.onOpenExercise();
         markFeedbackAsSeen(ex.id);
     }
 
@@ -2141,10 +2369,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function bindWorksheetInteractions(ex) {
         if (!wsBodyEl) return;
 
-        const onAnyChange = () => {
+        const onAnyChange = (changedQid, immediate = false) => {
             const ans = collectAnswersFromDom(ex);
             saveDraftAnswers(ex.id, ans);
             updateAnsweredStatus(ex);
+            liveSync.notifyChange(changedQid, immediate);
         };
 
         wsBodyEl.querySelectorAll('[data-q-input]').forEach(inp => {
@@ -2154,12 +2383,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     inp.value = inp.value.toUpperCase().replace(/[^A-K]/g, '').slice(0, 1);
                     refreshCampusMapVisual(ex);
                 }
-                onAnyChange();
+                onAnyChange(inp.getAttribute('data-q-input'), false);
             });
             inp.addEventListener('focus', () => {
-                setActiveBottomNavPill(inp.getAttribute('data-q-input'));
+                const qid = inp.getAttribute('data-q-input');
+                setActiveBottomNavPill(qid);
+                liveSync.notifyFocus(qid);
                 if (ex.worksheet.kind === 'campus-map') {
-                    activeMapTargetId = inp.getAttribute('data-q-input');
+                    activeMapTargetId = qid;
                     wsBodyEl.querySelectorAll('[data-map-row]').forEach(r => {
                         r.classList.toggle('active-target', r.getAttribute('data-map-row') === activeMapTargetId);
                     });
@@ -2173,7 +2404,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.classList.remove('res-correct', 'res-wrong', 'res-missed');
                 const checked = btn.classList.toggle('checked');
                 btn.textContent = checked ? '✓' : '';
-                onAnyChange();
+                onAnyChange(btn.getAttribute('data-menu-tick'), true);
             };
         });
 
@@ -2194,7 +2425,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (active) txt.value = '';
                     txt.placeholder = active ? 'Đã chọn: Không cho phép (✗)' : 'Nhập điều kiện nếu được phép...';
                 }
-                onAnyChange();
+                onAnyChange(rid, true);
             };
         });
 
@@ -2206,7 +2437,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     crossBtn.classList.remove('active');
                     crossBtn.textContent = 'Đánh dấu ✗';
                 }
-                onAnyChange();
+                onAnyChange(rid, false);
+            });
+            inp.addEventListener('focus', () => {
+                liveSync.notifyFocus(inp.getAttribute('data-ll-text'));
             });
         });
 
@@ -2219,7 +2453,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     box.classList.toggle('checked', sel);
                     box.textContent = sel ? '✓' : '';
                 }
-                onAnyChange();
+                onAnyChange('1', true);
             };
         });
 
@@ -2231,7 +2465,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     b.classList.remove('selected', 'is-correct', 'is-wrong');
                 });
                 btn.classList.add('selected');
-                onAnyChange();
+                onAnyChange(qid, true);
             };
         });
 
@@ -2243,7 +2477,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     b.classList.remove('selected', 'is-correct', 'is-wrong');
                 });
                 btn.classList.add('selected');
-                onAnyChange();
+                onAnyChange(qid, true);
             };
         });
     }
@@ -2256,6 +2490,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const letter = g.getAttribute('data-map-letter');
                 const targetInp = wsBodyEl.querySelector(`[data-q-input="${activeMapTargetId}"]`);
                 if (targetInp) {
+                    const prevTargetId = activeMapTargetId;
                     targetInp.value = letter;
                     targetInp.classList.remove('is-correct', 'is-wrong');
                     // Auto-advance to next place
@@ -2267,7 +2502,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
                     }
                     refreshCampusMapVisual(ex);
-                    onAnyChange();
+                    onAnyChange(prevTargetId, true);
                 }
             };
         });
@@ -2278,9 +2513,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!wrap) return;
         const answers = collectAnswersFromDom(ex);
         wrap.innerHTML = renderCampusMapSvg(answers);
-        bindCampusMapClicks(ex, () => {
+        bindCampusMapClicks(ex, (changedQid, immediate) => {
             saveDraftAnswers(ex.id, collectAnswersFromDom(ex));
             updateAnsweredStatus(ex);
+            liveSync.notifyChange(changedQid, immediate);
         });
     }
 
@@ -2721,6 +2957,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderResultAndFeedbackBoxes(ex, gradeRes, syncRes.row, syncRes.note);
             refreshProgressAndHistoryUI();
+            liveSync.sendNow('submit');
 
             authState.isSubmitting = false;
             wsSubmitBtn.disabled = false;
@@ -2742,6 +2979,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateAnsweredStatus(ex);
             const scoreBox = document.getElementById('ws-result-summary-box');
             if (scoreBox) { scoreBox.style.display = 'none'; scoreBox.innerHTML = ''; }
+            liveSync.notifyChange('', true);
         });
     }
 
@@ -3111,6 +3349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function handleSignOut(askConfirm = false) {
         if (askConfirm && !confirm('Bạn có muốn đăng xuất khỏi tài khoản hiện tại?')) return;
         stopAllAudio();
+        liveSync.disconnect();
         if (SPEAKING) SPEAKING.resetForSignOut();
         draftSaver.flush();
         const client = CLOUD ? CLOUD.getClient() : null;
@@ -3541,6 +3780,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderAuthGate();
         refreshProgressAndHistoryUI();
+        liveSync.connect();
         if (SPEAKING) {
             SPEAKING.initForUser(currentAccount, authState.isTeacher, false);
         }
