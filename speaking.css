@@ -12,6 +12,13 @@
   --primary-coral: #F87171;
   --border-ink: #18181B;
   --border-zinc: #E4E4E7;
+  --tej-yellow-soft: #FEF9C3;
+  --tej-yellow-border: #FCD34D;
+  --tej-yellow-check-bg: #FEF08A;
+  --tej-yellow-check-border: #F59E0B;
+  --tej-yellow-ink: #92400E;
+  --font-display: 'Lexend', 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -2456,7 +2463,6 @@
 }
 
 #speaking-studio .question-prompt-card {
-  border-left: 3px solid #18181B;
   padding: 16px 18px;
 }
 
@@ -2522,16 +2528,17 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+/* Warm Light-Yellow Submitted Take State (matches VSTEP Speaking) */
 #speaking-studio .take-item-card.submitted-take {
-  border-color: #93C5FD;
-  background: #EFF6FF;
+  border-color: var(--tej-yellow-border);
+  background: #FFFBEB;
 }
 
 #speaking-studio .submitted-badge,
 #speaking-studio .submit-take-btn.is-submitted {
-  background: #DBEAFE;
-  border: 1px solid #93C5FD;
-  color: #1E40AF;
+  background: var(--tej-yellow-soft);
+  border: 1px solid var(--tej-yellow-check-border);
+  color: var(--tej-yellow-ink);
 }
 
 #speaking-studio .submitted-badge {
@@ -2581,6 +2588,15 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
+#speaking-studio .guide-section.is-amber-tips {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+}
+
+#speaking-studio .guide-section.is-amber-tips .guide-section-title {
+  color: #92400E;
+}
+
 #speaking-studio .guide-section-title {
   font-family: 'Lexend', 'Be Vietnam Pro', sans-serif;
   font-size: 14px;
@@ -2591,7 +2607,6 @@
 #speaking-studio .sample-answer-blockquote {
   background: #FAF9F6;
   border: 1px solid #E4E4E7;
-  border-left: 3px solid #18181B;
   border-radius: 8px;
   color: #18181B;
 }
@@ -2606,7 +2621,7 @@
 }
 
 #speaking-studio .listen-sample-btn:hover {
-  background: #E4E4E7;
+  background: #F4F1EA;
   border-color: #18181B;
   color: #18181B;
 }
@@ -2614,22 +2629,23 @@
 #speaking-studio .vocab-table-wrap {
   border: 1px solid #E4E4E7;
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: none;
 }
 
 #speaking-studio .vocab-table th {
-  background: #FAF9F6;
+  background: #F4F4F5;
   color: #18181B;
   border-bottom: 1px solid #E4E4E7;
 }
 
 #speaking-studio .vocab-save-mini-btn.saved {
-  background: #18181B;
-  border-color: #18181B;
-  color: #FFFFFF;
+  background: var(--tej-yellow-soft);
+  border-color: var(--tej-yellow-check-border);
+  color: var(--tej-yellow-ink);
 }
 
+/* Slim 48px Bottom Question Navigator (matches VSTEP Speaking) */
 #speaking-studio .practice-bottom-nav {
   height: 48px;
   min-height: 48px;
@@ -2637,6 +2653,17 @@
   background: #FFFFFF;
   border-top: 1px solid #E4E4E7;
   box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#speaking-studio .bottom-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 #speaking-studio .q-pill-btn {
@@ -2652,19 +2679,63 @@
   box-shadow: none;
 }
 
-#speaking-studio .q-pill-btn.done {
-  background: #DBEAFE;
-  border-color: #93C5FD;
-  color: #1E40AF;
+#speaking-studio .q-pill-btn.active {
+  border-color: #18181B;
+  box-shadow: 0 0 0 1.5px #18181B;
+  background: #FFFFFF;
+  color: #18181B;
+  font-weight: 800;
 }
 
-#speaking-studio .q-pill-btn.active,
+#speaking-studio .q-pill-btn.done {
+  background: var(--tej-yellow-soft);
+  border-color: var(--tej-yellow-check-border);
+  color: var(--tej-yellow-ink);
+}
+
 #speaking-studio .q-pill-btn.active.done {
   border-color: #18181B;
-  background: #18181B;
-  box-shadow: none;
-  color: #FFFFFF;
+  box-shadow: 0 0 0 1.5px #18181B;
+  background: var(--tej-yellow-soft);
+  color: var(--tej-yellow-ink);
   font-weight: 800;
+}
+
+#speaking-studio .nav-step-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #E4E4E7;
+  background: #F4F4F5;
+  color: #18181B;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease;
+}
+
+#speaking-studio .nav-step-btn:hover:not(:disabled) {
+  background: #E4E4E7;
+}
+
+#speaking-studio .nav-step-btn.primary {
+  background: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
+}
+
+#speaking-studio .nav-step-btn.primary:hover:not(:disabled) {
+  background: #27272A;
+}
+
+#speaking-studio .nav-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 
@@ -3161,15 +3232,363 @@
   color: #71717A;
 }
 
-/* Scrollable bottom question pills for 20-22 question topics */
-.bottom-q-pills {
+/* Scrollable bottom question pills for 20-26 question IELTS topics */
+#speaking-studio .bottom-q-pills {
+  flex: 1;
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: thin;
+  padding: 2px 0;
 }
 
-.bottom-q-pills .bottom-part-text,
-.bottom-q-pills .bottom-q-counter,
-.bottom-q-pills .q-pill-btn {
+#speaking-studio .bottom-q-pills .bottom-part-text,
+#speaking-studio .bottom-q-pills .bottom-q-counter,
+#speaking-studio .bottom-q-pills .q-pill-btn {
   flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  #speaking-studio .practice-bottom-nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  #speaking-studio .bottom-nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================================
+   9. VSTEP PART 1 MATCHING HUB CARDS, THEME GROUPS, SIDEBAR & STORY PARAGRAPH
+   ============================================================================ */
+
+#speaking-hub .tej-lesson-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+#speaking-hub .tej-sp-q-preview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+#speaking-hub .tej-sp-q-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  background: #FAF9F6;
+  border: 1px solid #E4E4E7;
+  font-family: var(--font-body);
+  font-size: 12.3px;
+  line-height: 1.44;
+  color: #27272A;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+#speaking-hub .tej-sp-q-row:hover {
+  background: #F4F1EA;
+  border-color: #18181B;
+  color: #18181B;
+}
+
+/* Warm Light-Yellow Completed Question Row (VSTEP Part 1 style) */
+#speaking-hub .tej-sp-q-row.is-done {
+  background: var(--tej-yellow-soft);
+  border-color: var(--tej-yellow-border);
+}
+
+#speaking-hub .tej-sp-q-row.is-done:hover {
+  background: #FEF08A;
+  border-color: #18181B;
+}
+
+#speaking-hub .tej-sp-q-row.tej-sp-q-more {
+  background: #FFFFFF;
+  border-style: dashed;
+  color: #52525B;
+}
+
+#speaking-hub .tej-sp-q-row.tej-sp-q-more:hover {
+  background: #F4F1EA;
+  border-style: solid;
+  border-color: #18181B;
+  color: #18181B;
+}
+
+#speaking-hub .tej-sp-q-idx {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #52525B;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+
+#speaking-hub .tej-sp-q-row.is-done .tej-sp-q-idx {
+  color: var(--tej-yellow-ink);
+}
+
+#speaking-hub .tej-sp-q-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#speaking-hub .tej-sp-q-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--tej-yellow-check-bg);
+  border: 1px solid var(--tej-yellow-check-border);
+  color: #78350F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Part 1 Collapsible Theme Groups (matches VSTEP Speaking) */
+.p1-theme-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.p1-theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.p1-theme-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  box-shadow: 4px 4px 0 #18181B;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.p1-theme-header:hover {
+  background: #FFFDF2;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #18181B;
+}
+
+.p1-theme-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.p1-theme-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  background: #FFE55C;
+  border: 2px solid #18181B;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #18181B;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.p1-theme-titles {
+  min-width: 0;
+}
+
+.p1-theme-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: #18181B;
+  line-height: 1.3;
+}
+
+.p1-theme-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #52525B;
+  line-height: 1.45;
+}
+
+.p1-theme-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.p1-theme-meta {
+  padding: 4px 9px;
+  background: #F4F1EA;
+  border: 1.5px solid #18181B;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #18181B;
+  white-space: nowrap;
+}
+
+.p1-theme-chevron {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #18181B;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 12px;
+  transition: transform 0.16s ease;
+}
+
+.p1-theme-section.is-collapsed .p1-theme-chevron i {
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 680px) {
+  .p1-theme-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .p1-theme-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Sidebar Part 1 Collapsible Theme Sub-groups (matches VSTEP Speaking) */
+.vs-sb-theme-group {
+  margin-bottom: 3px;
+}
+
+.vs-sb-theme-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #3F3F46;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.vs-sb-theme-head:hover {
+  background: #F4F4F5;
+  color: #18181B;
+}
+
+.vs-sb-theme-group.is-open .vs-sb-theme-head,
+.vs-sb-theme-head.has-active {
+  background: #F4F4F5;
+  color: #18181B;
+}
+
+.vs-sb-theme-caret {
+  font-size: 9.5px;
+  color: #71717A;
+  width: 11px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+
+.vs-sb-theme-group.is-open .vs-sb-theme-caret {
+  transform: rotate(90deg);
+  color: #18181B;
+}
+
+.vs-sb-theme-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vs-sb-theme-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #71717A;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+.vs-sb-theme-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 0 5px 12px;
+  margin-left: 8px;
+  border-left: 1.5px solid #E4E4E7;
+}
+
+/* Neo-Brutalist Speaking Modals (matches VSTEP Speaking) */
+#speaking-modal-root .modal-panel {
+  border: 3px solid #18181B;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #18181B;
+}
+
+#speaking-modal-root .modal-header {
+  background: #F4F1EA !important;
+  border-bottom: 2px solid #18181B;
+}
+
+/* Vietnamese Story Strategy Paragraph ("II. Gợi ý lập luận") */
+.vi-story-paragraph {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 2;
+  color: #18181B;
+}
+
+.vi-story-tag {
+  color: #DC2626;
+  font-size: 0.74em;
+  font-weight: 700;
+  vertical-align: 0.35em;
+  margin-right: 2px;
+  white-space: nowrap;
 }

@@ -816,8 +816,8 @@
     return cleaned || "";
   }
 
-  function isCorrectionOnlyClass(className) {
-    return String(className || "").trim().toUpperCase() === "C1";
+  function isCorrectionOnlyClass(_className) {
+    return false;
   }
 
   function getBandToneClass(bandLabel) {
@@ -939,7 +939,11 @@
               hideBandAndScore
                 ? `<span class="ai-level-badge">Chỉnh sửa &amp; Góp ý bài nói</span>`
                 : `
-                  ${cleanBand ? `<span class="ai-band-badge ${getBandToneClass(cleanBand)}">${isIeltsSchema ? `IELTS Overall: ${escapeHtml(cleanBand)}` : `Đánh giá: ${escapeHtml(cleanBand)}`}</span>` : ""}
+                  ${
+                    cleanBand
+                      ? `<span class="ai-band-badge ${getBandToneClass(cleanBand)}">${isIeltsSchema ? `IELTS Overall: ${escapeHtml(cleanBand)}` : `Đánh giá: ${escapeHtml(cleanBand)}`}</span>`
+                      : `<span class="ai-level-badge">Bài chấm cũ chưa có điểm — bấm Chấm lại để cập nhật</span>`
+                  }
                   <span class="ai-level-badge">${isIeltsSchema ? "IELTS Band Descriptors" : "IELTS Speaking Part 1"}</span>
                   ${showAssessNote ? `<span class="ai-assess-text">${escapeHtml(rawAssessClean)}</span>` : ""}
                 `

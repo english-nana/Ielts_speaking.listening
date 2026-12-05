@@ -78,8 +78,9 @@
       return acc;
     }, {}),
     ideaPiecesLang: "vi", // "vi" | "en"
-    hubGroupFilter: "all",
     hubStatusFilter: "all",
+    part1CollapsedGroups: {},
+    sbPart1OpenGroupId: ALL_GROUPS[0] ? ALL_GROUPS[0].id : null,
     isStudioActive: false
   };
 
@@ -1758,29 +1759,63 @@
     }
 
     const totalQ = topic.questions.length;
+    const previewLimit = 3;
+    const previewQuestions = topic.questions.slice(0, previewLimit);
+    const remainingCount = Math.max(0, totalQ - previewQuestions.length);
 
     return `
-      <button type="button" class="tej-lesson-card" data-sp-open-topic="${escapeHtml(topic.id)}">
+      <article class="tej-lesson-card" data-sp-open-topic="${escapeHtml(topic.id)}">
         <div class="tej-card-top">
           <span class="tej-card-icon-box tej-sp-num-box">${escapeHtml(topic.number)}</span>
-          <div class="tej-card-badges">
-            <span class="tej-card-type-pill">${totalQ} câu</span>
-          </div>
+          <span class="tej-card-type-pill">${
+            topic.contentPending
+              ? `Part 1 · ${totalQ} câu · Đang cập nhật bài mẫu`
+              : `Part 1 · ${totalQ} câu`
+          }</span>
         </div>
 
         <h3 class="tej-card-title">${escapeHtml(topic.title)}</h3>
         <p class="tej-card-desc">${escapeHtml(topic.titleVi)}</p>
 
-        <div class="tej-card-meta-row">
-          <span class="tej-card-meta-left">${prog.submittedCount}/${totalQ} đã nộp</span>
-          <span class="tej-card-part-tag">PART 1</span>
-        </div>
+        <ul class="tej-sp-q-preview">
+          ${previewQuestions
+            .map((q, idx) => {
+              const qd = accountRef && accountRef.questionsData && accountRef.questionsData[q.id];
+              const qDone = Boolean(qd && qd.submittedTakeId);
+              return `
+                <li
+                  class="tej-sp-q-row ${qDone ? "is-done" : ""}"
+                  data-sp-open-topic="${escapeHtml(topic.id)}"
+                  data-sp-open-qidx="${idx}"
+                >
+                  <span class="tej-sp-q-idx">Q${idx + 1}</span>
+                  <span class="tej-sp-q-text">${escapeHtml(q.prompt)}</span>
+                  ${qDone ? `<span class="tej-sp-q-check">✓</span>` : ""}
+                </li>
+              `;
+            })
+            .join("")}
+          ${
+            remainingCount > 0
+              ? `
+                <li
+                  class="tej-sp-q-row tej-sp-q-more"
+                  data-sp-open-topic="${escapeHtml(topic.id)}"
+                  data-sp-open-qidx="${previewLimit}"
+                >
+                  <span class="tej-sp-q-idx">+${remainingCount}</span>
+                  <span class="tej-sp-q-text">câu hỏi khác (${prog.submittedCount}/${totalQ} đã nộp)</span>
+                </li>
+              `
+              : ""
+          }
+        </ul>
 
         <div class="tej-card-footer">
           ${statusHtml}
           <span class="tej-card-cta">${ctaHtml}</span>
         </div>
-      </button>
+      </article>
     `;
   }
 
@@ -1795,66 +1830,41 @@
     }));
 
     const totalAll = topicEntries.length;
-    const totalQuestionsAll = QUESTION_CATALOG.length;
+    const doneAll = topicEntries.filter(e => e.prog.key === "done").length;
+    const draftAll = topicEntries.filter(e => e.prog.key === "in_progress").length;
+    const todoAll = topicEntries.filter(e => e.prog.key === "todo").length;
 
-    const groupFilterKey = state.hubGroupFilter || "all";
-    const statusFilterKey = state.hubStatusFilter || "all";
+    const filterKey = state.hubStatusFilter || "all";
     const visibleEntries =
-      statusFilterKey === "all" ? topicEntries : topicEntries.filter(e => e.prog.key === statusFilterKey);
+      filterKey === "all" ? topicEntries : topicEntries.filter(e => e.prog.key === filterKey);
+    const visibleQuestionsCount = visibleEntries.reduce((s, e) => s + e.topic.questions.length, 0);
 
-    const visibleGroups =
-      groupFilterKey === "all" ? ALL_GROUPS : ALL_GROUPS.filter(g => g.id === groupFilterKey);
+    const entryByTopicId = {};
+    visibleEntries.forEach(e => {
+      entryByTopicId[e.topic.id] = e;
+    });
 
-    const sectionsHtml =
+    const visibleP1Groups = ALL_GROUPS.map(group => {
+      const groupAllTopics = ALL_TOPICS.filter(t => (t.groupId || ALL_GROUPS[0].id) === group.id);
+      const entries = groupAllTopics.map(t => entryByTopicId[t.id]).filter(Boolean);
+      const doneInGroup = groupAllTopics.filter(t => getTopicProgressState(t).key === "done").length;
+      const groupQCount = entries.reduce((s, e) => s + e.topic.questions.length, 0);
+      return {
+        group,
+        entries,
+        totalInGroup: groupAllTopics.length,
+        doneInGroup,
+        groupQCount
+      };
+    }).filter(g => g.entries.length > 0);
+
+    const metaBits = [
       ALL_GROUPS.length > 0
-        ? visibleGroups.map(group => {
-            const groupAllEntries = topicEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === group.id);
-            const groupVisible = visibleEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === group.id);
-            const groupQCount = groupAllEntries.reduce((s, e) => s + e.topic.questions.length, 0);
-            const metaBits = [`${groupVisible.length} chủ đề`, `${groupQCount} câu`];
-            return `
-              <section class="tej-section-block">
-                <div class="tej-section-head">
-                  <div class="tej-section-head-main">
-                    <div>
-                      <h2 class="tej-section-heading">${escapeHtml(group.title)}</h2>
-                      ${group.subtitle ? `<p class="tej-section-desc">${escapeHtml(group.subtitle)}</p>` : ""}
-                    </div>
-                    <span class="tej-section-count">${metaBits.join(" · ")}</span>
-                  </div>
-                </div>
-
-                ${renderGroupIdeaBankHubCard(group)}
-
-                ${
-                  groupVisible.length === 0
-                    ? `
-                      <div class="tej-empty-state">
-                        Không có chủ đề nào khớp bộ lọc hiện tại. Chọn <strong>Mọi trạng thái</strong> để xem lại.
-                      </div>
-                    `
-                    : `<div class="tej-cards-grid">${groupVisible.map(renderSpeakingTopicCardHtml).join("")}</div>`
-                }
-              </section>
-            `;
-          }).join("")
-        : `
-          <section class="tej-section-block">
-            <div class="tej-section-head">
-              <div class="tej-section-head-main">
-                <div>
-                  <h2 class="tej-section-heading">PART 1: EVERYDAY TOPICS</h2>
-                </div>
-                <span class="tej-section-count">${visibleEntries.length} chủ đề · ${totalQuestionsAll} câu</span>
-              </div>
-            </div>
-            ${
-              visibleEntries.length === 0
-                ? `<div class="tej-empty-state">Không có chủ đề nào khớp bộ lọc hiện tại.</div>`
-                : `<div class="tej-cards-grid">${visibleEntries.map(renderSpeakingTopicCardHtml).join("")}</div>`
-            }
-          </section>
-        `;
+        ? `${visibleEntries.length} chủ đề · ${visibleP1Groups.length} nhóm · ${visibleQuestionsCount} câu`
+        : `${visibleEntries.length} chủ đề · ${visibleQuestionsCount} câu`
+    ];
+    if (doneAll > 0) metaBits.push(`đã làm ${doneAll}`);
+    if (draftAll > 0) metaBits.push(`đang làm ${draftAll}`);
 
     mount.innerHTML = `
       <div class="tej-page-container">
@@ -1862,73 +1872,122 @@
           <button type="button" class="tej-back-link" data-open-view="home-dashboard">
             <i class="fas fa-arrow-left"></i> Tổng quan IELTS Basic
           </button>
-          <div class="tej-eyebrow">LUYỆN THEO KỸ NĂNG · IELTS BASIC</div>
-          <h1 class="tej-page-title">IELTS SPEAKING</h1>
+          <div class="tej-eyebrow">LUYỆN THEO KỸ NĂNG · IELTS SPEAKING PART 1</div>
+          <h1 class="tej-page-title">IELTS SPEAKING PART 1</h1>
           <p class="tej-page-subtitle">
-            Luyện nói Speaking Part 1 theo nhóm chủ đề gần nhau, kèm gợi ý chung, câu mẫu phát âm IPA và ghi âm nộp bài.
+            Phần thi IELTS Speaking Part 1 kéo dài khoảng 4–5 phút với các câu hỏi quen thuộc về bản thân, sở thích và đời sống hằng ngày. Bạn chỉ cần trả lời thẳng vào câu hỏi trong 2–4 câu rõ ý, tự nhiên kèm ghi âm nộp bài chấm AI.
           </p>
         </header>
 
         <div class="tej-filter-row">
-          <div class="tej-filter-pills" role="group" aria-label="Lọc chủ đề Speaking theo nhóm">
-            <button type="button" class="tej-filter-pill ${groupFilterKey === "all" ? "active" : ""}" data-sp-hub-group="all">
+          <div class="tej-filter-pills" role="group" aria-label="Lọc chủ đề Speaking theo trạng thái">
+            <button type="button" class="tej-filter-pill ${filterKey === "all" ? "active" : ""}" data-sp-hub-filter="all">
               <span>Tất cả</span>
               <span class="tej-pill-count">${totalAll}</span>
             </button>
-            ${ALL_GROUPS.map(g => {
-              const gCount = topicEntries.filter(e => (e.topic.groupId || ALL_GROUPS[0].id) === g.id).length;
-              return `
-                <button type="button" class="tej-filter-pill ${groupFilterKey === g.id ? "active" : ""}" data-sp-hub-group="${escapeHtml(g.id)}">
-                  <span>${escapeHtml(g.shortTitle || g.title)}</span>
-                  <span class="tej-pill-count">${gCount}</span>
-                </button>
-              `;
-            }).join("")}
-          </div>
-
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div class="tej-status-wrap">
-              <select id="sp-hub-status-select" class="tej-status-select" aria-label="Lọc theo trạng thái làm bài">
-                <option value="all" ${statusFilterKey === "all" ? "selected" : ""}>Mọi trạng thái</option>
-                <option value="todo" ${statusFilterKey === "todo" ? "selected" : ""}>Chưa làm</option>
-                <option value="in_progress" ${statusFilterKey === "in_progress" ? "selected" : ""}>Đang làm dở</option>
-                <option value="done" ${statusFilterKey === "done" ? "selected" : ""}>Đã làm</option>
-              </select>
-              <i class="fas fa-caret-down tej-select-caret" aria-hidden="true"></i>
-            </div>
-
-            <button type="button" class="tej-sp-vocab-btn" data-sp-open-vocab="1">
-              <i class="fas fa-bookmark"></i>
-              <span>Kho từ vựng</span>
-              <span class="tej-sp-vocab-count">${vocabCount}</span>
+            <button type="button" class="tej-filter-pill ${filterKey === "todo" ? "active" : ""}" data-sp-hub-filter="todo">
+              <span>Chưa làm</span>
+              <span class="tej-pill-count">${todoAll}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${filterKey === "in_progress" ? "active" : ""}" data-sp-hub-filter="in_progress">
+              <span>Đang làm</span>
+              <span class="tej-pill-count">${draftAll}</span>
+            </button>
+            <button type="button" class="tej-filter-pill ${filterKey === "done" ? "active" : ""}" data-sp-hub-filter="done">
+              <span>Đã làm</span>
+              <span class="tej-pill-count">${doneAll}</span>
             </button>
           </div>
+
+          <button type="button" class="tej-vocab-btn tej-sp-vocab-btn" data-sp-open-vocab="1">
+            <i class="fas fa-bookmark"></i>
+            <span>Kho từ vựng của tôi</span>
+            <span class="tej-vocab-count tej-sp-vocab-count vocab-count-sync">${vocabCount}</span>
+          </button>
         </div>
 
-        <div class="tej-catalog-sections">
-          ${sectionsHtml}
-        </div>
+        <section>
+          <div class="tej-section-head">
+            <div class="tej-section-head-main">
+              <div>
+                <h2 class="tej-section-heading">PART 1: EVERYDAY TOPICS</h2>
+                <p class="tej-section-desc">Không cần nói thật hoàn hảo ngay từ đầu — chỉ cần bình tĩnh, mở micro và tự tin diễn đạt suy nghĩ thật của mình bằng tiếng Anh là ổn rồi!</p>
+              </div>
+              <span class="tej-section-count">${metaBits.join(" · ")}</span>
+            </div>
+          </div>
+
+          ${
+            visibleEntries.length === 0
+              ? `
+                <div class="tej-empty-state">
+                  Không có chủ đề nào khớp bộ lọc hiện tại. Hãy chọn <strong>Tất cả</strong> để xem toàn bộ ${totalAll} chủ đề.
+                </div>
+              `
+              : ALL_GROUPS.length > 0 && visibleP1Groups.length > 0
+                ? `
+                  <div class="p1-theme-groups-stack">
+                    ${visibleP1Groups
+                      .map(({ group, entries, totalInGroup, doneInGroup, groupQCount }) => {
+                        const isCollapsed = Boolean(state.part1CollapsedGroups[group.id]);
+                        const cleanTitle = String(group.title || "")
+                          .replace(/^NHÓM\s*\d+\s*[:·-]\s*/i, "")
+                          .trim() || group.title;
+                        const codeLabel = group.code || `Nhóm ${group.number || "01"}`;
+                        return `
+                          <div class="p1-theme-section ${isCollapsed ? "is-collapsed" : ""}">
+                            <button
+                              type="button"
+                              class="p1-theme-header"
+                              data-sp-toggle-p1-group="${escapeHtml(group.id)}"
+                              aria-expanded="${isCollapsed ? "false" : "true"}"
+                            >
+                              <div class="p1-theme-header-left">
+                                <span class="p1-theme-code">${escapeHtml(codeLabel)}</span>
+                                <div class="p1-theme-titles">
+                                  <h3 class="p1-theme-title">${escapeHtml(cleanTitle)}</h3>
+                                  ${group.subtitle ? `<p class="p1-theme-desc">${escapeHtml(group.subtitle)}</p>` : ""}
+                                </div>
+                              </div>
+                              <div class="p1-theme-header-right">
+                                <span class="p1-theme-meta">${entries.length} chủ đề · ${groupQCount} câu${doneInGroup > 0 ? ` · ✓ ${doneInGroup}/${totalInGroup}` : ""}</span>
+                                <span class="p1-theme-chevron"><i class="fas fa-chevron-down"></i></span>
+                              </div>
+                            </button>
+                            ${
+                              isCollapsed
+                                ? ""
+                                : `
+                                  ${renderGroupIdeaBankHubCard(group)}
+                                  <div class="tej-cards-grid p1-theme-grid">${entries.map(renderSpeakingTopicCardHtml).join("")}</div>
+                                `
+                            }
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                `
+                : `
+                  <div class="tej-cards-grid">
+                    ${visibleEntries.map(renderSpeakingTopicCardHtml).join("")}
+                  </div>
+                `
+          }
+        </section>
       </div>
     `;
 
-    mount.querySelectorAll("[data-sp-hub-group]").forEach(btn => {
+    mount.querySelectorAll("[data-sp-hub-filter]").forEach(btn => {
       btn.onclick = () => {
-        state.hubGroupFilter = btn.getAttribute("data-sp-hub-group") || "all";
+        state.hubStatusFilter = btn.getAttribute("data-sp-hub-filter") || "all";
         renderSpeakingHub();
       };
     });
-
-    const statusSelect = mount.querySelector("#sp-hub-status-select");
-    if (statusSelect) {
-      statusSelect.onchange = e => {
-        state.hubStatusFilter = e.target.value || "all";
-        renderSpeakingHub();
-      };
-    }
   }
 
   // ==========================================================================
-  // RENDERING: SIDEBAR SPEAKING PART 1 TOPICS LIST
+  // RENDERING: SIDEBAR SPEAKING PART 1 TOPICS LIST (COLLAPSIBLE SUB-GROUPS)
   // ==========================================================================
   function renderSpeakingSidebarItems() {
     const listEl = document.getElementById("sb-list-speaking");
@@ -1950,7 +2009,13 @@
         >
           <span class="vs-sb-num">${escapeHtml(topic.number)}</span>
           <span class="vs-sb-topic-text">${escapeHtml(topic.title)}</span>
-          <span class="vs-sb-mini-prog">${doneInTopic}/${topic.questions.length}${isDoneAll ? " ✓" : ""}</span>
+          ${
+            isDoneAll
+              ? `<span class="vs-sb-mini-prog">✓</span>`
+              : doneInTopic > 0
+                ? `<span class="vs-sb-mini-prog">${doneInTopic}/${topic.questions.length}</span>`
+                : ""
+          }
         </button>
       `;
     };
@@ -1959,11 +2024,28 @@
       listEl.innerHTML = ALL_GROUPS.map(g => {
         const gTopics = ALL_TOPICS.filter(t => (t.groupId || ALL_GROUPS[0].id) === g.id);
         if (gTopics.length === 0) return "";
+        const hasActiveTopic = state.isStudioActive && gTopics.some(t => t.id === state.currentTopicId);
+        const isGroupOpen = state.sbPart1OpenGroupId === g.id;
+        const doneInGroup = gTopics.filter(t => getTopicProgressState(t).key === "done").length;
         const themeName = String(g.shortTitle || g.title || "")
           .replace(/^Nhóm\s*\d+\s*[:·-]\s*/i, "")
-          .trim();
-        const gLabel = themeName ? `NHÓM ${g.number} · ${themeName}` : `NHÓM ${g.number}`;
-        return `<div class="vs-sb-subdivider" title="${escapeHtml(gLabel)}">${escapeHtml(gLabel)}</div>` + gTopics.map(renderBtn).join("");
+          .trim() || g.title;
+        return `
+          <div class="vs-sb-theme-group ${isGroupOpen ? "is-open" : ""}">
+            <button
+              type="button"
+              class="vs-sb-theme-head ${hasActiveTopic ? "has-active" : ""}"
+              data-sp-toggle-sb-group="${escapeHtml(g.id)}"
+              title="${escapeHtml(g.title)}"
+              aria-expanded="${isGroupOpen ? "true" : "false"}"
+            >
+              <i class="fas fa-caret-right vs-sb-theme-caret"></i>
+              <span class="vs-sb-theme-name">${escapeHtml(themeName)}</span>
+              <span class="vs-sb-theme-count">${doneInGroup > 0 ? `${doneInGroup}/${gTopics.length}` : gTopics.length}</span>
+            </button>
+            ${isGroupOpen ? `<div class="vs-sb-theme-items">${gTopics.map(renderBtn).join("")}</div>` : ""}
+          </div>
+        `;
       }).join("");
     } else {
       listEl.innerHTML =
@@ -2098,7 +2180,7 @@
           <section class="left-pane" aria-label="Câu hỏi và ghi âm">
             <div class="left-pane-inner">
               <div class="question-step-tag">
-                SPEAKING PART 1 - QUESTION ${qIdx + 1} OF ${totalQ}
+                SPEAKING PART 1 · QUESTION ${qIdx + 1} OF ${totalQ}
               </div>
 
               <div class="question-topic-heading">${escapeHtml(topic.title)}</div>
@@ -2213,7 +2295,7 @@
                                       data-select-take="${escapeHtml(att.id)}"
                                     />
                                     <span>Bản ghi âm #${idx + 1} (${formatDuration(att.durationSec)})</span>
-                                    <span class="take-meta-time">${escapeHtml(att.createdAt || "")}</span>
+                                    ${att.createdAt ? `<span class="take-meta-time">· ${escapeHtml(att.createdAt)}</span>` : ""}
                                   </label>
 
                                   <div style="display:flex;align-items:center;gap:6px;">
@@ -2298,36 +2380,60 @@
                     : ""
                 }
               </div>
-
-              <div class="stepper-row">
-                <button
-                  type="button"
-                  class="btn-prev-q"
-                  id="btn-prev-q"
-                  ${qIdx === 0 ? "disabled" : ""}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                  <span>Câu trước</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="btn-next-q"
-                  id="btn-next-q"
-                >
-                  <span>${qIdx < totalQ - 1 ? "Câu tiếp" : "Về danh sách Speaking"}</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-              </div>
             </div>
           </section>
 
           <!-- RIGHT PANE: GỢI Ý DÀN BÀI (5 SECTIONS + CLICK-TO-HEAR VOCAB WITH IPA) -->
           <aside class="right-pane" aria-label="Gợi ý dàn bài">
             <div class="right-pane-inner">
+              ${(() => {
+                const hasAnalysis = Boolean(
+                  question.analysis &&
+                    (question.analysis.questionType || question.analysis.tense || question.analysis.length)
+                );
+                const hasStrategy = Boolean(
+                  levelData &&
+                    ((Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0) ||
+                      (Array.isArray(levelData.strategy) && levelData.strategy.length > 0))
+                );
+                const hasModel = Boolean(levelData && String(levelData.modelAnswer || "").trim());
+                const activePitfalls =
+                  levelData && Array.isArray(levelData.pitfalls) && levelData.pitfalls.length > 0
+                    ? levelData.pitfalls
+                    : Array.isArray(question.pitfalls)
+                      ? question.pitfalls
+                      : [];
+                const hasPitfalls = activePitfalls.length > 0;
+                const hasVocab = Boolean(levelData && Array.isArray(levelData.vocab) && levelData.vocab.length > 0);
+                const hasLessonContent = hasAnalysis || hasStrategy || hasModel || hasPitfalls || hasVocab;
+
+                if (!hasLessonContent) {
+                  return `
+                    <div class="guide-top-bar">
+                      <div class="guide-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                        <span>Gợi ý dàn bài</span>
+                      </div>
+                    </div>
+                    <section class="guide-section" style="margin-top:8px;">
+                      <div class="guide-section-header">
+                        <h2 class="guide-section-title">Nội dung bài học đang được cập nhật</h2>
+                      </div>
+                      <p style="margin:0;font-size:14px;line-height:1.65;color:#52525B;">
+                        Phần phân tích câu hỏi, gợi ý lập luận, bài nói mẫu (Band 4.5 &amp; Band 6.5), lỗi cần tránh và bảng từ vựng cho chủ đề <strong>${escapeHtml(topic.title)}</strong> đang được biên soạn và sẽ cập nhật sớm.
+                      </p>
+                      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#71717A;">
+                        Trong lúc này, bạn vẫn có thể đọc câu hỏi ở khung bên trái, bấm <strong>Bắt đầu ghi âm</strong> để tự luyện phản xạ (2–4 câu theo mạch Trả lời → Lý do → Ví dụ) và nộp bài bình thường.
+                      </p>
+                    </section>
+                  `;
+                }
+
+                return `
               <div class="guide-top-bar">
                 <div class="guide-title">
-                  <span>Gợi ý trả lời</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  <span>Gợi ý dàn bài</span>
                 </div>
 
                 <div class="guide-top-actions">
@@ -2366,22 +2472,42 @@
 
               <section class="guide-section">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title">II. Cách trả lời</h2>
+                  <h2 class="guide-section-title">II. Gợi ý lập luận</h2>
+                  ${
+                    Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0
+                      ? `<span style="font-size:11.5px;color:#71717A;">Câu chuyện của em là gì?</span>`
+                      : ""
+                  }
                 </div>
-                <ol class="guide-numbered sp-strategy-list">
-                  ${levelData.strategy
-                    .map(item => `
-                      <li>
-                        <div class="sp-strategy-main"><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</div>
-                        ${
-                          item.phrases
-                            ? `<div class="sp-strategy-phrases"><span class="sp-strategy-cue-tag">Gợi ý</span> ${escapeHtml(item.phrases)}</div>`
-                            : ""
-                        }
-                      </li>
-                    `)
-                    .join("")}
-                </ol>
+                ${
+                  Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0
+                    ? `
+                      <p class="vi-story-paragraph">
+                        ${levelData.vietnameseStory
+                          .map(
+                            seg =>
+                              `${seg.tag ? `<span class="vi-story-tag">(${escapeHtml(seg.tag)})</span> ` : ""}${escapeHtml(seg.text)}`
+                          )
+                          .join(" ")}
+                      </p>
+                    `
+                    : `
+                      <ol class="guide-numbered sp-strategy-list">
+                        ${(levelData.strategy || [])
+                          .map(item => `
+                            <li>
+                              <div class="sp-strategy-main"><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</div>
+                              ${
+                                item.phrases
+                                  ? `<div class="sp-strategy-phrases"><span class="sp-strategy-cue-tag">Gợi ý</span> ${escapeHtml(item.phrases)}</div>`
+                                  : ""
+                              }
+                            </li>
+                          `)
+                          .join("")}
+                      </ol>
+                    `
+                }
               </section>
 
               <section class="guide-section">
@@ -2397,19 +2523,25 @@
                 </blockquote>
               </section>
 
-              <section class="guide-section">
+              <section class="guide-section is-amber-tips">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title">IV. Lỗi cần tránh</h2>
+                  <h2 class="guide-section-title"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>IV. Lỗi cần tránh</h2>
                 </div>
                 <ol class="guide-numbered">
-                  ${question.pitfalls.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+                  ${activePitfalls
+                    .map(p => {
+                      const safe = escapeHtml(p);
+                      const formatted = safe.replace(/^(Phát âm|Ngữ pháp):/i, "<strong>$1:</strong>");
+                      return `<li>${formatted}</li>`;
+                    })
+                    .join("")}
                 </ol>
               </section>
 
               <section class="guide-section">
                 <div class="guide-section-header">
                   <h2 class="guide-section-title">V. Từ vựng nên dùng</h2>
-                  <span style="font-size:11.5px;color:#71717A;">Bấm vào từ để nghe phát âm, bấm +Lưu từ vào kho</span>
+                  <span style="font-size:11.5px;color:#71717A;">Bấm vào từ để nghe phát âm · Bấm +Lưu từ vào kho</span>
                 </div>
                 <div class="vocab-table-wrap">
                   <table class="vocab-table">
@@ -2422,7 +2554,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      ${levelData.vocab
+                      ${(levelData.vocab || [])
                         .map(row => {
                           const isSaved = ((accountRef && accountRef.savedVocab) || []).some(
                             v => v.word.toLowerCase() === row.word.toLowerCase()
@@ -2458,7 +2590,7 @@
                                 </button>
                               </td>
                               <td class="td-pos">${escapeHtml(row.pos)}</td>
-                              <td class="td-meaning"><strong>${escapeHtml(row.meaning)}</strong></td>
+                              <td class="td-meaning">${escapeHtml(row.meaning)}</td>
                               <td class="td-example">${row.example}</td>
                             </tr>
                           `;
@@ -2468,14 +2600,16 @@
                   </table>
                 </div>
               </section>
+                `;
+              })()}
             </div>
           </aside>
         </div>
 
-        <!-- BOTTOM QUESTION PROGRESS BAR -->
+        <!-- SLIM 48PX BOTTOM QUESTION PROGRESS & STEPPER BAR -->
         <nav class="practice-bottom-nav" aria-label="Điều hướng câu hỏi Speaking Part 1">
           <div class="bottom-q-pills">
-            <span class="bottom-part-text">Part 1 - Đề ${escapeHtml(topic.number)}</span>
+            <span class="bottom-part-text">Part 1</span>
             ${topic.questions
               .map((qItem, idx) => {
                 const isActive = idx === qIdx;
@@ -2492,6 +2626,30 @@
               })
               .join("")}
             <span class="bottom-q-counter">Đã nộp ${submittedInTopicCount}/${totalQ}</span>
+          </div>
+
+          <div class="bottom-nav-actions">
+            <button type="button" class="nav-step-btn" data-sp-open-vocab="1" title="Mở Kho từ vựng Speaking của tôi">
+              <i class="fas fa-bookmark"></i>
+              <span>Kho từ (<em class="vocab-count-sync" style="font-style:normal;">${(accountRef && accountRef.savedVocab ? accountRef.savedVocab.length : 0)}</em>)</span>
+            </button>
+            <button
+              type="button"
+              class="nav-step-btn"
+              id="btn-prev-q"
+              ${qIdx === 0 ? "disabled" : ""}
+            >
+              <i class="fas fa-arrow-left"></i>
+              <span>Câu trước</span>
+            </button>
+            <button
+              type="button"
+              class="nav-step-btn primary"
+              id="btn-next-q"
+            >
+              <span>${qIdx < totalQ - 1 ? "Câu tiếp" : "Về danh sách Part 1"}</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
           </div>
         </nav>
       </div>
@@ -2579,7 +2737,7 @@
     root.innerHTML = `
       <div class="modal-backdrop" id="sp-vocab-modal-backdrop">
         <div class="modal-panel" id="sp-vocab-modal-panel">
-          <div class="modal-header" style="background:#FFFBEB;">
+          <div class="modal-header">
             <div>
               <h2 style="font-size:17px;font-weight:900;color:#18181B;">
                 📚 Kho từ vựng Speaking của tôi (${allWords.length} từ)
@@ -2712,6 +2870,11 @@
     state.currentQuestionIndex = Math.max(0, Math.min(qIdx || 0, targetTopic.questions.length - 1));
     state.submitErrorMsg = "";
     state.isStudioActive = true;
+    if (targetTopic.groupId) {
+      state.sbPart1OpenGroupId = targetTopic.groupId;
+    } else if (ALL_GROUPS[0]) {
+      state.sbPart1OpenGroupId = ALL_GROUPS[0].id;
+    }
 
     const qObj = getCurrentQuestion();
     if (qObj && accountRef && accountRef.questionsData && accountRef.questionsData[qObj.id]) {
@@ -2792,13 +2955,35 @@
       btnRec.onclick = () => startRecording(qId);
     }
 
-    // Radio select take
+    // Radio select take (in-place DOM update so audio playback is never interrupted)
     mount.querySelectorAll("[data-select-take]").forEach(inp => {
       inp.onchange = () => {
         const qd = getQuestionData(qId);
-        qd.selectedTakeId = inp.getAttribute("data-select-take");
+        const newTakeId = inp.getAttribute("data-select-take");
+        qd.selectedTakeId = newTakeId;
         state.submitErrorMsg = "";
-        renderSpeakingStudio();
+
+        mount.querySelectorAll("[data-take-card]").forEach(card => {
+          card.classList.toggle("selected-take", card.getAttribute("data-take-card") === newTakeId);
+        });
+
+        const submitBtn = mount.querySelector("#btn-submit-selected-take");
+        if (submitBtn) {
+          const attemptsList = qd.attempts || [];
+          const selIdx = attemptsList.findIndex(a => a.id === newTakeId);
+          const selNum = selIdx >= 0 ? selIdx + 1 : 1;
+          const isAlreadySubmitted = Boolean(qd.submittedTakeId && qd.submittedTakeId === newTakeId);
+          submitBtn.classList.toggle("is-submitted", isAlreadySubmitted);
+          submitBtn.disabled = isAlreadySubmitted || state.isSubmitting;
+          if (isAlreadySubmitted) {
+            submitBtn.innerHTML = `<span>✓ Đã nộp Bản ghi âm #${selNum}</span>`;
+          } else {
+            submitBtn.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Bấm để nộp bài (Bản ghi âm #${selNum}) →</span>
+            `;
+          }
+        }
       };
     });
 
@@ -3009,9 +3194,11 @@
       if (!word) return;
       if (!accountRef.savedVocab) accountRef.savedVocab = [];
       const existingIdx = accountRef.savedVocab.findIndex(v => v.word.toLowerCase() === word.toLowerCase());
+      let nowSaved = false;
       if (existingIdx >= 0) {
         accountRef.savedVocab.splice(existingIdx, 1);
         cloudRemoveVocab(word);
+        nowSaved = false;
       } else {
         const curTopic = getCurrentTopic();
         const item = {
@@ -3024,8 +3211,23 @@
         };
         accountRef.savedVocab.unshift(item);
         cloudAddVocab(item);
+        nowSaved = true;
       }
-      notifyHostAndRefreshViews();
+      // Update button & vocab counters in-place without re-rendering the entire studio
+      const wordLower = word.toLowerCase();
+      document.querySelectorAll("[data-toggle-save-vocab]").forEach(btn => {
+        if (String(btn.getAttribute("data-toggle-save-vocab") || "").toLowerCase() === wordLower) {
+          btn.classList.toggle("saved", nowSaved);
+          const span = btn.querySelector("span");
+          if (span) span.textContent = nowSaved ? "✓ Đã lưu vào kho" : "+ Lưu vào kho từ";
+        }
+      });
+      const newCount = accountRef.savedVocab.length;
+      document.querySelectorAll(".vocab-count-sync, .tej-sp-vocab-count").forEach(el => {
+        el.textContent = String(newCount);
+      });
+      if (state.vocabModalOpen) renderSpeakingVocabModal();
+      if (hostCallbacks.onStateChanged) hostCallbacks.onStateChanged();
       return;
     }
 
@@ -3074,10 +3276,34 @@
       return;
     }
 
+    const toggleP1GroupBtn = e.target.closest("[data-sp-toggle-p1-group]");
+    if (toggleP1GroupBtn) {
+      e.stopPropagation();
+      const gid = toggleP1GroupBtn.getAttribute("data-sp-toggle-p1-group");
+      if (gid) {
+        state.part1CollapsedGroups[gid] = !state.part1CollapsedGroups[gid];
+        renderSpeakingHub();
+      }
+      return;
+    }
+
+    const toggleSbGroupBtn = e.target.closest("[data-sp-toggle-sb-group]");
+    if (toggleSbGroupBtn) {
+      e.stopPropagation();
+      const gid = toggleSbGroupBtn.getAttribute("data-sp-toggle-sb-group");
+      if (gid) {
+        state.sbPart1OpenGroupId = state.sbPart1OpenGroupId === gid ? null : gid;
+        renderSpeakingSidebarItems();
+      }
+      return;
+    }
+
     const openTopicEl = e.target.closest("[data-sp-open-topic]");
     if (openTopicEl) {
       e.stopPropagation();
-      openTopicAndQuestion(openTopicEl.getAttribute("data-sp-open-topic"), 0, false);
+      const qIdxAttr = openTopicEl.getAttribute("data-sp-open-qidx");
+      const qIdx = qIdxAttr !== null ? Number(qIdxAttr) || 0 : 0;
+      openTopicAndQuestion(openTopicEl.getAttribute("data-sp-open-topic"), qIdx, false);
       return;
     }
 

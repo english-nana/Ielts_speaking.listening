@@ -275,6 +275,8 @@ interface Stage1AudioAnalysis {
   attempt_id?: string;
   recognized_transcript: string;
   has_english_speech: boolean;
+  intelligibility?: string;
+  hesitation_level?: string;
   pronunciation_notes_vi: string;
   fluency_notes_vi: string;
   pronunciation_band_estimate: number | null;
@@ -299,15 +301,19 @@ NHIỆM VỤ BẮT BUỘC — CHỈ NGHE FILE ÂM THANH ĐÍNH KÈM:
    - TUYỆT ĐỐI KHÔNG sửa lỗi ngữ pháp, KHÔNG viết lại câu cho mượt, KHÔNG tóm tắt, KHÔNG bỏ sót bất kỳ ý/câu/đoạn nào.
    - Giữ nguyên lỗi nói thật, ngập ngừng, lặp từ và chỗ tự sửa; chỉ ghi "[inaudible]" ở đoạn thực sự mất tiếng/không thể nghe ra.
    - Nếu toàn bộ file im lặng, chỉ có tiếng ồn hoặc hoàn toàn không có tiếng Anh thì đặt "recognized_transcript": "" và "has_english_speech": false.
-2. "pronunciation_notes_vi": 2–3 câu tiếng Việt mô tả trực tiếp theo IELTS Pronunciation Band Descriptor: độ rõ âm đơn lẻ/phonemes, độ dễ hiểu (intelligibility), khả năng phân cụm (chunking), nhịp điệu (rhythm/stress-timing), trọng âm từ/câu, ngữ điệu (intonation), nối âm (connected speech), và mức ảnh hưởng của giọng vùng miền (accent).
-3. "fluency_notes_vi": 2–3 câu tiếng Việt mô tả trực tiếp theo IELTS Fluency and coherence Band Descriptor: tốc độ nói, khả năng giữ mạch nói (ability to keep going), tần suất & nguyên nhân ngập ngừng (tìm ý content-related hay tìm từ/ngữ pháp mid-sentence), lặp từ và tự sửa lỗi (repetition / self-correction).
-4. "pronunciation_band_estimate" và "fluency_band_estimate": số nguyên IELTS Band từ 0 đến 9 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) theo đúng IELTS Speaking Band Descriptors (đặt 0 nếu không có tiếng Anh).
-5. "pronunciation_fixes": tối đa 6 từ thực sự phát âm sai âm vị (phonemes), sai trọng âm hoặc nuốt âm cuối làm giảm độ rõ chữ nghe được trong audio. BỎ QUA lỗi thiếu đuôi chia động từ "-s/-es/-ed". Mỗi từ chỉ ghi 1 lần. Nếu nghe rõ dễ hiểu hết thì trả [].
+2. "intelligibility": chọn 1 mức phản ánh đúng thực tế nghe được: "clear" (rõ ràng, dễ hiểu), "mostly_clear" (phần lớn dễ hiểu, đôi chỗ hơi mờ), "partly_unclear" (khó nghe ở nhiều cụm), hoặc "unclear" (hầu như không hiểu/không có tiếng Anh).
+3. "hesitation_level": chọn 1 mức: "very_low" (rất trôi chảy, hầu như không ngập ngừng), "low" (ít ngập ngừng, nhịp đều), "moderate" (có ngập ngừng/tự sửa rõ khi tìm từ hoặc ngữ pháp), hoặc "high" (ngập ngừng nhiều, ngắt quãng/lặp lại thường xuyên).
+4. "pronunciation_notes_vi": 2–3 câu tiếng Việt mô tả trực tiếp theo IELTS Pronunciation Band Descriptor: độ rõ âm đơn lẻ/phonemes & âm cuối cố hữu của từ gốc, độ dễ hiểu (intelligibility), khả năng phân cụm (chunking), nhịp điệu (rhythm/stress-timing), trọng âm từ/câu, ngữ điệu (intonation), nối âm (connected speech), và mức ảnh hưởng của giọng vùng miền (accent). BỎ QUA hoàn toàn đuôi chia động từ "-s/-es/-ed".
+5. "fluency_notes_vi": 2–3 câu tiếng Việt mô tả trực tiếp theo IELTS Fluency and coherence Band Descriptor: tốc độ nói, khả năng giữ mạch nói (ability to keep going), tần suất & nguyên nhân ngập ngừng (tìm ý content-related hay tìm từ/ngữ pháp mid-sentence), lặp từ và tự sửa lỗi (repetition / self-correction).
+6. "pronunciation_band_estimate" và "fluency_band_estimate": số nguyên IELTS Band từ 0 đến 9 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) theo đúng IELTS Speaking Band Descriptors (đặt 0 nếu không có tiếng Anh).
+7. "pronunciation_fixes": tối đa 6 từ thực sự phát âm sai âm vị (phonemes), sai trọng âm hoặc nuốt mất âm cuối CỐ HỮU của từ gốc (như nice, house, place, price, stress, relax...) làm giảm độ rõ chữ nghe được trong audio. BỎ QUA lỗi thiếu đuôi chia động từ "-s/-es/-ed". Mỗi từ chỉ ghi 1 lần. Nếu nghe rõ dễ hiểu hết thì trả [].
 
 TRẢ VỀ DUY NHẤT 1 JSON HỢP LỆ (không bọc markdown):
 {
   "has_english_speech": true,
   "recognized_transcript": "Chép nguyên văn toàn bộ lời nói tiếng Anh từ đầu đến cuối file âm thanh",
+  "intelligibility": "clear | mostly_clear | partly_unclear | unclear",
+  "hesitation_level": "very_low | low | moderate | high",
   "pronunciation_notes_vi": "Nhận xét ngắn gọn về phát âm, chunking, trọng âm, ngữ điệu nghe thực tế",
   "fluency_notes_vi": "Nhận xét ngắn gọn về độ trôi chảy, tốc độ, ngập ngừng, lặp từ, tự sửa nghe thực tế",
   "pronunciation_band_estimate": 6,
@@ -332,15 +338,19 @@ function buildSpeakingGradingPrompt(params: {
   targetLevel: string;
   hasAudio: boolean;
   audioAnalysis?: Stage1AudioAnalysis | null;
-  correctionOnly?: boolean;
 }) {
-  const practiceTabLevel = String(params.targetLevel || "B1").toUpperCase() === "B2" ? "B2" : "B1";
-  const isCorrectionOnly = Boolean(params.correctionOnly);
+  const practiceTabLabel = String(params.targetLevel || "B1").toUpperCase() === "B2" ? "Band 6.5" : "Band 4.5";
+  const wordCount = String(params.spokenTranscript || "")
+    .replace(/\[inaudible\]/gi, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(w => /[a-zA-Z]/.test(w)).length;
 
   const audioObs = params.audioAnalysis;
   const audioContextNote =
     params.hasAudio && audioObs
-      ? `BƯỚC 1 ĐÃ NGHE TRỰC TIẾP FILE GHI ÂM THẬT CỦA HỌC VIÊN (~${params.durationSec || 0} giây) VÀ GHI NHẬN:
+      ? `BƯỚC 1 ĐÃ NGHE TRỰC TIẾP FILE GHI ÂM THẬT CỦA HỌC VIÊN (~${params.durationSec || 0} giây · ~${wordCount} từ) VÀ GHI NHẬN:
+- Độ dễ hiểu (Intelligibility): ${audioObs.intelligibility || "(chưa phân loại)"} | Mức ngập ngừng (Hesitation): ${audioObs.hesitation_level || "(chưa phân loại)"}
 - Pronunciation nghe thực tế: ${audioObs.pronunciation_notes_vi || "(Không có ghi chú riêng)"} ${audioObs.pronunciation_band_estimate !== null ? `(ước lượng IELTS Band ${audioObs.pronunciation_band_estimate})` : ""}
 - Fluency nghe thực tế: ${audioObs.fluency_notes_vi || "(Không có ghi chú riêng)"} ${audioObs.fluency_band_estimate !== null ? `(ước lượng IELTS Band ${audioObs.fluency_band_estimate})` : ""}
 - Các từ phát âm chưa chuẩn nghe thấy: ${
@@ -348,35 +358,38 @@ function buildSpeakingGradingPrompt(params: {
             ? audioObs.pronunciation_fixes.map(p => `${p.word} (${p.ipa || ""}): ${p.issue_vi}`).join(" | ")
             : "Không phát hiện từ phát âm sai gây khó hiểu."
         }
-- HÃY DỰA VÀO ĐÚNG GHI NHẬN NGHE THỰC TẾ NÀY cho tiêu chí Pronunciation & Fluency and coherence (không tự bịa thêm lỗi phát âm không có trong ghi nhận).`
-      : `CẢNH BÁO: Không đọc được file âm thanh gốc, hệ thống chỉ có transcript văn bản sơ bộ từ trình duyệt (~${params.durationSec || 0} giây):
-- Dựa vào transcript văn bản và thời lượng nói để ước lượng công bằng Fluency and coherence và lưu ý Pronunciation cho các từ khóa quan trọng.`;
+- BẮT BUỘC bám sát ghi nhận nghe thực tế này cho tiêu chí Pronunciation & Fluency and coherence (không tự bịa thêm lỗi phát âm không có trong ghi nhận, và không chấm chênh lệch phi lý so với band ước lượng nghe thực tế).`
+      : `CẢNH BÁO: Không đọc được file âm thanh gốc, hệ thống chỉ có transcript văn bản sơ bộ từ trình duyệt (~${params.durationSec || 0} giây · ~${wordCount} từ):
+- Dựa vào transcript văn bản, độ dài/mạch diễn đạt và thời lượng nói để ước lượng thận trọng, khách quan tiêu chí Fluency and coherence và Pronunciation (KHÔNG chấm phóng đại lên Band 7–9 cho Pronunciation khi chưa nghe trực tiếp audio).`;
 
-  return `Bạn là giám khảo chấm thi IELTS Speaking chính thức (Certified IELTS Examiner) và là giáo viên hướng dẫn tận tâm, công tâm, giàu tính xây dựng dành cho học viên Việt Nam.
+  return `Bạn là giám khảo chấm thi IELTS Speaking chính thức (Certified IELTS Examiner) và là giáo viên hướng dẫn tận tâm, kỹ lưỡng, công tâm, giàu tính xây dựng dành cho học viên Việt Nam.
 
 THÔNG TIN BÀI NÓI:
 - Phần thi: IELTS Speaking Part 1 (Interview — trả lời tự nhiên, mạch lạc về bản thân và chủ đề quen thuộc, thường 2–4 câu, ~20–45 giây / ~30–80 từ)
 - Chủ đề: ${params.topicTitle || "IELTS Speaking Part 1"}
 - Câu hỏi của giám khảo: "${params.promptText || "(Không có câu hỏi)"}"
-- Tab bài mẫu học viên đang mở: Level ${practiceTabLevel} (CHỈ LÀ NGỮ CẢNH THAM KHẢO — TUYỆT ĐỐI KHÔNG DÙNG ĐỂ KHỐNG CHẾ HAY ÉP BAND ĐIỂM)
-- Thời lượng ghi âm: ${params.durationSec || 0} giây
+- Tab bài mẫu học viên đang mở: ${practiceTabLabel} (CHỈ LÀ NGỮ CẢNH THAM KHẢO — TUYỆT ĐỐI KHÔNG DÙNG ĐỂ KHỐNG CHẾ HAY ÉP BAND ĐIỂM)
+- Thời lượng ghi âm: ${params.durationSec || 0} giây | Số từ ghi nhận: ${wordCount} từ
 - Lời nói nguyên văn của học viên (VERBATIM TRANSCRIPT — TUYỆT ĐỐI KHÔNG THAY ĐỔI, KHÔNG THÊM BỚT):
 """
 ${params.spokenTranscript || ""}
 """
 - Ghi nhận âm thanh: ${audioContextNote}
 
-${
-  isCorrectionOnly
-    ? `CHẾ ĐỘ CHỈ SỬA LỖI & GÓP Ý CHUYÊN SÂU:
-- Chỉ sửa lỗi và nâng cấp diễn đạt, KHÔNG chấm band. Đặt "estimated_band": "", "level_assessment": "", "suggested_band": "", "overall_band": null, "internal_score": null, "criterion_scores": null.`
-    : `NGUYÊN TẮC CHẤM ĐIỂM IELTS SPEAKING CHÍNH THỨC (TỪ FILE "IELTS Speaking Band Descriptors"):
+NGUYÊN TẮC CHẤM KỸ, CHÍNH XÁC & KHÁCH QUAN THEO IELTS SPEAKING BAND DESCRIPTORS (CỰC KỲ QUAN TRỌNG):
 - Note (i): A candidate must fully fit the positive features of the descriptor at a particular level. (Thí sinh phải đáp ứng trọn vẹn các đặc điểm tích cực của mức band đó mới được trao mức band đó.)
 - Note (ii): A candidate will be rated on their average performance across all criteria.
-- Chấm công tâm, khách quan theo năng lực thực tế thể hiện trong câu trả lời IELTS Speaking Part 1 (thang Band 0.0 – 9.0):
-  + KHÔNG trừ điểm chỉ vì bài Part 1 ngắn gọn đúng định dạng phỏng vấn (~30–80 từ): câu trả lời tự nhiên, trôi chảy, từ vựng linh hoạt/idiomatic, cấu trúc phức chính xác, phát âm rõ ràng HOÀN TOÀN có thể đạt Band 7.0 – 8.5+.
-  + Ở Band 7–8, thí sinh VẪN ĐƯỢC PHÉP có một vài lỗi nhỏ không mang tính hệ thống (a few basic errors may persist / occasional inappropriacies) miễn không ảnh hưởng giao tiếp. KHÔNG hạ band quá khắt khe vì 1–2 lỗi vặt.`
-}
+1. CHỐNG THIÊN LỆCH TRÌNH ĐỘ (ANTI-BIAS):
+   - Tab bài mẫu "${practiceTabLabel}" KHÔNG PHẢI trình độ thật của học viên. Chấm 100% dựa trên bằng chứng thực tế trong bài nói (transcript + ghi nhận âm thanh).
+   - Nếu bài nói thực sự đạt Band 7.0–8.5 dù đang mở tab Band 4.5, PHẢI chấm đúng Band 7.0–8.5. Ngược lại, nếu mở tab Band 6.5 nhưng chỉ dùng câu đơn cơ bản hoặc nhiều lỗi hệ thống, PHẢI chấm đúng Band 4.0–5.5.
+2. CHỐNG THỔI PHỒNG ĐIỂM (ANTI-INFLATION) & PHẠT LẠC ĐỀ / QUÁ NGẮN:
+   - KHÔNG nâng một bài chỉ dùng câu đơn giản, từ vựng lặp lại, phát triển ý mỏng lên Band 6.5–7.0+ chỉ vì nói trôi hoặc không mắc nhiều lỗi. Để đạt Band 6–7+, bài nói PHẢI thể hiện rõ: có kiểm soát cấu trúc câu phức (complex structures), vốn từ linh hoạt/collocations/tránh lặp từ, mở rộng ý có lý do + chi tiết/ví dụ rõ ràng, và phát âm/trôi chảy tương xứng.
+   - Nếu câu trả lời quá cụt (< 15 từ), chỉ trả lời 1 câu ngắn không mở rộng hoặc lặp lại nguyên đề bài: Fluency and coherence tối đa Band 4.
+   - Nếu trả lời LẠC ĐỀ hoàn toàn so với câu hỏi của giám khảo: Fluency and coherence tối đa Band 3 và điểm tổng không vượt quá Band 4.0.
+3. CHỐNG DÌM ĐIỂM BẤT CÔNG (ANTI-DEFLATION):
+   - KHÔNG trừ điểm chỉ vì bài Part 1 ngắn gọn đúng định dạng phỏng vấn (~30–80 từ): câu trả lời tự nhiên, trôi chảy, từ vựng linh hoạt/idiomatic, cấu trúc phức chính xác, phát âm rõ ràng HOÀN TOÀN có thể đạt Band 7.0 – 8.5+.
+   - Ở Band 7–8, thí sinh VẪN ĐƯỢC PHÉP có một vài lỗi nhỏ không mang tính hệ thống (a few basic errors may persist / occasional inappropriacies) miễn không ảnh hưởng giao tiếp. KHÔNG hạ band quá khắt khe vì 1–2 lỗi vặt.
+   - Giọng có âm sắc Việt nhẹ nhưng phát âm rõ âm, dễ hiểu, có chunking & trọng âm tốt vẫn hoàn toàn đạt Pronunciation Band 6–8. KHÔNG trừ điểm chỉ vì học viên không dùng câu chữ trong bài mẫu.
 
 ================================================================================
 BẢNG TIÊU CHÍ CHÍNH THỨC: IELTS SPEAKING BAND DESCRIPTORS (4 TIÊU CHÍ × 25%)
@@ -444,14 +457,17 @@ QUY TẮC TÍNH ĐIỂM & NHẬN XÉT BẮT BUỘC:
      * phần thập phân .25 làm tròn LÊN .5 (VD: 6.25 -> 6.5)
      * phần thập phân .75 làm tròn LÊN band nguyên kế tiếp (VD: 6.75 -> 7.0)
    - "estimated_band" = "Band " + overall_band với 1 chữ số thập phân (VD: "Band 5.5", "Band 6.0", "Band 6.5", "Band 7.0").
-2. QUY TẮC CHỈ LỖI PHÁT ÂM & NGỮ PHÁP:
-   - BỎ QUA lỗi thiếu đuôi chia động từ "-s", "-es", "-ed" (vẫn lưu ý nhẹ nhàng final sound cố hữu của từ gốc như nice, house, place, price, stress, relax...).
+2. QUY TẮC CHỈ LỖI PHÁT ÂM, NGỮ PHÁP & DẪN CHỨNG:
+   - BỎ QUA HOÀN TOÀN lỗi thiếu hoặc phát âm thiếu đuôi chia động từ "-s", "-es", "-ed" (vẫn lưu ý nhẹ nhàng final sound cố hữu của từ gốc như nice, house, place, price, stress, relax...).
    - Tính theo DẠNG LỖI — cùng 1 từ/lỗi lặp lại chỉ liệt kê 1 lần, không trừ điểm cộng dồn.
+   - CHẤM DỰA TRÊN BẰNG CHỨNG CỤ THỂ: Ở cả 4 mục trong "criteria", PHẢI trích dẫn/chỉ rõ dẫn chứng cụ thể từ chính bài nói của học viên (ví dụ: cụm câu phức học viên dùng được, lỗi cấu trúc/Vietlish cụ thể, chỗ mở rộng ý tốt hoặc còn chung chung) để học viên thấy rõ lý do đạt band đó.
 3. PHONG CÁCH NHẬN XÉT XÂY DỰNG (CONSTRUCTIVE COACHING BẰNG TIẾNG VIỆT):
-   - Ở cả 4 mục trong "criteria", mỗi mục viết 2–3 câu rõ ràng bằng tiếng Việt: (1) Đối chiếu trực tiếp với đặc điểm trong IELTS Band Descriptor mà học viên đã đạt được + (2) Chỉ rõ cần bổ sung đặc điểm nào của band cao hơn kế tiếp để nâng điểm.
+   - Ở cả 4 mục trong "criteria", mỗi mục viết 2–3 câu rõ ràng bằng tiếng Việt: (1) Đối chiếu trực tiếp với đặc điểm trong IELTS Band Descriptor kèm dẫn chứng từ bài nói + (2) Chỉ rõ cần bổ sung đặc điểm nào của band cao hơn kế tiếp để nâng điểm.
    - "next_level_tip": 1–2 câu lời khuyên hành động thực tế nhất để tăng thêm 0.5–1.0 band IELTS.
    - "language_corrections": Tối đa 8 mục thực sự giá trị. "category" thuộc 1 trong 4 nhãn: "Ngữ pháp", "Vietlish", "Từ vựng tự nhiên", hoặc "Nâng cấp diễn đạt".
-     * "original" BẮT BUỘC COPY CHÍNH XÁC NGUYÊN VĂN TỪNG KÝ TỰ (2–10 từ) từ VERBATIM TRANSCRIPT để hệ thống gạch đỏ/sửa xanh trực tiếp trên văn bản.
+     * BẮT BUỘC rà soát kỹ từng câu trong VERBATIM TRANSCRIPT: nếu có lỗi sai rõ ràng về cấu trúc câu (thiếu chủ ngữ/động từ, sai động từ khuyết thiếu như "can makes", sai giới từ như "affect to", sai bị động như "get flood", sai mạo từ/danh từ số nhiều, lặp/rối câu...) hoặc lỗi dùng từ/Vietlish (chọn nhầm từ sai nghĩa/không tự nhiên) thì PHẢI liệt kê đầy đủ các lỗi quan trọng nhất, TUYỆT ĐỐI không bỏ sót hay trả về [] khi bài còn lỗi rõ ràng.
+     * Với bài nói đã sạch lỗi ở mức Band 7–8+, KHÔNG tự bịa lỗi sai; có thể chọn 1–2 cụm câu hay của học viên để gợi ý "Nâng cấp diễn đạt" mượt hơn/idiomatic hơn nếu hữu ích, hoặc trả về [] nếu thực sự hoàn hảo.
+     * "original" BẮT BUỘC COPY CHÍNH XÁC NGUYÊN VĂN TỪNG KÝ TỰ (2–10 từ, giữ đúng chính tả/lỗi sai gốc) từ VERBATIM TRANSCRIPT để hệ thống gạch đỏ/sửa xanh trực tiếp trên văn bản. "corrected" phải phù hợp trình độ thực tế của học viên (KHÔNG hạ cấp câu Band 7+ xuống câu quá đơn giản).
    - "idea_expansions": Tối đa 2 gợi ý mở rộng ý/chi tiết tự nhiên; nếu bài đã đủ ý tốt thì trả [].
    - "suggested_band" & "natural_spoken_version": Đặt "suggested_band" nhỉnh hơn overall_band khoảng 0.5–1.0 band (VD: "Band 6.5", "Band 7.0", "Band 7.5", tối đa "Band 8.5"), rồi viết lại phiên bản hoàn chỉnh tự nhiên dựa trên CHÍNH Ý TƯỞNG CỦA HỌC VIÊN ở đúng mức band đó.
 4. NẾU FILE GHI ÂM IM LẶNG HOẶC KHÔNG CÓ TIẾNG ANH:
@@ -629,14 +645,6 @@ function isIgnoredVerbInflectionFix(original: string, corrected: string, categor
   return singularSubjects.has(prevWord);
 }
 
-function parseHalfStepScore(val: unknown): number | null {
-  if (val === null || val === undefined || val === "") return null;
-  const n = Number(val);
-  if (!Number.isFinite(n)) return null;
-  const clamped = Math.max(0, Math.min(10, n));
-  return Math.round(clamped * 2) / 2;
-}
-
 function extractRawJsonObject(rawText: string): Record<string, unknown> {
   const trimmed = String(rawText || "").trim();
   const unfenced = trimmed
@@ -703,6 +711,8 @@ function parseStage1AudioJson(rawText: string): Stage1AudioAnalysis {
   return {
     recognized_transcript: hasSpeech ? transcript : "",
     has_english_speech: hasSpeech,
+    intelligibility: String(obj.intelligibility || "").trim(),
+    hesitation_level: String(obj.hesitation_level || "").trim(),
     pronunciation_notes_vi: String(obj.pronunciation_notes_vi || "").trim(),
     fluency_notes_vi: String(obj.fluency_notes_vi || "").trim(),
     pronunciation_band_estimate: parseIeltsCriterionBand(obj.pronunciation_band_estimate),
@@ -789,7 +799,12 @@ function buildGeminiGenerationConfig(
       const supportsMinimalLevel =
         lower.includes("flash-lite") || lower === "gemini-3-flash-preview";
       cfg.thinkingConfig = {
-        thinkingLevel: opts.thinkingBudget <= 0 && supportsMinimalLevel ? "minimal" : "low"
+        thinkingLevel:
+          opts.thinkingBudget <= 0 && supportsMinimalLevel
+            ? "minimal"
+            : opts.thinkingBudget >= 2048
+              ? "medium"
+              : "low"
       };
     } else if (isGemini25) {
       const isPro = lower.includes("-pro");
@@ -1035,18 +1050,6 @@ async function gradeSingleAttempt(
   const topicTitle = String(options.overrideTopicTitle || att.topic_title || att.topic_id || "Speaking Part 1").trim();
   const promptText = String(options.overridePromptText || att.prompt_text || att.question_id || "").trim();
 
-  let isCorrectionOnlyClass = false;
-  try {
-    const { data: profData } = await admin
-      .from("profiles")
-      .select("full_name")
-      .eq("id", att.user_id)
-      .maybeSingle();
-    isCorrectionOnlyClass = /^\[C1\]\s*/i.test(String(profData?.full_name || "").trim());
-  } catch (_e) {
-    isCorrectionOnlyClass = false;
-  }
-
   const lockNowMs = Date.now();
   const lockNowIso = new Date(lockNowMs).toISOString();
   const submittedMs = new Date(att.submitted_at || att.created_at || lockNowMs).getTime();
@@ -1122,6 +1125,8 @@ async function gradeSingleAttempt(
             attempt_id: att.id,
             recognized_transcript: String(rawCachedStage1.recognized_transcript || "").trim(),
             has_english_speech: Boolean(rawCachedStage1.has_english_speech),
+            intelligibility: String(rawCachedStage1.intelligibility || "").trim(),
+            hesitation_level: String(rawCachedStage1.hesitation_level || "").trim(),
             pronunciation_notes_vi: String(rawCachedStage1.pronunciation_notes_vi || "").trim(),
             fluency_notes_vi: String(rawCachedStage1.fluency_notes_vi || "").trim(),
             pronunciation_band_estimate: parseIeltsCriterionBand(rawCachedStage1.pronunciation_band_estimate),
@@ -1697,16 +1702,15 @@ async function gradeSingleAttempt(
       durationSec: Number(att.duration_sec) || 0,
       targetLevel,
       hasAudio: Boolean(usedAudio && stage1Result),
-      audioAnalysis: usedAudio ? stage1Result : null,
-      correctionOnly: isCorrectionOnlyClass
+      audioAnalysis: usedAudio ? stage1Result : null
     });
 
     const s2Call = await callGeminiStage({
       models: gradeModels,
       parts: [{ text: stage2Prompt }],
-      temperature: 0.25,
+      temperature: 0.15,
       maxOutputTokens: 8192,
-      thinkingBudget: 1024,
+      thinkingBudget: 2048,
       perReqTimeoutMs: GEMINI_GRADE_TIMEOUT_MS
     });
 
@@ -1735,6 +1739,15 @@ async function gradeSingleAttempt(
 
     // Khóa chặt recognized_transcript đúng theo Bước 1 (Bước 2 không bao giờ được sửa/bịa transcript)
     const recognizedTranscript = lockedTranscript;
+    const spokenWords = recognizedTranscript
+      .replace(/\[inaudible\]/gi, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(w => /[a-zA-Z]/.test(w));
+    const spokenWordCount = spokenWords.length;
+    const hasSpokenEnglish = Boolean(
+      spokenWordCount >= 2 && (!usedAudio || !stage1Result || stage1Result.has_english_speech)
+    );
 
     const rawCritScores = (
       parsedReview?.criterion_scores &&
@@ -1744,7 +1757,7 @@ async function gradeSingleAttempt(
         : {}
     ) as Record<string, unknown>;
 
-    const criterionScores = {
+    let criterionScores = {
       fluency_coherence: parseIeltsCriterionBand(
         rawCritScores.fluency_coherence ?? rawCritScores.fluency
       ),
@@ -1757,6 +1770,47 @@ async function gradeSingleAttempt(
       pronunciation: parseIeltsCriterionBand(rawCritScores.pronunciation)
     };
 
+    // Bảo vệ tính khách quan: đồng bộ nhẹ tiêu chí Pronunciation / Fluency với ghi nhận nghe trực tiếp ở Bước 1 (±1 IELTS Band)
+    if (hasSpokenEnglish && usedAudio && stage1Result) {
+      const s1Pron = stage1Result.pronunciation_band_estimate;
+      const s1Flu = stage1Result.fluency_band_estimate;
+      if (s1Pron !== null) {
+        if (criterionScores.pronunciation !== null) {
+          criterionScores.pronunciation = Math.max(
+            0,
+            Math.min(9, Math.max(s1Pron - 1, Math.min(s1Pron + 1, criterionScores.pronunciation)))
+          );
+        } else {
+          criterionScores.pronunciation = s1Pron;
+        }
+      }
+      if (s1Flu !== null) {
+        if (criterionScores.fluency_coherence !== null) {
+          criterionScores.fluency_coherence = Math.max(
+            0,
+            Math.min(9, Math.max(s1Flu - 1, Math.min(s1Flu + 1, criterionScores.fluency_coherence)))
+          );
+        } else {
+          criterionScores.fluency_coherence = s1Flu;
+        }
+      }
+    }
+
+    // Bảo vệ tính khách quan khi bài nói im lặng / quá ngắn không đủ dữ liệu
+    if (!hasSpokenEnglish) {
+      criterionScores = {
+        fluency_coherence: 0,
+        lexical_resource: 0,
+        grammatical_range_accuracy: 0,
+        pronunciation: 0
+      };
+    } else if (spokenWordCount < 12) {
+      // Câu trả lời Part 1 quá ngắn (< 12 từ) không đủ dữ liệu để vượt quá Band 4 ở Fluency and coherence
+      if (criterionScores.fluency_coherence !== null) {
+        criterionScores.fluency_coherence = Math.min(4, criterionScores.fluency_coherence);
+      }
+    }
+
     const critScoreValues = [
       criterionScores.fluency_coherence,
       criterionScores.lexical_resource,
@@ -1764,6 +1818,7 @@ async function gradeSingleAttempt(
       criterionScores.pronunciation
     ];
     const hasAllFourCriterionScores = critScoreValues.every((v): v is number => v !== null);
+    const validCritValues = critScoreValues.filter((v): v is number => v !== null);
 
     const rawOverallBand = Number(parsedReview?.overall_band ?? parsedReview?.internal_score);
     const hasValidScore =
@@ -1772,14 +1827,19 @@ async function gradeSingleAttempt(
       parsedReview?.overall_band !== "" &&
       parsedReview?.overall_band !== null;
 
-    const overallBand = hasAllFourCriterionScores
-      ? roundIeltsOverallBand(critScoreValues.reduce((sum, v) => sum + v, 0) / 4)
-      : hasValidScore
-        ? roundIeltsOverallBand(rawOverallBand)
-        : null;
+    const overallBand = !hasSpokenEnglish
+      ? 0
+      : hasAllFourCriterionScores
+        ? roundIeltsOverallBand(critScoreValues.reduce((sum, v) => sum + v, 0) / 4)
+        : validCritValues.length > 0
+          ? roundIeltsOverallBand(validCritValues.reduce((sum, v) => sum + v, 0) / validCritValues.length)
+          : hasValidScore
+            ? roundIeltsOverallBand(rawOverallBand)
+            : null;
 
-    const cleanBandLabel =
-      overallBand !== null
+    const cleanBandLabel = !hasSpokenEnglish
+      ? "Band 0.0"
+      : overallBand !== null
         ? formatIeltsBandLabel(overallBand)
         : normalizeIeltsBandFromText(
             String(parsedReview?.estimated_band || ""),
@@ -1843,21 +1903,19 @@ async function gradeSingleAttempt(
     const normalizedReview = {
       scoring_system: "ielts_speaking_v1",
       recognized_transcript: recognizedTranscript,
-      grading_pipeline: "two_stage_ielts_v1",
+      grading_pipeline: "two_stage_ielts_v2",
       transcribe_model: stage1ModelUsed || (stage1Result ? "cached_stage1" : ""),
       grade_model: s2Call.usedModel || "",
       transcript_source: usedAudio ? "audio" : "browser_fallback",
       audio_fallback_reason: usedAudio ? "" : audioFallbackReason,
-      correction_only: isCorrectionOnlyClass,
-      criterion_scores: isCorrectionOnlyClass ? null : criterionScores,
-      overall_band: isCorrectionOnlyClass ? null : overallBand,
-      internal_score: isCorrectionOnlyClass ? null : overallBand,
-      level_assessment: isCorrectionOnlyClass
-        ? ""
-        : String(parsedReview?.level_assessment || "").trim(),
-      estimated_band: isCorrectionOnlyClass ? "" : cleanBandLabel,
-      suggested_band: isCorrectionOnlyClass ? "" : cleanSuggestedBand,
-      suggested_level: isCorrectionOnlyClass ? "" : cleanSuggestedBand,
+      correction_only: false,
+      criterion_scores: criterionScores,
+      overall_band: overallBand,
+      internal_score: overallBand,
+      level_assessment: String(parsedReview?.level_assessment || "").trim(),
+      estimated_band: cleanBandLabel,
+      suggested_band: cleanSuggestedBand,
+      suggested_level: cleanSuggestedBand,
       overall_comment: String(parsedReview?.overall_comment || "").trim(),
       next_level_tip: String(parsedReview?.next_level_tip || "").trim(),
       criteria: {

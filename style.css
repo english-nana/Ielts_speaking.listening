@@ -198,9 +198,9 @@ h1, h2, h3, h4 {
 }
 
 .nb-back-btn.is-speaking-back:hover {
-    background: #F3E2D5;
-    border-color: #9A4422;
-    color: #7C3418;
+    background: #F4F1EA;
+    border-color: #18181B;
+    color: #18181B;
 }
 
 .nb-back-btn.active {
@@ -6689,7 +6689,7 @@ body.highlight-mode-active mark.custom-highlight:hover {
 }
 
 .dt-brand-badge.is-speaking-badge {
-    background: #D98C62 !important;
+    background: #F4F1EA !important;
     color: #18181B !important;
 }
 
