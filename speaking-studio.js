@@ -2434,10 +2434,6 @@
           </div>
 
           <div class="bottom-nav-actions">
-            <button type="button" class="nav-step-btn" data-sp-open-vocab="1" title="Mở Kho từ vựng Speaking của tôi">
-              <i class="fas fa-bookmark"></i>
-              <span>Kho từ (<em class="vocab-count-sync" style="font-style:normal;">${(accountRef && accountRef.savedVocab ? accountRef.savedVocab.length : 0)}</em>)</span>
-            </button>
             <button
               type="button"
               class="nav-step-btn"
