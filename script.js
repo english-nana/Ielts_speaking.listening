@@ -2109,8 +2109,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const isPicked = pickedLetters.has(letter);
             return `
                 <g class="il-map-slot ${isPicked ? 'picked' : ''}" data-map-letter="${letter}">
-                    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8" rx="3"/>
-                    <text x="${lx}" y="${ly}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#1D4ED8">${letter}</text>
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4" rx="3"/>
+                    <text x="${lx}" y="${ly}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="400" fill="#1D4ED8">${letter}</text>
                 </g>
             `;
         };
@@ -2118,54 +2118,54 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
             <svg class="il-map-svg" viewBox="0 0 430 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="University Campus Map">
                 <!-- Outer Campus Boundary -->
-                <rect x="6" y="6" width="418" height="328" fill="#FAFAFA" stroke="#18181B" stroke-width="2" rx="4"/>
+                <rect x="6" y="6" width="418" height="328" fill="#FAFAFA" stroke="#18181B" stroke-width="1.6" rx="4"/>
 
                 <!-- Top Row: I, Library, J -->
                 ${slot('I', 20, 18, 66, 30, 53, 38)}
-                <rect x="108" y="18" width="102" height="30" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
-                <text x="159" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#18181B">Library</text>
+                <rect x="108" y="18" width="102" height="30" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
+                <text x="159" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="400" fill="#18181B">Library</text>
                 ${slot('J', 230, 18, 66, 30, 263, 38)}
 
                 <!-- Left Recreation Centre Block (D, E, F) -->
-                <rect x="20" y="62" width="66" height="144" fill="#F4F4F5" stroke="#18181B" stroke-width="1.8" rx="4"/>
+                <rect x="20" y="62" width="66" height="144" fill="#F4F4F5" stroke="#18181B" stroke-width="1.4" rx="4"/>
                 ${slot('D', 33, 72, 40, 26, 53, 90)}
                 ${slot('E', 33, 104, 40, 26, 53, 122)}
                 ${slot('F', 33, 136, 40, 26, 53, 154)}
-                <text x="53" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Recreation</text>
-                <text x="53" y="194" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Centre</text>
+                <text x="53" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="400" fill="#18181B">Recreation</text>
+                <text x="53" y="194" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="400" fill="#18181B">Centre</text>
 
                 <!-- Bottom Left: A -->
                 ${slot('A', 20, 226, 46, 86, 43, 274)}
 
                 <!-- Center Sports Centre Box -->
-                <rect x="108" y="62" width="166" height="140" fill="#F4F4F5" stroke="#18181B" stroke-width="1.8" rx="4"/>
+                <rect x="108" y="62" width="166" height="140" fill="#F4F4F5" stroke="#18181B" stroke-width="1.4" rx="4"/>
                 ${slot('G', 118, 70, 44, 34, 140, 92)}
                 <!-- Swimming Pool -->
-                <ellipse cx="144" cy="144" rx="28" ry="24" fill="#DBEAFE" stroke="#18181B" stroke-width="1.6"/>
-                <text x="144" y="141" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Swimming</text>
-                <text x="144" y="153" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Pool</text>
+                <ellipse cx="144" cy="144" rx="28" ry="24" fill="#DBEAFE" stroke="#18181B" stroke-width="1.3"/>
+                <text x="144" y="141" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#18181B">Swimming</text>
+                <text x="144" y="153" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#18181B">Pool</text>
                 <!-- Playground Oval -->
-                <ellipse cx="228" cy="92" rx="32" ry="22" fill="#DCFCE7" stroke="#18181B" stroke-width="1.6"/>
-                <text x="228" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" font-weight="700" fill="#166534">Playground</text>
+                <ellipse cx="228" cy="92" rx="32" ry="22" fill="#DCFCE7" stroke="#18181B" stroke-width="1.3"/>
+                <text x="228" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#166534">Playground</text>
                 <!-- H -->
                 ${slot('H', 206, 124, 42, 62, 227, 160)}
-                <text x="148" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Sports Centre</text>
+                <text x="148" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Sports Centre</text>
 
                 <!-- Gymnasium & Students Union -->
-                <rect x="116" y="216" width="102" height="36" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
-                <text x="167" y="238" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#18181B">Gymnasium</text>
+                <rect x="116" y="216" width="102" height="36" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
+                <text x="167" y="238" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="400" fill="#18181B">Gymnasium</text>
 
-                <rect x="128" y="270" width="90" height="34" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
-                <text x="173" y="291" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#18181B">Students Union</text>
+                <rect x="128" y="270" width="90" height="34" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
+                <text x="173" y="291" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Students Union</text>
 
                 <!-- Entrance Label -->
-                <rect x="138" y="314" width="76" height="18" fill="#FFE55C" stroke="#18181B" stroke-width="1.5" rx="3"/>
-                <text x="176" y="327" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="800" fill="#18181B">Entrance</text>
+                <rect x="138" y="314" width="76" height="18" fill="#FFE55C" stroke="#18181B" stroke-width="1.2" rx="3"/>
+                <text x="176" y="327" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Entrance</text>
 
                 <!-- Right Column: K, Cinema, C, B -->
                 ${slot('K', 340, 26, 62, 58, 371, 60)}
-                <rect x="340" y="102" width="62" height="72" fill="#F4F1EA" stroke="#18181B" stroke-width="1.8" rx="3"/>
-                <text x="371" y="142" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#18181B">Cinema</text>
+                <rect x="340" y="102" width="62" height="72" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
+                <text x="371" y="142" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="400" fill="#18181B">Cinema</text>
                 ${slot('C', 360, 192, 32, 50, 376, 222)}
                 ${slot('B', 364, 258, 30, 52, 379, 289)}
             </svg>
@@ -2246,22 +2246,24 @@ document.addEventListener('DOMContentLoaded', () => {
             return `
                 <div class="il-map-layout">
                     <div class="il-map-box">
-                        <div style="font-size:12px;font-weight:700;color:#52525B;margin-bottom:8px;">
-                            🗺️ Bấm trực tiếp chữ cái <strong>A–K</strong> trên bản đồ để điền nhanh vào câu đang chọn!
+                        <div class="il-map-hint">
+                            🗺️ Bấm trực tiếp chữ cái A–K trên bản đồ để điền nhanh vào câu đang chọn
                         </div>
                         <div id="campus-map-svg-wrap">${renderCampusMapSvg(answersObj)}</div>
                     </div>
                     <div class="il-map-answers">
-                        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;color:#18181B;letter-spacing:0.06em;">WRITE THE LETTERS (A–K)</div>
-                        ${ws.places.map(p => `
-                            <div class="il-map-ans-row ${activeMapTargetId === p.id ? 'active-target' : ''}" data-map-row="${p.id}">
-                                <span style="font-weight:700;font-size:14px;">${p.num}. ${esc(p.name)}</span>
-                                <div style="display:flex;align-items:center;gap:6px;">
-                                    <input type="text" maxlength="1" class="il-blank-input il-map-letter-input" data-q-input="${p.id}" value="${esc(answersObj[p.id] || '')}" placeholder="?" autocomplete="off" />
-                                    <span class="il-inline-correction" data-q-corr="${p.id}" style="display:none;"></span>
+                        <div class="il-map-answers-title">WRITE THE LETTERS (A–K)</div>
+                        <div class="il-map-answers-grid">
+                            ${ws.places.map(p => `
+                                <div class="il-map-ans-row ${activeMapTargetId === p.id ? 'active-target' : ''}" data-map-row="${p.id}">
+                                    <span class="il-map-place-label">${p.num}. ${esc(p.name)}</span>
+                                    <div style="display:flex;align-items:center;gap:6px;">
+                                        <input type="text" maxlength="1" class="il-blank-input il-map-letter-input" data-q-input="${p.id}" value="${esc(answersObj[p.id] || '')}" placeholder="?" autocomplete="off" />
+                                        <span class="il-inline-correction" data-q-corr="${p.id}" style="display:none;"></span>
+                                    </div>
                                 </div>
-                            </div>
-                        `).join('')}
+                            `).join('')}
+                        </div>
                     </div>
                 </div>
             `;
