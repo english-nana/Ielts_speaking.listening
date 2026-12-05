@@ -21,7 +21,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "53.MP3",
       duration: "01:17",
       icon: "fa-briefcase-medical",
-      themeBadge: "COLD & REMEDIES",
+      themeBadge: "HEALTH & ADVICE",
       themeColor: "#FEE2E2",
       instruction: "Listen to the conversation and fill in the missing information in the notes below.",
       wordLimit: "",
@@ -34,9 +34,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "vitamin C", ipa: "/ˈvɪt.ə.mɪn siː/", vi: "vitamin C" }
       ],
       tips: [
-        "Đọc nhanh các từ xung quanh ô trống để đoán từ loại: (1) danh từ bệnh, (2) tính từ/cụm chỉ tình trạng mũi, (3) & (4) danh từ thuốc/đồ uống, (5) nơi chốn, (6) món ăn, (7) đơn vị đo.",
-        "Chú ý số nhiều ở câu (4): sau 'lots of' thường là danh từ số nhiều ('liquids').",
-        "Trong hội thoại có từ đồng nghĩa/bẫy nhỏ: cuối bài Ellen nói 'chicken stock', nhưng Tom khuyên nấu 'chicken soup' — hãy điền đúng cụm xuất hiện ở câu khuyên."
+        "Đọc nhanh các từ xung quanh ô trống để đoán từ loại: (1) danh từ bệnh, (2) cụm chỉ tình trạng mũi, (3) & (4) danh từ thuốc/đồ uống, (5) nơi chốn, (6) món ăn, (7) đơn vị đo.",
+        "Chú ý dạng số nhiều ở câu (4): sau cụm 'lots of' thường cần danh từ số nhiều — hãy lắng nghe kỹ âm cuối /s/ hoặc /z/.",
+        "Cẩn thận bẫy diễn đạt lại ở cuối bài: người nghe có thể nhắc lại món ăn bằng tên gọi khác, hãy điền đúng cụm từ xuất hiện trực tiếp trong câu lời khuyên."
       ],
       worksheet: {
         kind: "cloze",
@@ -99,7 +99,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "54.MP3",
       duration: "01:18",
       icon: "fa-camera-retro",
-      themeBadge: "£45 AUTO YELLOW CAMERA",
+      themeBadge: "CAMERA SHOP",
       themeColor: "#FEF9C3",
       instruction: "Listen to the conversation and fill in the missing information in the notes below.",
       wordLimit: "",
@@ -112,9 +112,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "colour", ipa: "/ˈkʌl.ər/", vi: "màu sắc" }
       ],
       tips: [
-        "Chú ý bẫy giá tiền (Distractor) ở câu (5): cuối bài khách đưa tờ '50 pounds' để thanh toán, nhưng giá máy ảnh thực tế là '45 pounds / £45'.",
-        "Chính tả Anh-Anh ('colour') và Anh-Mỹ ('color') đều được chấp nhận trong IELTS Listening.",
-        "Để ý cụm 'easy to handle' (câu 2) và 'good lens' (câu 4) — tránh nhầm lẫn số nhiều 'lenses'."
+        "Chú ý bẫy giá tiền (Distractor) ở câu (5): phân biệt rõ giá bán thực tế của sản phẩm với số tiền khách đưa ra để thanh toán ở cuối hội thoại.",
+        "Trong IELTS Listening, cả chính tả Anh-Anh và Anh-Mỹ đều được chấp nhận; chú ý kiểm tra kỹ chính tả các danh từ và tính từ.",
+        "Quan sát từ loại xung quanh ô trống: câu (1)–(2) là tính từ mô tả yêu cầu của khách, câu (4) sau 'a good' cần một danh từ đếm được số ít."
       ],
       worksheet: {
         kind: "cloze",
@@ -192,9 +192,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "sweet / dessert", ipa: "/dɪˈzɜːt/", vi: "món tráng miệng" }
       ],
       tips: [
-        "CẨN THẬN BẪY ĐỔI Ý (Self-correction): Người vợ ban đầu phân vân giữa 'salmon' và 'roast beef', nhưng sau đó nhớ ra lần trước đã ăn cá nên cuối cùng chọn 'roast beef'!",
-        "Đừng quên đồ uống chung: Người chồng hỏi 'Shall I order some wine to go with the meal?' và người vợ đồng ý — vì vậy CẢ VỢ VÀ CHỒNG đều tích vào 'Wine'.",
-        "Lưu ý phát âm 'salmon' /ˈsæm.ən/ không đọc âm /l/."
+        "CẨN THẬN BẪY ĐỔI Ý (Self-correction): Người nói có thể cân nhắc hai món trước khi chốt lựa chọn cuối cùng — đừng vội tích chọn ngay món đầu tiên vừa nghe thấy.",
+        "Đừng bỏ sót đồ uống gọi chung: Nếu một người đề nghị gọi đồ uống dùng kèm bữa ăn và người kia đồng ý, hãy tích chọn cho cả hai cột Wife và Husband.",
+        "Đọc lướt toàn bộ thực đơn theo từng nhóm (Starters → Main course → Vegetables → Dessert → Drinks) trước khi nghe để định vị nhanh từng món."
       ],
       worksheet: {
         kind: "menu-matrix",
@@ -278,7 +278,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "56.MP3",
       duration: "01:22",
       icon: "fa-concierge-bell",
-      themeBadge: "HOTEL CHECK-IN - 405",
+      themeBadge: "HOTEL CHECK-IN",
       themeColor: "#DBEAFE",
       instruction: "Listen to the conversation and fill in the missing information.",
       wordLimit: "",
@@ -291,21 +291,21 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "porter", ipa: "/ˈpɔː.tər/", vi: "nhân viên hành lý" }
       ],
       tips: [
-        "Nghe kỹ tên riêng 'Arthur Collins' (viết hoa chữ cái đầu, chú ý hai chữ 'l' trong Collins).",
-        "Số phòng '405' đọc là 'four oh five' — không nhầm với 45.",
-        "Giờ báo thức được nhắc lại theo 2 cách: khách nói '7:10 in the morning', lễ tân xác nhận 'Ten past seven'."
+        "Đọc trước tất cả các mục trong biểu mẫu để dự đoán loại thông tin cần nghe: tên riêng, thời điểm đặt, loại phòng, số phòng, số tầng, thứ trong tuần và yêu cầu đặc biệt.",
+        "Chú ý cách đọc chữ số '0' trong số phòng tiếng Anh (thường đọc là 'oh') và phân biệt rõ số đếm với số thứ tự khi nghe vị trí tầng.",
+        "Chú ý cách diễn đạt giờ giấc trong tiếng Anh: người nói có thể nêu giờ bằng số rồi người nghe xác nhận lại bằng cách đọc khác (dạng past / to) — hãy nghe cả hai lượt để kiểm chứng."
       ],
       worksheet: {
         kind: "form-grid",
         fields: [
-          { id: "1", label: "Customer's name", placeholder: "VD: Arthur Collins" },
-          { id: "2", label: "When to book", placeholder: "VD: 3 days ago" },
-          { id: "3", label: "Type of room", placeholder: "VD: single room" },
-          { id: "4", label: "Room number", placeholder: "VD: 405" },
-          { id: "5", label: "Floor", placeholder: "VD: 4th floor" },
-          { id: "6", label: "Day to come", placeholder: "VD: Monday" },
-          { id: "7", label: "Day to leave", placeholder: "VD: Friday morning" },
-          { id: "8", label: "Requirement", placeholder: "VD: Wake him up at 7:10 in the morning" }
+          { id: "1", label: "Customer's name", placeholder: "Nhập họ tên khách..." },
+          { id: "2", label: "When to book", placeholder: "Nhập thời điểm đặt phòng..." },
+          { id: "3", label: "Type of room", placeholder: "Nhập loại phòng..." },
+          { id: "4", label: "Room number", placeholder: "Nhập số phòng..." },
+          { id: "5", label: "Floor", placeholder: "Nhập số tầng..." },
+          { id: "6", label: "Day to come", placeholder: "Nhập ngày đến..." },
+          { id: "7", label: "Day to leave", placeholder: "Nhập ngày rời đi..." },
+          { id: "8", label: "Requirement", placeholder: "Nhập yêu cầu đặc biệt..." }
         ]
       },
       questions: [
@@ -383,7 +383,7 @@ window.IELTS_LISTENING_DATA = (function () {
       tips: [
         "GIỚI HẠN TỪ: 'Write NO MORE THAN THREE WORDS' — tuyệt đối không viết quá 3 từ cho mỗi ô trống!",
         "Câu 5 và câu 7 mỗi câu có 2 ô trống nhỏ (5a & 5b, 7a & 7b) — hãy đọc trước cả câu để bắt đúng nhịp bài nói.",
-        "Chú ý 'Commonwealth' viết hoa và chính tả 'chimney', 'delivers' (chia ngôi thứ ba số ít vì chủ ngữ là 'The Queen')."
+        "Kiểm tra ngữ pháp và chính tả sau khi điền: chú ý chia động từ ngôi thứ ba số ít ở câu (7a), viết hoa tên riêng/tổ chức và rà soát giới hạn số từ."
       ],
       worksheet: {
         kind: "sentences",
@@ -456,7 +456,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "58.MP3",
       duration: "01:39",
       icon: "fa-monument",
-      themeBadge: "STONEHENGE (4,000 YRS)",
+      themeBadge: "STONEHENGE TRIP",
       themeColor: "#E0E7FF",
       instruction: "Listen to the conversation and fill in the missing information in the notes below.",
       wordLimit: "",
@@ -470,9 +470,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "calendar", ipa: "/ˈkæl.ən.dər/", vi: "bộ lịch" }
       ],
       tips: [
-        "Nghe kỹ số nhiều ở câu (2) 'remains' và câu (5) 'stars and planets' — thiếu 's' sẽ bị tính sai trong IELTS.",
-        "Câu (3) là số năm: viết '4,000' hoặc '4000' đều chính xác và tiết kiệm thời gian hơn viết chữ.",
-        "Chú ý chính tả dễ sai của từ 'calendar' (kết thúc bằng -ar, không phải -er)."
+        "Nghe kỹ âm cuối số nhiều (/s/, /z/) ở các danh từ điền vào câu (2) và câu (5) — thiếu 's' sẽ bị tính sai trong IELTS Listening.",
+        "Với ô trống điền con số như câu (3), bạn nên ghi bằng chữ số để nhanh và tránh lỗi chính tả khi viết chữ.",
+        "Đọc trước cả đoạn tóm tắt để nắm mạch nội dung (người đi cùng → vị trí & niên đại → giả thuyết về công dụng) và kiểm tra kỹ chính tả các danh từ ở cuối bài."
       ],
       worksheet: {
         kind: "cloze",
@@ -528,7 +528,7 @@ window.IELTS_LISTENING_DATA = (function () {
       num: "07",
       sectionGroup: "section1",
       title: "Marriage",
-      titleVi: "Hôn nhân & số liệu gia đình Mỹ – Hàn",
+      titleVi: "Hôn nhân & số liệu gia đình",
       ieltsPart: "IELTS Part 3",
       questionType: "Summary Completion (Tóm tắt & số liệu)",
       shortType: "Summary Completion",
@@ -549,9 +549,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "single parent", ipa: "/ˈsɪŋ.ɡəl/", vi: "cha/mẹ đơn thân" }
       ],
       tips: [
-        "Cẩn thận câu (1): Trong bài nghe xuất hiện 'Korea' (tên nước) và 'Korean' (tính từ). Trước từ 'ones' cần điền tính từ 'Korean' (viết hoa chữ K).",
-        "Bài có nhiều số phần trăm (50%, 67%, 57%) — nghe thật kỹ hàng chục để không nhầm 57% với 67% ở câu (7) và (8).",
-        "Câu (5) đã có sẵn 'go back' phía trước, nên chỉ cần điền 'to work'."
+        "Cẩn thận từ loại ở câu (1): đứng trước đại từ 'ones' cần một tính từ chỉ quốc tịch thay vì tên quốc gia, và nhớ viết hoa chữ cái đầu.",
+        "Bài nghe có nhiều số liệu phần trăm xuất hiện liên tiếp — hãy nghe kỹ chữ số hàng chục và phân biệt đúng nhóm đối tượng của từng số liệu ở câu (7) và (8).",
+        "Chú ý các từ đã có sẵn trước và sau ô trống (ví dụ cụm 'go back' ở câu 5) để tránh viết lặp từ thừa."
       ],
       worksheet: {
         kind: "cloze",
@@ -629,7 +629,7 @@ window.IELTS_LISTENING_DATA = (function () {
       tips: [
         "CHIẾN THUẬT MAP LABELLING: Trước khi nghe, xác định ngay điểm xuất phát ('Entrance' ở phía dưới cùng) và các mốc cố định đã có tên sẵn (Students Union, Gymnasium, Sports Centre, Swimming Pool, Library, Recreation Centre, Cinema).",
         "Mẹo hay: Bạn có thể bấm trực tiếp vào ô chữ cái (A–K) trên bản đồ tương tác để điền nhanh vào câu đang chọn!",
-        "Chú ý hướng nhìn thay đổi theo vị trí: ở Hội thoại 2 người nói đang đứng tại Administration Building (A) nhìn sang Gymnasium."
+        "Chú ý vị trí đứng và hướng nhìn thay đổi ở mỗi hội thoại: hãy xác định người chỉ đường đang đứng tại cổng vào hay tại một tòa nhà khác trước khi định vị trái/phải/phía sau."
       ],
       worksheet: {
         kind: "campus-map",
@@ -699,7 +699,7 @@ window.IELTS_LISTENING_DATA = (function () {
       num: "09",
       sectionGroup: "section2",
       title: "Music in New Orleans",
-      titleVi: "Lịch sử nhạc Jazz tại New Orleans",
+      titleVi: "Lịch sử âm nhạc tại New Orleans",
       ieltsPart: "IELTS Part 3/4",
       questionType: "Summary Completion (Điền tóm tắt)",
       shortType: "Summary Completion",
@@ -707,7 +707,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "61.MP3",
       duration: "02:40",
       icon: "fa-music",
-      themeBadge: "NEW ORLEANS JAZZ",
+      themeBadge: "NEW ORLEANS MUSIC",
       themeColor: "#FEF3C7",
       instruction: "Listen to the conversation and fill in the missing information in the notes below.",
       wordLimit: "",
@@ -721,9 +721,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "special requests", ipa: "/rɪˈkwests/", vi: "yêu cầu bài hát" }
       ],
       tips: [
-        "Theo dõi mốc thời gian làm 'mỏ neo' (Signposts): Around 1900 → Around 1920 → In the 1930s and 1940s → Now.",
-        "Chú ý số nhiều: 'white musicians' (5), 'very old musicians' (9), 'special requests' (11), '1930s and 1940s' (7).",
-        "Câu (10) là khoảng thời gian chơi nhạc mỗi tối: '4 and a half hours' / 'four and a half hours'."
+        "Theo dõi các mốc thời gian làm 'mỏ neo' (Signposts) theo trình tự lịch sử: Around 1900 → Around 1920 → mốc thập niên ở câu (7) → Now.",
+        "Chú ý dạng số nhiều ở các ô trống chỉ người hoặc danh từ đếm được (câu 5, 9, 11) và cách viết thập niên có đuôi 's' ở câu (7).",
+        "Đọc trước từ xung quanh câu (10) để đón nghe khoảng thời lượng (số giờ) biểu diễn mỗi tối — có thể ghi bằng số hoặc chữ."
       ],
       worksheet: {
         kind: "cloze",
@@ -807,8 +807,8 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "except", ipa: "/ɪkˈsept/", vi: "ngoại trừ" }
       ],
       tips: [
-        "Nghe các cụm từ chỉ sự cấm đoán tuyệt đối ('don't allow... anywhere', 'Under no circumstances') → bấm đánh dấu (✗) ở cột 'Not allowed'.",
-        "Nghe các cụm chỉ điều kiện giới hạn ('only before...', 'on condition that...', 'only two or three...', 'except between...') → ghi ngắn gọn điều kiện vào cột bên phải.",
+        "Lắng nghe các cách diễn đạt từ chối hoặc cấm đoán tuyệt đối (ví dụ: don't allow, under no circumstances, no... at all) → bấm đánh dấu (✗) ở cột 'Not allowed'.",
+        "Lắng nghe các cụm từ chỉ sự cho phép kèm điều kiện giới hạn (ví dụ: yes, but..., on condition that..., except...) → ghi ngắn gọn điều kiện về thời gian hoặc số lượng vào cột bên phải.",
         "Lưu ý: Nếu file 62.mp3 chưa có trong thư mục, thanh nghe sẽ tự động kích hoạt chế độ Đọc Hội Thoại bằng giọng tiếng Anh (AI Voice TTS) để bạn vẫn luyện nghe trọn vẹn!"
       ],
       worksheet: {
@@ -819,11 +819,11 @@ window.IELTS_LISTENING_DATA = (function () {
         },
         rows: [
           { id: "1", item: "Smoke", expectedType: "not_allowed" },
-          { id: "2", item: "Cook in the kitchen", expectedType: "condition", placeholder: "VD: Only before 7 p.m." },
+          { id: "2", item: "Cook in the kitchen", expectedType: "condition" },
           { id: "3", item: "Pets", expectedType: "not_allowed" },
-          { id: "4", item: "Watch TV", expectedType: "condition", placeholder: "VD: Not after midnight" },
-          { id: "5", item: "Have friends to visit", expectedType: "condition", placeholder: "VD: Only 2–3 friends at a time" },
-          { id: "6", item: "Have a bath", expectedType: "condition", placeholder: "VD: Except between 6 and 7 p.m." }
+          { id: "4", item: "Watch TV", expectedType: "condition" },
+          { id: "5", item: "Have friends to visit", expectedType: "condition" },
+          { id: "6", item: "Have a bath", expectedType: "condition" }
         ]
       },
       questions: [
@@ -870,7 +870,7 @@ window.IELTS_LISTENING_DATA = (function () {
       num: "11",
       sectionGroup: "section2",
       title: "The news",
-      titleVi: "Bản tin thời sự: Động đất & Du khách vũ trụ",
+      titleVi: "Bản tin thời sự 6 giờ",
       ieltsPart: "IELTS Part 2/4",
       questionType: "Pick from a List & Summary",
       shortType: "Pick from a List & Summary",
@@ -878,7 +878,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "63.MP3",
       duration: "03:02",
       icon: "fa-newspaper",
-      themeBadge: "6:00 NEWS - QUAKE 6.8",
+      themeBadge: "6:00 NEWS",
       themeColor: "#FEE2E2",
       instruction: "Question 1: Tick (✓) the three items mentioned in the news headlines. Questions 2–14: Fill in the gaps by writing NO MORE THAN THREE WORDS.",
       wordLimit: "NO MORE THAN THREE WORDS",
@@ -894,9 +894,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "final exam", ipa: "/ɪɡˈzæm/", vi: "kỳ thi sát hạch cuối" }
       ],
       tips: [
-        "Ở Question 1 (chọn 3 tiêu đề tin chính), cẩn thận bẫy paraphrase: 'Transport workers are on strike in Vancouver... spread to all of BC' tương ứng với E ('Bus drivers strike threats British Columbia'), không phải D (Nurses) hay F (ocean tourist).",
-        "Nghe chính xác các con số trong bản tin: 10:54 a.m. (2), 6.8 (3), 250 (5), 60 (11), 20 million (13).",
-        "Lưu ý câu (13) đã có sẵn từ 'dollars' phía sau ô trống, nên chỉ điền '20 million' (hoặc '20 million U.S.')."
+        "Ở Question 1 (chọn 3 tiêu đề tin chính), đọc lướt cả 7 phương án A–G trước khi nghe và cảnh giác với bẫy paraphrase hoặc các phương án bị đổi một chi tiết nhỏ (nghề nghiệp, địa điểm, loại hình du lịch).",
+        "Bản tin chứa nhiều con số quan trọng (giờ giấc ở câu 2, cường độ ở câu 3, số người ở câu 5, độ tuổi ở câu 11 và chi phí ở câu 13) — hãy chuẩn bị sẵn để ghi nhanh bằng chữ số.",
+        "Chú ý giới hạn 'NO MORE THAN THREE WORDS' và kiểm tra các từ đã có sẵn cạnh ô trống (như đơn vị 'dollars' sau câu 13) để tránh viết lặp từ thừa."
       ],
       worksheet: {
         kind: "news-mixed",
@@ -1010,8 +1010,8 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tips: [
         "Đọc nhanh các phương án A/B/C/D của Q1–Q3 trước khi nghe và gạch chân từ khóa phân biệt (Oxford Street + Regent Street vs Bond Street; Trafalgar Square vs Leicester Square).",
-        "Chú ý địa danh viết hoa ở câu (8): 'Soho'.",
-        "Câu (9) là thế kỷ ('17th'), câu (12) có thể ghi chữ 'thirty' hoặc số '30' — nghe kỹ để không nhầm 'thirteen' (13) và 'thirty' (30)."
+        "Ở phần điền ghi chú (Q4–Q12), dự đoán trước từ loại cần điền: câu (8) là tên riêng một khu phố ở London (nhớ viết hoa chữ cái đầu), câu (9) là số thứ tự chỉ thế kỷ.",
+        "Chú ý phân biệt các cặp số dễ nhầm âm đuôi (-teen và -ty) ở câu (12) và lắng nghe kỹ âm số nhiều của danh từ ở các câu (10), (11)."
       ],
       worksheet: {
         kind: "mcq-cloze",
@@ -1128,8 +1128,8 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tips: [
         "Đọc bảng lịch trình theo CỘT (First day: 7 → 8 → 9, sau đó mới sang Second day: 10 → 11 → 12 → 13) vì hướng dẫn viên thuyết minh trọn vẹn 'This morning / This afternoon / This evening' rồi mới chuyển sang 'Tomorrow morning...'.",
-        "Chú ý số lượng chữ số 0 ở câu (2) '400,000' và câu (10) '9,000'.",
-        "Chính tả dễ nhầm: 'engineering', 'shipbuilding' (viết liền), 'fatal'."
+        "Nghe kỹ các con số lớn (hàng nghìn / trăm nghìn) ở câu (2) và câu (10) — chú ý đếm đúng số lượng chữ số 0 khi ghi đáp án.",
+        "Đọc trước danh sách các ngành công nghiệp ở câu (4)–(5) và các địa điểm tham quan trong bảng lịch trình để bắt kịp tốc độ thuyết minh; nhớ rà lại chính tả danh từ ghép và tên riêng viết hoa."
       ],
       worksheet: {
         kind: "notes-and-table",
@@ -1211,7 +1211,7 @@ window.IELTS_LISTENING_DATA = (function () {
       num: "14",
       sectionGroup: "section2",
       title: "TV and radio",
-      titleVi: "Hệ thống phát thanh & truyền hình tại Anh (BBC & IBA)",
+      titleVi: "Hệ thống phát thanh & truyền hình tại Anh",
       ieltsPart: "IELTS Part 2/4",
       questionType: "Note, Table & Sentence Completion",
       shortType: "Note, Table & Sentences",
@@ -1219,7 +1219,7 @@ window.IELTS_LISTENING_DATA = (function () {
       trackLabel: "66.MP3",
       duration: "02:17",
       icon: "fa-tv",
-      themeBadge: "UK TV & RADIO - BBC",
+      themeBadge: "UK TV & RADIO",
       themeColor: "#FEF9C3",
       instruction: "Listen to the talk and complete the notes, table, and sentences below.",
       wordLimit: "",
@@ -1234,9 +1234,9 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "are worried about", ipa: "/ˈwʌr.id/", vi: "lo ngại về" }
       ],
       tips: [
-        "Bài gồm 3 phần liền mạch theo đúng trật tự bài nói: Giới thiệu BBC & IBA (1–3) → Bảng 4 kênh Radio (4–7) → Các câu về Truyền hình BBC/IBA/Channel 4 (8–12).",
-        "Chú ý các câu có 2 ô trống: câu (7) 'news programmes' + 'drama', câu (8) 'two' + 'BBC 2', câu (12) '(very) high' + 'are worried about'.",
-        "Chính tả Anh-Anh ('specialised', 'programmes') và Anh-Mỹ ('specialized', 'programs') đều được chấp nhận."
+        "Bài gồm 3 phần liền mạch theo đúng trật tự bài nói: Giới thiệu hai tập đoàn phát thanh – truyền hình lớn (1–3) → Bảng 4 kênh Radio (4–7) → Thông tin về các kênh Truyền hình (8–12).",
+        "Chú ý các câu có 2 ô trống liên tiếp (câu 7, câu 8 và câu 12) — hãy đọc trọn cả câu trước khi nghe để dự đoán từ loại từng ô trống và tránh bỏ lỡ vế sau.",
+        "Trong IELTS Listening, cả chính tả Anh-Anh và Anh-Mỹ (ví dụ đuôi -ise/-ize) đều được chấp nhận; với khoảng thời gian như câu (10), hãy ghi chính xác khoảng số nghe được."
       ],
       worksheet: {
         kind: "tv-radio-mixed",
@@ -1329,8 +1329,8 @@ window.IELTS_LISTENING_DATA = (function () {
         { word: "spectator sports", ipa: "/spekˈteɪ.tər/", vi: "thể thao đông khán giả" }
       ],
       tips: [
-        "Ở phần True/False (Q11–16), hãy cảnh giác với các từ mang tính tuyệt đối ('All colleges' ở câu 11 thực tế là 'Many colleges' → F) và bẫy đánh tráo cặp khái niệm ở câu 14 & 15 ('to play the game' vs 'That's not cricket')!",
-        "Ở bảng Q1–10, đọc cột 'Where' trước để dự đoán nhóm môn thể thao: nước (1–2), thiên nhiên/phong cảnh (3–5), ngoài trời (6–8), trong nhà (9–10)."
+        "Ở phần True/False (Q11–16), hãy cảnh giác với các từ mang tính tuyệt đối (như 'All', 'always', 'only') và lắng nghe kỹ định nghĩa của từng thành ngữ để tránh bẫy đánh tráo nghĩa.",
+        "Ở bảng Q1–10, đọc đối chiếu hai cột 'Sports' và 'Where' trước khi nghe để dự đoán nhóm môn thể thao (dưới nước, thiên nhiên, đồng đội, trong nhà) và vị trí chơi tương ứng ở câu (8)."
       ],
       worksheet: {
         kind: "sports-mixed",
