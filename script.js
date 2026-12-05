@@ -503,11 +503,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     dot.classList.toggle('is-connecting', students.length === 0 && connStatus === 'connecting');
                 }
                 if (btnLabel) {
-                    if (!teacherWatchEnabled) btnLabel.textContent = 'Live HV: Tắt';
-                    else if (sameEx) btnLabel.textContent = `Live: ${(activeStu.studentName || 'HV').split(' ').slice(-1)[0]}`;
-                    else if (students.length > 0) btnLabel.textContent = `Live (${students.length} online)`;
-                    else btnLabel.textContent = 'Live HV';
+                    btnLabel.textContent = 'Live';
                 }
+                if (!teacherWatchEnabled) btn.title = 'Live đang tắt — bấm để bật xem học viên gõ trực tiếp';
+                else if (sameEx) btn.title = `Đang xem Live: ${activeStu.studentName || 'Học viên'} (bấm để tắt)`;
+                else if (students.length > 0) btn.title = `Live: ${students.length} học viên đang online (bấm để tắt)`;
+                else btn.title = 'Live đang bật — đang chờ học viên mở bài';
             }
 
             if (!banner || !inListeningStudio) {
@@ -2088,10 +2089,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (topBtn) topBtn.classList.toggle('active', open);
     }
 
-    function setTranscriptOpen() {
-        // Right half Tapescript pane is always displayed side-by-side with the worksheet
+    function setTranscriptOpen(open) {
+        const isOpen = open !== false;
+        const card = document.getElementById('tej-transcript-accordion');
         const body = document.getElementById('tej-transcript-body');
-        if (body) body.style.display = 'block';
+        const trigger = document.getElementById('tej-transcript-trigger');
+        if (card) card.classList.toggle('is-open', isOpen);
+        if (body) body.style.display = isOpen ? 'block' : 'none';
+        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
     const wbTrigger = document.getElementById('tej-wordbank-trigger');
@@ -2177,19 +2182,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const isSubmitted = Boolean(sub && sub.is_submitted);
         const canViewSolutions = isSubmitted || authState.isTeacher;
 
-        // Update lock indicator on Transcript accordion
+        // Update lock indicator & evidence toggle in Transcript header
         const trTitleEl = document.getElementById('tej-transcript-title');
-        const trHintEl = document.getElementById('tej-transcript-hint');
+        const trHeadActionsEl = document.getElementById('tej-transcript-head-actions');
+        const scriptUnlocked = canViewSolutions && (isSubmitted || unlockedScriptSet.has(ex.id));
+        const showEv = showEvidenceSet.has(ex.id);
 
         if (trTitleEl) {
             trTitleEl.innerHTML = canViewSolutions
                 ? 'Tapescript'
                 : '<i class="fas fa-lock" style="font-size:11px;margin-right:5px;color:#71717A;"></i>Tapescript';
         }
-        if (trHintEl) {
-            trHintEl.textContent = canViewSolutions
-                ? 'Bấm vào từng câu để hiện nghĩa tiếng Việt'
-                : 'Mở khóa sau khi nộp bài ở khung bên trái';
+        if (trHeadActionsEl) {
+            if (scriptUnlocked) {
+                trHeadActionsEl.innerHTML = `
+                    <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#18181B;border-color:#18181B;color:#FFFFFF;' : ''}">
+                        ${showEv ? 'Đang hiện dẫn chứng' : 'Hiện dẫn chứng đáp án'}
+                    </button>
+                `;
+                const btnEv = document.getElementById('btn-toggle-evidence');
+                if (btnEv) btnEv.onclick = () => {
+                    if (showEvidenceSet.has(ex.id)) showEvidenceSet.delete(ex.id);
+                    else showEvidenceSet.add(ex.id);
+                    renderLeftPanes(ex);
+                };
+            } else if (!canViewSolutions) {
+                trHeadActionsEl.innerHTML = `<span class="tej-acc-hint" id="tej-transcript-hint">Mở khóa sau khi nộp bài ở khung bên trái</span>`;
+            } else {
+                trHeadActionsEl.innerHTML = '';
+            }
         }
 
         // --- PRE-LISTENING WORD BANK (Accordion #left-pane-pre) ---
@@ -2296,17 +2317,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }).join('');
 
                 scriptEl.innerHTML = `
-                    <div class="il-script-controls">
-                        <div style="font-size:12.5px;font-weight:800;color:#18181B;">
-                            <i class="fas fa-file-alt"></i> Tapescript
-                        </div>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="draft-mini-btn ${showEv ? 'active' : ''}" id="btn-toggle-evidence" style="${showEv ? 'background:#18181B;border-color:#18181B;color:#FFFFFF;' : ''}">
-                                <i class="fas fa-highlighter"></i> ${showEv ? 'Đang hiện dẫn chứng' : 'Hiện dẫn chứng đáp án'}
-                            </button>
-                        </div>
-                    </div>
-
                     <p style="font-size:12px;color:#71717A;margin-bottom:10px;">
                         💡 Bấm <strong>▷ mốc thời gian</strong> để tua file nghe tới đúng câu đó · Bấm trực tiếp vào câu để hiện nghĩa tiếng Việt <span style="color:#991B1B;">màu đỏ đậm</span> kế bên.
                     </p>
@@ -2315,13 +2325,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${passageHtml}
                     </div>
                 `;
-
-                const btnEv = document.getElementById('btn-toggle-evidence');
-                if (btnEv) btnEv.onclick = () => {
-                    if (showEvidenceSet.has(ex.id)) showEvidenceSet.delete(ex.id);
-                    else showEvidenceSet.add(ex.id);
-                    renderLeftPanes(ex);
-                };
 
                 scriptEl.querySelectorAll('[data-seek-turn]').forEach(btn => {
                     btn.onclick = (e) => {
@@ -3371,8 +3374,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Keep Pre-Listening always open, reset Transcript closed for each new exercise
-        setTranscriptOpen(false);
+        // Keep Pre-Listening always open, show Tapescript open by default (clickable to hide/show)
+        setTranscriptOpen(true);
         document.querySelectorAll('[data-sb-lesson-id]').forEach(btn => {
             btn.classList.toggle('is-current', btn.getAttribute('data-sb-lesson-id') === ex.id);
         });

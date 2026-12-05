@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5.2">
+    <link rel="stylesheet" href="style.css?v=5.3">
     <link rel="stylesheet" href="speaking.css?v=8.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -612,7 +612,7 @@
                                     <span class="tej-bar-divider" aria-hidden="true"></span>
                                     <button type="button" class="tej-tool-btn teacher-live-btn" id="btn-teacher-live-watch" style="display: none;" title="Xem trực tiếp chữ học viên đang gõ trong bài này (Live)">
                                         <span class="teacher-live-dot" id="teacher-live-dot"></span>
-                                        <span id="teacher-live-btn-label">Live HV</span>
+                                        <span id="teacher-live-btn-label">Live</span>
                                     </button>
                                     <button type="button" class="tej-tool-btn highlight-toggle-btn" id="btn-highlight-toggle" title="Bật/tắt bút nhớ đánh dấu từ khóa">
                                         <i class="fas fa-highlighter"></i>
@@ -648,21 +648,6 @@
                                             </div>
                                         </section>
 
-                                        <!-- Warm Amber Strategy & Tips Card (right below Pre-Listening) -->
-                                        <section class="tej-tips-wrapper" id="tej-tips-accordion">
-                                            <div class="tej-tips-banner-head">
-                                                <i class="far fa-lightbulb"></i>
-                                                <span>Chiến thuật &amp; mẹo cho dạng câu trong phần này</span>
-                                            </div>
-                                            <div class="tej-tips-inner-card">
-                                                <button type="button" class="tej-tips-trigger" id="tej-tips-trigger" aria-expanded="true">
-                                                    <strong id="tej-tips-type-title">Note Completion</strong>
-                                                    <i class="fas fa-chevron-up tej-tips-chevron"></i>
-                                                </button>
-                                                <div class="tej-tips-body" id="left-pane-tips"></div>
-                                            </div>
-                                        </section>
-
                                         <!-- Teacher Live Listening Sync Banner (Visible ONLY to Teacher/Admin) -->
                                         <div class="teacher-live-banner" id="teacher-live-banner" style="display: none;"></div>
 
@@ -690,19 +675,36 @@
 
                                         <div id="ws-result-summary-box" style="display: none;"></div>
 
+                                        <!-- Warm Amber Strategy & Tips Card (moved to bottom) -->
+                                        <section class="tej-tips-wrapper" id="tej-tips-accordion">
+                                            <div class="tej-tips-banner-head">
+                                                <i class="far fa-lightbulb"></i>
+                                                <span>Chiến thuật &amp; mẹo cho dạng câu trong phần này</span>
+                                            </div>
+                                            <div class="tej-tips-inner-card">
+                                                <button type="button" class="tej-tips-trigger" id="tej-tips-trigger" aria-expanded="true">
+                                                    <strong id="tej-tips-type-title">Note Completion</strong>
+                                                    <i class="fas fa-chevron-up tej-tips-chevron"></i>
+                                                </button>
+                                                <div class="tej-tips-body" id="left-pane-tips"></div>
+                                            </div>
+                                        </section>
+
                                     </div>
                                 </section>
 
                                 <!-- RIGHT HALF (50%): Side-by-Side Tapescript Pane -->
                                 <section class="tej-split-pane tej-pane-transcript" id="studio-left-scroll" aria-label="Lời thoại Tapescript song ngữ">
                                     <div class="tej-pane-inner">
-                                        <div class="tej-transcript-pane-card" id="tej-transcript-accordion">
+                                        <div class="tej-transcript-pane-card is-open" id="tej-transcript-accordion">
                                             <div class="tej-transcript-pane-head">
-                                                <div class="tej-acc-left">
+                                                <button type="button" class="tej-acc-left tej-transcript-toggle-btn" id="tej-transcript-trigger" aria-expanded="true" title="Bấm để ẩn / hiện Tapescript">
                                                     <i class="far fa-file-alt tej-acc-icon"></i>
                                                     <strong class="tej-acc-title" id="tej-transcript-title">Tapescript</strong>
+                                                </button>
+                                                <div id="tej-transcript-head-actions">
+                                                    <span class="tej-acc-hint" id="tej-transcript-hint"></span>
                                                 </div>
-                                                <span class="tej-acc-hint" id="tej-transcript-hint">Lời thoại song ngữ đối chiếu trực tiếp</span>
                                             </div>
                                             <div class="tej-transcript-pane-body" id="tej-transcript-body">
                                                 <div id="left-pane-script" class="il-left-tab-panel"></div>
@@ -748,6 +750,6 @@
     <script src="listening-data.js?v=4.5"></script>
     <script src="speaking-part1-data.js?v=8.3"></script>
     <script src="speaking-studio.js?v=8.3"></script>
-    <script src="script.js?v=5.2"></script>
+    <script src="script.js?v=5.3"></script>
 </body>
 </html>
