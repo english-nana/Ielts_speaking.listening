@@ -1378,6 +1378,7 @@ async function gradeSingleAttempt(
             hasFallbackModels && isHighTierSlowCapModel(modelName)
               ? Math.min(cfg.perReqTimeoutMs, HIGH_TIER_TIMEOUT_CAP_MS)
               : cfg.perReqTimeoutMs;
+          let consecutive404Count = 0;
 
           for (const keyIdx of keyIndices) {
             if (stopAllModels || okRes) break;
@@ -1439,11 +1440,17 @@ async function gradeSingleAttempt(
                 }
 
                 // 404 -> model không mở cho project/key này -> cache 30 phút và thử key/model khác
+                // Nếu đã gặp 404 trên 2 key liên tiếp và còn model dự phòng, chuyển nhanh sang model kế tiếp để tránh lãng phí thời gian trên cold start nhiều key
                 if (res.status === 404) {
                   keyModelCooldownUntil.set(
                     getKeyModelCooldownKey(apiKey, modelName),
                     Date.now() + KEY_MODEL_404_COOLDOWN_MS
                   );
+                  consecutive404Count++;
+                  if (hasFallbackModels && consecutive404Count >= 2) {
+                    modelOverloadUntil.set(modelName, Date.now() + KEY_MODEL_404_COOLDOWN_MS);
+                    moveToNextModel = true;
+                  }
                   break;
                 }
 
@@ -2130,23 +2137,24 @@ Deno.serve(async (req: Request) => {
       }
 
       const queueStartMs = Date.now();
-      const batchSize = Math.max(1, Math.min(15, Number(body?.batch_size) || 8));
+      const batchSize = Math.max(1, Math.min(20, Number(body?.batch_size) || 10));
+
+      const retryReviewsQuery = admin
+        .from("speaking_ai_reviews")
+        .select("id, attempt_id, user_id, question_id, status, retry_count, grade_count, release_at, review_json, updated_at")
+        .in("status", ["pending", "error", "grading"])
+        .order("updated_at", { ascending: true })
+        .limit(150);
 
       const [{ data: pendingAttemptsRaw, error: attErr }, { data: retryReviewsRaw }] = await Promise.all([
         admin
           .from("speaking_attempts")
           .select("*")
           .eq("is_submitted", true)
-          .or("ai_status.is.null,ai_status.eq.,ai_status.eq.pending,ai_status.eq.pending_retry,ai_status.eq.grading")
+          .or("ai_status.is.null,ai_status.eq.,ai_status.eq.pending,ai_status.eq.pending_retry,ai_status.eq.grading,ai_status.eq.error")
           .order("submitted_at", { ascending: true })
           .limit(500),
-        admin
-          .from("speaking_ai_reviews")
-          .select("id, attempt_id, user_id, question_id, status, retry_count, grade_count, release_at, review_json, updated_at")
-          .in("status", ["pending", "error", "grading"])
-          .lt("retry_count", MAX_AUTO_RETRIES)
-          .order("updated_at", { ascending: true })
-          .limit(150)
+        isTeacher ? retryReviewsQuery : retryReviewsQuery.lt("retry_count", MAX_AUTO_RETRIES)
       ]);
 
       if (attErr) {
@@ -2306,7 +2314,8 @@ Deno.serve(async (req: Request) => {
       const results: Array<{ id: string; ok: boolean; error?: string }> = [];
       let nextIdx = 0;
       let sharedRateLimited = false;
-      const workerCount = Math.min(Math.max(3, Math.min(5, geminiApiKeys.length)), slice.length);
+      const maxWorkers = geminiApiKeys.length <= 1 ? 2 : Math.min(6, Math.max(3, geminiApiKeys.length));
+      const workerCount = Math.min(maxWorkers, slice.length);
 
       const runWorker = async (workerIdx: number) => {
         while (nextIdx < slice.length) {
@@ -2345,6 +2354,7 @@ Deno.serve(async (req: Request) => {
       return jsonResponse({
         ok: true,
         mode: "process_queue",
+        api_keys_count: geminiApiKeys.length,
         pending_total: pendingList.length,
         processed: results.length,
         succeeded: results.filter(r => r.ok).length,

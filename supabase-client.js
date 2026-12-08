@@ -593,7 +593,18 @@
         if (err && err.name === "AbortError") {
           return { ok: false, httpStatus: 0, isTimeout: true, error: "Kết nối tới hệ thống chấm bài bị quá thời gian chờ." };
         }
-        return { ok: false, httpStatus: 0, isTimeout: false, error: err && err.message ? err.message : fallbackErrMsg };
+        const rawMsg = err && err.message ? String(err.message) : "";
+        const isFetchBlocked = /failed to fetch|load failed|networkerror|fetch failed/i.test(rawMsg);
+        if (isFetchBlocked) {
+          return {
+            ok: false,
+            httpStatus: 0,
+            isTimeout: false,
+            error:
+              "Không gọi được Edge Function grade-speaking (Failed to fetch). Thường do chưa Deploy function 'grade-speaking' trên Supabase Dashboard, chưa tắt 'Verify JWT', hoặc mất mạng."
+          };
+        }
+        return { ok: false, httpStatus: 0, isTimeout: false, error: rawMsg || fallbackErrMsg };
       }
     }
     return { ok: false, httpStatus: 401, error: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." };

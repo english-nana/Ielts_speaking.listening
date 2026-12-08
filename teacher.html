@@ -89,6 +89,7 @@
         gradingAttemptId: "",
         releasingAttemptId: "",
         flushingQueue: false,
+        flushProgressLabel: "",
         deletingAttemptId: ""
       };
 
@@ -556,7 +557,14 @@
         try {
           const [attRes, revRes] = await Promise.all([
             client.from("speaking_attempts").select("*").eq("id", attemptId).maybeSingle(),
-            client.from("speaking_ai_reviews").select("*").eq("attempt_id", attemptId).maybeSingle()
+            item.studentId && item.questionId
+              ? client
+                  .from("speaking_ai_reviews")
+                  .select("*")
+                  .eq("user_id", item.studentId)
+                  .eq("question_id", item.questionId)
+                  .maybeSingle()
+              : client.from("speaking_ai_reviews").select("*").eq("attempt_id", attemptId).maybeSingle()
           ]);
           const row = attRes && attRes.data ? attRes.data : null;
           const rev = revRes && revRes.data ? revRes.data : null;
@@ -590,19 +598,22 @@
         if (!item || tState.gradingAttemptId || tState.localPreviewMode) return;
         tState.gradingAttemptId = attemptId;
         renderTeacherApp();
-        const res = await CLOUD.invokeGradeSpeaking(attemptId, {
-          promptText: item.prompt,
-          topicTitle: `${item.topicNumber} - ${item.topicTitle}`,
-          targetLevel: item.targetLevel,
-          forceTeacher: true
-        });
-        tState.gradingAttemptId = "";
-        if (!res || !res.ok) {
-          alert("Chưa thể tạo bài sửa: " + ((res && res.error) || "Lỗi kết nối"));
+        try {
+          const res = await CLOUD.invokeGradeSpeaking(attemptId, {
+            promptText: item.prompt,
+            topicTitle: `${item.topicNumber} - ${item.topicTitle}`,
+            targetLevel: item.targetLevel,
+            forceTeacher: true
+          });
+          if (!res || !res.ok) {
+            alert("Chưa thể tạo bài sửa: " + ((res && res.error) || "Lỗi kết nối"));
+            return;
+          }
+          await refreshSingleSpeakingSubmission(attemptId);
+        } finally {
+          tState.gradingAttemptId = "";
           renderTeacherApp();
-          return;
         }
-        await refreshSingleSpeakingSubmission(attemptId);
       }
 
       async function releaseSpeakingReviewNow(attemptId) {
@@ -698,22 +709,63 @@
       async function flushSpeakingQueue() {
         if (tState.flushingQueue || tState.localPreviewMode) return;
         tState.flushingQueue = true;
+        tState.flushProgressLabel = "⏳ Đang chấm...";
         renderTeacherApp();
-        const res = await CLOUD.invokeProcessSpeakingQueue(10);
-        tState.flushingQueue = false;
-        if (!res || !res.ok) {
-          alert("Chưa chạy được hàng đợi chấm bài: " + ((res && res.error) || "Lỗi kết nối"));
+        try {
+          const MAX_ROUNDS = 10;
+          const BATCH_SIZE = 10;
+          let totalProcessed = 0;
+          let totalSucceeded = 0;
+          let totalFailed = 0;
+          let lastRemaining = 0;
+          let apiKeysCount = 0;
+          let stopError = "";
+
+          for (let round = 1; round <= MAX_ROUNDS; round++) {
+            const res = await CLOUD.invokeProcessSpeakingQueue(BATCH_SIZE);
+            if (!res || !res.ok) {
+              stopError = (res && res.error) || "Lỗi kết nối";
+              break;
+            }
+            const okCount = Number(res.succeeded) || 0;
+            const processed = Number(res.processed) || 0;
+            const failed = Number(res.failed) || 0;
+            const pendingTotal = Number(res.pending_total) || 0;
+            if (Number(res.api_keys_count) > 0) apiKeysCount = Number(res.api_keys_count);
+
+            totalProcessed += processed;
+            totalSucceeded += okCount;
+            totalFailed += failed;
+            lastRemaining = Math.max(0, pendingTotal - processed);
+
+            if (processed === 0 || lastRemaining === 0 || okCount === 0) {
+              break;
+            }
+            tState.flushProgressLabel = `⏳ Đã chấm ${totalSucceeded}/${totalSucceeded + lastRemaining}...`;
+            renderTeacherApp();
+          }
+
+          if (stopError && totalProcessed === 0) {
+            alert("Chưa chạy được hàng đợi chấm bài: " + stopError);
+            return;
+          }
+
+          await refreshCloudDashboardData();
+          const keyNote = apiKeysCount > 0 ? ` · xoay vòng ${apiKeysCount} API key` : "";
+          const remainingNote = lastRemaining > 0 ? ` (còn ${lastRemaining} bài đang chờ ở đợt tiếp theo)` : "";
+          const errNote = stopError ? `\nLưu ý: Đợt cuối tạm dừng do lỗi: ${stopError}` : "";
+
+          if (totalProcessed === 0) {
+            alert(`Hàng đợi chấm bài hiện không có bài nào đang chờ${keyNote}.`);
+          } else {
+            alert(
+              `Đã xử lý ${totalProcessed} bài nói chờ: thành công ${totalSucceeded} bài, chờ thử lại ${totalFailed} bài${remainingNote}${keyNote}.${errNote}`
+            );
+          }
+        } finally {
+          tState.flushingQueue = false;
+          tState.flushProgressLabel = "";
           renderTeacherApp();
-          return;
-        }
-        const okCount = Number(res.succeeded) || 0;
-        const processed = Number(res.processed) || 0;
-        const failed = Number(res.failed) || 0;
-        await refreshCloudDashboardData();
-        if (processed === 0) {
-          alert("Hàng đợi chấm bài hiện không có bài nào đang chờ.");
-        } else {
-          alert(`Đã chạy hàng đợi chấm bài: thành công ${okCount}/${processed} bài${failed > 0 ? ` (${failed} bài đang chờ thử lại)` : ""}.`);
         }
       }
 
@@ -1526,7 +1578,7 @@
                   ${
                     pendingAiCount > 0 && !tState.speakingNotice
                       ? `<button type="button" class="top-pill-btn yellow" id="btn-flush-queue" ${tState.flushingQueue ? "disabled" : ""}>
-                          <span>${tState.flushingQueue ? "⏳..." : `🔄 Chấm chờ (${pendingAiCount})`}</span>
+                          <span>${tState.flushingQueue ? escapeHtml(tState.flushProgressLabel || "⏳ Đang chấm...") : `🔄 Chấm chờ (${pendingAiCount})`}</span>
                         </button>`
                       : ""
                   }
