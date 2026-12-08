@@ -1298,7 +1298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (seekSlider) seekSlider.value = 0;
 
         if (audioEl) {
-            audioEl.src = `./${ex.trackFile}`;
+            audioEl.src = ex.trackFile.includes('/') ? `./${ex.trackFile}` : `./assets/audio/${ex.trackFile}`;
             audioEl.playbackRate = audioState.rate;
             audioEl.load();
         }

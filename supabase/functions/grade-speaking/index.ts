@@ -338,7 +338,7 @@ interface ReferenceSample {
 
 const COURSE_DATA_URL =
   Deno.env.get("SPEAKING_DATA_URL") ||
-  "https://english-nana.github.io/Ielts_speaking.listening/speaking-part1-data.js";
+  "https://english-nana.github.io/Ielts_speaking.listening/data/speaking-part1-data.js";
 const COURSE_BANK_TTL_MS = 30 * 60 * 1000;
 let courseSampleBankCache: {
   byQuestionId: Map<string, ReferenceSample>;
