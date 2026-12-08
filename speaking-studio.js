@@ -1085,7 +1085,13 @@
         const qdCheck = accountRef.questionsData[qId];
         if (qdCheck && qdCheck.submittedTakeId && qdCheck.submittedTakeId !== takeObj.id) return;
 
-        CLOUD.invokeGradeSpeaking(takeObj.id, { promptText, topicTitle, targetLevel })
+        CLOUD.invokeGradeSpeaking(takeObj.id, {
+          questionId: qId,
+          topicId: basePayload.topic_id,
+          promptText,
+          topicTitle,
+          targetLevel
+        })
           .then(gradeRes => {
             if (!accountRef || accountRef.id !== ownerId || !accountRef.questionsData) return;
             const qd = accountRef.questionsData[qId];

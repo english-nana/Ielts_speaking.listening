@@ -600,6 +600,8 @@
         renderTeacherApp();
         try {
           const res = await CLOUD.invokeGradeSpeaking(attemptId, {
+            questionId: item.questionId,
+            topicId: item.topicId,
             promptText: item.prompt,
             topicTitle: `${item.topicNumber} - ${item.topicTitle}`,
             targetLevel: item.targetLevel,

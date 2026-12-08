@@ -610,21 +610,88 @@
     return { ok: false, httpStatus: 401, error: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." };
   }
 
+  function stripHtmlToPlain(raw) {
+    return String(raw || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getSpeakingReferenceSample(questionId, topicId) {
+    const topics = Array.isArray(window.SPEAKING_TOPICS) ? window.SPEAKING_TOPICS : [];
+    if (topics.length === 0 || (!questionId && !topicId)) return null;
+    let matchedTopic = null;
+    let matchedQuestion = null;
+
+    for (let i = 0; i < topics.length; i++) {
+      const t = topics[i];
+      if (!t) continue;
+      if (topicId && t.id === topicId) matchedTopic = t;
+      const qs = Array.isArray(t.questions) ? t.questions : [];
+      if (questionId) {
+        for (let j = 0; j < qs.length; j++) {
+          if (qs[j] && qs[j].id === questionId) {
+            matchedTopic = t;
+            matchedQuestion = qs[j];
+            break;
+          }
+        }
+      }
+      if (matchedQuestion) break;
+    }
+
+    if (!matchedTopic) return null;
+    const b1 = (matchedQuestion && matchedQuestion.levels && matchedQuestion.levels.b1) || {};
+    const b2 = (matchedQuestion && matchedQuestion.levels && matchedQuestion.levels.b2) || {};
+    const b1Model = stripHtmlToPlain(b1.modelAnswer);
+    const b2Model = stripHtmlToPlain(b2.modelAnswer);
+    const b1Vocab = Array.isArray(b1.vocab) ? b1.vocab.map(v => stripHtmlToPlain(v && v.word)).filter(Boolean) : [];
+    const b2Vocab = Array.isArray(b2.vocab) ? b2.vocab.map(v => stripHtmlToPlain(v && v.word)).filter(Boolean) : [];
+    const ownSet = new Set([...b1Vocab, ...b2Vocab].map(w => w.toLowerCase()));
+    const topicVocab = [];
+    const seenTopic = new Set();
+
+    (matchedTopic.questions || []).forEach(q => {
+      if (!q || !q.levels) return;
+      [q.levels.b2, q.levels.b1].forEach(lv => {
+        if (!lv || !Array.isArray(lv.vocab)) return;
+        lv.vocab.forEach(v => {
+          const w = stripHtmlToPlain(v && v.word);
+          const low = w.toLowerCase();
+          if (w && !ownSet.has(low) && !seenTopic.has(low)) {
+            seenTopic.add(low);
+            topicVocab.push(w);
+          }
+        });
+      });
+    });
+
+    if (!b1Model && !b2Model && b1Vocab.length === 0 && b2Vocab.length === 0 && topicVocab.length === 0) {
+      return null;
+    }
+    return {
+      b1_model: b1Model,
+      b2_model: b2Model,
+      b1_vocab: b1Vocab.slice(0, 10),
+      b2_vocab: b2Vocab.slice(0, 10),
+      topic_vocab: topicVocab.slice(0, 12)
+    };
+  }
+
   async function invokeGradeSpeaking(attemptId, options) {
     if (!attemptId) return { ok: false, error: "Chưa kết nối Supabase." };
     const opts = options || {};
-    return invokeEdgeFunction(
-      {
-        attempt_id: attemptId,
-        prompt_text: opts.promptText || "",
-        topic_title: opts.topicTitle || "",
-        target_level: opts.targetLevel || "B1",
-        force_teacher: Boolean(opts.forceTeacher),
-        release_now: Boolean(opts.releaseNow)
-      },
-      130000,
-      "Lỗi kết nối hệ thống chấm bài."
-    );
+    const refSample = opts.referenceSample || getSpeakingReferenceSample(opts.questionId, opts.topicId);
+    const payload = {
+      attempt_id: attemptId,
+      prompt_text: opts.promptText || "",
+      topic_title: opts.topicTitle || "",
+      target_level: opts.targetLevel || "B1",
+      force_teacher: Boolean(opts.forceTeacher),
+      release_now: Boolean(opts.releaseNow)
+    };
+    if (refSample) payload.reference_sample = refSample;
+    return invokeEdgeFunction(payload, 130000, "Lỗi kết nối hệ thống chấm bài.");
   }
 
   async function invokeProcessSpeakingQueue(batchSize) {
@@ -633,6 +700,11 @@
       135000,
       "Lỗi chạy hàng đợi chấm bài."
     );
+  }
+
+  function isUpgradeOnlyCategory(cat) {
+    const lower = String(cat || "").toLowerCase();
+    return lower.includes("nâng cấp") || lower.includes("upgrade");
   }
 
   function getSpeakingCategoryBadgeClass(cat) {
@@ -738,7 +810,8 @@
           num,
           original: text.slice(matchedPos, endPos),
           corrected: String(c.corrected || ""),
-          explanation: String(c.explanation_vi || "")
+          explanation: String(c.explanation_vi || ""),
+          isUpgrade: isUpgradeOnlyCategory(c.category)
         });
       }
     });
@@ -750,7 +823,11 @@
     let cursor = 0;
     matches.forEach(m => {
       if (m.start > cursor) out += escapeHtml(text.slice(cursor, m.start));
-      out += `<span class="ai-inline-fix" title="${escapeHtml(`#${m.num}: ${m.explanation}`)}"><del class="ai-del">${escapeHtml(m.original)}</del><ins class="ai-ins">${escapeHtml(m.corrected)}</ins><sup class="ai-sup">[${m.num}]</sup></span>`;
+      if (m.isUpgrade) {
+        out += `<span class="ai-inline-fix ai-inline-upgrade" title="${escapeHtml(`#${m.num} (Gợi ý nâng cấp — câu gốc đã đúng): ${m.explanation}`)}"><span style="background:#EFF6FF;border-bottom:1.5px dashed #3B82F6;color:#1E3A8A;padding:1px 3px;border-radius:3px;">${escapeHtml(m.original)}</span><ins class="ai-ins" style="margin-left:4px;">↗ ${escapeHtml(m.corrected)}</ins><sup class="ai-sup">[${m.num}]</sup></span>`;
+      } else {
+        out += `<span class="ai-inline-fix" title="${escapeHtml(`#${m.num}: ${m.explanation}`)}"><del class="ai-del">${escapeHtml(m.original)}</del><ins class="ai-ins">${escapeHtml(m.corrected)}</ins><sup class="ai-sup">[${m.num}]</sup></span>`;
+      }
       cursor = m.end;
     });
     if (cursor < text.length) out += escapeHtml(text.slice(cursor));
@@ -1072,13 +1149,14 @@
                     ${corrections
                       .map((c, idx) => {
                         const num = c.id || idx + 1;
+                        const isUpgrade = isUpgradeOnlyCategory(c.category);
                         return `
                           <tr>
                             <td class="ai-col-num">${num}</td>
                             <td class="ai-col-diff">
-                              <div class="ai-diff-orig">${escapeHtml(c.original)}</div>
+                              <div class="ai-diff-orig" ${isUpgrade ? 'style="text-decoration:none;color:#3F3F46;font-weight:600;"' : ""}>${isUpgrade ? `<span style="font-size:11px;font-weight:700;color:#2563EB;background:#EFF6FF;border:1px solid #BFDBFE;padding:1px 5px;border-radius:4px;margin-right:4px;">✓ Đúng</span>` : ""}${escapeHtml(c.original)}</div>
                               <div class="ai-diff-fix-row">
-                                <span class="ai-diff-fix">→ ${escapeHtml(c.corrected)}</span>
+                                <span class="ai-diff-fix">${isUpgrade ? "↗ Gợi ý: " : "→ "}${escapeHtml(c.corrected)}</span>
                                 ${renderSpeakerMiniBtn(c.corrected, "Nghe")}
                               </div>
                             </td>

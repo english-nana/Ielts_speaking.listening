@@ -328,6 +328,147 @@ TRẢ VỀ DUY NHẤT 1 JSON HỢP LỆ (không bọc markdown):
 }`;
 }
 
+interface ReferenceSample {
+  b1_model?: string;
+  b2_model?: string;
+  b1_vocab?: string[];
+  b2_vocab?: string[];
+  topic_vocab?: string[];
+}
+
+const COURSE_DATA_URL =
+  Deno.env.get("SPEAKING_DATA_URL") ||
+  "https://english-nana.github.io/Ielts_speaking.listening/speaking-part1-data.js";
+const COURSE_BANK_TTL_MS = 30 * 60 * 1000;
+let courseSampleBankCache: {
+  byQuestionId: Map<string, ReferenceSample>;
+  byTopicId: Map<string, string[]>;
+  loadedAt: number;
+} | null = null;
+let courseBankInFlight: Promise<void> | null = null;
+
+function stripHtmlTags(raw: unknown): string {
+  return String(raw || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeReferenceSample(raw: unknown): ReferenceSample | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  const cleanArr = (val: unknown, max = 12): string[] =>
+    Array.isArray(val)
+      ? Array.from(new Set(val.map(v => stripHtmlTags(v)).filter(Boolean))).slice(0, max)
+      : [];
+  const sample: ReferenceSample = {
+    b1_model: stripHtmlTags(obj.b1_model).slice(0, 700),
+    b2_model: stripHtmlTags(obj.b2_model).slice(0, 900),
+    b1_vocab: cleanArr(obj.b1_vocab, 10),
+    b2_vocab: cleanArr(obj.b2_vocab, 10),
+    topic_vocab: cleanArr(obj.topic_vocab, 16)
+  };
+  const hasAny =
+    Boolean(sample.b1_model) ||
+    Boolean(sample.b2_model) ||
+    (sample.b1_vocab?.length || 0) > 0 ||
+    (sample.b2_vocab?.length || 0) > 0 ||
+    (sample.topic_vocab?.length || 0) > 0;
+  return hasAny ? sample : null;
+}
+
+async function ensureCourseSampleBankLoaded(): Promise<void> {
+  const now = Date.now();
+  if (courseSampleBankCache && now - courseSampleBankCache.loadedAt < COURSE_BANK_TTL_MS) {
+    return;
+  }
+  if (courseBankInFlight) {
+    await courseBankInFlight;
+    return;
+  }
+  courseBankInFlight = (async () => {
+    try {
+      const res = await fetchWithTimeout(COURSE_DATA_URL, { method: "GET" }, 5000);
+      if (!res.ok) return;
+      const text = await res.text();
+      const match = text.match(/window\.SPEAKING_TOPICS\s*=\s*(\[[\s\S]*?\n\s*\]);/);
+      if (!match) return;
+      const topics = JSON.parse(match[1]);
+      if (!Array.isArray(topics)) return;
+
+      const byQuestionId = new Map<string, ReferenceSample>();
+      const byTopicId = new Map<string, string[]>();
+
+      for (const topic of topics) {
+        if (!topic || typeof topic !== "object") continue;
+        const topicId = String(topic.id || "").trim();
+        const topicVocabSet = new Set<string>();
+        const questions = Array.isArray(topic.questions) ? topic.questions : [];
+        for (const q of questions) {
+          if (!q || typeof q !== "object") continue;
+          const qId = String(q.id || "").trim();
+          const b1 = q.levels?.b1 || {};
+          const b2 = q.levels?.b2 || {};
+          const b1Model = stripHtmlTags(b1.modelAnswer);
+          const b2Model = stripHtmlTags(b2.modelAnswer);
+          const b1Vocab = Array.isArray(b1.vocab)
+            ? b1.vocab.map((v: Record<string, unknown>) => stripHtmlTags(v?.word)).filter(Boolean)
+            : [];
+          const b2Vocab = Array.isArray(b2.vocab)
+            ? b2.vocab.map((v: Record<string, unknown>) => stripHtmlTags(v?.word)).filter(Boolean)
+            : [];
+          for (const w of [...b2Vocab, ...b1Vocab]) topicVocabSet.add(w);
+          if (qId && (b1Model || b2Model || b1Vocab.length > 0 || b2Vocab.length > 0)) {
+            byQuestionId.set(qId, {
+              b1_model: b1Model,
+              b2_model: b2Model,
+              b1_vocab: b1Vocab.slice(0, 10),
+              b2_vocab: b2Vocab.slice(0, 10)
+            });
+          }
+        }
+        if (topicId && topicVocabSet.size > 0) {
+          const topicVocabList = Array.from(topicVocabSet).slice(0, 18);
+          byTopicId.set(topicId, topicVocabList);
+          for (const q of questions) {
+            const qId = String(q?.id || "").trim();
+            if (!qId) continue;
+            const existing = byQuestionId.get(qId);
+            if (existing) {
+              const own = new Set([...(existing.b1_vocab || []), ...(existing.b2_vocab || [])].map(s => s.toLowerCase()));
+              existing.topic_vocab = topicVocabList.filter(w => !own.has(w.toLowerCase())).slice(0, 12);
+            }
+          }
+        }
+      }
+
+      courseSampleBankCache = { byQuestionId, byTopicId, loadedAt: Date.now() };
+    } catch (_e) {
+      // Fail silently so network hiccups never block grading
+    } finally {
+      courseBankInFlight = null;
+    }
+  })();
+  await courseBankInFlight;
+}
+
+async function resolveCourseReferenceSample(
+  questionId: string,
+  topicId: string,
+  overrideSample?: ReferenceSample | null
+): Promise<ReferenceSample | null> {
+  if (overrideSample) return overrideSample;
+  await ensureCourseSampleBankLoaded();
+  if (!courseSampleBankCache) return null;
+  const qSample = courseSampleBankCache.byQuestionId.get(questionId);
+  if (qSample) return qSample;
+  const tVocab = courseSampleBankCache.byTopicId.get(topicId);
+  if (tVocab && tVocab.length > 0) {
+    return { topic_vocab: tVocab };
+  }
+  return null;
+}
+
 function buildSpeakingGradingPrompt(params: {
   topicId: string;
   questionId: string;
@@ -338,6 +479,7 @@ function buildSpeakingGradingPrompt(params: {
   targetLevel: string;
   hasAudio: boolean;
   audioAnalysis?: Stage1AudioAnalysis | null;
+  referenceSample?: ReferenceSample | null;
 }) {
   const practiceTabLabel = String(params.targetLevel || "B1").toUpperCase() === "B2" ? "Band 6.5" : "Band 4.5";
   const wordCount = String(params.spokenTranscript || "")
@@ -362,6 +504,26 @@ function buildSpeakingGradingPrompt(params: {
       : `CẢNH BÁO: Không đọc được file âm thanh gốc, hệ thống chỉ có transcript văn bản sơ bộ từ trình duyệt (~${params.durationSec || 0} giây · ~${wordCount} từ):
 - Dựa vào transcript văn bản, độ dài/mạch diễn đạt và thời lượng nói để ước lượng thận trọng, khách quan tiêu chí Fluency and coherence và Pronunciation (KHÔNG chấm phóng đại lên Band 7–9 cho Pronunciation khi chưa nghe trực tiếp audio).`;
 
+  const ref = params.referenceSample;
+  const courseRefLines: string[] = [];
+  if (ref) {
+    if (ref.b1_model) courseRefLines.push(`- Câu trả lời mẫu Band 4.5 trên trang web: "${ref.b1_model}"`);
+    if (ref.b1_vocab && ref.b1_vocab.length > 0) {
+      courseRefLines.push(`- Từ vựng & cụm từ Band 4.5 trong bài học: ${ref.b1_vocab.join(", ")}`);
+    }
+    if (ref.b2_model) courseRefLines.push(`- Câu trả lời mẫu Band 6.5 trên trang web: "${ref.b2_model}"`);
+    if (ref.b2_vocab && ref.b2_vocab.length > 0) {
+      courseRefLines.push(`- Từ vựng & cụm từ Band 6.5 trong bài học: ${ref.b2_vocab.join(", ")}`);
+    }
+    if (ref.topic_vocab && ref.topic_vocab.length > 0) {
+      courseRefLines.push(`- Từ vựng/cụm tự nhiên khác cùng chủ đề trên trang web: ${ref.topic_vocab.join(", ")}`);
+    }
+  }
+  const courseReferenceBlock =
+    courseRefLines.length > 0
+      ? `\nTÀI LIỆU BÀI MẪU & KHO TỪ VỰNG CHÍNH THỨC CỦA KHÓA HỌC CHO CÂU HỎI / CHỦ ĐỀ NÀY (CHỈ DÙNG ĐỂ GỢI Ý NÂNG CẤP TỰ NHIÊN & VIẾT PHẦN MẪU — TUYỆT ĐỐI KHÔNG ÉP HỌC VIÊN PHẢI NÓI GIỐNG HỆT BÀI MẪU HAY TRỪ ĐIỂM KHI HỌC VIÊN DÙNG Ý KHÁC):\n${courseRefLines.join("\n")}\n`
+      : "";
+
   return `Bạn là giám khảo chấm thi IELTS Speaking chính thức (Certified IELTS Examiner) và là giáo viên hướng dẫn tận tâm, kỹ lưỡng, công tâm, giàu tính xây dựng dành cho học viên Việt Nam.
 
 THÔNG TIN BÀI NÓI:
@@ -375,6 +537,7 @@ THÔNG TIN BÀI NÓI:
 ${params.spokenTranscript || ""}
 """
 - Ghi nhận âm thanh: ${audioContextNote}
+${courseReferenceBlock}
 
 NGUYÊN TẮC CHẤM KỸ, CHÍNH XÁC & KHÁCH QUAN THEO IELTS SPEAKING BAND DESCRIPTORS (CỰC KỲ QUAN TRỌNG):
 - Note (i): A candidate must fully fit the positive features of the descriptor at a particular level. (Thí sinh phải đáp ứng trọn vẹn các đặc điểm tích cực của mức band đó mới được trao mức band đó.)
@@ -464,12 +627,16 @@ QUY TẮC TÍNH ĐIỂM & NHẬN XÉT BẮT BUỘC:
 3. PHONG CÁCH NHẬN XÉT XÂY DỰNG (CONSTRUCTIVE COACHING BẰNG TIẾNG VIỆT):
    - Ở cả 4 mục trong "criteria", mỗi mục viết 2–3 câu rõ ràng bằng tiếng Việt: (1) Đối chiếu trực tiếp với đặc điểm trong IELTS Band Descriptor kèm dẫn chứng từ bài nói + (2) Chỉ rõ cần bổ sung đặc điểm nào của band cao hơn kế tiếp để nâng điểm.
    - "next_level_tip": 1–2 câu lời khuyên hành động thực tế nhất để tăng thêm 0.5–1.0 band IELTS.
-   - "language_corrections": Tối đa 8 mục thực sự giá trị. "category" thuộc 1 trong 4 nhãn: "Ngữ pháp", "Vietlish", "Từ vựng tự nhiên", hoặc "Nâng cấp diễn đạt".
-     * BẮT BUỘC rà soát kỹ từng câu trong VERBATIM TRANSCRIPT: nếu có lỗi sai rõ ràng về cấu trúc câu (thiếu chủ ngữ/động từ, sai động từ khuyết thiếu như "can makes", sai giới từ như "affect to", sai bị động như "get flood", sai mạo từ/danh từ số nhiều, lặp/rối câu...) hoặc lỗi dùng từ/Vietlish (chọn nhầm từ sai nghĩa/không tự nhiên) thì PHẢI liệt kê đầy đủ các lỗi quan trọng nhất, TUYỆT ĐỐI không bỏ sót hay trả về [] khi bài còn lỗi rõ ràng.
-     * Với bài nói đã sạch lỗi ở mức Band 7–8+, KHÔNG tự bịa lỗi sai; có thể chọn 1–2 cụm câu hay của học viên để gợi ý "Nâng cấp diễn đạt" mượt hơn/idiomatic hơn nếu hữu ích, hoặc trả về [] nếu thực sự hoàn hảo.
-     * "original" BẮT BUỘC COPY CHÍNH XÁC NGUYÊN VĂN TỪNG KÝ TỰ (2–10 từ, giữ đúng chính tả/lỗi sai gốc) từ VERBATIM TRANSCRIPT để hệ thống gạch đỏ/sửa xanh trực tiếp trên văn bản. "corrected" phải phù hợp trình độ thực tế của học viên (KHÔNG hạ cấp câu Band 7+ xuống câu quá đơn giản).
-   - "idea_expansions": Tối đa 2 gợi ý mở rộng ý/chi tiết tự nhiên; nếu bài đã đủ ý tốt thì trả [].
-   - "suggested_band" & "natural_spoken_version": Đặt "suggested_band" nhỉnh hơn overall_band khoảng 0.5–1.0 band (VD: "Band 6.5", "Band 7.0", "Band 7.5", tối đa "Band 8.5"), rồi viết lại phiên bản hoàn chỉnh tự nhiên dựa trên CHÍNH Ý TƯỞNG CỦA HỌC VIÊN ở đúng mức band đó.
+   - "language_corrections": Tối đa 6 mục THỰC SỰ GIÁ TRỊ. "category" thuộc 1 trong 4 nhãn: "Ngữ pháp", "Vietlish", "Từ vựng tự nhiên", hoặc "Nâng cấp diễn đạt".
+     * QUY TẮC 1 — PHÂN BIỆT RÕ LỖI SAI THẬT VÀ CÂU NÓI ĐÚNG:
+       + Rà soát kỹ từng câu trong VERBATIM TRANSCRIPT: nếu có lỗi sai rõ ràng về cấu trúc câu (thiếu chủ ngữ/động từ, sai động từ khuyết thiếu như "can makes", sai giới từ như "affect to", sai bị động như "get flood", sai mạo từ/danh từ số nhiều, lặp/rối câu...) hoặc lỗi dùng từ/Vietlish (chọn nhầm từ sai nghĩa/không tự nhiên) thì PHẢI liệt kê đầy đủ vào nhóm "Ngữ pháp" / "Vietlish" / "Từ vựng tự nhiên".
+       + NẾU HỌC VIÊN NÓI ĐÚNG NGỮ PHÁP VÀ TỰ NHIÊN (ví dụ: "I want it to have large windows and plenty of natural light because I love a bright and comfortable living space"): TUYỆT ĐỐI KHÔNG BẮT LỖI, KHÔNG SỬA GƯỢNG ÉP những câu đã đúng và tự nhiên. Nếu cả bài sạch lỗi và diễn đạt đã tự nhiên, hãy mạnh dạn trả về "language_corrections": []!
+     * QUY TẮC 2 — PHONG CÁCH VĂN NÓI ĐỜI THƯỜNG & BÁM SÁT TỪ VỰNG CỦA KHÓA HỌC KHI GỢI Ý "Nâng cấp diễn đạt":
+       + CHỈ thêm mục "Nâng cấp diễn đạt" (tối đa 1–2 mục) khi câu của học viên thực sự quá đơn giản/lặp từ VÀ có cách nói tự nhiên hơn, gần gũi, dễ nói hơn **ưu tiên lấy trực tiếp từ từ vựng, cụm từ và cấu trúc trong BÀI MẪU CỦA KHÓA HỌC** ở trên (hoặc đúng phong cách giao tiếp đời thường Band 5.5–6.5 của trang web như: "I'd also love to...", "as long as", "plenty of natural light", "bright and welcoming", "feel at ease", "recharge my batteries", "a nice place to relax"...).
+       + TUYỆT ĐỐI CẤM gợi ý kiểu văn viết học thuật, từ hoa mỹ, sáo rỗng hoặc khó phát âm trong Speaking Part 1 — CẤM tuyệt đối những cụm kiểu: "Ideally, it would feature...", "thrive in a bright and airy environment", "enhance my well-being", "foster", "facilitate", "a myriad of", "delve into", "indispensable", "exquisite", hay lời giải thích kiểu "mang tính học thuật hơn"! Part 1 là trò chuyện đời thường tự nhiên, KHÔNG phải văn viết học thuật.
+     * "original" BẮT BUỘC COPY CHÍNH XÁC NGUYÊN VĂN TỪNG KÝ TỰ (2–10 từ, giữ đúng chính tả/lỗi sai gốc) từ VERBATIM TRANSCRIPT. Trong "explanation_vi", nếu là mục "Nâng cấp diễn đạt" thì PHẢI ghi rõ câu gốc của học viên đã đúng, đây chỉ là gợi ý cách diễn đạt tự nhiên hơn theo kho từ vựng của khóa học.
+   - "idea_expansions": Tối đa 2 gợi ý mở rộng ý/chi tiết tự nhiên, ngắn gọn, dễ nói (ưu tiên dùng từ vựng/cấu trúc gần gũi từ bài mẫu của khóa học nếu hợp ý); nếu bài đã đủ ý tốt thì trả [].
+   - "suggested_band" & "natural_spoken_version": Đặt "suggested_band" nhỉnh hơn overall_band khoảng 0.5–1.0 band (phổ biến là "Band 5.5", "Band 6.0", "Band 6.5" hoặc "Band 7.0", KHÔNG tự đẩy lên văn viết C2 khó đọc), rồi viết lại phiên bản hoàn chỉnh tự nhiên, dễ nói, giữ nguyên ý tưởng của học viên và ưu tiên lồng ghép các cụm từ/cấu trúc tự nhiên từ bài mẫu của khóa học (nếu có).
 4. NẾU FILE GHI ÂM IM LẶNG HOẶC KHÔNG CÓ TIẾNG ANH:
    - Đặt "recognized_transcript": "", tất cả "criterion_scores" = 0, "overall_band": 0, "estimated_band": "Band 0.0", nhắc học viên kiểm tra micro và ghi âm lại.
 
@@ -982,6 +1149,7 @@ async function gradeSingleAttempt(
     overridePromptText?: string;
     overrideTopicTitle?: string;
     overrideTargetLevel?: string;
+    overrideReferenceSample?: ReferenceSample | null;
   }
 ) {
   const reviewId = existingReview?.id || `${att.user_id}__${att.question_id}`;
@@ -1700,6 +1868,12 @@ async function gradeSingleAttempt(
     const lockedTranscript =
       usedAudio && stage1Result ? stage1Result.recognized_transcript : browserTranscript;
 
+    const referenceSample = await resolveCourseReferenceSample(
+      att.question_id || "",
+      att.topic_id || "",
+      options.overrideReferenceSample || null
+    );
+
     const stage2Prompt = buildSpeakingGradingPrompt({
       topicId: att.topic_id || "",
       questionId: att.question_id || "",
@@ -1709,7 +1883,8 @@ async function gradeSingleAttempt(
       durationSec: Number(att.duration_sec) || 0,
       targetLevel,
       hasAudio: Boolean(usedAudio && stage1Result),
-      audioAnalysis: usedAudio ? stage1Result : null
+      audioAnalysis: usedAudio ? stage1Result : null,
+      referenceSample
     });
 
     const s2Call = await callGeminiStage({
@@ -2409,7 +2584,8 @@ Deno.serve(async (req: Request) => {
       gradeModel: geminiGradeModel,
       overridePromptText: body?.prompt_text ? String(body.prompt_text) : undefined,
       overrideTopicTitle: body?.topic_title ? String(body.topic_title) : undefined,
-      overrideTargetLevel: body?.target_level ? String(body.target_level) : undefined
+      overrideTargetLevel: body?.target_level ? String(body.target_level) : undefined,
+      overrideReferenceSample: normalizeReferenceSample(body?.reference_sample)
     });
 
     if (!gradeRes.ok) {
