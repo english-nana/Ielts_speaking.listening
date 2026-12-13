@@ -2356,6 +2356,9 @@
           <aside class="right-pane" aria-label="Gợi ý dàn bài">
             <div class="right-pane-inner${isQuestionSwap || isLevelSwap ? " sp-swap-in" : ""}">
               ${(() => {
+                const ideaGuide = question.ideaGuide && typeof question.ideaGuide === "object" ? question.ideaGuide : null;
+                const ideaPoints = ideaGuide && Array.isArray(ideaGuide.points) ? ideaGuide.points : [];
+                const hasIdeaGuide = Boolean(ideaGuide && (String(ideaGuide.intro || "").trim() || ideaPoints.length > 0));
                 const hasStrategy = Boolean(
                   levelData &&
                     ((Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0) ||
@@ -2370,7 +2373,7 @@
                       : [];
                 const hasPitfalls = activePitfalls.length > 0;
                 const hasVocab = Boolean(levelData && Array.isArray(levelData.vocab) && levelData.vocab.length > 0);
-                const hasLessonContent = hasStrategy || hasModel || hasPitfalls || hasVocab;
+                const hasLessonContent = hasIdeaGuide || hasStrategy || hasModel || hasPitfalls || hasVocab;
 
                 if (!hasLessonContent) {
                   return `
@@ -2394,6 +2397,10 @@
                   `;
                 }
 
+                const romanNums = ["I", "II", "III", "IV", "V"];
+                let secIdx = 0;
+                const nextSec = () => romanNums[secIdx++] || String(secIdx);
+
                 return `
               <div class="guide-top-bar">
                 <div class="guide-title">
@@ -2407,9 +2414,37 @@
                 </div>
               </div>
 
+              ${
+                hasIdeaGuide
+                  ? `
+                    <section class="guide-section">
+                      <div class="guide-section-header">
+                        <h2 class="guide-section-title">${nextSec()}. Gợi ý ý tưởng</h2>
+                        <span style="font-size:11.5px;color:#71717A;">Định hướng nhanh trước khi nói</span>
+                      </div>
+                      ${ideaGuide.intro ? `<p class="idea-guide-intro">${escapeHtml(ideaGuide.intro)}</p>` : ""}
+                      ${
+                        ideaPoints.length > 0
+                          ? `
+                            <ul class="idea-guide-list">
+                              ${ideaPoints
+                                .map(
+                                  pt =>
+                                    `<li>${pt.label ? `<strong>${escapeHtml(pt.label)}:</strong> ` : ""}${escapeHtml(pt.text || "")}</li>`
+                                )
+                                .join("")}
+                            </ul>
+                          `
+                          : ""
+                      }
+                    </section>
+                  `
+                  : ""
+              }
+
               <section class="guide-section">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title">I. Gợi ý lập luận</h2>
+                  <h2 class="guide-section-title">${nextSec()}. Gợi ý lập luận</h2>
                   ${
                     Array.isArray(levelData.vietnameseStory) && levelData.vietnameseStory.length > 0
                       ? `<span style="font-size:11.5px;color:#71717A;">Câu chuyện của em là gì?</span>`
@@ -2449,7 +2484,7 @@
 
               <section class="guide-section">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title">II. Câu trả lời mẫu</h2>
+                  <h2 class="guide-section-title">${nextSec()}. Câu trả lời mẫu</h2>
                   <button type="button" class="listen-sample-btn" id="btn-listen-sample">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                     <span>Nghe câu trả lời mẫu</span>
@@ -2462,7 +2497,7 @@
 
               <section class="guide-section is-amber-tips">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>III. Lỗi cần tránh</h2>
+                  <h2 class="guide-section-title"><i class="fas fa-lightbulb" style="margin-right:6px;"></i>${nextSec()}. Lỗi cần tránh</h2>
                 </div>
                 <ol class="guide-numbered">
                   ${activePitfalls
@@ -2477,7 +2512,7 @@
 
               <section class="guide-section">
                 <div class="guide-section-header">
-                  <h2 class="guide-section-title">IV. Từ vựng nên dùng</h2>
+                  <h2 class="guide-section-title">${nextSec()}. Từ vựng nên dùng</h2>
                   <span style="font-size:11.5px;color:#71717A;">Bấm vào từ để nghe phát âm · Bấm +Lưu từ vào kho</span>
                 </div>
                 <div class="vocab-table-wrap">

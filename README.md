@@ -1,6 +1,6 @@
 # IELTS Listening & Speaking (IELTS Basic)
 
-Interactive web application for practicing **IELTS Listening** (15 audio exercises with live teacher monitoring) and **IELTS Speaking Part 1** (45 topics, 257 questions, audio recording, and automated two-stage evaluation with 6-hour scheduled release).
+Interactive web application for practicing **IELTS Listening** (15 audio exercises with live teacher monitoring) and **IELTS Speaking Part 1** (45 topics, 255 questions, audio recording, and automated two-stage evaluation with 6-hour scheduled release).
 
 ## Tech Stack
 - **Frontend:** Plain HTML5, CSS3, and vanilla JavaScript (hosted on GitHub Pages — no build step required).

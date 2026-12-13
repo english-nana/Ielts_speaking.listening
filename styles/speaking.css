@@ -3127,6 +3127,33 @@
   border-bottom: 2px solid #18181B;
 }
 
+/* Idea Outline ("I. Gợi ý ý tưởng") */
+.idea-guide-intro {
+  margin: 4px 0 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3F3F46;
+}
+
+.idea-guide-list {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #18181B;
+}
+
+.idea-guide-list li + li {
+  margin-top: 6px;
+}
+
+.idea-guide-list strong {
+  font-weight: 700;
+  color: #18181B;
+}
+
 /* Vietnamese Story Strategy Paragraph ("II. Gợi ý lập luận") */
 .vi-story-paragraph {
   margin: 6px 0 0;

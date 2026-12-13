@@ -13,7 +13,7 @@ Organized by responsibility per `AGENTS.md`. Root `index.html` and `teacher.html
 │   └── supabase-config.js                      # Public Supabase URL & publishable anon key
 ├── data/
 │   ├── listening-data.js                       # Static dataset for 15 IELTS Listening exercises
-│   └── speaking-part1-data.js                  # Static dataset for 45 Speaking Part 1 topics (257 questions)
+│   └── speaking-part1-data.js                  # Static dataset for 45 Speaking Part 1 topics (255 questions)
 ├── utils/
 │   └── ielts-helpers.js                        # Pure helpers: formatting, class parsing, IELTS band math, sample lookup
 ├── components/
