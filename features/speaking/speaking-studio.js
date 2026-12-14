@@ -2143,7 +2143,7 @@
     }).length;
 
     mount.innerHTML = `
-      <div class="speaking-studio-root">
+      <div class="speaking-studio-root${isTeacherMode ? " is-admin-mode" : ""}">
         <div class="practice-workspace">
           <!-- LEFT PANE: QUESTION + IDEA NOTES + MULTI-TAKE RECORDER & SUBMIT -->
           <section class="left-pane" aria-label="Câu hỏi và ghi âm">
@@ -2842,12 +2842,22 @@
     if (!topic || !question) return;
     const qId = question.id;
 
-    // Idea notes auto-save
+    // Idea notes auto-save (and auto-expand in admin/teacher mode)
     const ideaInput = mount.querySelector("#idea-note-input");
     if (ideaInput) {
+      const syncAdminIdeaNoteHeight = () => {
+        if (!isTeacherMode) return;
+        ideaInput.style.height = "auto";
+        if (ideaInput.scrollHeight > 0) {
+          const borderH = ideaInput.offsetHeight - ideaInput.clientHeight;
+          ideaInput.style.height = `${Math.max(240, ideaInput.scrollHeight + borderH)}px`;
+        }
+      };
+      syncAdminIdeaNoteHeight();
       ideaInput.oninput = e => {
         const qd = getQuestionData(qId);
         qd.ideaNote = e.target.value;
+        syncAdminIdeaNoteHeight();
         scheduleSaveIdeaNote(qId, qd.ideaNote);
       };
       ideaInput.onblur = e => {

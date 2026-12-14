@@ -2495,6 +2495,27 @@
   outline-offset: 3px;
 }
 
+/* Admin/teacher mode: expanded notes box with font slightly larger than question (17px) */
+#speaking-studio .speaking-studio-root.is-admin-mode .idea-notes-card {
+  padding: 16px 20px 18px;
+}
+
+#speaking-studio .speaking-studio-root.is-admin-mode .idea-notes-textarea {
+  min-height: 240px;
+  padding: 14px 16px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #18181B;
+  background: #FFFFFF;
+}
+
+#speaking-studio .speaking-studio-root.is-admin-mode .idea-notes-textarea::placeholder {
+  font-size: 16px;
+  font-weight: 400;
+  color: #A1A1AA;
+}
+
 #speaking-studio .record-btn,
 #speaking-studio .submit-take-btn {
   background: #18181B;
