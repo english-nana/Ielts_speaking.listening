@@ -643,8 +643,8 @@ window.IELTS_LISTENING_DATA = (function () {
       },
       questions: [
         { id: "1", label: "1. Administration Building", answerDisplay: "A", accepted: ["a"], explanation: "Hội thoại 1: Đứng ở Entrance, đối diện là Students Union, tòa nhà bên tay trái là Administration Building → A." },
-        { id: "2", label: "2. Bookstore", answerDisplay: "C", accepted: ["c"], explanation: "Hội thoại 2: Đứng tại A nhìn về Gymnasium, Bookstore nằm phía sau Gymnasium, giữa Cinema và Bank (B) → C." },
-        { id: "3", label: "3. Tennis Club", answerDisplay: "H", accepted: ["h"], explanation: "Hội thoại 3: Trong Sports Centre có Swimming Pool, Tennis Club nằm đối diện bể bơi và cạnh sân chơi (hình bầu dục) → H." },
+        { id: "2", label: "2. Bookstore", answerDisplay: "H", accepted: ["h"], explanation: "Hội thoại 2: Đứng tại A nhìn về Gymnasium, Bookstore nằm phía sau Gymnasium, giữa Cinema và Bank (B) → H." },
+        { id: "3", label: "3. Tennis Club", answerDisplay: "G", accepted: ["g"], explanation: "Hội thoại 3: Trong Sports Centre có Swimming Pool, Tennis Club nằm đối diện bể bơi và cạnh sân chơi (hình bầu dục) → G." },
         { id: "4", label: "4. Computer Centre", answerDisplay: "I", accepted: ["i"], explanation: "Hội thoại 4: Computer Centre nằm ngay cạnh Library và đối diện Recreation Centre → I." },
         { id: "5", label: "5. Cafeteria", answerDisplay: "E", accepted: ["e"], explanation: "Hội thoại 5: Trong Recreation Centre có 3 tòa nhà (D, E, F). Tòa ở giữa có Cafeteria → E." }
       ],
