@@ -1795,23 +1795,52 @@ body.highlight-mode-active mark.custom-highlight:hover {
 
 .il-map-svg text {
     font-family: 'Be Vietnam Pro', sans-serif !important;
-    font-weight: 400 !important;
+    user-select: none;
+}
+
+.il-map-slot-letter {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #1D4ED8;
+}
+
+.il-map-bldg-label {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.il-map-zone-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: #52525B;
+}
+
+.il-map-entrance-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #18181B;
 }
 
 .il-map-slot {
     cursor: pointer;
-    transition: fill 0.15s ease;
+}
+
+.il-map-slot rect {
+    transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
 }
 
 .il-map-slot:hover rect,
 .il-map-slot:hover ellipse {
-    fill: #FFE55C;
+    fill: #FEF08A;
+    stroke: #18181B;
+    stroke-width: 2;
 }
 
 .il-map-slot.picked rect {
     fill: #DBEAFE;
     stroke: #1D4ED8;
-    stroke-width: 2;
+    stroke-width: 2.2;
 }
 
 .il-map-answers {

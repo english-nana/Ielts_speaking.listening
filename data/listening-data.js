@@ -649,35 +649,149 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "5", label: "5. Cafeteria", answerDisplay: "E", accepted: ["e"], explanation: "Hội thoại 5: Trong Recreation Centre có 3 tòa nhà (D, E, F). Tòa ở giữa có Cafeteria → E." }
       ],
       tapescript: [
+        // CONVERSATION 1
         {
-          speaker: "CONVERSATION 1 (Susan goes to register.)",
-          en: "A: Excuse me. Can you help me? I'm looking for the Registration Office. — B: Maybe I can. I think it's in the Administration Building. Are you a new student? — A: Yes, I am. — B: Well, look, here is the map of the campus. We're at the entrance now. The building we face is the Students Union, the building on our left is the Administration Building. — A: Thank you. — B: With pleasure.",
-          vi: "A: Xin lỗi, bạn giúp mình được không? Mình đang tìm Văn phòng Đăng ký. — B: Có thể đấy. Mình nghĩ nó ở trong Tòa nhà Hành chính. Bạn là sinh viên mới à? — A: Đúng rồi. — B: Nhìn này, đây là bản đồ khuôn viên. Giờ ta đang ở cổng vào. Tòa nhà trước mặt là Hội Sinh viên, tòa nhà bên tay trái là Tòa nhà Hành chính (A). — A: Cảm ơn bạn. — B: Rất hân hạnh.",
+          section: "CONVERSATION 1 (Susan goes to register.)",
+          speaker: "A",
+          en: "Excuse me. Can you help me? I'm looking for the Registration Office.",
+          vi: "Xin lỗi, bạn giúp mình được không? Mình đang tìm Văn phòng Đăng ký."
+        },
+        {
+          speaker: "B",
+          en: "Maybe I can. I think it's in the Administration Building. Are you a new student?",
+          vi: "Có thể đấy. Mình nghĩ nó ở trong Tòa nhà Hành chính. Bạn là sinh viên mới à?"
+        },
+        {
+          speaker: "A",
+          en: "Yes, I am.",
+          vi: "Đúng rồi."
+        },
+        {
+          speaker: "B",
+          en: "Well, look, here is the map of the campus. We're at the entrance now. The building we face is the Students Union, the building on our left is the Administration Building.",
+          vi: "Nhìn này, đây là bản đồ khuôn viên. Giờ ta đang ở cổng vào. Tòa nhà trước mặt là Hội Sinh viên, tòa nhà bên tay trái là Tòa nhà Hành chính (A).",
           evidence: ["on our left is the Administration Building"]
         },
         {
-          speaker: "CONVERSATION 2 (Susan wants to buy course books.)",
-          en: "A: Excuse me. I'm a new student here. I'm looking for the bookstore. Do you know where it is? — B: The bookstore? Let me see. We are at the Administration Building. Do you see Gymnasium there, the one facing us on the left? — A: Yes, is the tall white building over there? — B: Right. The bookstore is behind the gymnasium, between the cinema and the bank. — A: I see. Thank you very much. — B: You are welcome.",
-          vi: "A: Xin lỗi, mình là sinh viên mới. Mình đang tìm hiệu sách. Bạn có biết nó ở đâu không? — B: Hiệu sách à? Để xem nào. Ta đang ở Tòa nhà Hành chính. Bạn có thấy Nhà thi đấu ở kia, tòa hướng mặt về phía ta bên trái không? — A: Có, có phải tòa nhà cao màu trắng đằng kia không? — B: Đúng rồi. Hiệu sách nằm phía sau nhà thi đấu, giữa rạp chiếu phim và ngân hàng (C). — A: Mình hiểu rồi. Cảm ơn nhiều nhé. — B: Không có gì.",
+          speaker: "A",
+          en: "Thank you.",
+          vi: "Cảm ơn bạn."
+        },
+        {
+          speaker: "B",
+          en: "With pleasure.",
+          vi: "Rất hân hạnh."
+        },
+
+        // CONVERSATION 2
+        {
+          section: "CONVERSATION 2 (Susan wants to buy course books.)",
+          speaker: "A",
+          en: "Excuse me. I'm a new student here. I'm looking for the bookstore. Do you know where it is?",
+          vi: "Xin lỗi, mình là sinh viên mới. Mình đang tìm hiệu sách. Bạn có biết nó ở đâu không?"
+        },
+        {
+          speaker: "B",
+          en: "The bookstore? Let me see. We are at the Administration Building. Do you see Gymnasium there, the one facing us on the left?",
+          vi: "Hiệu sách à? Để xem nào. Ta đang ở Tòa nhà Hành chính. Bạn có thấy Nhà thi đấu ở kia, tòa hướng mặt về phía ta bên trái không?"
+        },
+        {
+          speaker: "A",
+          en: "Yes, is the tall white building over there?",
+          vi: "Có, có phải tòa nhà cao màu trắng đằng kia không?"
+        },
+        {
+          speaker: "B",
+          en: "Right. The bookstore is behind the gymnasium, between the cinema and the bank.",
+          vi: "Đúng rồi. Hiệu sách nằm phía sau nhà thi đấu, giữa rạp chiếu phim và ngân hàng (C).",
           evidence: ["behind the gymnasium, between the cinema and the bank"]
         },
         {
-          speaker: "CONVERSATION 3 (Susan plans to go to the tennis club.)",
-          en: "A: Excuse me, could you tell me where the tennis club is? — B: Tennis Club? ... er ... I think it is in the Sports Centre. When you go to the sports centre, you will find a swimming pool. The tennis club is opposite it, next to the playground. You can't miss it. — A: Thanks a lot.",
-          vi: "A: Xin lỗi, bạn chỉ giúp mình câu lạc bộ tennis ở đâu được không? — B: Câu lạc bộ Tennis à? ... ừm ... mình nghĩ nó ở trong Trung tâm Thể thao. Khi bạn vào trung tâm thể thao, bạn sẽ thấy một bể bơi. Câu lạc bộ tennis nằm đối diện bể bơi, ngay cạnh sân chơi (H). Bạn không thể bỏ lỡ đâu. — A: Cảm ơn nhiều nhé.",
+          speaker: "A",
+          en: "I see. Thank you very much.",
+          vi: "Mình hiểu rồi. Cảm ơn nhiều nhé."
+        },
+        {
+          speaker: "B",
+          en: "You are welcome.",
+          vi: "Không có gì."
+        },
+
+        // CONVERSATION 3
+        {
+          section: "CONVERSATION 3 (Susan plans to go to the tennis club.)",
+          speaker: "A",
+          en: "Excuse me, could you tell me where the tennis club is?",
+          vi: "Xin lỗi, bạn chỉ giúp mình câu lạc bộ tennis ở đâu được không?"
+        },
+        {
+          speaker: "B",
+          en: "Tennis Club? ... er ... I think it is in the Sports Centre. When you go to the sports centre, you will find a swimming pool. The tennis club is opposite it, next to the playground. You can't miss it.",
+          vi: "Câu lạc bộ Tennis à? ... ừm ... mình nghĩ nó ở trong Trung tâm Thể thao. Khi bạn vào trung tâm thể thao, bạn sẽ thấy một bể bơi. Câu lạc bộ tennis nằm đối diện bể bơi, ngay cạnh sân chơi (H). Bạn không thể bỏ lỡ đâu.",
           evidence: ["in the Sports Centre", "opposite it, next to the playground"]
         },
         {
-          speaker: "CONVERSATION 4",
-          en: "A: Excuse me, I'm looking for the computer centre. Could you tell me where it is? — B: The Computer Centre? Yes, it's next to the library, opposite the recreation centre. — A: Next to the library, opposite the recreation centre. — B: Yes, that's right. — A: Thank you very much.",
-          vi: "A: Xin lỗi, mình đang tìm trung tâm máy tính. Bạn chỉ giúp mình nó ở đâu được không? — B: Trung tâm Máy tính à? Nó nằm ngay cạnh thư viện, đối diện trung tâm giải trí (I). — A: Cạnh thư viện, đối diện trung tâm giải trí. — B: Vâng, đúng rồi. — A: Cảm ơn bạn rất nhiều.",
+          speaker: "A",
+          en: "Thanks a lot.",
+          vi: "Cảm ơn nhiều nhé."
+        },
+
+        // CONVERSATION 4
+        {
+          section: "CONVERSATION 4",
+          speaker: "A",
+          en: "Excuse me, I'm looking for the computer centre. Could you tell me where it is?",
+          vi: "Xin lỗi, mình đang tìm trung tâm máy tính. Bạn chỉ giúp mình nó ở đâu được không?"
+        },
+        {
+          speaker: "B",
+          en: "The Computer Centre? Yes, it's next to the library, opposite the recreation centre.",
+          vi: "Trung tâm Máy tính à? Nó nằm ngay cạnh thư viện, đối diện trung tâm giải trí (I).",
           evidence: ["next to the library, opposite the recreation centre"]
         },
         {
-          speaker: "CONVERSATION 5",
-          en: "A: Excuse me, could you tell me where the cafeteria is? — B: Oh, cafeteria? I think there is one in the recreation centre. — A: Recreation centre? — B: Yes, when you come to the recreation centre, you will see three buildings there. The middle one has a cafeteria. You can see a big signpost there. You can't miss it. — A: Thank you very much.",
-          vi: "A: Xin lỗi, bạn chỉ giúp mình căng-tin ở đâu được không? — B: Ồ, căng-tin à? Mình nghĩ có một cái trong trung tâm giải trí. — A: Trung tâm giải trí á? — B: Ừ, khi bạn đến trung tâm giải trí, bạn sẽ thấy ba tòa nhà ở đó. Tòa ở giữa có căng-tin (E). Bạn sẽ thấy một biển chỉ đường lớn ở đó. Không thể nhầm được. — A: Cảm ơn nhiều nhé.",
+          speaker: "A",
+          en: "Next to the library, opposite the recreation centre.",
+          vi: "Cạnh thư viện, đối diện trung tâm giải trí."
+        },
+        {
+          speaker: "B",
+          en: "Yes, that's right.",
+          vi: "Vâng, đúng rồi."
+        },
+        {
+          speaker: "A",
+          en: "Thank you very much.",
+          vi: "Cảm ơn bạn rất nhiều."
+        },
+
+        // CONVERSATION 5
+        {
+          section: "CONVERSATION 5",
+          speaker: "A",
+          en: "Excuse me, could you tell me where the cafeteria is?",
+          vi: "Xin lỗi, bạn chỉ giúp mình căng-tin ở đâu được không?"
+        },
+        {
+          speaker: "B",
+          en: "Oh, cafeteria? I think there is one in the recreation centre.",
+          vi: "Ồ, căng-tin à? Mình nghĩ có một cái trong trung tâm giải trí."
+        },
+        {
+          speaker: "A",
+          en: "Recreation centre?",
+          vi: "Trung tâm giải trí á?"
+        },
+        {
+          speaker: "B",
+          en: "Yes, when you come to the recreation centre, you will see three buildings there. The middle one has a cafeteria. You can see a big signpost there. You can't miss it.",
+          vi: "Ừ, khi bạn đến trung tâm giải trí, bạn sẽ thấy ba tòa nhà ở đó. Tòa ở giữa có căng-tin (E). Bạn sẽ thấy một biển chỉ đường lớn ở đó. Không thể nhầm được.",
           evidence: ["three buildings there. The middle one has a cafeteria"]
+        },
+        {
+          speaker: "A",
+          en: "Thank you very much.",
+          vi: "Cảm ơn nhiều nhé."
         }
       ],
       scriptVocabTitle: "Từ vựng gạch chân trong Script",

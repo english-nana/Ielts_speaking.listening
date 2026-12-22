@@ -2329,16 +2329,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const passageHtml = ex.tapescript.map((turn, idx) => {
                     const spk = String(turn.speaker || '').trim();
                     const isSectionHeader = !isGenericMonologue && (spk.length > 22 || /^CONVERSATION\s+\d+/i.test(spk));
+                    const sectionHtml = turn.section ? `<div class="tej-script-subhead">${esc(turn.section)}</div>` : '';
                     const timeText = typeof turn.time === 'number' ? formatShortTime(turn.time) : `#${idx + 1}`;
                     const timeBtn = `<button type="button" class="tej-script-time-btn" data-seek-turn="${idx}" title="Bấm để tua file nghe tới đoạn này"><span class="tej-play-tri" aria-hidden="true">▷</span><span>${esc(timeText)}</span></button>`;
 
                     if (isGenericMonologue) {
-                        return `<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
+                        return `${sectionHtml}<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
                     if (isSectionHeader) {
                         return `<div class="tej-script-subhead">${esc(spk)}</div><div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell">${renderTurnSentencesHtml(turn)}</div></div>`;
                     }
-                    return `<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell"><strong class="tej-script-speaker">${esc(spk)}:</strong> ${renderTurnSentencesHtml(turn)}</div></div>`;
+                    return `${sectionHtml}<div class="tej-script-row" data-script-row-idx="${idx}">${timeBtn}<div class="tej-script-text-cell"><strong class="tej-script-speaker">${esc(spk)}:</strong> ${renderTurnSentencesHtml(turn)}</div></div>`;
                 }).join('');
 
                 scriptEl.innerHTML = `
@@ -2381,69 +2382,118 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderCampusMapSvg(answersObj) {
         const pickedLetters = new Set(Object.values(answersObj || {}).map(v => String(v || '').trim().toUpperCase()).filter(Boolean));
-        const slot = (letter, x, y, w, h, lx, ly) => {
+        const slot = (letter, x, y, w, h, rx = 7) => {
             const isPicked = pickedLetters.has(letter);
+            const cx = x + w / 2;
+            const cy = y + h / 2 + 5.5;
             return `
+                <rect x="${x + 2.5}" y="${y + 2.5}" width="${w}" height="${h}" rx="${rx}" fill="#CBD5C8" opacity="0.55"/>
                 <g class="il-map-slot ${isPicked ? 'picked' : ''}" data-map-letter="${letter}">
-                    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4" rx="3"/>
-                    <text x="${lx}" y="${ly}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="400" fill="#1D4ED8">${letter}</text>
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                    <text class="il-map-slot-letter" x="${cx}" y="${cy}" text-anchor="middle">${letter}</text>
                 </g>
             `;
         };
+        const building = (x, y, w, h, lines, fill = '#FFFDF5') => {
+            const cx = x + w / 2;
+            const lineH = 14;
+            const startY = y + h / 2 - ((lines.length - 1) * lineH) / 2 + 4.5;
+            const textSvg = lines.map((line, i) => `<text class="il-map-bldg-label" x="${cx}" y="${startY + i * lineH}" text-anchor="middle" fill="#18181B">${line}</text>`).join('');
+            return `
+                <rect x="${x + 2.5}" y="${y + 2.5}" width="${w}" height="${h}" rx="7" fill="#CBD5C8" opacity="0.55"/>
+                <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="#18181B" stroke-width="1.6"/>
+                ${textSvg}
+            `;
+        };
+        const tree = (cx, cy, r = 8.5) => `
+            <circle cx="${cx + 1.5}" cy="${cy + 1.5}" r="${r}" fill="#BBD4B5" opacity="0.55"/>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="#86C57A" stroke="#3F7A38" stroke-width="1.1"/>
+            <circle cx="${cx - r * 0.28}" cy="${cy - r * 0.28}" r="${r * 0.35}" fill="#A7DC9B" opacity="0.7"/>
+        `;
 
         return `
-            <svg class="il-map-svg" viewBox="0 0 430 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="University Campus Map">
-                <!-- Outer Campus Boundary -->
-                <rect x="6" y="6" width="418" height="328" fill="#FAFAFA" stroke="#18181B" stroke-width="1.6" rx="4"/>
+            <svg class="il-map-svg" viewBox="0 0 580 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="University Campus Map">
+                <!-- Outer Campus Grounds -->
+                <rect x="8" y="8" width="564" height="410" rx="14" fill="#EEF6EC" stroke="#18181B" stroke-width="2"/>
+
+                <!-- Walkways & Campus Roads (seamless, no inner stroke seams) -->
+                <g fill="#E2E8E2">
+                    <!-- Main East Avenue -->
+                    <rect x="412" y="20" width="22" height="384" rx="4"/>
+                    <!-- West Walkway -->
+                    <rect x="137" y="20" width="17" height="364" rx="4"/>
+                    <!-- North Crosswalk -->
+                    <rect x="28" y="80" width="396" height="14" rx="4"/>
+                    <!-- Mid Walkway (below Sports Centre, above Gymnasium) -->
+                    <rect x="148" y="256" width="276" height="13" rx="3"/>
+                    <!-- Bottom Courtyard & Entrance Stem -->
+                    <rect x="122" y="373" width="302" height="12" rx="3"/>
+                    <rect x="274" y="376" width="20" height="14"/>
+                    <!-- Path connecting Union & Gymnasium -->
+                    <rect x="276" y="314" width="16" height="20"/>
+                </g>
+
+                <!-- Decorative Trees -->
+                ${tree(175, 294, 8)}
+                ${tree(391, 294, 8)}
+                ${tree(182, 348, 8.5)}
+                ${tree(386, 348, 8.5)}
+                ${tree(130, 398, 7.5)}
+                ${tree(162, 398, 6.5)}
+                ${tree(462, 398, 7)}
+                ${tree(492, 398, 8)}
+                ${tree(526, 398, 6.5)}
 
                 <!-- Top Row: I, Library, J -->
-                ${slot('I', 20, 18, 66, 30, 53, 38)}
-                <rect x="108" y="18" width="102" height="30" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
-                <text x="159" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="400" fill="#18181B">Library</text>
-                ${slot('J', 230, 18, 66, 30, 263, 38)}
+                ${slot('I', 28, 26, 102, 48)}
+                ${building(162, 26, 136, 48, ['Library'], '#FEF3C7')}
+                ${slot('J', 314, 26, 92, 48)}
 
-                <!-- Left Recreation Centre Block (D, E, F) -->
-                <rect x="20" y="62" width="66" height="144" fill="#F4F4F5" stroke="#18181B" stroke-width="1.4" rx="4"/>
-                ${slot('D', 33, 72, 40, 26, 53, 90)}
-                ${slot('E', 33, 104, 40, 26, 53, 122)}
-                ${slot('F', 33, 136, 40, 26, 53, 154)}
-                <text x="53" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="400" fill="#18181B">Recreation</text>
-                <text x="53" y="194" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="400" fill="#18181B">Centre</text>
+                <!-- West Column: Recreation Centre (D, E, F) -->
+                <rect x="30.5" y="102.5" width="102" height="186" rx="10" fill="#CBD5C8" opacity="0.5"/>
+                <rect x="28" y="100" width="102" height="186" rx="10" fill="#F8FAFC" stroke="#18181B" stroke-width="1.6" stroke-dasharray="5 3"/>
+                ${slot('D', 42, 112, 74, 38, 6)}
+                ${slot('E', 42, 158, 74, 38, 6)}
+                ${slot('F', 42, 204, 74, 38, 6)}
+                <text class="il-map-zone-label" x="79" y="262" text-anchor="middle">RECREATION</text>
+                <text class="il-map-zone-label" x="79" y="275" text-anchor="middle">CENTRE</text>
 
-                <!-- Bottom Left: A -->
-                ${slot('A', 20, 226, 46, 86, 43, 274)}
+                <!-- Bottom Left: A (Administration Building) -->
+                ${slot('A', 28, 306, 92, 76)}
 
-                <!-- Center Sports Centre Box -->
-                <rect x="108" y="62" width="166" height="140" fill="#F4F4F5" stroke="#18181B" stroke-width="1.4" rx="4"/>
-                ${slot('G', 118, 70, 44, 34, 140, 92)}
+                <!-- Center: Sports Centre (G, Swimming Pool, Playground, H) -->
+                <rect x="164.5" y="102.5" width="244" height="150" rx="10" fill="#CBD5C8" opacity="0.5"/>
+                <rect x="162" y="100" width="244" height="150" rx="10" fill="#F8FAFC" stroke="#18181B" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <text class="il-map-zone-label" x="284" y="118" text-anchor="middle">SPORTS CENTRE</text>
+
+                ${slot('G', 178, 128, 74, 38, 6)}
+
                 <!-- Swimming Pool -->
-                <ellipse cx="144" cy="144" rx="28" ry="24" fill="#DBEAFE" stroke="#18181B" stroke-width="1.3"/>
-                <text x="144" y="141" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#18181B">Swimming</text>
-                <text x="144" y="153" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#18181B">Pool</text>
+                <ellipse cx="215" cy="208" rx="44" ry="27" fill="#CBE7FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                <ellipse cx="215" cy="208" rx="38" ry="21" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="4 3"/>
+                <text class="il-map-bldg-label" x="215" y="205" text-anchor="middle" fill="#1E3A8A">Swimming</text>
+                <text class="il-map-bldg-label" x="215" y="218" text-anchor="middle" fill="#1E3A8A">Pool</text>
+
                 <!-- Playground Oval -->
-                <ellipse cx="228" cy="92" rx="32" ry="22" fill="#DCFCE7" stroke="#18181B" stroke-width="1.3"/>
-                <text x="228" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="400" fill="#166534">Playground</text>
-                <!-- H -->
-                ${slot('H', 206, 124, 42, 62, 227, 160)}
-                <text x="148" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Sports Centre</text>
+                <ellipse cx="338" cy="148" rx="51" ry="25" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+                <ellipse cx="338" cy="148" rx="41" ry="18" fill="none" stroke="#86EFAC" stroke-width="1" stroke-dasharray="4 3"/>
+                <text class="il-map-bldg-label" x="338" y="152" text-anchor="middle" fill="#166534">Playground</text>
 
-                <!-- Gymnasium & Students Union -->
-                <rect x="116" y="216" width="102" height="36" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
-                <text x="167" y="238" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="400" fill="#18181B">Gymnasium</text>
+                ${slot('H', 302, 185, 72, 48, 6)}
 
-                <rect x="128" y="270" width="90" height="34" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
-                <text x="173" y="291" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Students Union</text>
+                <!-- Gymnasium & Students Union (perfectly centered on x=284) -->
+                ${building(200, 276, 168, 40, ['Gymnasium'], '#FFFFFF')}
+                ${building(206, 331, 156, 39, ['Students Union'], '#FEF3C7')}
 
-                <!-- Entrance Label -->
-                <rect x="138" y="314" width="76" height="18" fill="#FFE55C" stroke="#18181B" stroke-width="1.2" rx="3"/>
-                <text x="176" y="327" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="400" fill="#18181B">Entrance</text>
+                <!-- Entrance Gate -->
+                <rect x="232" y="388" width="104" height="25" rx="6" fill="#FFE55C" stroke="#18181B" stroke-width="1.6"/>
+                <text class="il-map-entrance-label" x="284" y="405" text-anchor="middle">▲ Entrance</text>
 
                 <!-- Right Column: K, Cinema, C, B -->
-                ${slot('K', 340, 26, 62, 58, 371, 60)}
-                <rect x="340" y="102" width="62" height="72" fill="#F4F1EA" stroke="#18181B" stroke-width="1.4" rx="3"/>
-                <text x="371" y="142" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="400" fill="#18181B">Cinema</text>
-                ${slot('C', 360, 192, 32, 50, 376, 222)}
-                ${slot('B', 364, 258, 30, 52, 379, 289)}
+                ${slot('K', 446, 26, 106, 78)}
+                ${building(446, 124, 106, 92, ['Cinema'], '#FCE7F3')}
+                ${slot('C', 456, 236, 86, 62)}
+                ${slot('B', 456, 318, 86, 64)}
             </svg>
         `;
     }
