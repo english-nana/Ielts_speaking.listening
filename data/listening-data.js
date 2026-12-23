@@ -58,21 +58,21 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "7", label: "Câu 7", answerDisplay: "cup", accepted: ["cup"], explanation: "Tom nói tiếp: '...and drink a cup every half an hour.'" }
       ],
       tapescript: [
-        { time: 16.6, speaker: "Tom", en: "Hi, Ellen. What's the matter with you?", vi: "Chào Ellen. Bạn bị làm sao thế?" },
-        { time: 19.3, speaker: "Ellen", en: "I think I've got a terrible cold. My nose is stuffed up and I've got a sore throat.", vi: "Mình nghĩ mình bị cảm lạnh nặng rồi. Mũi mình bị nghẹt cứng và mình bị đau rát họng nữa.", evidence: ["terrible cold", "stuffed up"] },
-        { time: 25.9, speaker: "Tom", en: "Oh, that's too bad. You should be at home in bed. It's really important to get a good rest.", vi: "Ồ, tệ thật đấy. Bạn nên ở nhà nằm nghỉ trên giường. Nghỉ ngơi đầy đủ thực sự rất quan trọng." },
-        { time: 32.2, speaker: "Ellen", en: "Yeah, you're right.", vi: "Ừ, bạn nói đúng." },
-        { time: 34.5, speaker: "Tom", en: "And have you taken anything for it?", vi: "Bạn đã uống thuốc gì chưa?" },
+        { time: 16.66, speaker: "Tom", en: "Hi, Ellen. What's the matter with you?", vi: "Chào Ellen. Bạn bị làm sao thế?" },
+        { time: 19.14, speaker: "Ellen", en: "I think I've got a terrible cold. My nose is stuffed up and I've got a sore throat.", vi: "Mình nghĩ mình bị cảm lạnh nặng rồi. Mũi mình bị nghẹt cứng và mình bị đau rát họng nữa.", evidence: ["terrible cold", "stuffed up"] },
+        { time: 25.76, speaker: "Tom", en: "Oh, that's too bad. You should be at home in bed. It's really important to get a good rest.", vi: "Ồ, tệ thật đấy. Bạn nên ở nhà nằm nghỉ trên giường. Nghỉ ngơi đầy đủ thực sự rất quan trọng." },
+        { time: 31.8, speaker: "Ellen", en: "Yeah, you're right.", vi: "Ừ, bạn nói đúng." },
+        { time: 34.64, speaker: "Tom", en: "And have you taken anything for it?", vi: "Bạn đã uống thuốc gì chưa?" },
         { time: 36.4, speaker: "Ellen", en: "No, I haven't.", vi: "Chưa, mình chưa uống gì cả." },
-        { time: 38.4, speaker: "Tom", en: "Well, you should take some vitamin C and it's also a good idea to drink lots of liquids.", vi: "À, bạn nên uống thêm vitamin C và uống thật nhiều nước/chất lỏng nữa.", evidence: ["vitamin C", "liquids"] },
-        { time: 44.7, speaker: "Ellen", en: "That's a good suggestion. I've a bottle of vitamin C at home.", vi: "Gợi ý hay đấy. Mình có sẵn một lọ vitamin C ở nhà." },
-        { time: 49.7, speaker: "Tom", en: "Have you seen a doctor?", vi: "Bạn đã đi khám bác sĩ chưa?" },
-        { time: 51.1, speaker: "Ellen", en: "Not yet.", vi: "Vẫn chưa." },
-        { time: 53.0, speaker: "Tom", en: "Well, you'd better see a doctor first, and then go back home to rest.", vi: "Thế thì bạn nên đi khám bác sĩ trước, rồi sau đó về nhà nghỉ ngơi.", evidence: ["back home"] },
-        { time: 57.9, speaker: "Ellen", en: "Yeah, I'll do it right now.", vi: "Ừ, mình sẽ đi ngay bây giờ." },
-        { time: 60.8, speaker: "Tom", en: "Ellen, it's also helpful to cook chicken soup with some garlic in it, and drink a cup every half an hour. It really works.", vi: "Ellen này, nấu súp gà cho thêm ít tỏi rồi uống một cốc mỗi nửa tiếng cũng rất hiệu quả đấy. Thực sự có tác dụng lắm.", evidence: ["chicken soup", "cup"] },
-        { time: 72.2, speaker: "Ellen", en: "Oh, chicken stock for a cold? OK, I'll try it. Thanks.", vi: "Ồ, nước dùng gà chữa cảm lạnh á? Được rồi, mình sẽ thử. Cảm ơn nhé." },
-        { time: 75.2, speaker: "Tom", en: "I hope you recover soon.", vi: "Chúc bạn mau khỏe nhé." }
+        { time: 38.42, speaker: "Tom", en: "Well, you should take some vitamin C and it's also a good idea to drink lots of liquids.", vi: "À, bạn nên uống thêm vitamin C và uống thật nhiều nước/chất lỏng nữa.", evidence: ["vitamin C", "liquids"] },
+        { time: 44.52, speaker: "Ellen", en: "That's a good suggestion. I've a bottle of vitamin C at home.", vi: "Gợi ý hay đấy. Mình có sẵn một lọ vitamin C ở nhà." },
+        { time: 49.62, speaker: "Tom", en: "Have you seen a doctor?", vi: "Bạn đã đi khám bác sĩ chưa?" },
+        { time: 51.14, speaker: "Ellen", en: "Not yet.", vi: "Vẫn chưa." },
+        { time: 53, speaker: "Tom", en: "Well, you'd better see a doctor first, and then go back home to rest.", vi: "Thế thì bạn nên đi khám bác sĩ trước, rồi sau đó về nhà nghỉ ngơi.", evidence: ["back home"] },
+        { time: 57.94, speaker: "Ellen", en: "Yeah, I'll do it right now.", vi: "Ừ, mình sẽ đi ngay bây giờ." },
+        { time: 60.4, speaker: "Tom", en: "Ellen, it's also helpful to cook chicken soup with some garlic in it, and drink a cup every half an hour. It really works.", vi: "Ellen này, nấu súp gà cho thêm ít tỏi rồi uống một cốc mỗi nửa tiếng cũng rất hiệu quả đấy. Thực sự có tác dụng lắm.", evidence: ["chicken soup", "cup"] },
+        { time: 68.94, speaker: "Ellen", en: "Oh, chicken stock for a cold? OK, I'll try it. Thanks.", vi: "Ồ, nước dùng gà chữa cảm lạnh á? Được rồi, mình sẽ thử. Cảm ơn nhé." },
+        { time: 75.12, speaker: "Tom", en: "I hope you recover soon.", vi: "Chúc bạn mau khỏe nhé." }
       ],
       scriptVocabTitle: "Từ vựng gạch chân trong Script",
       scriptVocab: [
@@ -136,23 +136,23 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "7", label: "Câu 7", answerDisplay: "yellow", accepted: ["yellow"], explanation: "Cuối bài khách chốt: 'All right. I will take this yellow one.'" }
       ],
       tapescript: [
-        { time: 11.9, speaker: "Shop assistant", en: "Good morning. Can I help you?", vi: "Chào buổi sáng. Tôi có thể giúp gì cho chị?" },
-        { time: 14.1, speaker: "Customer", en: "Yes, I want to buy a camera. What kind do you recommend?", vi: "Vâng, tôi muốn mua một chiếc máy ảnh. Anh gợi ý loại nào?" },
-        { time: 20.3, speaker: "Shop assistant", en: "Well, it all depends. We have many kinds of cameras here. How much money do you want to spend?", vi: "À, còn tùy ạ. Ở đây chúng tôi có rất nhiều loại máy ảnh. Chị định chi bao nhiêu tiền?" },
-        { time: 28.9, speaker: "Customer", en: "I want something cheap and easy to handle.", vi: "Tôi muốn loại nào rẻ và dễ sử dụng.", evidence: ["cheap", "easy"] },
-        { time: 31.6, speaker: "Shop assistant", en: "Are you an experienced photographer?", vi: "Chị đã có kinh nghiệm chụp ảnh chưa?" },
-        { time: 35.1, speaker: "Customer", en: "No, I've had no experience at all.", vi: "Không, tôi chưa có chút kinh nghiệm nào cả." },
-        { time: 37.9, speaker: "Shop assistant", en: "Here's a camera that would suit you very well. It's got a very good lens and it's all automatic, so it's very easy to use. Just press one button, and it's done.", vi: "Đây là chiếc máy ảnh rất hợp với chị. Nó có ống kính rất tốt và hoàn toàn tự động nên cực kỳ dễ dùng. Chỉ cần bấm một nút là xong.", evidence: ["lens", "all automatic"] },
-        { time: 43.8, speaker: "Customer", en: "How much does it cost?", vi: "Nó có giá bao nhiêu?" },
-        { time: 45.9, speaker: "Shop assistant", en: "It's only 45 pounds.", vi: "Chỉ 45 bảng Anh thôi ạ.", evidence: ["45 pounds"] },
-        { time: 47.1, speaker: "Customer", en: "Can I try?", vi: "Tôi dùng thử được không?" },
-        { time: 49.4, speaker: "Shop assistant", en: "Of course. Here you are.", vi: "Tất nhiên rồi. Của chị đây ạ." },
-        { time: 53.8, speaker: "Customer", en: "Well, I think the price is reasonable and I like that it is automatic, but I don't like the colour. Do you have any other colour?", vi: "Ừm, tôi thấy giá cả hợp lý và tôi thích tính năng tự động, nhưng tôi không thích màu này. Anh có màu khác không?", evidence: ["colour"] },
-        { time: 63.6, speaker: "Shop assistant", en: "Yes. How about this yellow one?", vi: "Có ạ. Chiếc màu vàng này thì sao?" },
-        { time: 66.5, speaker: "Customer", en: "It looks better. Is it the same price?", vi: "Trông đẹp hơn đấy. Giá vẫn như vậy chứ?" },
-        { time: 69.5, speaker: "Shop assistant", en: "Yes.", vi: "Vâng ạ." },
-        { time: 70.5, speaker: "Customer", en: "All right. I will take this yellow one. Here is 50 pounds.", vi: "Được rồi. Tôi lấy chiếc màu vàng này. Đây là 50 bảng.", evidence: ["yellow"] },
-        { time: 75.0, speaker: "Shop assistant", en: "Here is your change.", vi: "Đây là tiền thừa của chị ạ." }
+        { time: 11.4, speaker: "Shop assistant", en: "Good morning. Can I help you?", vi: "Chào buổi sáng. Tôi có thể giúp gì cho chị?" },
+        { time: 14.04, speaker: "Customer", en: "Yes, I want to buy a camera. What kind do you recommend?", vi: "Vâng, tôi muốn mua một chiếc máy ảnh. Anh gợi ý loại nào?" },
+        { time: 18.38, speaker: "Shop assistant", en: "Well, it all depends. We have many kinds of cameras here. How much money do you want to spend?", vi: "À, còn tùy ạ. Ở đây chúng tôi có rất nhiều loại máy ảnh. Chị định chi bao nhiêu tiền?" },
+        { time: 24.98, speaker: "Customer", en: "I want something cheap and easy to handle.", vi: "Tôi muốn loại nào rẻ và dễ sử dụng.", evidence: ["cheap", "easy"] },
+        { time: 28.54, speaker: "Shop assistant", en: "Are you an experienced photographer?", vi: "Chị đã có kinh nghiệm chụp ảnh chưa?" },
+        { time: 31.56, speaker: "Customer", en: "No, I've had no experience at all.", vi: "Không, tôi chưa có chút kinh nghiệm nào cả." },
+        { time: 34.82, speaker: "Shop assistant", en: "Here's a camera that would suit you very well. It's got a very good lens and it's all automatic, so it's very easy to use. Just press one button, and it's done.", vi: "Đây là chiếc máy ảnh rất hợp với chị. Nó có ống kính rất tốt và hoàn toàn tự động nên cực kỳ dễ dùng. Chỉ cần bấm một nút là xong.", evidence: ["lens", "all automatic"] },
+        { time: 47.04, speaker: "Customer", en: "How much does it cost?", vi: "Nó có giá bao nhiêu?" },
+        { time: 49.36, speaker: "Shop assistant", en: "It's only 45 pounds.", vi: "Chỉ 45 bảng Anh thôi ạ.", evidence: ["45 pounds"] },
+        { time: 51.74, speaker: "Customer", en: "Can I try?", vi: "Tôi dùng thử được không?" },
+        { time: 52.86, speaker: "Shop assistant", en: "Of course. Here you are.", vi: "Tất nhiên rồi. Của chị đây ạ." },
+        { time: 54.16, speaker: "Customer", en: "Well, I think the price is reasonable and I like that it is automatic, but I don't like the colour. Do you have any other colour?", vi: "Ừm, tôi thấy giá cả hợp lý và tôi thích tính năng tự động, nhưng tôi không thích màu này. Anh có màu khác không?", evidence: ["colour"] },
+        { time: 63.64, speaker: "Shop assistant", en: "Yes. How about this yellow one?", vi: "Có ạ. Chiếc màu vàng này thì sao?" },
+        { time: 66.42, speaker: "Customer", en: "It looks better. Is it the same price?", vi: "Trông đẹp hơn đấy. Giá vẫn như vậy chứ?" },
+        { time: 69.32, speaker: "Shop assistant", en: "Yes.", vi: "Vâng ạ." },
+        { time: 70.32, speaker: "Customer", en: "All right. I will take this yellow one. Here is 50 pounds.", vi: "Được rồi. Tôi lấy chiếc màu vàng này. Đây là 50 bảng.", evidence: ["yellow"] },
+        { time: 74.86, speaker: "Shop assistant", en: "Here is your change.", vi: "Đây là tiền thừa của chị ạ." }
       ],
       scriptVocabTitle: "Từ vựng bổ trợ trong bài",
       scriptVocab: [
@@ -242,18 +242,18 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "husband-Wine", label: "Husband - Drink", answerDisplay: "Wine", accepted: ["true"], explanation: "Chồng đề nghị: 'Shall I order some wine to go with the meal?'" }
       ],
       tapescript: [
-        { time: 14.2, speaker: "Waiter", en: "Good evening. Would you like to order now?", vi: "Chào buổi tối. Quý khách đã muốn gọi món chưa ạ?" },
-        { time: 16.8, speaker: "Husband", en: "Just a moment. Can we see what you have got on your menu first? There is quite a good choice on the menu, isn't there, dear?", vi: "Đợi một chút nhé. Chúng tôi xem thực đơn có món gì trước được không? Thực đơn có khá nhiều lựa chọn hay đấy, đúng không em yêu?" },
-        { time: 24.8, speaker: "Wife", en: "Yes.", vi: "Đúng vậy." },
-        { time: 26.1, speaker: "Husband", en: "Do you want to order first?", vi: "Em có muốn gọi món trước không?" },
-        { time: 29.0, speaker: "Wife", en: "All right. I think I'll start with some apple juice, but I can't decide whether to have salmon or roast beef... oh, I remember I had fish last time we were here, so I'll try the roast beef... and, yes, and some carrots.", vi: "Được thôi. Em nghĩ em sẽ khai vị bằng nước ép táo, nhưng em chưa quyết được nên ăn cá hồi hay thịt bò nướng... ồ, em nhớ lần trước tới đây em ăn cá rồi, nên em sẽ thử thịt bò nướng... à vâng, thêm ít cà rốt nữa.", evidence: ["apple juice", "roast beef", "carrots"] },
-        { time: 46.3, speaker: "Husband", en: "What about the sweet?", vi: "Còn món tráng miệng thì sao?" },
-        { time: 48.1, speaker: "Wife", en: "Well, we can order that later, but I think I'll have some fruit salad.", vi: "Ừm, mình có thể gọi sau cũng được, nhưng em nghĩ em sẽ ăn salad hoa quả.", evidence: ["fruit salad"] },
-        { time: 54.0, speaker: "Husband", en: "Shall I order some wine to go with the meal?", vi: "Anh gọi ít rượu vang uống kèm bữa ăn nhé?", evidence: ["wine"] },
-        { time: 59.0, speaker: "Wife", en: "Yes, that would be nice. So what are you going to have?", vi: "Vâng, thế thì tuyệt quá. Vậy anh định ăn gì?" },
+        { time: 13.9, speaker: "Waiter", en: "Good evening. Would you like to order now?", vi: "Chào buổi tối. Quý khách đã muốn gọi món chưa ạ?" },
+        { time: 16.82, speaker: "Husband", en: "Just a moment. Can we see what you have got on your menu first? There is quite a good choice on the menu, isn't there, dear?", vi: "Đợi một chút nhé. Chúng tôi xem thực đơn có món gì trước được không? Thực đơn có khá nhiều lựa chọn hay đấy, đúng không em yêu?" },
+        { time: 24.74, speaker: "Wife", en: "Yes.", vi: "Đúng vậy." },
+        { time: 25.88, speaker: "Husband", en: "Do you want to order first?", vi: "Em có muốn gọi món trước không?" },
+        { time: 27.4, speaker: "Wife", en: "All right. I think I'll start with some apple juice, but I can't decide whether to have salmon or roast beef... oh, I remember I had fish last time we were here, so I'll try the roast beef... and, yes, and some carrots.", vi: "Được thôi. Em nghĩ em sẽ khai vị bằng nước ép táo, nhưng em chưa quyết được nên ăn cá hồi hay thịt bò nướng... ồ, em nhớ lần trước tới đây em ăn cá rồi, nên em sẽ thử thịt bò nướng... à vâng, thêm ít cà rốt nữa.", evidence: ["apple juice", "roast beef", "carrots"] },
+        { time: 46.24, speaker: "Husband", en: "What about the sweet?", vi: "Còn món tráng miệng thì sao?" },
+        { time: 48.26, speaker: "Wife", en: "Well, we can order that later, but I think I'll have some fruit salad.", vi: "Ừm, mình có thể gọi sau cũng được, nhưng em nghĩ em sẽ ăn salad hoa quả.", evidence: ["fruit salad"] },
+        { time: 53.92, speaker: "Husband", en: "Shall I order some wine to go with the meal?", vi: "Anh gọi ít rượu vang uống kèm bữa ăn nhé?", evidence: ["wine"] },
+        { time: 56.22, speaker: "Wife", en: "Yes, that would be nice. So what are you going to have?", vi: "Vâng, thế thì tuyệt quá. Vậy anh định ăn gì?" },
         { time: 61.4, speaker: "Husband", en: "I'll start with chicken soup. And I love fish, so I think I'll have salmon and some peas.", vi: "Anh sẽ bắt đầu với súp gà. Mà anh thích cá, nên anh sẽ ăn cá hồi và ít đậu Hà Lan.", evidence: ["chicken soup", "salmon", "peas"] },
-        { time: 63.9, speaker: "Wife", en: "What are you going to choose for dessert?", vi: "Anh chọn món tráng miệng nào?" },
-        { time: 68.8, speaker: "Husband", en: "I think I'll have chocolate cake.", vi: "Anh nghĩ anh sẽ ăn bánh sô-cô-la.", evidence: ["chocolate cake"] }
+        { time: 68.72, speaker: "Wife", en: "What are you going to choose for dessert?", vi: "Anh chọn món tráng miệng nào?" },
+        { time: 70.94, speaker: "Husband", en: "I think I'll have chocolate cake.", vi: "Anh nghĩ anh sẽ ăn bánh sô-cô-la.", evidence: ["chocolate cake"] }
       ],
       scriptVocabTitle: "Từ vựng gạch chân & bổ trợ",
       scriptVocab: [
@@ -327,21 +327,21 @@ window.IELTS_LISTENING_DATA = (function () {
         }
       ],
       tapescript: [
-        { time: 13.0, speaker: "Receptionist", en: "Good evening, sir.", vi: "Chào buổi tối, thưa ông." },
-        { time: 14.9, speaker: "Mr. Collins", en: "Good evening. My name is Arthur Collins. I believe you have a room reserved for me.", vi: "Chào buổi tối. Tên tôi là Arthur Collins. Tôi nghĩ bên khách sạn có phòng đặt trước cho tôi.", evidence: ["Arthur Collins"] },
-        { time: 18.1, speaker: "Receptionist", en: "Just a moment, Mr. Collins. Let me see... Collins... yes, Mr. Collins. You booked a single room three days ago. Is that right?", vi: "Đợi một chút ạ, ông Collins. Để tôi xem... Collins... vâng, ông Collins. Ông đã đặt một phòng đơn cách đây ba ngày. Có đúng vậy không ạ?", evidence: ["single room", "three days ago"] },
-        { time: 30.6, speaker: "Mr. Collins", en: "Yes, that's right.", vi: "Vâng, đúng vậy." },
-        { time: 32.0, speaker: "Receptionist", en: "Mr. Collins, your room number is 405 on the fourth floor. Would you fill in this form, please?", vi: "Thưa ông Collins, số phòng của ông là 405 ở tầng bốn. Phiền ông điền vào biểu mẫu này nhé?", evidence: ["405", "fourth floor"] },
-        { time: 40.5, speaker: "Mr. Collins", en: "Certainly.", vi: "Chắc chắn rồi." },
-        { time: 42.7, speaker: "Receptionist", en: "How long do you intend to stay in the hotel, Mr. Collins?", vi: "Ông dự định ở lại khách sạn bao lâu ạ, thưa ông Collins?" },
-        { time: 48.1, speaker: "Mr. Collins", en: "Let me see... today is Monday and... probably I'm going to leave on Friday morning.", vi: "Để xem nào... hôm nay là thứ Hai và... có lẽ tôi sẽ rời đi vào sáng thứ Sáu.", evidence: ["Monday", "Friday morning"] },
-        { time: 56.7, speaker: "Receptionist", en: "On Friday morning, I see.", vi: "Sáng thứ Sáu, tôi đã rõ." },
-        { time: 60.6, speaker: "Mr. Collins", en: "Oh, excuse me. Where shall I put my passport number?", vi: "Ồ, xin lỗi. Tôi điền số hộ chiếu ở đâu?" },
-        { time: 63.2, speaker: "Receptionist", en: "Just at the bottom. That's right. Thank you.", vi: "Ngay ở phía dưới cùng ạ. Đúng rồi đó ạ. Cảm ơn ông." },
-        { time: 64.7, speaker: "Mr. Collins", en: "Oh, would you please wake me up at 7:10 in the morning, please?", vi: "Ồ, phiền cô gọi đánh thức tôi lúc 7 giờ 10 sáng mai được không?", evidence: ["wake me up at 7:10 in the morning"] },
-        { time: 69.0, speaker: "Receptionist", en: "Ten past seven, certainly. Porter, please take Mr. Collins's suitcase to his room. Mr. Collins, please follow him.", vi: "7 giờ 10 phút, chắc chắn rồi ạ. Nhân viên hành lý ơi, vui lòng mang vali của ông Collins lên phòng. Thưa ông Collins, xin mời ông đi theo cậu ấy." },
-        { time: 76.2, speaker: "Mr. Collins", en: "Thank you.", vi: "Cảm ơn cô." },
-        { time: 78.7, speaker: "Receptionist", en: "You are welcome.", vi: "Không có gì ạ." }
+        { time: 12.69, speaker: "Receptionist", en: "Good evening, sir.", vi: "Chào buổi tối, thưa ông." },
+        { time: 14.91, speaker: "Mr. Collins", en: "Good evening. My name is Arthur Collins. I believe you have a room reserved for me.", vi: "Chào buổi tối. Tên tôi là Arthur Collins. Tôi nghĩ bên khách sạn có phòng đặt trước cho tôi.", evidence: ["Arthur Collins"] },
+        { time: 20.71, speaker: "Receptionist", en: "Just a moment, Mr. Collins. Let me see... Collins... yes, Mr. Collins. You booked a single room three days ago. Is that right?", vi: "Đợi một chút ạ, ông Collins. Để tôi xem... Collins... vâng, ông Collins. Ông đã đặt một phòng đơn cách đây ba ngày. Có đúng vậy không ạ?", evidence: ["single room", "three days ago"] },
+        { time: 30.39, speaker: "Mr. Collins", en: "Yes, that's right.", vi: "Vâng, đúng vậy." },
+        { time: 31.49, speaker: "Receptionist", en: "Mr. Collins, your room number is 405 on the fourth floor. Would you fill in this form, please?", vi: "Thưa ông Collins, số phòng của ông là 405 ở tầng bốn. Phiền ông điền vào biểu mẫu này nhé?", evidence: ["405", "fourth floor"] },
+        { time: 40.61, speaker: "Mr. Collins", en: "Certainly.", vi: "Chắc chắn rồi." },
+        { time: 42.69, speaker: "Receptionist", en: "How long do you intend to stay in the hotel, Mr. Collins?", vi: "Ông dự định ở lại khách sạn bao lâu ạ, thưa ông Collins?" },
+        { time: 46.39, speaker: "Mr. Collins", en: "Let me see... today is Monday and... probably I'm going to leave on Friday morning.", vi: "Để xem nào... hôm nay là thứ Hai và... có lẽ tôi sẽ rời đi vào sáng thứ Sáu.", evidence: ["Monday", "Friday morning"] },
+        { time: 53.99, speaker: "Receptionist", en: "On Friday morning, I see.", vi: "Sáng thứ Sáu, tôi đã rõ." },
+        { time: 56.73, speaker: "Mr. Collins", en: "Oh, excuse me. Where shall I put my passport number?", vi: "Ồ, xin lỗi. Tôi điền số hộ chiếu ở đâu?" },
+        { time: 60.01, speaker: "Receptionist", en: "Just at the bottom. That's right. Thank you.", vi: "Ngay ở phía dưới cùng ạ. Đúng rồi đó ạ. Cảm ơn ông." },
+        { time: 64.59, speaker: "Mr. Collins", en: "Oh, would you please wake me up at 7:10 in the morning, please?", vi: "Ồ, phiền cô gọi đánh thức tôi lúc 7 giờ 10 sáng mai được không?", evidence: ["wake me up at 7:10 in the morning"] },
+        { time: 69.09, speaker: "Receptionist", en: "Ten past seven, certainly. Porter, please take Mr. Collins's suitcase to his room. Mr. Collins, please follow him.", vi: "7 giờ 10 phút, chắc chắn rồi ạ. Nhân viên hành lý ơi, vui lòng mang vali của ông Collins lên phòng. Thưa ông Collins, xin mời ông đi theo cậu ấy." },
+        { time: 78.59, speaker: "Mr. Collins", en: "Thank you.", vi: "Cảm ơn cô." },
+        { time: 79.33, speaker: "Receptionist", en: "You are welcome.", vi: "Không có gì ạ." }
       ],
       scriptVocabTitle: "Từ vựng bổ trợ trong bài",
       scriptVocab: [
@@ -412,19 +412,22 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "Speaker",
+          time: 14.5,
+speaker: "Speaker",
           en: "The Christmas season begins very early in Britain. By the end of October, you may see Christmas decorations in the streets and Christmas cards and gifts in the shops. Traditionally, people start to decorate their houses a week or two before 25th December, which is Christmas Day.",
           vi: "Mùa Giáng sinh bắt đầu rất sớm ở Anh. Vào cuối tháng Mười, bạn có thể thấy đồ trang trí Giáng sinh trên phố cùng thiệp và quà trong các cửa hàng. Theo truyền thống, mọi người bắt đầu trang trí nhà cửa khoảng một hoặc hai tuần trước ngày 25 tháng 12, tức ngày lễ Giáng sinh.",
           evidence: ["week or two"]
         },
         {
-          speaker: "Speaker",
+          time: 37.66,
+speaker: "Speaker",
           en: "There are a lot of traditions connected with Christmas. The most important one is the giving of presents. Family members wrap up their gifts and leave them at the bottom of the Christmas tree to be found on Christmas morning. Children leave a long sock or stocking at the end of their bed on Christmas Eve, 24th December, hoping that Father Christmas will come down the chimney during the night and bring them small presents, fruit and nuts. They are not usually disappointed.",
           vi: "Có rất nhiều truyền thống gắn liền với Giáng sinh. Quan trọng nhất là việc tặng quà. Các thành viên trong gia đình gói quà và đặt dưới gốc cây thông Noel để mở vào sáng Giáng sinh. Trẻ em treo một chiếc tất dài ở cuối giường vào đêm Giáng sinh 24/12, hy vọng Ông già Noel sẽ chui xuống từ ống khói trong đêm và mang đến những món quà nhỏ, trái cây và các loại hạt. Các em thường không phải thất vọng.",
           evidence: ["giving of presents", "at the bottom", "Christmas morning", "end of", "the chimney"]
         },
         {
-          speaker: "Speaker",
+          time: 75.28,
+speaker: "Speaker",
           en: "Sometimes on Christmas Day, the family will sit down for a big turkey dinner and Christmas pudding. Later in the afternoon, they may watch the Queen on television as she delivers her traditional Christmas message to the United Kingdom and the Commonwealth. If they have room for even more food, they may enjoy a piece of Christmas cake or eat a hot mince pie. 26th December is also a public holiday, Boxing Day, and this is the time to visit friends and relatives or watch football.",
           vi: "Vào ngày Giáng sinh, cả gia đình sẽ quây quần thưởng thức bữa tối gà tây thịnh soạn và bánh pudding Giáng sinh. Cuối buổi chiều, họ có thể xem Nữ hoàng trên truyền hình khi bà phát biểu thông điệp Giáng sinh truyền thống tới Vương quốc Anh và Khối Thịnh vượng chung. Nếu vẫn còn bụng ăn thêm, họ có thể thưởng thức một miếng bánh Giáng sinh hoặc bánh nướng nhân mứt hoa quả nóng. Ngày 26/12 cũng là ngày nghỉ lễ, gọi là Ngày Tặng quà (Boxing Day), và đây là dịp để thăm bạn bè, họ hàng hoặc xem bóng đá.",
           evidence: ["big turkey dinner", "delivers", "Commonwealth", "watch football"]
@@ -495,20 +498,20 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "8", label: "Câu 8", answerDisplay: "calendar", accepted: ["calendar"], explanation: "David kết luận: '...so that the stones could be used as a calendar.'" }
       ],
       tapescript: [
-        { time: 12.0, speaker: "David", en: "Hi, Sue. How was your weekend?", vi: "Chào Sue. Cuối tuần của bạn thế nào?" },
-        { time: 19.1, speaker: "Sue", en: "Oh, really good. I went to Stonehenge with my host family.", vi: "Ồ, tuyệt lắm. Mình đã đi thăm bãi đá cổ Stonehenge cùng gia đình bản xứ.", evidence: ["host"] },
-        { time: 24.9, speaker: "David", en: "Stonehenge?", vi: "Stonehenge á?" },
-        { time: 26.4, speaker: "Sue", en: "Yes, that's right. Have you ever been there?", vi: "Ừ, đúng vậy. Bạn đã bao giờ đến đó chưa?" },
-        { time: 29.0, speaker: "David", en: "Yes. I went there last month. I really enjoyed it.", vi: "Rồi. Mình đi tháng trước. Mình rất thích nơi đó." },
-        { time: 36.9, speaker: "Sue", en: "Me too. Stonehenge is the best known and probably the most remarkable of prehistoric remains in the UK.", vi: "Mình cũng thế. Stonehenge là di tích thời tiền sử nổi tiếng nhất và có lẽ là đáng chú ý nhất ở Vương quốc Anh.", evidence: ["remains"] },
-        { time: 43.1, speaker: "David", en: "Yes. It has stood on Salisbury Plain for about 4,000 years. You know, there have been many different theories about its original use.", vi: "Đúng vậy. Nó đã đứng trên đồng bằng Salisbury khoảng 4.000 năm rồi. Bạn biết đấy, có rất nhiều giả thuyết khác nhau về công dụng ban đầu của nó.", evidence: ["4,000", "original"] },
-        { time: 48.6, speaker: "Sue", en: "Yes, I know. My host father told me that one of the theories is that it was a place from where stars and planets could be observed.", vi: "Ừ, mình biết. Bố bản xứ của mình kể rằng một trong các giả thuyết cho rằng đó là nơi để quan sát các vì sao và hành tinh.", evidence: ["stars and planets"] },
-        { time: 57.8, speaker: "David", en: "Yes, but no one is really certain why it was built. One of the things people have discovered is the positions of some of the stones relate to the movements of the sun and moon, so that the stones could be used as a calendar.", vi: "Đúng, nhưng không ai thực sự chắc chắn tại sao nó được xây dựng. Một điều người ta khám phá ra là vị trí của một số tảng đá liên quan tới chuyển động của mặt trời và mặt trăng, nên những tảng đá này có thể dùng như một bộ lịch.", evidence: ["some", "sun and moon", "calendar"] },
-        { time: 74.2, speaker: "Sue", en: "That's interesting.", vi: "Thú vị thật đấy." },
-        { time: 76.7, speaker: "David", en: "Did you go to Oxford too? It's not far from Stonehenge.", vi: "Bạn có ghé qua Oxford không? Cũng không xa Stonehenge đâu." },
-        { time: 81.2, speaker: "Sue", en: "No, we didn't, because of the time. My host family had to be back before 3 in the afternoon.", vi: "Không, tụi mình không đi vì không đủ thời gian. Gia đình bản xứ phải về trước 3 giờ chiều." },
+        { time: 11.52, speaker: "David", en: "Hi, Sue. How was your weekend?", vi: "Chào Sue. Cuối tuần của bạn thế nào?" },
+        { time: 14.28, speaker: "Sue", en: "Oh, really good. I went to Stonehenge with my host family.", vi: "Ồ, tuyệt lắm. Mình đã đi thăm bãi đá cổ Stonehenge cùng gia đình bản xứ.", evidence: ["host"] },
+        { time: 19.3, speaker: "David", en: "Stonehenge?", vi: "Stonehenge á?" },
+        { time: 20.18, speaker: "Sue", en: "Yes, that's right. Have you ever been there?", vi: "Ừ, đúng vậy. Bạn đã bao giờ đến đó chưa?" },
+        { time: 23.86, speaker: "David", en: "Yes. I went there last month. I really enjoyed it.", vi: "Rồi. Mình đi tháng trước. Mình rất thích nơi đó." },
+        { time: 27.62, speaker: "Sue", en: "Me too. Stonehenge is the best known and probably the most remarkable of prehistoric remains in the UK.", vi: "Mình cũng thế. Stonehenge là di tích thời tiền sử nổi tiếng nhất và có lẽ là đáng chú ý nhất ở Vương quốc Anh.", evidence: ["remains"] },
+        { time: 36.86, speaker: "David", en: "Yes. It has stood on Salisbury Plain for about 4,000 years. You know, there have been many different theories about its original use.", vi: "Đúng vậy. Nó đã đứng trên đồng bằng Salisbury khoảng 4.000 năm rồi. Bạn biết đấy, có rất nhiều giả thuyết khác nhau về công dụng ban đầu của nó.", evidence: ["4,000", "original"] },
+        { time: 47.14, speaker: "Sue", en: "Yes, I know. My host father told me that one of the theories is that it was a place from where stars and planets could be observed.", vi: "Ừ, mình biết. Bố bản xứ của mình kể rằng một trong các giả thuyết cho rằng đó là nơi để quan sát các vì sao và hành tinh.", evidence: ["stars and planets"] },
+        { time: 57.42, speaker: "David", en: "Yes, but no one is really certain why it was built. One of the things people have discovered is the positions of some of the stones relate to the movements of the sun and moon, so that the stones could be used as a calendar.", vi: "Đúng, nhưng không ai thực sự chắc chắn tại sao nó được xây dựng. Một điều người ta khám phá ra là vị trí của một số tảng đá liên quan tới chuyển động của mặt trời và mặt trăng, nên những tảng đá này có thể dùng như một bộ lịch.", evidence: ["some", "sun and moon", "calendar"] },
+        { time: 74.06, speaker: "Sue", en: "That's interesting.", vi: "Thú vị thật đấy." },
+        { time: 76.68, speaker: "David", en: "Did you go to Oxford too? It's not far from Stonehenge.", vi: "Bạn có ghé qua Oxford không? Cũng không xa Stonehenge đâu." },
+        { time: 80.52, speaker: "Sue", en: "No, we didn't, because of the time. My host family had to be back before 3 in the afternoon.", vi: "Không, tụi mình không đi vì không đủ thời gian. Gia đình bản xứ phải về trước 3 giờ chiều." },
         { time: 89.4, speaker: "David", en: "What a pity. You should go sometime. It's very interesting too.", vi: "Tiếc quá. Lúc nào đó bạn nên đi nhé. Ở đó cũng rất thú vị." },
-        { time: 91.0, speaker: "Sue", en: "Yes. I hope I can sometime.", vi: "Ừ. Mình hy vọng lúc nào đó sẽ đi được." }
+        { time: 93.94, speaker: "Sue", en: "Yes. I hope I can sometime.", vi: "Ừ. Mình hy vọng lúc nào đó sẽ đi được." }
       ],
       scriptVocabTitle: "Từ vựng gạch chân trong Script",
       scriptVocab: [
@@ -574,22 +577,22 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "8", label: "Câu 8", answerDisplay: "57%", accepted: ["57%", "57 percent", "57 per cent", "57"], explanation: "Steve đọc tiếp: 'And 57% of children under six have two parents who work...'" }
       ],
       tapescript: [
-        { time: 19.2, speaker: "Soo Mi", en: "Hello, Steve. Have you read this article?", vi: "Chào Steve. Bạn đã đọc bài báo này chưa?" },
+        { time: 19, speaker: "Soo Mi", en: "Hello, Steve. Have you read this article?", vi: "Chào Steve. Bạn đã đọc bài báo này chưa?" },
         { time: 22.6, speaker: "Steve", en: "Not yet. What is in it?", vi: "Chưa. Trong đó viết gì thế?" },
-        { time: 25.0, speaker: "Soo Mi", en: "There are some facts about families in the United States. It says that 50% of marriages end in divorce in the United States.", vi: "Có một số sự thật về các gia đình ở Mỹ. Bài báo nói rằng 50% các cuộc hôn nhân ở Mỹ kết thúc bằng ly hôn." },
-        { time: 36.5, speaker: "Steve", en: "That's quite high, isn't it? Do many people get divorced in Korea?", vi: "Khá cao đấy chứ nhỉ? Ở Hàn Quốc có nhiều người ly hôn không?" },
-        { time: 42.6, speaker: "Soo Mi", en: "No. Most Korean couples stay together.", vi: "Không. Hầu hết các cặp vợ chồng Hàn Quốc vẫn gắn bó với nhau.", evidence: ["Korean"] },
-        { time: 45.6, speaker: "Steve", en: "Families are sure different in America.", vi: "Gia đình ở Mỹ chắc chắn khác biệt thật." },
-        { time: 49.8, speaker: "Soo Mi", en: "Well, there are more divorces but what else is different?", vi: "Ừ, có nhiều vụ ly hôn hơn nhưng còn điểm gì khác nữa?" },
-        { time: 54.5, speaker: "Steve", en: "Well, I think people get married younger.", vi: "À, mình nghĩ mọi người kết hôn sớm hơn (trẻ hơn).", evidence: ["younger"] },
-        { time: 61.5, speaker: "Soo Mi", en: "How much younger?", vi: "Trẻ hơn bao nhiêu?" },
-        { time: 64.5, speaker: "Steve", en: "Oh, I think some people get married before the age of 20.", vi: "Ồ, mình nghĩ một số người kết hôn trước tuổi 20.", evidence: ["20"] },
-        { time: 70.2, speaker: "Soo Mi", en: "Really? What else?", vi: "Thật sao? Còn gì nữa?" },
-        { time: 72.5, speaker: "Steve", en: "A lot of women work after they get married. And I think most women who have babies go back to work fairly soon too.", vi: "Rất nhiều phụ nữ đi làm sau khi kết hôn. Và mình nghĩ hầu hết phụ nữ sinh con cũng quay lại đi làm khá sớm.", evidence: ["get married", "to work"] },
-        { time: 80.0, speaker: "Soo Mi", en: "Yes, according to the survey, 50% of American working women return to work within a year of having a baby.", vi: "Đúng vậy, theo khảo sát, 50% phụ nữ đi làm ở Mỹ quay lại công việc trong vòng một năm sau khi sinh con." },
-        { time: 85.1, speaker: "Steve", en: "Do women in Korea usually work after they get married?", vi: "Phụ nữ ở Hàn Quốc có thường đi làm sau khi kết hôn không?" },
-        { time: 91.2, speaker: "Soo Mi", en: "No. A lot of women stay at home and take care of their families but a few work.", vi: "Không. Rất nhiều phụ nữ ở nhà chăm sóc gia đình, chỉ một số ít đi làm.", evidence: ["stay at home"] },
-        { time: 99.3, speaker: "Steve", en: "I see. Here are some more figures. It says 67% of women with children work. And 57% of children under six have two parents who work or a single parent who works.", vi: "Mình hiểu rồi. Đây có thêm vài số liệu nữa. Bài viết nói 67% phụ nữ có con đi làm. Và 57% trẻ em dưới sáu tuổi có cả bố mẹ đi làm hoặc bố/mẹ đơn thân đi làm.", evidence: ["67%", "57%"] }
+        { time: 24.98, speaker: "Soo Mi", en: "There are some facts about families in the United States. It says that 50% of marriages end in divorce in the United States.", vi: "Có một số sự thật về các gia đình ở Mỹ. Bài báo nói rằng 50% các cuộc hôn nhân ở Mỹ kết thúc bằng ly hôn." },
+        { time: 34.56, speaker: "Steve", en: "That's quite high, isn't it? Do many people get divorced in Korea?", vi: "Khá cao đấy chứ nhỉ? Ở Hàn Quốc có nhiều người ly hôn không?" },
+        { time: 38.82, speaker: "Soo Mi", en: "No. Most Korean couples stay together.", vi: "Không. Hầu hết các cặp vợ chồng Hàn Quốc vẫn gắn bó với nhau.", evidence: ["Korean"] },
+        { time: 42.86, speaker: "Steve", en: "Families are sure different in America.", vi: "Gia đình ở Mỹ chắc chắn khác biệt thật." },
+        { time: 45.6, speaker: "Soo Mi", en: "Well, there are more divorces but what else is different?", vi: "Ừ, có nhiều vụ ly hôn hơn nhưng còn điểm gì khác nữa?" },
+        { time: 49.8, speaker: "Steve", en: "Well, I think people get married younger.", vi: "À, mình nghĩ mọi người kết hôn sớm hơn (trẻ hơn).", evidence: ["younger"] },
+        { time: 52.7, speaker: "Soo Mi", en: "How much younger?", vi: "Trẻ hơn bao nhiêu?" },
+        { time: 53.72, speaker: "Steve", en: "Oh, I think some people get married before the age of 20.", vi: "Ồ, mình nghĩ một số người kết hôn trước tuổi 20.", evidence: ["20"] },
+        { time: 58.58, speaker: "Soo Mi", en: "Really? What else?", vi: "Thật sao? Còn gì nữa?" },
+        { time: 61.62, speaker: "Steve", en: "A lot of women work after they get married. And I think most women who have babies go back to work fairly soon too.", vi: "Rất nhiều phụ nữ đi làm sau khi kết hôn. Và mình nghĩ hầu hết phụ nữ sinh con cũng quay lại đi làm khá sớm.", evidence: ["get married", "to work"] },
+        { time: 70.1, speaker: "Soo Mi", en: "Yes, according to the survey, 50% of American working women return to work within a year of having a baby.", vi: "Đúng vậy, theo khảo sát, 50% phụ nữ đi làm ở Mỹ quay lại công việc trong vòng một năm sau khi sinh con." },
+        { time: 79.52, speaker: "Steve", en: "Do women in Korea usually work after they get married?", vi: "Phụ nữ ở Hàn Quốc có thường đi làm sau khi kết hôn không?" },
+        { time: 84.18, speaker: "Soo Mi", en: "No. A lot of women stay at home and take care of their families but a few work.", vi: "Không. Rất nhiều phụ nữ ở nhà chăm sóc gia đình, chỉ một số ít đi làm.", evidence: ["stay at home"] },
+        { time: 91.04, speaker: "Steve", en: "I see. Here are some more figures. It says 67% of women with children work. And 57% of children under six have two parents who work or a single parent who works.", vi: "Mình hiểu rồi. Đây có thêm vài số liệu nữa. Bài viết nói 67% phụ nữ có con đi làm. Và 57% trẻ em dưới sáu tuổi có cả bố mẹ đi làm hoặc bố/mẹ đơn thân đi làm.", evidence: ["67%", "57%"] }
       ],
       scriptVocabTitle: "Từ vựng bổ trợ trong bài",
       scriptVocab: [
@@ -651,145 +654,170 @@ window.IELTS_LISTENING_DATA = (function () {
       tapescript: [
         // CONVERSATION 1
         {
-          section: "CONVERSATION 1 (Susan goes to register.)",
+          time: 32.96,
+section: "CONVERSATION 1 (Susan goes to register.)",
           speaker: "A",
           en: "Excuse me. Can you help me? I'm looking for the Registration Office.",
           vi: "Xin lỗi, bạn giúp mình được không? Mình đang tìm Văn phòng Đăng ký."
         },
         {
-          speaker: "B",
+          time: 38.56,
+speaker: "B",
           en: "Maybe I can. I think it's in the Administration Building. Are you a new student?",
           vi: "Có thể đấy. Mình nghĩ nó ở trong Tòa nhà Hành chính. Bạn là sinh viên mới à?"
         },
         {
-          speaker: "A",
+          time: 45.14,
+speaker: "A",
           en: "Yes, I am.",
           vi: "Đúng rồi."
         },
         {
-          speaker: "B",
+          time: 47.36,
+speaker: "B",
           en: "Well, look, here is the map of the campus. We're at the entrance now. The building we face is the Students Union, the building on our left is the Administration Building.",
           vi: "Nhìn này, đây là bản đồ khuôn viên. Giờ ta đang ở cổng vào. Tòa nhà trước mặt là Hội Sinh viên, tòa nhà bên tay trái là Tòa nhà Hành chính (A).",
           evidence: ["on our left is the Administration Building"]
         },
         {
-          speaker: "A",
+          time: 59.1,
+speaker: "A",
           en: "Thank you.",
           vi: "Cảm ơn bạn."
         },
         {
-          speaker: "B",
+          time: 60.34,
+speaker: "B",
           en: "With pleasure.",
           vi: "Rất hân hạnh."
         },
 
         // CONVERSATION 2
         {
-          section: "CONVERSATION 2 (Susan wants to buy course books.)",
+          time: 71.93,
+section: "CONVERSATION 2 (Susan wants to buy course books.)",
           speaker: "A",
           en: "Excuse me. I'm a new student here. I'm looking for the bookstore. Do you know where it is?",
           vi: "Xin lỗi, mình là sinh viên mới. Mình đang tìm hiệu sách. Bạn có biết nó ở đâu không?"
         },
         {
-          speaker: "B",
+          time: 80.37,
+speaker: "B",
           en: "The bookstore? Let me see. We are at the Administration Building. Do you see Gymnasium there, the one facing us on the left?",
           vi: "Hiệu sách à? Để xem nào. Ta đang ở Tòa nhà Hành chính. Bạn có thấy Nhà thi đấu ở kia, tòa hướng mặt về phía ta bên trái không?"
         },
         {
-          speaker: "A",
+          time: 91.73,
+speaker: "A",
           en: "Yes, is the tall white building over there?",
           vi: "Có, có phải tòa nhà cao màu trắng đằng kia không?"
         },
         {
-          speaker: "B",
+          time: 96.83,
+speaker: "B",
           en: "Right. The bookstore is behind the gymnasium, between the cinema and the bank.",
           vi: "Đúng rồi. Hiệu sách nằm phía sau nhà thi đấu, giữa rạp chiếu phim và ngân hàng (C).",
           evidence: ["behind the gymnasium, between the cinema and the bank"]
         },
         {
-          speaker: "A",
+          time: 103.49,
+speaker: "A",
           en: "I see. Thank you very much.",
           vi: "Mình hiểu rồi. Cảm ơn nhiều nhé."
         },
         {
-          speaker: "B",
+          time: 105.95,
+speaker: "B",
           en: "You are welcome.",
           vi: "Không có gì."
         },
 
         // CONVERSATION 3
         {
-          section: "CONVERSATION 3 (Susan plans to go to the tennis club.)",
+          time: 117.72,
+section: "CONVERSATION 3 (Susan plans to go to the tennis club.)",
           speaker: "A",
           en: "Excuse me, could you tell me where the tennis club is?",
           vi: "Xin lỗi, bạn chỉ giúp mình câu lạc bộ tennis ở đâu được không?"
         },
         {
-          speaker: "B",
+          time: 122.54,
+speaker: "B",
           en: "Tennis Club? ... er ... I think it is in the Sports Centre. When you go to the sports centre, you will find a swimming pool. The tennis club is opposite it, next to the playground. You can't miss it.",
           vi: "Câu lạc bộ Tennis à? ... ừm ... mình nghĩ nó ở trong Trung tâm Thể thao. Khi bạn vào trung tâm thể thao, bạn sẽ thấy một bể bơi. Câu lạc bộ tennis nằm đối diện bể bơi, ngay cạnh sân chơi (H). Bạn không thể bỏ lỡ đâu.",
           evidence: ["in the Sports Centre", "opposite it, next to the playground"]
         },
         {
-          speaker: "A",
+          time: 138.4,
+speaker: "A",
           en: "Thanks a lot.",
           vi: "Cảm ơn nhiều nhé."
         },
 
         // CONVERSATION 4
         {
-          section: "CONVERSATION 4",
+          time: 143.46,
+section: "CONVERSATION 4",
           speaker: "A",
           en: "Excuse me, I'm looking for the computer centre. Could you tell me where it is?",
           vi: "Xin lỗi, mình đang tìm trung tâm máy tính. Bạn chỉ giúp mình nó ở đâu được không?"
         },
         {
-          speaker: "B",
+          time: 149.54,
+speaker: "B",
           en: "The Computer Centre? Yes, it's next to the library, opposite the recreation centre.",
           vi: "Trung tâm Máy tính à? Nó nằm ngay cạnh thư viện, đối diện trung tâm giải trí (I).",
           evidence: ["next to the library, opposite the recreation centre"]
         },
         {
-          speaker: "A",
+          time: 156.78,
+speaker: "A",
           en: "Next to the library, opposite the recreation centre.",
           vi: "Cạnh thư viện, đối diện trung tâm giải trí."
         },
         {
-          speaker: "B",
+          time: 161.78,
+speaker: "B",
           en: "Yes, that's right.",
           vi: "Vâng, đúng rồi."
         },
         {
-          speaker: "A",
+          time: 163.4,
+speaker: "A",
           en: "Thank you very much.",
           vi: "Cảm ơn bạn rất nhiều."
         },
 
         // CONVERSATION 5
         {
-          section: "CONVERSATION 5",
+          time: 167.26,
+section: "CONVERSATION 5",
           speaker: "A",
           en: "Excuse me, could you tell me where the cafeteria is?",
           vi: "Xin lỗi, bạn chỉ giúp mình căng-tin ở đâu được không?"
         },
         {
-          speaker: "B",
+          time: 172.74,
+speaker: "B",
           en: "Oh, cafeteria? I think there is one in the recreation centre.",
           vi: "Ồ, căng-tin à? Mình nghĩ có một cái trong trung tâm giải trí."
         },
         {
-          speaker: "A",
+          time: 178.86,
+speaker: "A",
           en: "Recreation centre?",
           vi: "Trung tâm giải trí á?"
         },
         {
-          speaker: "B",
+          time: 180.44,
+speaker: "B",
           en: "Yes, when you come to the recreation centre, you will see three buildings there. The middle one has a cafeteria. You can see a big signpost there. You can't miss it.",
           vi: "Ừ, khi bạn đến trung tâm giải trí, bạn sẽ thấy ba tòa nhà ở đó. Tòa ở giữa có căng-tin (E). Bạn sẽ thấy một biển chỉ đường lớn ở đó. Không thể nhầm được.",
           evidence: ["three buildings there. The middle one has a cafeteria"]
         },
         {
-          speaker: "A",
+          time: 192.14,
+speaker: "A",
           en: "Thank you very much.",
           vi: "Cảm ơn nhiều nhé."
         }
@@ -869,20 +897,20 @@ window.IELTS_LISTENING_DATA = (function () {
         { id: "12", label: "Câu 12", answerDisplay: "money", accepted: ["money"], explanation: "A trả lời: '...people pay a little money for the request.'" }
       ],
       tapescript: [
-        { time: 25.6, speaker: "A", en: "Hi, Mike. Do you like jazz?", vi: "Chào Mike. Bạn có thích nhạc jazz không?" },
-        { time: 28.4, speaker: "B", en: "Yes, very much. And I like to dance to jazz too.", vi: "Có, rất thích luôn. Mình cũng thích nhảy theo nhạc jazz nữa." },
-        { time: 35.2, speaker: "A", en: "Do you know who first started to play jazz?", vi: "Bạn có biết ai là những người đầu tiên chơi nhạc jazz không?" },
-        { time: 39.2, speaker: "B", en: "Yes, of course. The African Americans.", vi: "Biết chứ, tất nhiên rồi. Người Mỹ gốc Phi." },
-        { time: 41.4, speaker: "A", en: "Do you know when and where?", vi: "Bạn có biết từ khi nào và ở đâu không?" },
-        { time: 44.6, speaker: "B", en: "Yes. Around 1900, people from many countries lived in New Orleans. Music was an important part of life in this city. Musicians in New Orleans started to play a different kind of music. It was called jazz. Jazz was a kind of music intended to make people happy.", vi: "Có. Khoảng năm 1900, người dân từ nhiều quốc gia sinh sống tại New Orleans. Âm nhạc là một phần quan trọng của cuộc sống ở thành phố này. Các nhạc công ở New Orleans bắt đầu chơi một dòng nhạc khác biệt, gọi là jazz. Jazz là loại âm nhạc nhằm mang lại niềm vui cho mọi người.", evidence: ["Music", "jazz"] },
-        { time: 63.2, speaker: "A", en: "I know jazz is kind of a mixture of many different kinds of music, for example, African, blues, European, church music, and work songs. Most early jazz musicians were African American. They played in small bands and they didn't write down their music.", vi: "Mình biết jazz là sự pha trộn của nhiều thể loại nhạc khác nhau, ví dụ nhạc châu Phi, blues, châu Âu, nhạc nhà thờ và các bài hát lao động. Hầu hết nhạc công jazz thời đầu là người Mỹ gốc Phi. Họ chơi trong các ban nhạc nhỏ và không chép bản nhạc ra giấy.", evidence: ["African American"] },
-        { time: 81.2, speaker: "B", en: "Yes, they learned to work together to produce a loose and relaxed beat that was so powerful that listeners could not help but dance, or at least move their feet along with it. And soon white musicians were playing jazz too.", vi: "Đúng vậy, họ học cách phối hợp để tạo ra một nhịp điệu phóng khoáng và thư giãn mạnh mẽ đến mức người nghe không thể không nhún nhảy, hoặc ít nhất cũng nhịp chân theo điệu nhạc. Và chẳng bao lâu sau các nhạc công da trắng cũng bắt đầu chơi jazz.", evidence: ["relaxed beat", "white musicians"] },
-        { time: 94.5, speaker: "A", en: "I know black and white musicians seldom played together in the United States at that time.", vi: "Mình biết hồi đó nhạc công da đen và da trắng ở Mỹ hiếm khi chơi chung với nhau." },
-        { time: 100.5, speaker: "B", en: "You are right. Around 1920, jazz music began to spread. Jazz musicians moved from city to city. People listened to jazz records. They heard jazz on the radio. In the 1930s and 1940s, jazz was popular in the U.S. and Canada. The music was called swing. It was played by big bands.", vi: "Bạn nói đúng. Khoảng năm 1920, nhạc jazz bắt đầu lan rộng. Các nhạc công đi từ thành phố này sang thành phố khác. Mọi người nghe đĩa nhạc jazz và nghe trên đài phát thanh. Vào thập niên 1930 và 1940, jazz rất phổ biến ở Mỹ và Canada. Dòng nhạc đó gọi là swing, được chơi bởi các ban nhạc lớn.", evidence: ["spread", "1930s and 1940s", "swing"] },
-        { time: 122.2, speaker: "A", en: "It was said there are still a few bands made up of very old musicians playing the old-style jazz in a club in New Orleans. They play jazz for four and a half hours each evening so many tourists go there and listen.", vi: "Nghe nói hiện vẫn còn vài ban nhạc gồm những nhạc công rất cao tuổi chơi jazz cổ điển tại một câu lạc bộ ở New Orleans. Họ chơi jazz suốt bốn tiếng rưỡi mỗi tối nên rất nhiều du khách tới đó thưởng thức.", evidence: ["very old musicians", "four and a half hours"] },
-        { time: 137.6, speaker: "B", en: "Can the audience make some special requests for the songs?", vi: "Khán giả có thể đưa ra yêu cầu đặc biệt về bài hát không?", evidence: ["special requests"] },
-        { time: 142.3, speaker: "A", en: "Yes, if the musicians are willing to play them, people pay a little money for the request. Traditional songs cost one dollar and all others cost two.", vi: "Có, nếu các nhạc công đồng ý chơi, khán giả sẽ trả một chút tiền cho yêu cầu đó. Bài hát truyền thống giá một đô la và các bài khác giá hai đô la.", evidence: ["money"] },
-        { time: 154.1, speaker: "B", en: "That's interesting. I'd like to visit the city sometime in the future.", vi: "Thú vị thật đấy. Mình muốn ghé thăm thành phố này vào một dịp nào đó trong tương lai." }
+        { time: 11.16, speaker: "A", en: "Hi, Mike. Do you like jazz?", vi: "Chào Mike. Bạn có thích nhạc jazz không?" },
+        { time: 14.12, speaker: "B", en: "Yes, very much. And I like to dance to jazz too.", vi: "Có, rất thích luôn. Mình cũng thích nhảy theo nhạc jazz nữa." },
+        { time: 18.76, speaker: "A", en: "Do you know who first started to play jazz?", vi: "Bạn có biết ai là những người đầu tiên chơi nhạc jazz không?" },
+        { time: 21.96, speaker: "B", en: "Yes, of course. The African Americans.", vi: "Biết chứ, tất nhiên rồi. Người Mỹ gốc Phi." },
+        { time: 25.4, speaker: "A", en: "Do you know when and where?", vi: "Bạn có biết từ khi nào và ở đâu không?" },
+        { time: 28.22, speaker: "B", en: "Yes. Around 1900, people from many countries lived in New Orleans. Music was an important part of life in this city. Musicians in New Orleans started to play a different kind of music. It was called jazz. Jazz was a kind of music intended to make people happy.", vi: "Có. Khoảng năm 1900, người dân từ nhiều quốc gia sinh sống tại New Orleans. Âm nhạc là một phần quan trọng của cuộc sống ở thành phố này. Các nhạc công ở New Orleans bắt đầu chơi một dòng nhạc khác biệt, gọi là jazz. Jazz là loại âm nhạc nhằm mang lại niềm vui cho mọi người.", evidence: ["Music", "jazz"] },
+        { time: 50.78, speaker: "A", en: "I know jazz is kind of a mixture of many different kinds of music, for example, African, blues, European, church music, and work songs. Most early jazz musicians were African American. They played in small bands and they didn't write down their music.", vi: "Mình biết jazz là sự pha trộn của nhiều thể loại nhạc khác nhau, ví dụ nhạc châu Phi, blues, châu Âu, nhạc nhà thờ và các bài hát lao động. Hầu hết nhạc công jazz thời đầu là người Mỹ gốc Phi. Họ chơi trong các ban nhạc nhỏ và không chép bản nhạc ra giấy.", evidence: ["African American"] },
+        { time: 71.36, speaker: "B", en: "Yes, they learned to work together to produce a loose and relaxed beat that was so powerful that listeners could not help but dance, or at least move their feet along with it. And soon white musicians were playing jazz too.", vi: "Đúng vậy, họ học cách phối hợp để tạo ra một nhịp điệu phóng khoáng và thư giãn mạnh mẽ đến mức người nghe không thể không nhún nhảy, hoặc ít nhất cũng nhịp chân theo điệu nhạc. Và chẳng bao lâu sau các nhạc công da trắng cũng bắt đầu chơi jazz.", evidence: ["relaxed beat", "white musicians"] },
+        { time: 88.44, speaker: "A", en: "I know black and white musicians seldom played together in the United States at that time.", vi: "Mình biết hồi đó nhạc công da đen và da trắng ở Mỹ hiếm khi chơi chung với nhau." },
+        { time: 94.7, speaker: "B", en: "You are right. Around 1920, jazz music began to spread. Jazz musicians moved from city to city. People listened to jazz records. They heard jazz on the radio. In the 1930s and 1940s, jazz was popular in the U.S. and Canada. The music was called swing. It was played by big bands.", vi: "Bạn nói đúng. Khoảng năm 1920, nhạc jazz bắt đầu lan rộng. Các nhạc công đi từ thành phố này sang thành phố khác. Mọi người nghe đĩa nhạc jazz và nghe trên đài phát thanh. Vào thập niên 1930 và 1940, jazz rất phổ biến ở Mỹ và Canada. Dòng nhạc đó gọi là swing, được chơi bởi các ban nhạc lớn.", evidence: ["spread", "1930s and 1940s", "swing"] },
+        { time: 121.98, speaker: "A", en: "It was said there are still a few bands made up of very old musicians playing the old-style jazz in a club in New Orleans. They play jazz for four and a half hours each evening so many tourists go there and listen.", vi: "Nghe nói hiện vẫn còn vài ban nhạc gồm những nhạc công rất cao tuổi chơi jazz cổ điển tại một câu lạc bộ ở New Orleans. Họ chơi jazz suốt bốn tiếng rưỡi mỗi tối nên rất nhiều du khách tới đó thưởng thức.", evidence: ["very old musicians", "four and a half hours"] },
+        { time: 137.68, speaker: "B", en: "Can the audience make some special requests for the songs?", vi: "Khán giả có thể đưa ra yêu cầu đặc biệt về bài hát không?", evidence: ["special requests"] },
+        { time: 141.5, speaker: "A", en: "Yes, if the musicians are willing to play them, people pay a little money for the request. Traditional songs cost one dollar and all others cost two.", vi: "Có, nếu các nhạc công đồng ý chơi, khán giả sẽ trả một chút tiền cho yêu cầu đó. Bài hát truyền thống giá một đô la và các bài khác giá hai đô la.", evidence: ["money"] },
+        { time: 153.94, speaker: "B", en: "That's interesting. I'd like to visit the city sometime in the future.", vi: "Thú vị thật đấy. Mình muốn ghé thăm thành phố này vào một dịp nào đó trong tương lai." }
       ],
       scriptVocabTitle: "Từ vựng gạch chân trong Script",
       scriptVocab: [
@@ -1057,19 +1085,22 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "News Anchor (Headlines)",
+          time: 18.7,
+speaker: "News Anchor (Headlines)",
           en: "This is the 6 o'clock news for Thursday and first the headlines are: A powerful earthquake rocked the U.S. Northwest on Wednesday. Frightened people ran into the streets of Seattle. Earthquake officials said British Columbia felt the shock but escaped any serious damage. Transport workers are on strike in Vancouver over a pay claim and the strike looks set to spread to all of BC. In Moscow, Russian officials gave the green light on Wednesday to California millionaire Dennis Tito to become the first tourist in space.",
           vi: "Đây là bản tin 6 giờ thứ Năm và đầu tiên là các điểm tin chính: Một trận động đất mạnh đã làm rung chuyển vùng Tây Bắc Hoa Kỳ vào thứ Tư. Người dân hoảng sợ chạy ra đường phố Seattle. Giới chức động đất cho biết British Columbia cảm nhận được rung chấn nhưng tránh được thiệt hại nghiêm trọng. Công nhân ngành giao thông đang đình công tại Vancouver vì yêu sách tiền lương và cuộc đình công có nguy cơ lan ra toàn bang BC. Tại Moscow, các quan chức Nga hôm thứ Tư đã bật đèn xanh cho triệu phú người California Dennis Tito trở thành du khách đầu tiên vào không gian.",
           evidence: ["powerful earthquake rocked", "Transport workers are on strike", "first tourist in space"]
         },
         {
-          speaker: "News Anchor (Earthquake Detail)",
+          time: 62.58,
+speaker: "News Anchor (Earthquake Detail)",
           en: "Now, here is the news in detail. A strong earthquake hit Seattle at 10:54 a.m. on Wednesday. According to the National Earthquake Information Centre in Golden, the magnitude 6.8 quake was centred 125 kilometres southeast of Victoria and 56 kilometres southwest of Seattle. About 250 people were reported injured in Seattle and Olympia, at least three of them are in serious condition. In Victoria, the earthquake caused buildings to sway and shook pictures off walls but damage was minimal. Said Kay Smith, who was on the eighth floor of a downtown Victoria office building, \"I thought the building was going to sway and topple over.\" Yet others didn't feel a thing. A spokesman said that at least two local people had hospital treatment for minor injuries.",
           vi: "Sau đây là tin chi tiết. Một trận động đất mạnh đã tấn công Seattle lúc 10:54 sáng thứ Tư. Theo Trung tâm Thông tin Động đất Quốc gia tại Golden, trận động đất mạnh 6,8 độ có tâm chấn cách Victoria 125 km về phía đông nam và cách Seattle 56 km về phía tây nam. Khoảng 250 người được báo cáo bị thương ở Seattle và Olympia, ít nhất ba người trong tình trạng nguy kịch. Tại Victoria, trận động đất làm các tòa nhà rung lắc và khiến tranh ảnh rơi khỏi tường nhưng thiệt hại ở mức tối thiểu. Bà Kay Smith, khi đó ở tầng 8 một tòa nhà văn phòng trung tâm Victoria, kể: \"Tôi cứ tưởng tòa nhà sắp rung lắc rồi đổ sập xuống.\" Tuy nhiên những người khác lại không cảm thấy gì. Một phát ngôn viên cho biết ít nhất hai người dân địa phương đã vào viện điều trị vết thương nhẹ.",
           evidence: ["10:54 a.m.", "6.8", "southeast", "250", "serious", "buildings", "pictures", "minimal"]
         },
         {
-          speaker: "News Anchor (Space Tourist Detail)",
+          time: 128.96,
+speaker: "News Anchor (Space Tourist Detail)",
           en: "Russian officials gave the green light to California millionaire Dennis Tito to become the first tourist in space despite reservations from NASA. Tito, 60, the founder of an investment firm, took his final exam. The Interdepartmental Committee, which routinely approves cosmonauts for space flight, included Tito in the primary crew set to launch on April 28 on a mission to the International Space Station. Tito will reportedly pay 20 million U.S. dollars for the flight. He will spend about a week on the station despite objections from NASA who felt that an amateur on board could jeopardise safety if there were an emergency.",
           vi: "Các quan chức Nga đã bật đèn xanh cho triệu phú California Dennis Tito trở thành du khách vũ trụ đầu tiên bất chấp sự dè dặt từ NASA. Ông Tito, 60 tuổi, nhà sáng lập một công ty đầu tư, đã tham gia kỳ thi sát hạch cuối cùng. Ủy ban Liên ngành — cơ quan thường xuyên phê duyệt các nhà du hành vũ trụ Nga cho chuyến bay không gian — đã đưa Tito vào phi hành đoàn chính dự kiến phóng ngày 28/4 tới Trạm Vũ trụ Quốc tế. Theo nguồn tin, Tito sẽ trả 20 triệu đô la Mỹ cho chuyến bay. Ông sẽ ở trên trạm khoảng một tuần bất chấp sự phản đối từ NASA, phía cho rằng một người nghiệp dư trên tàu có thể gây nguy hiểm cho an toàn nếu xảy ra tình huống khẩn cấp.",
           evidence: ["green light", "60", "final exam", "20 million", "a week"]
@@ -1190,13 +1221,15 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "Speaker",
+          time: 17.96,
+speaker: "Speaker",
           en: "Here are some interesting places to visit. First the West End. The West End is the name given to the area of central London. It includes Trafalgar Square, the main shopping areas of Oxford Street and Regent Street. Most of London's big department stores are in these streets and the entertainment centres are in Soho, Piccadilly Circus and Leicester Square.",
           vi: "Sau đây là một số địa điểm thú vị để tham quan. Trước tiên là khu West End. West End là tên gọi của khu vực trung tâm London. Nơi đây bao gồm Quảng trường Trafalgar, các khu mua sắm chính trên đường Oxford và đường Regent. Hầu hết các trung tâm thương mại lớn của London nằm trên hai con đường này, còn các trung tâm giải trí nằm ở Soho, Piccadilly Circus và Quảng trường Leicester.",
           evidence: ["Oxford Street and Regent Street"]
         },
         {
-          speaker: "Speaker",
+          time: 49.94,
+speaker: "Speaker",
           en: "Trafalgar Square was built early in the last century to commemorate the Battle of Trafalgar. Admiral Lord Nelson's statue stands on top of a column in the middle of Trafalgar Square. At Christmas time, carol singers gather round a huge Christmas tree which is sent to Britain from Norway every year. Behind Nelson's column is the National Gallery. Piccadilly Circus is the centre of night life in the West End. It is usually at the top of everyone's list of things to see in London, because it is so well known. It is actually quite small and most people are rather disappointed when they see it for the first time because they had imagined it would be much bigger. To the north of Piccadilly Circus is Soho, which has been the foreign quarter of London since the 17th century. Now it has restaurants offering food from a variety of different countries, especially Chinese and Italian ones. London is famous for its live theatres, and there are over thirty theatres within a square mile. If you want to know what is on in London, the best place to look is in a newspaper.",
           vi: "Quảng trường Trafalgar được xây dựng vào đầu thế kỷ trước để tưởng niệm Trận Trafalgar. Tượng Đô đốc Nelson đứng trên đỉnh một cột đá ở giữa Quảng trường Trafalgar. Vào dịp Giáng sinh, các ca đoàn hát thánh ca quây quần quanh một cây thông Noel khổng lồ được gửi tặng nước Anh từ Na Uy mỗi năm. Phía sau cột tượng Nelson là Phòng trưng bày Quốc gia. Piccadilly Circus là trung tâm nhịp sống về đêm ở West End. Nó thường đứng đầu danh sách những nơi cần ghé thăm ở London vì quá nổi tiếng. Thực ra nơi đây khá nhỏ và hầu hết mọi người khá thất vọng khi lần đầu nhìn thấy vì họ từng tưởng tượng nó rộng lớn hơn nhiều. Phía bắc Piccadilly Circus là Soho, khu phố người nước ngoài của London từ thế kỷ 17. Ngày nay nơi đây có các nhà hàng phục vụ ẩm thực từ nhiều quốc gia khác nhau, đặc biệt là món Hoa và món Ý. London nổi tiếng với các nhà hát kịch trực tiếp, với hơn 30 nhà hát trong phạm vi một dặm vuông. Nếu bạn muốn biết có chương trình gì đang diễn ra ở London, nơi tốt nhất để tìm xem là trên báo.",
           evidence: ["in the middle of Trafalgar Square", "Norway", "night life", "well known", "disappointed", "bigger", "Soho", "17th", "countries", "theatres", "thirty"]
@@ -1291,13 +1324,15 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "Tour Guide (Introduction)",
+          time: 11.77,
+speaker: "Tour Guide (Introduction)",
           en: "Good morning, everyone. Welcome to Belfast. Now I will give you some information about Belfast. Belfast is one of the youngest capital cities in the world and it has grown incredibly fast. Today the city has a population of 400,000, nearly a third of the entire population of Northern Ireland, but in the 17th century it was only a village. Then, during the 19th century, the development of industries like linen, rope-making, engineering, tobacco and sea trade doubled the town's size every ten years. The city is well known for shipbuilding. It was here that the \"Titanic\" was built and set out on her fatal maiden voyage.",
           vi: "Chào buổi sáng mọi người. Chào mừng đến với Belfast. Bây giờ tôi sẽ cung cấp cho quý vị một số thông tin về Belfast. Belfast là một trong những thủ đô trẻ nhất thế giới và phát triển nhanh đến kinh ngạc. Ngày nay thành phố có dân số 400.000 người, gần một phần ba tổng dân số Bắc Ireland, nhưng vào thế kỷ 17 nó chỉ là một ngôi làng nhỏ. Sau đó trong thế kỷ 19, sự phát triển của các ngành công nghiệp như vải lanh, làm dây thừng, cơ khí kỹ thuật, thuốc lá và thương mại hàng hải đã giúp quy mô thị trấn tăng gấp đôi mỗi mười năm. Thành phố nổi tiếng về ngành đóng tàu. Chính tại đây con tàu \"Titanic\" đã được đóng và khởi hành chuyến đi biển đầu tiên định mệnh của mình.",
           evidence: ["youngest", "400,000", "village", "engineering", "shipbuilding", "fatal"]
         },
         {
-          speaker: "Tour Guide (Two-Day Itinerary)",
+          time: 68.87,
+speaker: "Tour Guide (Two-Day Itinerary)",
           en: "Here is your brief tour around Belfast. This morning you will visit an art gallery, Belfast Cathedral and City Hall. This afternoon, you will visit the zoo and this evening, you will go to a concert at Ulster Hall. Tomorrow morning, you will visit Ulster Museum and see 9,000 years of human history in Ireland and the gold treasure of the 16th century Spanish warship which was recovered off the coast of Antrim in 1968. In the afternoon, you will go to the Botanic Gardens and you will walk among rare plants. Some of the tropical plants are 100 years old. And then you will visit the Palm House. It was built in 1850. You will have a free evening so you can go to some local pubs. It's possible for you to find a really friendly atmosphere and enjoy some Irish folk music there. Next morning at 10, you will leave the hotel and fly back to London. I hope you will enjoy the two-day tour. Thanks.",
           vi: "Đây là lịch trình tóm tắt tham quan Belfast của quý vị. Sáng nay quý vị sẽ thăm phòng triển lãm tranh, Nhà thờ lớn Belfast và Tòa thị chính. Chiều nay quý vị thăm sở thú và tối nay sẽ dự buổi hòa nhạc tại Ulster Hall. Sáng mai quý vị thăm Bảo tàng Ulster để chiêm ngưỡng 9.000 năm lịch sử loài người tại Ireland cùng kho báu vàng của chiến hạm Tây Ban Nha thế kỷ 16 được trục vớt ngoài khơi Antrim năm 1968. Buổi chiều quý vị đến Vườn Bách thảo dạo bước giữa các loài thực vật quý hiếm. Một số cây nhiệt đới đã 100 tuổi. Sau đó quý vị sẽ thăm nhà kính Palm House xây dựng năm 1850. Quý vị có buổi tối tự do để ghé các quán rượu địa phương, tận hưởng bầu không khí thân thiện và nghe nhạc dân gian Ireland. Sáng hôm sau lúc 10 giờ, quý vị sẽ rời khách sạn và bay về London. Chúc quý vị tận hưởng chuyến du lịch hai ngày. Xin cảm ơn.",
           evidence: ["art gallery", "City Hall", "concert", "9,000", "gold treasure", "warship", "rare plants", "local"]
@@ -1393,13 +1428,15 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "Speaker (Radio)",
+          time: 10.4,
+speaker: "Speaker (Radio)",
           en: "Watching television is one of the great British pastimes. Broadcasting in the United Kingdom is controlled by the British Broadcasting Corporation known as the BBC and the Independent Broadcasting Authority known as IBA. The BBC receives its income from the government; the IBA earns money from private companies' advertising. National radio is controlled by the BBC, and listeners can choose between four stations. Radio 1 is a pop music station with news and magazine-style programmes. Radio 2 plays light music and reports on sport. Radio 3 plays classical music and Radio 4 has news programmes, drama and general interest programmes. There are many local stations, some private and some run by the BBC. Their programmes consist mainly of music and local news.",
           vi: "Xem truyền hình là một trong những thú tiêu khiển lớn của người Anh. Ngành phát thanh truyền hình ở Vương quốc Anh do Tập đoàn Phát thanh Truyền hình Anh (gọi tắt là BBC) và Cơ quan Phát thanh Truyền hình Độc lập (gọi tắt là IBA) kiểm soát. BBC nhận ngân sách từ chính phủ; còn IBA kiếm doanh thu từ quảng cáo của các công ty tư nhân. Phát thanh quốc gia do BBC quản lý, thính giả có thể chọn giữa bốn đài. Radio 1 là đài nhạc pop kèm tin tức và chương trình kiểu tạp chí. Radio 2 phát nhạc nhẹ và tường thuật thể thao. Radio 3 phát nhạc cổ điển còn Radio 4 có chương trình tin tức, kịch truyền thanh và các chương trình tổng hợp. Ngoài ra còn nhiều đài địa phương, gồm đài tư nhân và đài do BBC vận hành, chủ yếu phát nhạc và tin địa phương.",
           evidence: ["the BBC", "IBA", "pop", "light", "classical music", "news programmes", "drama"]
         },
         {
-          speaker: "Speaker (Television)",
+          time: 81.28,
+speaker: "Speaker (Television)",
           en: "The BBC has two TV channels, BBC 2 has more serious programmes and news features. The IBA is responsible for looking after the regional independent TV companies who broadcast their own programmes and those they have bought from other regions. There is a break in programmes for advertisements about every 15–20 minutes. The most recent independent channel is Channel 4 and it has more specialised programmes than the main channels. In general, people think the programmes offered on British television are of a very high standard. Some people, however, are becoming worried about the amount of violence on TV and the effect this may have on young people.",
           vi: "BBC có hai kênh truyền hình, trong đó BBC 2 có các chương trình chuyên sâu và chuyên mục tin tức nghiêm túc hơn. IBA chịu trách nhiệm quản lý các công ty truyền hình độc lập theo vùng — những đơn vị phát sóng chương trình tự sản xuất và chương trình mua lại từ vùng khác. Khoảng 15–20 phút lại có một đợt nghỉ phát quảng cáo. Kênh độc lập mới nhất là Channel 4 với nhiều chương trình chuyên biệt hơn các kênh chính. Nhìn chung, mọi người đánh giá các chương trình truyền hình Anh có tiêu chuẩn rất cao. Tuy nhiên, một số người đang ngày càng lo ngại về mức độ bạo lực trên TV và tác động của nó lên giới trẻ.",
           evidence: ["two", "BBC 2", "regional", "15–20", "specialised", "very high", "becoming worried about"]
@@ -1486,13 +1523,15 @@ window.IELTS_LISTENING_DATA = (function () {
       ],
       tapescript: [
         {
-          speaker: "Speaker (Part 1 — Types of Sports)",
+          time: 24.56,
+speaker: "Speaker (Part 1 — Types of Sports)",
           en: "Sports are very important in British life. It's possible to practise all kinds of sports in Britain. You can see water sports. Sailing and rowing are practised on the lakes, rivers and coastlines. These kinds of sports are more popular in summer. Walking, rock climbing and horse riding are all good ways to explore the landscape. Nearer your home you will certainly find outdoor pitches for football, cricket and other team games. Tennis is played on outdoor courts in summer while squash has become a popular game in recent years, as it can be played year-round on indoor courts. Most colleges and towns will also have indoor swimming pools and some have ice skating rinks.",
           vi: "Thể thao đóng vai trò rất quan trọng trong đời sống người Anh. Bạn có thể tập luyện đủ mọi môn thể thao tại Anh. Có các môn thể thao dưới nước như đua thuyền buồm và chèo thuyền trên hồ, sông và đường bờ biển — phổ biến hơn vào mùa hè. Đi bộ đường dài, leo núi đá và cưỡi ngựa đều là những cách tuyệt vời để khám phá thiên nhiên. Gần nhà hơn, bạn chắc chắn sẽ thấy sân ngoài trời cho bóng đá, cricket và các môn đồng đội khác. Quần vợt được chơi trên sân ngoài trời vào mùa hè trong khi bóng quần (squash) trở nên phổ biến gần đây vì có thể chơi quanh năm trên sân trong nhà. Hầu hết các trường đại học và thị trấn đều có bể bơi trong nhà và một số nơi còn có sân trượt băng.",
           evidence: ["Sailing", "rowing", "Walking", "rock climbing", "horse riding", "outdoor pitches", "cricket", "Tennis", "outdoor courts", "indoor swimming pools", "ice skating"]
         },
         {
-          speaker: "Speaker (Part 2 — Spectator Sports & Idioms)",
+          time: 81.15,
+speaker: "Speaker (Part 2 — Spectator Sports & Idioms)",
           en: "Many colleges have their own extremely impressive sports facilities and this is the best place to find what is available. For example, most universities have a day at the start of the year when all the clubs and societies advertise their activities and you can go round and choose which you would like to join. The most popular outdoor spectator sports are football and horse racing. Most large towns have their own football team and ground while race courses are found in the country and outside most major cities. All forms of motor racing are also popular. Sport plays such a large part in British life that many idioms in the English language have come from the world of sport, for example: \"to play the game\" means \"to be fair\", and \"That's not cricket\" means \"That's not fair\". The most popular sport in Britain as a whole is football. A lot of people support their local clubs at matches on Saturday afternoons or watch the matches live on television.",
           vi: "Nhiều trường cao đẳng/đại học sở hữu cơ sở vật chất thể thao vô cùng ấn tượng và đây là nơi tốt nhất để tìm hiểu các môn hiện có. Ví dụ, phần lớn các trường đại học có một ngày hội đầu năm khi mọi câu lạc bộ và hội nhóm giới thiệu hoạt động để sinh viên đi quanh và chọn tham gia. Hai môn thể thao ngoài trời thu hút khán giả nhất là bóng đá và đua ngựa. Hầu hết các thị trấn lớn đều có đội bóng và sân vận động riêng, trong khi các trường đua ngựa nằm ở vùng nông thôn và ngoại ô các thành phố lớn. Mọi hình thức đua xe mô-tô/ô-tô cũng rất phổ biến. Thể thao giữ vai trò lớn đến mức nhiều thành ngữ tiếng Anh bắt nguồn từ thể thao, ví dụ: \"to play the game\" nghĩa là \"chơi công bằng\", còn \"That's not cricket\" nghĩa là \"thế không công bằng\". Môn thể thao phổ biến nhất tại Anh nói chung là bóng đá. Rất nhiều người cổ vũ câu lạc bộ địa phương vào các chiều thứ Bảy hoặc xem trực tiếp trên truyền hình.",
           evidence: ["Many colleges", "football and horse racing", "motor racing are also popular", "\"to play the game\" means \"to be fair\"", "\"That's not cricket\" means \"That's not fair\"", "most popular sport in Britain as a whole is football"]
